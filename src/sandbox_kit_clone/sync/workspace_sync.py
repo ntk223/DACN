@@ -34,6 +34,8 @@ thì báo lỗi luôn.
 from __future__ import annotations
 
 import hashlib
+import json
+import logging
 import threading
 import time
 from collections.abc import Iterator
@@ -46,6 +48,7 @@ from sandbox_kit_clone.vfs.core import VFS
 from sandbox_kit_clone.vfs.ignore import IGNORED_DIR_NAMES, ignore_reason
 
 _BLOB_READ = 1024 * 1024
+log = logging.getLogger("sandbox_kit_clone.policy")
 
 _locks: dict[str, threading.Lock] = {}
 _locks_guard = threading.Lock()
@@ -198,6 +201,7 @@ def pull(
     sandbox_id: str,
     workspace_id: str,
     policy: str,
+    confirm_deletions: str | None = None,
 ) -> dict:
     """Check-in có kiểm soát: nhận thay đổi sandbox về kho (W3 pull-back); trả tóm tắt.
 
@@ -220,7 +224,7 @@ def pull(
     ``push_candidates`` không chọn lại (không ping-pong).
     """
     started = time.monotonic()
-    with _sandbox_lock(sandbox_id):
+    with _sandbox_lock(sandbox_id), vfs.exclusive():
         listing = {
             e["path"]: e["sha256"]
             for e in client.list_files(exclude_dirs=sorted(IGNORED_DIR_NAMES), with_sha256=True)
@@ -285,6 +289,34 @@ def pull(
         to_pull.sort()
         to_delete.sort()
 
+        warnings: list[str] = []
+        if conflicts:
+            warnings.append(f"Sandbox thắng: ghi đè {len(conflicts)} xung đột trong kho")
+        total = len(vfs_info)
+        settings = vfs.settings
+        large_delete = bool(to_delete) and (
+            len(to_delete) > settings.pull_delete_max_files
+            or len(to_delete) * 100 > total * settings.pull_delete_max_percent
+        )
+        if large_delete:
+            # Xác nhận chỉ hợp lệ cho đúng revision + inventory, không dùng force chung chung.
+            token = hashlib.sha256(json.dumps(
+                [sandbox_id, vfs.revision, sorted(listing.items()), to_delete], separators=(",", ":")
+            ).encode()).hexdigest()
+            decision = {"deleted": len(to_delete), "total": total, "paths": to_delete,
+                        "confirmation_token": token}
+            log.warning("mass delete sandbox=%s confirmed=%s plan=%s", sandbox_id,
+                        confirm_deletions == token, decision)
+            if confirm_deletions != token:
+                raise AppError(
+                    ErrorCode.mass_delete_blocked,
+                    f"Chặn xóa hàng loạt: {len(to_delete)}/{total} file. Kiểm tra danh sách rồi xác nhận.",
+                    details=decision,
+                )
+            warnings.append(f"Đã xác nhận xóa {len(to_delete)}/{total} file từ sandbox")
+        if warnings:
+            log.warning("pull sandbox=%s warnings=%s", sandbox_id, warnings)
+
         applied: list[dict] = []
         failures: list[dict] = []
         total_bytes = 0
@@ -330,6 +362,7 @@ def pull(
             "skipped_ignored": skipped_ignored,
             "bytes": total_bytes,
             "duration_ms": int((time.monotonic() - started) * 1000),
+            "warnings": warnings,
         }
 
 

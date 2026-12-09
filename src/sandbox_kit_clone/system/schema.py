@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS operations (            -- sổ thao tác
   request_id TEXT NOT NULL UNIQUE,                 -- mã định danh — chạy lại không làm đôi
   workspace_id TEXT NOT NULL, sandbox_id TEXT,
   type TEXT NOT NULL, status TEXT NOT NULL,        -- running | success | failed
-  result_digest TEXT, created_at TEXT NOT NULL
+  result_digest TEXT, created_at TEXT NOT NULL, session_id TEXT
 );
 """
 
@@ -55,5 +55,8 @@ def init_system_db(path: Path) -> sqlite3.Connection:
     """Tạo schema database hệ thống; idempotent; KHÔNG seed row nào."""
     conn = connect_system_db(path)
     conn.executescript(SYSTEM_SCHEMA)
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(operations)")}
+    if "session_id" not in columns:
+        conn.execute("ALTER TABLE operations ADD COLUMN session_id TEXT")
     conn.commit()
     return conn

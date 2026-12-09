@@ -1,7 +1,9 @@
-# Sandbox Kit Clone (W1 PoC)
+# Sandbox Kit Clone (W4 PoC)
 
 Nền tảng cho AI agent lập trình làm việc trên code qua MCP — VFS (SQLite) là kho lưu trữ
-trung tâm, sandbox chạy qua provider (PoC dùng bộ giả lập).
+trung tâm, sandbox chạy qua provider Docker hoặc bộ giả lập.
+
+Tiến độ và quyết định tuần 4: [báo cáo W4](docs/tech/w4-implementation.md).
 
 ## Cấu trúc
 
@@ -30,6 +32,17 @@ python3 scripts/smoke_mcp_client.py    # smoke qua MCP thật (server phải đa
 
 MCP endpoint: `http://127.0.0.1:8000/mcp` (transport streamable-http, stateless).
 
+## Demo end-to-end một lệnh
+
+```bash
+make test-e2e   # MCP SDK → Docker thật → VFS, không cần AI
+make demo-e2e   # Codex tự gọi MCP → chạy chương trình → pull → sửa/chạy lại → stop
+```
+
+Tự khởi động server/database riêng, kiểm tra tổng 55 → sửa mã → tổng 110,
+đọc file sau khi xóa sandbox và xuất báo cáo 12 điều kiện trong `.run/e2e/<run-id>/`.
+Chế độ Codex cần CLI đã đăng nhập. Xem [cách chạy và đọc minh chứng](docs/tech/e2e-demo.md).
+
 ## Khởi tạo DB & dữ liệu mẫu
 
 | Lệnh | Tác dụng |
@@ -47,6 +60,7 @@ Tùy chọn: `python3 scripts/init_db.py --data-dir /tmp/x --seed`.
 make image        # build sandbox-kit/sandbox:w2 (python:3.12-slim + git + curl + trình thực thi gRPC)
 make run-docker   # server dùng provider Docker (mặc định là bộ giả lập "fake")
 make test-docker  # test trên Docker thật (bộ test thường tự bỏ qua khi thiếu Docker/image)
+make test-recovery # phục hồi, TTL, orphan, xác nhận xóa, kill -9 trên Docker thật
 ```
 
 | Biến môi trường | Mặc định | Ý nghĩa |
@@ -67,13 +81,36 @@ Container chạy trình thực thi gRPC (`python -m sandbox_kit_clone.agent`, c�
 Trước mỗi lệnh, thay đổi trong kho (ghi / sửa / xóa qua MCP) được tự đẩy vào sandbox và sandbox xác
 nhận từng file; chưa xong → `sync_unavailable`, lệnh không chạy. Bộ chặn lệnh 2 lớp kiểm lệnh trước
 (lớp 1 lệnh phá hoại, lớp 2 shell tự ghi/xóa file) — mặc định chỉ cảnh báo, `enforce` để chặn hẳn.
-**Chưa có (tuần 3):** nhận file do lệnh tạo / sửa trong sandbox về kho.
+Nhận file do lệnh tạo/sửa/xóa về VFS bằng `sync_pull` (MCP hoặc nút **Nhận về kho**).
+Pull diễn ra trước khi dừng sandbox; pull lỗi → giữ sandbox/volume, `force=true` mới bỏ thay đổi.
+Sandbox PAUSED được resume tạm để pull, lỗi thì pause lại. Xóa quá 20 file hoặc hơn 30% số file
+trong kho → `mass_delete_blocked` kèm danh sách và mã xác nhận; giao diện cho duyệt danh sách
+rồi xác nhận. MCP gọi lại `sync_pull(confirm_deletions=confirmation_token)` sau khi người dùng
+xác nhận. Kho hoặc inventory sandbox thay đổi → mã cũ hết hiệu lực.
+
+## Phục hồi và tự dọn (W4)
+
+Khi khởi động, server kiểm kê provider và đối chiếu DB: nhận nuôi sandbox RUNNING/PAUSED,
+giữ revision/baseline/mốc đồng bộ, khôi phục thời hạn đã gia hạn. Phiên STARTING được tìm lại
+bằng nhãn session kể cả khi chưa kịp ghi sandbox ID. Sandbox đã mất được dọn volume và phiên
+về STANDBY. Provider không trả lời → khởi động thất bại để giữ nguyên trạng thái.
+
+Runner chạy mỗi 30 giây: dọn sandbox RUNNING hết hạn sau khi pull thành công và dọn staging
+upload quá hạn. Mỗi 5 phút quét sandbox/volume mồ côi có tuổi ít nhất 5 phút. PAUSED, STARTING,
+phiên đang chạy lệnh/đồng bộ, tài nguyên không đọc được tuổi đều được giữ lại. Pull bị chặn/lỗi
+→ giữ tài nguyên, ghi log và thử lại chu kỳ sau. Sổ thao tác ghi kết quả/cảnh báo/lỗi; thao tác
+bị ngắt được đánh dấu thất bại, lệnh shell không tự chạy lại.
+
+Các công tắc: `SANDBOX_KIT_RECOVERY_ENABLED`, `SANDBOX_KIT_CLEANUP_ENABLED`,
+`SANDBOX_KIT_ORPHAN_CLEANUP_ENABLED`; chu kỳ/ngưỡng cấu hình trong `.env.example`.
+PoC chạy **một tiến trình server**, dùng khóa theo phiên và khóa VFS dùng chung giữa các connection.
 
 ## Giao diện quản trị (dev tool)
 
-Một trang duy nhất `/admin` (React, theme sáng) — sidebar 3 mục:
+Một trang duy nhất `/admin` (React, theme sáng) — sidebar 5 trang:
+Tổng quan, VFS (Thao tác/Quản lý), Sandbox (Thao tác/Quản lý).
 
-- **Tổng quan** — dashboard (workspace/phiên/sandbox), console gọi thử 14 tool MCP qua
+- **Tổng quan** — dashboard (workspace/phiên/sandbox), console gọi thử 15 tool MCP qua
   `/mcp` (form sinh theo metadata, chọn phiên dùng chung), tải lên/tải xuống (file lớn
   tự đi đường chunk).
 - **VFS** — quản lý kho file: danh sách workspace + hạn mức, cây file (nhãn blob / nhị phân),
@@ -118,6 +155,7 @@ claude mcp add --transport http sandbox-kit http://127.0.0.1:8000/mcp
 | `sandbox_start` / `sandbox_stop` / `sandbox_pause` / `sandbox_resume` / `sandbox_renew` / `sandbox_status` | Vòng đời sandbox |
 | `command_run` | Chạy lệnh shell trong sandbox — output gửi dần (log notification), timeout, kết quả chuẩn hóa |
 | `sync_status` | Trạng thái đồng bộ kho ↔ sandbox (W3 hoàn thiện) |
+| `sync_pull` | Nhận thay đổi từ sandbox về kho; xác nhận bằng mã khi xóa hàng loạt |
 
 ## Lưu ý
 

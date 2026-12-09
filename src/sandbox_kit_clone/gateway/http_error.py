@@ -23,6 +23,7 @@ _STATUS_BY_CODE: dict[ErrorCode, int] = {
 }
 
 _HTTP_STATUS_KEY = "http_status"
+_STATUS_BY_CODE[ErrorCode.mass_delete_blocked] = 409
 _INTERNAL_MESSAGE = "Lỗi hệ thống — xem log máy chủ để biết chi tiết."
 
 

@@ -269,7 +269,7 @@ CREATE TABLE operations (                          -- sổ thao tác
   request_id TEXT NOT NULL UNIQUE,                 -- mã định danh — chạy lại không làm đôi
   workspace_id TEXT NOT NULL, sandbox_id TEXT,
   type TEXT NOT NULL, status TEXT NOT NULL,        -- running | success | failed
-  result_digest TEXT, created_at TEXT NOT NULL
+  result_digest TEXT, created_at TEXT NOT NULL, session_id TEXT
 );
 ```
 
@@ -320,6 +320,9 @@ mốc đồng bộ (mốc chỉ tiến ở bước xác nhận gửi — thiết
 - **Chặn xóa hàng loạt:** nếu nhận về thấy nhiều file bị xóa cùng lúc (quá 20 file hoặc hơn
   30% tổng số file) → dừng, báo rõ, chờ xác nhận trước khi ghi nhận. Bản gốc không có nửa
   "nhận về" nên không cần lớp bảo vệ này — bản clone có và bắt buộc phải có.
+  W4: lỗi `mass_delete_blocked` trả danh sách xóa và `confirmation_token`; gọi lại
+  `sync_pull(confirm_deletions=token)` sau khi xác nhận. Token gắn với revision kho và
+  inventory sandbox, nên thay đổi sau khi xem trước sẽ cần xác nhận lại.
 
 ### 7.5. Dấu xóa & dọn dẹp
 File bị xóa không biến mất ngay mà để lại **dấu xóa**, đợi MỌI sandbox xác nhận đã thấy việc
@@ -360,6 +363,11 @@ kèm cảnh báo này.
 | **Dọn bộ nhớ ngoài** | khi xóa sandbox | Volume Docker phải xóa tường minh — nó không tự biến mất theo sandbox |
 | **Cache dùng chung theo dự án** | tùy chọn | Cache npm/pip dùng chung theo dự án — sau khi phục hồi không phải tải lại từ đầu |
 | **Kết nối tới trình thực thi** | mỗi sandbox 1 kết nối | Mất kết nối → nối lại đúng một lần; xóa sandbox → đóng kết nối |
+
+Chi tiết triển khai W4: `tech/w4-implementation.md`. TTL chỉ hủy sau khi nhận thay đổi về kho
+thành công; lỗi/xung đột → giữ container và volume để xử lý. Gia hạn lưu mốc tuyệt đối trong
+system DB. Stop PAUSED resume tạm để nhận file về; lỗi thì pause lại. Sổ thao tác lưu kết quả,
+cảnh báo và lỗi; thao tác bị ngắt được đối soát khi boot, lệnh shell không tự chạy lại.
 
 ---
 

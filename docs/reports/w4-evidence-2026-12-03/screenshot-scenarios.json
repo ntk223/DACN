@@ -1,0 +1,41 @@
+{
+  "recovery": {
+    "tested_at": "2026-12-03T20:03:31.697537+07:00",
+    "server_before_pid": 19365,
+    "server_after_pid": 31967,
+    "workspace_id": "19815a62acd9",
+    "session_id": "c1e1606176bd49f9a0d8ad4d66133076",
+    "sandbox_id_before": "skc-9e917f2085",
+    "sandbox_id_after": "skc-9e917f2085",
+    "expiry_preserved": true,
+    "file_not_pulled_before_crash": true,
+    "result": "PASS"
+  },
+  "mass_delete": {
+    "sandbox_removed_files": [
+      "demo-0.txt",
+      "demo-1.txt"
+    ],
+    "vfs_files_before": 5,
+    "percent": 40,
+    "ui_confirmation_shown": true,
+    "user_flow": "Hủy",
+    "vfs_files_after_cancel": 5,
+    "restored_sandbox_from_vfs": true,
+    "result": "PASS"
+  },
+  "ttl": {
+    "workspace_id": "cefe01306b14",
+    "session_id": "9bde758d82ae4865896642e5f790c5ce",
+    "sandbox_id": "skc-0b984db1e3",
+    "ttl_seconds": 10,
+    "waited_seconds": 11,
+    "expired_at": "2026-12-03T13:07:46.734012+00:00",
+    "state_after_expiry": "PAUSED",
+    "result": "PASS",
+    "state_after_resume_cleanup": "STANDBY",
+    "file_saved_to_vfs": "DU LIEU DUOC GIU TRUOC KHI DON TTL\n",
+    "container_removed": true,
+    "volume_removed": true
+  }
+}

@@ -267,3 +267,9 @@ class ExecClientPool:
             client = self._clients.pop(sandbox_id, None)
         if client is not None:
             client.close()
+
+    def close(self) -> None:
+        with self._lock:
+            clients, self._clients = list(self._clients.values()), {}
+        for client in clients:
+            client.close()

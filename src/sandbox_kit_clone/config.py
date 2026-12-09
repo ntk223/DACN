@@ -66,8 +66,24 @@ class Settings:
     command_timeout_max: int = 600             # giây
     command_output_max_bytes: int = 1_048_576  # mỗi luồng stdout/stderr, giữ phần cuối
     agent_ready_timeout: int = 90              # giây chờ trình thực thi sẵn sàng (§5.5)
+    recovery_enabled: bool = True
+    cleanup_enabled: bool = True
+    orphan_cleanup_enabled: bool = True
+    maintenance_interval_seconds: int = 30
+    orphan_interval_seconds: int = 300
+    orphan_min_age_seconds: int = 300
+    operation_stale_seconds: int = 900
+    pull_delete_max_files: int = 20
+    pull_delete_max_percent: int = 30
 
     def __post_init__(self) -> None:
+        for field in ("maintenance_interval_seconds", "orphan_interval_seconds", "operation_stale_seconds"):
+            if getattr(self, field) <= 0:
+                raise ValueError(f"{field} phải lớn hơn 0")
+        if self.orphan_min_age_seconds < 0 or self.pull_delete_max_files < 0:
+            raise ValueError("Ngưỡng tuổi và số file không được âm")
+        if not 0 <= self.pull_delete_max_percent <= 100:
+            raise ValueError("pull_delete_max_percent phải trong 0..100")
         if self.policy_mode not in _VALID_POLICY_MODES:
             raise ValueError(
                 f"policy_mode phải là một trong {_VALID_POLICY_MODES}, "
@@ -103,4 +119,13 @@ def get_settings() -> Settings:
         command_timeout_max=_env_int(f"{ENV_PREFIX}COMMAND_TIMEOUT_MAX", 600),
         command_output_max_bytes=_env_int(f"{ENV_PREFIX}COMMAND_OUTPUT_MAX_BYTES", 1_048_576),
         agent_ready_timeout=_env_int(f"{ENV_PREFIX}AGENT_READY_TIMEOUT", 90),
+        recovery_enabled=_env_bool(f"{ENV_PREFIX}RECOVERY_ENABLED", True),
+        cleanup_enabled=_env_bool(f"{ENV_PREFIX}CLEANUP_ENABLED", True),
+        orphan_cleanup_enabled=_env_bool(f"{ENV_PREFIX}ORPHAN_CLEANUP_ENABLED", True),
+        maintenance_interval_seconds=_env_int(f"{ENV_PREFIX}MAINTENANCE_INTERVAL_SECONDS", 30),
+        orphan_interval_seconds=_env_int(f"{ENV_PREFIX}ORPHAN_INTERVAL_SECONDS", 300),
+        orphan_min_age_seconds=_env_int(f"{ENV_PREFIX}ORPHAN_MIN_AGE_SECONDS", 300),
+        operation_stale_seconds=_env_int(f"{ENV_PREFIX}OPERATION_STALE_SECONDS", 900),
+        pull_delete_max_files=_env_int(f"{ENV_PREFIX}PULL_DELETE_MAX_FILES", 20),
+        pull_delete_max_percent=_env_int(f"{ENV_PREFIX}PULL_DELETE_MAX_PERCENT", 30),
     )

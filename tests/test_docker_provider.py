@@ -5,6 +5,11 @@ Chạy riêng: ``make test-docker``.
 
 from __future__ import annotations
 
+import json
+import os
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -56,6 +61,24 @@ def _workspace(mgr: Manager) -> str:
     vfs.write_file("data/b.bin", bytes(range(256)))
     vfs.close()
     return ws["session_id"]
+
+
+def test_http_mcp_end_to_end_demo(tmp_path: Path) -> None:
+    """Real HTTP MCP → Docker exec → pull/edit/re-exec → stop → durable VFS result."""
+    _docker_client().close()
+    root = Path(__file__).resolve().parents[1]
+    output = tmp_path / "e2e"
+    result = subprocess.run(
+        [sys.executable, str(root / "scripts" / "demo_e2e.py"),
+         "--driver", "sdk", "--output-dir", str(output)],
+        cwd=root, capture_output=True, text=True, timeout=120, check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    report = json.loads((output / "report.json").read_text())
+    assert report["status"] == "PASS" and report["passed"] == report["total"] == 12
+    calls = json.loads((output / "tool-calls.json").read_text())
+    assert sum(c["tool"] == "command_run" for c in calls) == 2
+    assert sum(c["tool"] == "sync_pull" for c in calls) == 2
 
 
 def test_lifecycle_with_materialized_files(manager: Manager) -> None:
@@ -128,6 +151,90 @@ def test_orphan_is_listed_and_cleaned(manager: Manager) -> None:
     assert orphan in [o["sandbox_id"] for o in manager.sandbox_overview()["orphans"]]
     manager.terminate_orphan(orphan)
     assert orphan not in provider.list_sandboxes()
+
+
+def test_restart_recovers_container_renewal_and_unpulled_file(manager: Manager) -> None:
+    """W4/A3: Manager và DockerProvider mới phải nhận nuôi container, không seed lại volume."""
+    from sandbox_kit_clone.providers.docker import DockerProvider
+
+    sid = _workspace(manager)
+    bid = manager.sandbox_start(sid, ttl_seconds=600)["sandbox_id"]
+    manager.sandbox_renew(sid, 900)
+    expiry = manager.store.get_session(sid)["expires_at"]
+    watermark = manager.store.get_sync_state(bid)["last_synced_revision"]
+    assert manager.command_run(sid, "printf survived > result.txt")["exit_code"] == 0
+    fresh_provider = DockerProvider(IMAGE, client=manager.provider.client)
+    reboot = Manager(manager.settings, fresh_provider)
+    try:
+        recovered = reboot.recover()
+        assert any(s["sandbox_id"] == bid for s in recovered["adopted"])
+        assert reboot.store.get_session(sid)["expires_at"] == expiry
+        assert fresh_provider.get_expiry(bid).isoformat() == expiry
+        assert reboot.store.get_sync_state(bid)["last_synced_revision"] == watermark
+        reboot.sync_pull(sid)
+        _, vfs = reboot.resolve_session(sid)
+        try:
+            assert vfs.read_file("result.txt") == b"survived"
+        finally:
+            vfs.close()
+        assert reboot.command_run(sid, "cat result.txt")["stdout"] == "survived"
+        reboot.sandbox_stop(sid)
+    finally:
+        reboot.exec_clients.close()
+        reboot.store.close()
+
+
+def test_sigkill_manager_during_command_does_not_lose_or_replay_changes(manager: Manager) -> None:
+    """A3: kill -9 tiến trình điều phối thật giữa lệnh; container/volume nằm ngoài tiến trình."""
+    from sandbox_kit_clone.providers.docker import DockerProvider
+
+    sid = _workspace(manager)
+    bid = manager.sandbox_start(sid, ttl_seconds=600)["sandbox_id"]
+    child_code = """
+import sys
+from sandbox_kit_clone.config import Settings
+from sandbox_kit_clone.manager.manager import Manager
+from sandbox_kit_clone.providers.docker import DockerProvider
+m = Manager(Settings(data_dir=sys.argv[1], provider="docker"), DockerProvider(sys.argv[2]))
+m.command_run(sys.argv[3], "printf once >> executions.txt; printf durable > result.txt; sleep 30")
+"""
+    env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+    child = subprocess.Popen([sys.executable, "-c", child_code, manager.settings.data_dir, IMAGE, sid],
+                             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            try:
+                if manager.provider.read_workspace_file(bid, "result.txt")["content"] == b"durable":
+                    break
+            except AppError:
+                pass
+            assert child.poll() is None, "Tiến trình điều phối kết thúc trước điểm gây lỗi"
+            time.sleep(0.05)
+        else:
+            pytest.fail("Lệnh trong sandbox chưa đến điểm gây lỗi")
+        child.kill()
+        child.wait(timeout=5)
+        reboot = Manager(manager.settings, DockerProvider(IMAGE, client=manager.provider.client))
+        try:
+            report = reboot.recover()
+            assert report["interrupted"] == 1
+            assert reboot.command_run(sid, "cat executions.txt result.txt")["stdout"] == "oncedurable"
+            reboot.sync_pull(sid)
+            _, vfs = reboot.resolve_session(sid)
+            try:
+                assert vfs.read_file("result.txt") == b"durable"
+                assert vfs.read_file("executions.txt") == b"once"
+            finally:
+                vfs.close()
+            reboot.sandbox_stop(sid)
+        finally:
+            reboot.exec_clients.close()
+            reboot.store.close()
+    finally:
+        if child.poll() is None:
+            child.kill()
+        child.wait(timeout=5)
 
 
 def test_prepare_workspace_recreates_stale_volume(manager: Manager, tmp_path: Path) -> None:

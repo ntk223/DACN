@@ -10,6 +10,7 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import anyio
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -24,6 +25,7 @@ from sandbox_kit_clone.gateway import (
 )
 from sandbox_kit_clone.gateway.admin_api import admin_api_router
 from sandbox_kit_clone.gateway.admin_sandbox_api import admin_sandbox_router
+from sandbox_kit_clone.gateway.maintenance import maintenance_loop
 from sandbox_kit_clone.gateway.mcp_server import register_tools
 from sandbox_kit_clone.manager.manager import Manager
 from sandbox_kit_clone.providers.base import SandboxProvider
@@ -55,9 +57,18 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        # FastMCP cần session manager chạy suốt đời app (mẫu mount chính thức).
-        async with mcp.session_manager.run():
-            yield
+        try:
+            app.state.recovery = await anyio.to_thread.run_sync(manager.recover)
+            async with mcp.session_manager.run(), anyio.create_task_group() as tasks:
+                stop = anyio.Event()
+                tasks.start_soon(maintenance_loop, manager, stop)
+                try:
+                    yield
+                finally:
+                    stop.set()
+        finally:
+            manager.exec_clients.close()
+            manager.store.close()
 
     app = FastAPI(title=MCP_SERVER_NAME, version=__version__, lifespan=lifespan)
     app.state.settings = settings

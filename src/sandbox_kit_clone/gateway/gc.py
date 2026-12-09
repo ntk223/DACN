@@ -1,4 +1,4 @@
-"""Dọn dẹp staging upload quá hạn — hàm thuần, KHÔNG chạy nền (scheduled runner để W4)."""
+"""Dọn staging upload quá hạn; được scheduled runner W4 gọi mỗi chu kỳ bảo trì."""
 
 from __future__ import annotations
 

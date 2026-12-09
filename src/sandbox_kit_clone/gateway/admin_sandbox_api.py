@@ -142,13 +142,15 @@ def sync_push(request: Request, session_id: str, body: SyncBody | None = None) -
 
 
 @admin_sandbox_router.post("/sessions/{session_id}/pull")
-def sync_pull(request: Request, session_id: str) -> dict:
+def sync_pull(request: Request, session_id: str, confirm_deletions: str | None = None) -> dict:
     """Nhận về kho (VFS) các thay đổi agent tạo trong sandbox — pull-back (W3).
 
     Đặt cạnh ``sync`` (đẩy kho → sandbox); hướng ngược lại: quét /workspace,
     so sha256 với kho rồi nhận file mới/sửa/xóa về (xem ``Manager.sync_pull``).
     """
-    return _manager(request).sync_pull(session_id)
+    if confirm_deletions is None:
+        return _manager(request).sync_pull(session_id)
+    return _manager(request).sync_pull(session_id, confirm_deletions=confirm_deletions)
 
 
 @admin_sandbox_router.get("/sessions/{session_id}/compare")

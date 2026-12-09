@@ -1,0 +1,12 @@
+Acceptance scenario passed.
+
+- Workspace: `e2e-20261207T061310Z-706ffe7c`
+- workspace_id: `0d21bcb2db26`
+- session_id: `05c696be08554b99ae244cd8d039b56e`
+- First run: exit code `0`, total `55`, count `10`.
+- Second run: edit automatically pushed (`put: 1`); exit code `0`, total `110`.
+- Both pulled results contained run_id `20261207T061310Z-706ffe7c`.
+- Stopped with `force=false`; status confirmed `STANDBY`.
+- After stopping, `file_read` confirmed total `110`, count `10`, and the correct run_id.
+
+Exactly one workspace created; no extra files created.

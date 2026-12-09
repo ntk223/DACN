@@ -1,0 +1,124 @@
+Sandbox Kit Clone (W4) đang chạy:
+  - MCP endpoint : http://127.0.0.1:8000/mcp   (transport streamable-http)
+  - Upload       : http://127.0.0.1:8000/upload
+  - Health       : http://127.0.0.1:8000/health
+  - Quản trị     : http://127.0.0.1:8000/admin
+  - Provider     : docker (image sandbox-kit/sandbox:w2)
+  - Thư mục dữ liệu: /home/ntkien/VDT-2026/sandbox-kit-clone/.run/mcp-live/20261207T063223Z-c51ba43d/data
+INFO:     Started server process [337971]
+INFO:     Waiting for application startup.
+[12/07/26 13:32:24] INFO     sandbox recovery: {'adopted': [],   lifecycle.py:82
+                             'reset': [], 'interrupted': 0,                     
+                             'errors': []}                                      
+                    INFO     StreamableHTTP       streamable_http_manager.py:164
+                             session manager                                    
+                             started                                            
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:41166 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57626 - "GET /mcp/ HTTP/1.1" 406 Not Acceptable
+[12/07/26 13:32:32] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:57626 - "GET /.well-known/oauth-protected-resource/mcp HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57626 - "GET /mcp/.well-known/oauth-protected-resource HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57626 - "GET /.well-known/oauth-protected-resource HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57626 - "GET /.well-known/oauth-authorization-server/mcp HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57626 - "GET /.well-known/openid-configuration/mcp HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57626 - "GET /mcp/.well-known/openid-configuration HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57626 - "GET /.well-known/oauth-authorization-server HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:46162 - "GET /api/v1/users/me/settings HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:43282 - "GET /api/v1/users/me/settings HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:47176 - "GET /api/v1/users/me/settings HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:40252 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:33:25] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:40264 - "POST /mcp/ HTTP/1.1" 202 Accepted
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:40280 - "POST /mcp/ HTTP/1.1" 200 OK
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:40296 - "POST /mcp/ HTTP/1.1" 200 OK
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:40296 - "POST /mcp/ HTTP/1.1" 202 Accepted
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:40296 - "POST /mcp/ HTTP/1.1" 200 OK
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:49112 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:33:36] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:49112 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:33:40] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:49118 - "GET /admin/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49118 - "GET /admin/assets/index-CE-1g5nO.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49122 - "GET /admin/assets/index-k3SRofOA.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49130 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49146 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49122 - "GET /admin/api/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49118 - "GET /admin/api/sandboxes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45830 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:33:46] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:45830 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:33:50] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+[12/07/26 13:33:51] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:58976 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:33:57] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:58984 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:34:00] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:58986 - "GET /admin/api/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58986 - "GET /admin/api/workspaces/b466ebf13c0b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58984 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:34:04] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:58986 - "GET /admin/api/workspaces/b466ebf13c0b/file?path=result.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50034 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:34:08] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:50036 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:34:11] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:58986 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50040 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:34:14] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:50300 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:34:20] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:58572 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32848 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:34:53] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:51298 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:34:57] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:51298 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:35:01] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:53536 - "GET /download/b466ebf13c0b?path=result.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53546 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53546 - "GET /admin/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53546 - "GET /admin/api/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43704 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43694 - "GET /admin/api/sandboxes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43706 - "GET /admin/api/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43706 - "GET /admin/api/workspaces/b466ebf13c0b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43706 - "GET /admin/api/workspaces/b466ebf13c0b/file?path=result.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59146 - "GET /health HTTP/1.1" 200 OK

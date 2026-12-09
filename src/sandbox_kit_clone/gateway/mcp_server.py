@@ -178,7 +178,7 @@ def register_tools(mcp: FastMCP, manager: Manager) -> dict[str, Callable]:
         thì cả nhóm tiến trình bị kill và trả timed_out=true. Output được gửi DẦN trong lúc chạy
         qua log notification (logger "stdout" / "stderr"); kết quả cuối có exit_code, stdout,
         stderr (mỗi luồng giữ tối đa 1MB phần cuối, truncated=true nếu bị cắt), duration_ms.
-        File do lệnh tạo/sửa trong sandbox CHƯA được nhận về kho (tuần 3).
+        Gọi sync_pull sau lệnh để nhận file mới/sửa/xóa từ sandbox về kho.
         """
 
         buffer = _OutputBuffer()
@@ -230,7 +230,7 @@ def register_tools(mcp: FastMCP, manager: Manager) -> dict[str, Callable]:
     tools["sync_status"] = sync_status
 
     @mcp.tool()
-    def sync_pull(session_id: str) -> dict:
+    def sync_pull(session_id: str, confirm_deletions: str | None = None) -> dict:
         """Nhận về kho (VFS) các thay đổi agent tạo trong sandbox (/workspace) — pull-back.
 
         Quét /workspace của sandbox, so sha256 với kho rồi nhận file mới/sửa/xóa về.
@@ -239,8 +239,11 @@ def register_tools(mcp: FastMCP, manager: Manager) -> dict[str, Callable]:
         'error' dừng tại file xung đột và giữ bản kho), failures (file đọc/nhận lỗi), kèm
         bytes, duration_ms. Gọi sau khi chạy lệnh để kho cập nhật với file agent tạo; nếu
         sandbox_stop trả conflict thì gọi tool này trước khi dừng lại.
+        Xóa quá 20 file hoặc hơn 30% kho → mass_delete_blocked kèm paths và confirmation_token.
+        Sau khi người dùng xác nhận danh sách, gọi lại với confirm_deletions=confirmation_token.
+        Nếu kho hoặc sandbox đổi, token cũ hết hiệu lực; cần kiểm tra và xác nhận lại.
         """
-        return _safe(lambda: manager.sync_pull(session_id))
+        return _safe(lambda: manager.sync_pull(session_id, confirm_deletions=confirm_deletions))
 
     tools["sync_pull"] = sync_pull
 

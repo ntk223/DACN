@@ -3,14 +3,16 @@
  * nhận thay đổi sandbox → kho (pull-back), so sánh sha256 từng file
  * (4 nhóm: khớp / khác / chỉ kho / chỉ sandbox).
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
+import { Modal } from "@/components/Modal";
 import { IconArrowDown } from "@/components/icons";
 import type { ToastKind } from "@/components/Toast";
 import { formatBytes } from "@/lib/format";
+import { ApiError } from "@/lib/api";
 import { sandboxApi } from "./sandboxApi";
 import { SyncBadge } from "./SandboxTable";
 import type { CompareResult, PullSummary, SessionRow, SyncResult } from "./types";
@@ -28,9 +30,15 @@ export function SyncPanel({ session, onChanged, notify }: SyncPanelProps) {
   const [comparing, setComparing] = useState(false);
   const [compare, setCompare] = useState<CompareResult | null>(null);
   const [pullResult, setPullResult] = useState<PullSummary | null>(null);
+  const [deletePlan, setDeletePlan] = useState<{ token: string; paths: string[]; total: number } | null>(null);
 
   const sessionId = session?.session_id ?? null;
   const running = session !== null;
+  useEffect(() => {
+    setDeletePlan(null);
+    setPullResult(null);
+    setCompare(null);
+  }, [sessionId]);
 
   const doSync = async (full: boolean) => {
     if (!sessionId || syncing) return;
@@ -50,11 +58,12 @@ export function SyncPanel({ session, onChanged, notify }: SyncPanelProps) {
     }
   };
 
-  const doPull = async () => {
+  const doPull = async (confirmation?: string) => {
     if (!sessionId || pulling) return;
     setPulling(true);
     try {
-      const result = await sandboxApi.pull(sessionId);
+      const result = await sandboxApi.pull(sessionId, confirmation);
+      setDeletePlan(null);
       setPullResult(result);
       const applied = result.applied?.length ?? 0;
       const conflicts = result.conflicts?.length ?? 0;
@@ -74,6 +83,13 @@ export function SyncPanel({ session, onChanged, notify }: SyncPanelProps) {
         setCompare(null);
       }
     } catch (error) {
+      if (error instanceof ApiError && error.code === "mass_delete_blocked" && error.details) {
+        const { confirmation_token, paths, total } = error.details;
+        if (typeof confirmation_token === "string" && Array.isArray(paths) &&
+            paths.every((path): path is string => typeof path === "string") && typeof total === "number") {
+          setDeletePlan({ token: confirmation_token, paths, total });
+        }
+      }
       notify(error instanceof Error ? error.message : "Nhận về kho thất bại", "error");
     } finally {
       setPulling(false);
@@ -126,6 +142,21 @@ export function SyncPanel({ session, onChanged, notify }: SyncPanelProps) {
 
       {pullResult !== null ? <PullResultView data={pullResult} /> : null}
       {compare !== null ? <CompareTable data={compare} /> : null}
+      <Modal open={deletePlan !== null} title="Xác nhận xóa hàng loạt" onClose={() => {
+        if (!pulling) setDeletePlan(null);
+      }}>
+        <p>Sandbox đã xóa {deletePlan?.paths.length}/{deletePlan?.total} file.
+          Xác nhận sẽ xóa các file dưới đây khỏi kho VFS:</p>
+        <ul style={{ maxHeight: 280, overflow: "auto" }}>
+          {deletePlan?.paths.map((path) => <li key={path}><code>{path}</code></li>)}
+        </ul>
+        <div className="sbx-toolbar">
+          <Button disabled={pulling} onClick={() => setDeletePlan(null)}>Hủy</Button>
+          <Button variant="danger" loading={pulling} onClick={() => void doPull(deletePlan?.token)}>
+            Xác nhận xóa và nhận về kho
+          </Button>
+        </div>
+      </Modal>
     </Card>
   );
 }
@@ -140,13 +171,13 @@ function PullResultView({ data }: { data: PullSummary }) {
     <div style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
       <div className="sbx-badges">
         <Badge tone={trouble ? "yellow" : "green"}>đã nhận {applied.length}</Badge>
-        <Badge title="Số file quét trong /workspace">quét {data.pulled ?? "?"}</Badge>
         {conflicts.length > 0 ? <Badge tone="yellow">xung đột {conflicts.length}</Badge> : null}
         {failures.length > 0 ? <Badge tone="red">lỗi {failures.length}</Badge> : null}
         {data.bytes !== undefined ? (
           <span className="sbx-meta">{formatBytes(data.bytes)} · {data.duration_ms ?? "?"} ms</span>
         ) : null}
       </div>
+      {data.warnings?.map((warning) => <p role="status" key={warning}>{warning}</p>)}
 
       {trouble ? (
         <div className="sbx-tblwrap">

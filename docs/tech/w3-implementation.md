@@ -1,5 +1,8 @@
 # W3 — Báo cáo triển khai (as-built, đang làm)
 
+> Cập nhật tiếp theo: [W4](w4-implementation.md) bổ sung phục hồi/tự dọn, xác nhận xóa hàng loạt
+> và thay thế W3-7: stop PAUSED nay resume tạm để pull, lỗi thì pause lại trước khi trả về.
+
 > **Trạng thái:** xong 2 mảng đầu việc tuần 3 — (1) giao diện quản trị tách trang Thao tác/Quản lý
 > kèm điều hướng, (2) đồng bộ nhận về kho (pull-back) theo mô hình checkout/check-in kèm guard
 > chống mất dữ liệu. **Gate W3 đạt:** lệnh tạo file trong sandbox → pull → file có trong VFS,

@@ -13,6 +13,7 @@ import os
 import sqlite3
 import tempfile
 import threading
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -35,6 +36,8 @@ PATCH_MAX_BYTES = 1_000_000
 _BINARY_SNIFF_BYTES = 8000
 
 _VALID_DELETE_ORIGINS = ("vfs", "sandbox")
+_WORKSPACE_LOCKS: dict[str, object] = {}
+_WORKSPACE_LOCKS_GUARD = threading.Lock()
 
 
 def _utcnow_iso() -> str:
@@ -73,7 +76,15 @@ class VFS:
         # Override isolation_level (không sửa file W1.1): autocommit mode để
         # kiểm soát transaction thủ công bằng BEGIN IMMEDIATE / COMMIT.
         self._conn.isolation_level = None
-        self._lock = threading.Lock()
+        # Mọi connection cùng workspace dùng một khóa, kể cả admin/upload và pull.
+        with _WORKSPACE_LOCKS_GUARD:
+            self._lock = _WORKSPACE_LOCKS.setdefault(str(self.workspace_db_path.resolve()), threading.RLock())
+
+    @contextmanager
+    def exclusive(self):
+        """Giữ revision ổn định trong lúc phân loại và áp dụng pull; không mở SQL transaction."""
+        with self._lock:
+            yield
 
     @property
     def revision(self) -> int:

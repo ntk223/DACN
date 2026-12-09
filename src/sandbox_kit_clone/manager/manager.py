@@ -11,10 +11,14 @@ Trách nhiệm (docs/system-design.md §3, §4):
 
 from __future__ import annotations
 
+import json
+import logging
 import shutil
+import threading
 import uuid
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
+from functools import wraps
 from pathlib import Path
 
 from sandbox_kit_clone.config import Settings
@@ -54,6 +58,23 @@ def _pull_failure_info(exc: AppError) -> dict:
     return info
 
 
+log = logging.getLogger(__name__)
+
+
+def session_locked(fn):
+    """Không dọn/pause sandbox khi lệnh hoặc đồng bộ của phiên còn chạy."""
+    @wraps(fn)
+    def wrapped(self, session_id, *args, **kwargs):
+        with self._session_lock(session_id):
+            previous = getattr(self._context, "session_id", None)
+            self._context.session_id = session_id
+            try:
+                return fn(self, session_id, *args, **kwargs)
+            finally:
+                self._context.session_id = previous
+    return wrapped
+
+
 class Manager:
     """Điều phối W1: workspace/session/sandbox + ghi sổ system DB."""
 
@@ -65,6 +86,23 @@ class Manager:
         # §6.1: database hệ thống = data/system.sqlite (SystemStore tự init schema).
         self.store = SystemStore(data_dir / "system.sqlite")
         self.exec_clients = ExecClientPool()
+        self._locks: dict[str, threading.RLock] = {}
+        self._locks_guard = threading.Lock()
+        self._context = threading.local()
+        self._active_ops: set[str] = set()
+
+    def _session_lock(self, session_id: str):
+        with self._locks_guard:
+            return self._locks.setdefault(session_id, threading.RLock())
+
+    def recover(self) -> dict:
+        from sandbox_kit_clone.manager.lifecycle import LifecycleMaintenance
+        return LifecycleMaintenance(self).recover()
+
+    def maintenance(self, *, sweep_orphans: bool = True, now: datetime | None = None) -> dict:
+        from sandbox_kit_clone.manager.lifecycle import LifecycleMaintenance
+        return LifecycleMaintenance(self).run(sweep_orphans=sweep_orphans, now=now)
+
 
     # ------------------------------------------------------------- đường dẫn
 
@@ -142,6 +180,7 @@ class Manager:
 
     # --------------------------------------------------------------- sandbox
 
+    @session_locked
     def sandbox_start(
         self,
         session_id: str,
@@ -181,11 +220,19 @@ class Manager:
     ) -> dict:
         # §7.1 / design-01 §6.1: xuất file từ VFS ra thư mục tạm → provider chép vào volume
         # (không đi qua kênh đồng bộ) → đánh dấu synced_sha256 + mốc đồng bộ.
-        staging, exported, revision = self._export_workspace(session_id, workspace_id)
+        expires_at = (
+            (datetime.now(UTC) + timedelta(seconds=ttl_seconds)).isoformat() if ttl_seconds > 0 else None
+        )
+        self.store.set_session_runtime(session_id, "STARTING", None, expires_at)
         try:
-            volume = self.provider.prepare_workspace(session_id, str(staging))
-        finally:
-            shutil.rmtree(staging, ignore_errors=True)
+            staging, exported, revision = self._export_workspace(session_id, workspace_id)
+            try:
+                volume = self.provider.prepare_workspace(session_id, str(staging))
+            finally:
+                shutil.rmtree(staging, ignore_errors=True)
+        except Exception:
+            self.store.set_session_runtime(session_id, "STANDBY", None, None)
+            raise
         try:
             sandbox_id = self.provider.create_sandbox(
                 session_id,
@@ -198,21 +245,19 @@ class Manager:
             cleanup = getattr(self.provider, "cleanup_workspace", None)
             if callable(cleanup):
                 cleanup(session_id)
+            self.store.set_session_runtime(session_id, "STANDBY", None, None)
             raise
+        self.store.set_session_sandbox(session_id, sandbox_id)
+        restore = getattr(self.provider, "restore_expiry", None)
+        if callable(restore):
+            restore(sandbox_id, self._parse_iso(expires_at))
         _ws, vfs = self.resolve_session(session_id)
         try:
             for path, sha in exported:
                 vfs.set_synced_sha(path, sha)
         finally:
             vfs.close()
-        self.store.set_session_sandbox(session_id, sandbox_id)
-        self.store.update_session_state(session_id, "RUNNING")
-        expires_at = (
-            (datetime.now(UTC) + timedelta(seconds=ttl_seconds)).isoformat()
-            if ttl_seconds > 0
-            else None
-        )
-        self.store.set_session_expiry(session_id, expires_at)
+        self.store.set_session_runtime(session_id, "RUNNING", sandbox_id, expires_at)
         self.store.upsert_sync_state(
             sandbox_id, workspace_id, last_synced_revision=revision, status="synced"
         )
@@ -253,14 +298,14 @@ class Manager:
             vfs.close()
         return staging, exported, revision
 
+    @session_locked
     def sandbox_stop(self, session_id: str, force: bool = False) -> dict:
         """Hủy sandbox + phiên về STANDBY; phải đang RUNNING/PAUSED.
 
         W3 pull-back: phiên RUNNING thử nhận thay đổi từ sandbox về kho (check-in) TRƯỚC
         khi hủy. Pull thất bại/bị chặn (vd policy ``error`` gặp xung đột): ``force=False``
         → từ chối hủy (``conflict`` — dữ liệu còn nguyên trên volume); ``force=True`` →
-        vẫn hủy và bỏ thay đổi (kết quả ghi ``pulled.forced``). Phiên PAUSED không pull
-        được (agent đóng băng) — kết quả ghi ``pulled.skipped = "paused"`` để caller biết.
+        vẫn hủy và bỏ thay đổi (kết quả ghi ``pulled.forced``). Phiên PAUSED được resume tạm để pull; lỗi → pause lại và giữ nguyên volume.
         """
         session = self.store.get_session(session_id)
         if session is None:
@@ -292,16 +337,22 @@ class Manager:
         state: str,
         force: bool = False,
     ) -> dict:
-        # Pull trước khi hủy: RUNNING thì nhận thay đổi về kho, PAUSED bỏ qua (agent đóng băng).
         pulled: dict = {}
-        if sandbox_id and state == "RUNNING":
-            pulled = self._pull_before_stop(session_id, workspace_id, sandbox_id, force)
-        elif sandbox_id and state == "PAUSED":
-            pulled = {"skipped": "paused"}
         if sandbox_id:
+            if state == "PAUSED" and not force:
+                self.provider.resume_sandbox(sandbox_id)
+                try:
+                    pulled = self._pull_before_stop(session_id, workspace_id, sandbox_id, False)
+                except Exception:
+                    self.provider.pause_sandbox(sandbox_id)
+                    raise
+            elif state == "PAUSED":
+                pulled = {"skipped": "paused", "forced": True}
+            else:
+                pulled = self._pull_before_stop(session_id, workspace_id, sandbox_id, force)
             self.exec_clients.drop(sandbox_id)
             self.provider.terminate_sandbox(sandbox_id)
-        self.store.update_session_state(session_id, "STANDBY")
+        self.store.set_session_runtime(session_id, "STANDBY", None, None)
         return {"state": "STANDBY", "pulled": pulled}
 
     def _pull_before_stop(self, session_id: str, workspace_id: str, sandbox_id: str, force: bool) -> dict:
@@ -320,7 +371,7 @@ class Manager:
             client.wait_ready(timeout=_STOP_PULL_READY_TIMEOUT)
             _ws, vfs = self.resolve_session(session_id)
             try:
-                return workspace_sync.pull(
+                summary = workspace_sync.pull(
                     store=self.store,
                     vfs=vfs,
                     client=client,
@@ -328,6 +379,9 @@ class Manager:
                     workspace_id=workspace_id,
                     policy=vfs.conflict_policy,
                 )
+                if summary.get("failures"):
+                    raise AppError(ErrorCode.sync_unavailable, "Nhận file chưa hoàn tất", summary)
+                return summary
             finally:
                 vfs.close()
         except AppError as exc:
@@ -341,18 +395,21 @@ class Manager:
                 ) from exc
             return {"forced": True, **info}
 
+    @session_locked
     def sandbox_pause(self, session_id: str) -> dict:
         """Tạm dừng sandbox đang RUNNING → phiên PAUSED."""
         return self._map_session(
             session_id, "sandbox_pause", from_states=("RUNNING",), to_state="PAUSED"
         )
 
+    @session_locked
     def sandbox_resume(self, session_id: str) -> dict:
         """Tiếp tục sandbox đang PAUSED → phiên RUNNING."""
         return self._map_session(
             session_id, "sandbox_resume", from_states=("PAUSED",), to_state="RUNNING"
         )
 
+    @session_locked
     def sandbox_renew(self, session_id: str, ttl_seconds: int) -> dict:
         """Gia hạn thời hạn sống thêm ``ttl_seconds`` giây (phiên RUNNING/PAUSED)."""
         if ttl_seconds <= 0:
@@ -373,14 +430,19 @@ class Manager:
         )
 
     def _do_renew(self, session_id: str, sandbox_id: str | None, ttl_seconds: int) -> dict:
-        if sandbox_id:
-            self.provider.renew_sandbox(sandbox_id, ttl_seconds)
-        # Provider cộng ttl vào hạn cũ; mốc None ("không hết hạn") → tính từ bây giờ.
+        # None = không hết hạn; không biến thành sandbox có hạn khi renew.
         current = self._parse_iso(self.store.get_session(session_id)["expires_at"])
-        expires_at = (current or datetime.now(UTC)) + timedelta(seconds=ttl_seconds)
-        self.store.set_session_expiry(session_id, expires_at.isoformat())
+        expires_at = (current + timedelta(seconds=ttl_seconds)).isoformat() if current else None
+        self.store.set_session_expiry(session_id, expires_at)
+        if sandbox_id:
+            restore = getattr(self.provider, "restore_expiry", None)
+            if callable(restore):
+                # Gán mốc tuyệt đối sau commit: crash/recovery không cộng thời hạn hai lần.
+                restore(sandbox_id, self._parse_iso(expires_at))
+            else:
+                self.provider.renew_sandbox(sandbox_id, ttl_seconds)
         state = self.store.get_session(session_id)["state"]
-        return {"state": state, "expires_at": expires_at.isoformat()}
+        return {"state": state, "expires_at": expires_at}
 
     def _map_session(self, session_id: str, op_type: str, from_states: tuple[str, ...], to_state: str) -> dict:
         """Map thẳng provider ↔ state phiên: kiểm state → gọi provider → đổi state."""
@@ -482,6 +544,7 @@ class Manager:
         finally:
             vfs.close()
 
+    @session_locked
     def sync_push(self, session_id: str, full: bool = False) -> dict:
         """Đẩy thay đổi VFS vào sandbox ngay (không chạy lệnh). ``full`` = gửi lại toàn bộ."""
         session, sandbox_id, client = self._running_target(session_id)
@@ -492,7 +555,8 @@ class Manager:
 
         return self._op("sync_push", session["workspace_id"], sandbox_id, _do)
 
-    def sync_pull(self, session_id: str) -> dict:
+    @session_locked
+    def sync_pull(self, session_id: str, confirm_deletions: str | None = None) -> dict:
         """Nhận thay đổi từ sandbox về kho (check-in). Policy xung đột đọc từ workspace."""
         session, sandbox_id, client = self._running_target(session_id)
 
@@ -508,6 +572,7 @@ class Manager:
                     sandbox_id=sandbox_id,
                     workspace_id=session["workspace_id"],
                     policy=policy,
+                    confirm_deletions=confirm_deletions,
                 )
             finally:
                 vfs.close()
@@ -515,6 +580,7 @@ class Manager:
 
         return self._op("sync_pull", session["workspace_id"], sandbox_id, _do)
 
+    @session_locked
     def command_run(
         self,
         session_id: str,
@@ -681,6 +747,15 @@ class Manager:
         return out
 
     def terminate_orphan(self, sandbox_id: str) -> dict:
+        info = self.provider.describe_sandbox(sandbox_id)
+        sid = info.get("session_id")
+        with self._session_lock(sid or f"orphan:{sandbox_id}"):
+            session = self.store.get_session(sid) if sid else None
+            if session and session["state"] in ("STARTING", "RUNNING", "PAUSED"):
+                raise AppError(ErrorCode.conflict, "Sandbox thuộc phiên đang hoạt động — dùng sandbox_stop")
+            return self._terminate_orphan(sandbox_id)
+
+    def _terminate_orphan(self, sandbox_id: str) -> dict:
         """Dọn sandbox mồ côi. Sandbox còn phiên đang dùng → từ chối (dùng sandbox_stop)."""
         for row in self.store.list_sessions():
             if row["sandbox_id"] == sandbox_id and row["state"] in ("RUNNING", "PAUSED", "STARTING"):
@@ -739,17 +814,23 @@ class Manager:
             workspace_id=workspace_id,
             sandbox_id=sandbox_id,
             type=op_type,
+            session_id=getattr(self._context, "session_id", None),
         )
+        with self._locks_guard:
+            self._active_ops.add(op_id)
         try:
             result = fn()
-        except AppError:
-            self.store.finish_operation(row["op_id"], "failed")
+        except Exception as exc:
+            detail = exc.to_payload() if isinstance(exc, AppError) else {"error": {"message": str(exc)}}
+            self.store.finish_operation(row["op_id"], "failed", json.dumps(detail, ensure_ascii=False))
             raise
-        except Exception:
-            self.store.finish_operation(row["op_id"], "failed")
-            raise
-        self.store.finish_operation(row["op_id"], "success")
-        return result
+        else:
+            digest = {key: value for key, value in result.items() if key not in ("stdout", "stderr")}
+            self.store.finish_operation(row["op_id"], "success", json.dumps(digest, ensure_ascii=False))
+            return result
+        finally:
+            with self._locks_guard:
+                self._active_ops.discard(op_id)
 
     @staticmethod
     def _parse_iso(value: str | None) -> datetime | None:
@@ -757,7 +838,8 @@ class Manager:
         if not value:
             return None
         try:
-            return datetime.fromisoformat(value)
+            parsed = datetime.fromisoformat(value)
+            return parsed.astimezone(UTC) if parsed.tzinfo is not None else None
         except ValueError:
             return None
 

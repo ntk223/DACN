@@ -1,6 +1,6 @@
 /**
- * mcpTools.ts — metadata 14 tool MCP, port nguyên từ trang admin cũ
- * (src/sandbox_kit_clone/gateway/admin.html, khối "Metadata 14 tool MCP").
+ * mcpTools.ts — metadata 15 tool MCP, port nguyên từ trang admin cũ
+ * (src/sandbox_kit_clone/gateway/admin.html, khối "Metadata 15 tool MCP").
  * fields: type text|number|bool|textarea|select|json; session=true → giá trị
  * lấy từ khung chọn phiên (readonly), không cho gõ trực tiếp.
  */
@@ -66,7 +66,9 @@ export const MCP_TOOLS: readonly McpTool[] = [
       { key: "memory", label: "memory (tùy chọn)", type: "number", required: false },
     ],
   },
-  { name: "sandbox_stop", group: "Sandbox", desc: "Hủy sandbox của phiên (→ STANDBY)", fields: [SESSION_FIELD] },
+  { name: "sandbox_stop", group: "Sandbox", desc: "Hủy sandbox của phiên (→ STANDBY)", fields: [
+    SESSION_FIELD, { key: "force", label: "Bỏ thay đổi chưa nhận về", type: "bool", def: false },
+  ] },
   { name: "sandbox_pause", group: "Sandbox", desc: "Tạm dừng sandbox đang RUNNING (→ PAUSED)", fields: [SESSION_FIELD] },
   { name: "sandbox_resume", group: "Sandbox", desc: "Tiếp tục sandbox đang PAUSED (→ RUNNING)", fields: [SESSION_FIELD] },
   {
@@ -122,6 +124,10 @@ export const MCP_TOOLS: readonly McpTool[] = [
     ],
   },
   { name: "sync_status", group: "Sync", desc: "Trạng thái đồng bộ kho ↔ sandbox", fields: [SESSION_FIELD] },
+  { name: "sync_pull", group: "Sync", desc: "Nhận file từ sandbox về kho; xác nhận khi xóa hàng loạt", fields: [
+    SESSION_FIELD,
+    { key: "confirm_deletions", label: "Mã xác nhận xóa (nếu đã kiểm tra danh sách)", type: "text" },
+  ] },
 ];
 
 /** Nhóm tool theo thứ tự xuất hiện — dùng cho sidebar Console. */

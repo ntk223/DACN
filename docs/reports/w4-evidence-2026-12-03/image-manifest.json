@@ -1,0 +1,112 @@
+[
+  {
+    "file": "01-he-thong-dang-chay.jpg",
+    "title": "Hệ thống đang chạy",
+    "caption": "Trang tổng quan hiển thị gateway hoạt động và một sandbox RUNNING. Ảnh đầu đợt có 3 workspace; kịch bản TTL tạo thêm một workspace riêng.",
+    "width": 1,
+    "height": 1,
+    "bytes": 57396,
+    "sha256": "8a35191f57eba832e597d033904541c6245f4b72efe6e1df87cb363f2ef2fc19",
+    "captured_at": "2026-12-03T20:01:00.809392+07:00"
+  },
+  {
+    "file": "02-truoc-phuc-hoi-file-trong-sandbox.jpg",
+    "title": "Trước khi tắt đột ngột server",
+    "caption": "Sandbox skc-9e917f2085 có recovery-evidence.txt chứa MINH CHUNG PHUC HOI W4. File chưa được nhận về VFS trước khi kill server.",
+    "width": 1,
+    "height": 1,
+    "bytes": 94063,
+    "sha256": "c8c75d6051acf2e0bb5b9739ac22fae96f80ad4c6e93e6cf9d78af9dedf83b5f",
+    "captured_at": "2026-12-03T20:02:51.390433+07:00"
+  },
+  {
+    "file": "03-sau-phuc-hoi-cung-sandbox-file-con-nguyen.jpg",
+    "title": "Sau khi phục hồi server",
+    "caption": "Kill -9 PID 19365, khởi động lại thành PID 31967. Cùng sandbox skc-9e917f2085 vẫn đọc được file cũ. API xác nhận ID và thời hạn không thay đổi.",
+    "width": 1,
+    "height": 1,
+    "bytes": 81288,
+    "sha256": "b80d9a0d7e88509acbe0d1a2c674e53fb67d168e2bf97a849f3740ed6576003c",
+    "captured_at": "2026-12-03T20:04:11.659137+07:00"
+  },
+  {
+    "file": "04-pull-thanh-cong-noi-dung-khop.jpg",
+    "title": "Nhận file về VFS thành công",
+    "caption": "Nhận về kho: 1 file, 23 B; so sánh nội dung trả KHỚP với 5 file. Sau pull, revision kho 5 có thể khác watermark sandbox 4; kết quả KHỚP dựa trên SHA nội dung.",
+    "width": 1,
+    "height": 1,
+    "bytes": 74207,
+    "sha256": "8176259b638742e582f51e32c63c3e6ff8f305e91e6dc32fd3a47d3ff00f05f9",
+    "captured_at": "2026-12-03T20:04:39.902385+07:00"
+  },
+  {
+    "file": "05-chan-xoa-hang-loat-2-tren-5-file.jpg",
+    "title": "Chặn xóa hàng loạt",
+    "caption": "Xóa demo-0.txt và demo-1.txt trong sandbox rồi nhận về kho. 2/5 file = 40%, vượt 30%; UI liệt kê hai file và yêu cầu xác nhận trước khi xóa khỏi VFS.",
+    "width": 1,
+    "height": 1,
+    "bytes": 62493,
+    "sha256": "26706aaec8510869a5fd5a2049f2fb97c6c252f4379daf236a853a64a771d9a1",
+    "captured_at": "2026-12-03T20:05:17.324683+07:00"
+  },
+  {
+    "file": "06-huy-xoa-vfs-van-du-5-file.jpg",
+    "title": "Hủy xác nhận: VFS giữ nguyên",
+    "caption": "Bấm Hủy: VFS vẫn có đủ 5 file, bao gồm hai file đang định xóa. Nội dung recovery-evidence.txt không đổi. Sau ảnh, hai file sandbox được khôi phục từ VFS.",
+    "width": 1,
+    "height": 1,
+    "bytes": 63849,
+    "sha256": "97be83972326441095fa68ea21d7e4011a2fe7ae90df7903847b60ef385c2fe2",
+    "captured_at": "2026-12-03T20:05:40.783716+07:00"
+  },
+  {
+    "file": "07-bo-chan-lenh-enforce.jpg",
+    "title": "Bộ chặn lệnh nguy hiểm",
+    "caption": "Tab Kiểm tra lệnh đánh giá rm -rf / là BỊ CHẶN bởi rm-root, lớp 1=enforce. Tab này không thực thi lệnh; nhánh chặn thực thi được kiểm chứng bằng test tự động và HTTP riêng.",
+    "width": 1,
+    "height": 1,
+    "bytes": 66583,
+    "sha256": "94c42d00d77e9f48f4aae7203ef8f9598567b731ca87909b9f1c084ab318e133",
+    "captured_at": "2026-12-03T20:07:07.320045+07:00"
+  },
+  {
+    "file": "08-paused-van-ton-tai-du-da-qua-ttl.jpg",
+    "title": "PAUSED được bảo vệ dù quá TTL",
+    "caption": "Workspace cefe01306b14, sandbox skc-0b984db1e3: TTL 10 giây, chờ hơn 11 giây. UI đồng thời hiển thị Tạm dừng, thực tế paused và đã quá hạn; container vẫn còn.",
+    "width": 1,
+    "height": 1,
+    "bytes": 70095,
+    "sha256": "593e48df79b511cca9fe7e70b1aeee947ffa5f5c53ec7a051127623d88cc7afe",
+    "captured_at": "2026-12-03T20:08:01.840625+07:00"
+  },
+  {
+    "file": "09-sau-ttl-phien-ve-standby.jpg",
+    "title": "Sau resume: runner dọn sandbox hết hạn",
+    "caption": "Cùng workspace cefe01306b14 về Chờ bật (STANDBY), sandbox ID thành dấu —. API và Docker xác nhận container/volume đã bị dọn. Ảnh cắt vùng để tập trung vào dòng phiên liên quan.",
+    "width": 1,
+    "height": 1,
+    "bytes": 34751,
+    "sha256": "619d8d494e2a4478604451edad23be5a1114ca9187fe644efb3d68ad86e11e14",
+    "captured_at": "2026-12-03T20:09:18.394208+07:00"
+  },
+  {
+    "file": "10-file-ttl-duoc-giu-trong-vfs.jpg",
+    "title": "File vẫn còn sau khi dọn TTL",
+    "caption": "VFS của workspace cefe01306b14 giữ ttl-evidence.txt với nội dung DU LIEU DUOC GIU TRUOC KHI DON TTL. File đã được nhận về trước khi container/volume bị xóa.",
+    "width": 1,
+    "height": 1,
+    "bytes": 46784,
+    "sha256": "d95ee7fa0e3f3eba03eda9a92d91627307ddb10394faa18238925cf176260cb2",
+    "captured_at": "2026-12-03T20:09:42.070320+07:00"
+  },
+  {
+    "file": "11-ket-qua-220-test-pass.jpg",
+    "title": "Kết quả pytest nguyên bản",
+    "caption": "Log mới ghi 220 passed, 3 warnings in 42.78s. JUnit xác nhận 0 failures, 0 errors, 0 skipped. Ảnh trình duyệt hiển thị log gốc, không phải Terminal giả lập.",
+    "width": 1,
+    "height": 1,
+    "bytes": 65401,
+    "sha256": "96ac3d41996e2c1b4769eb57b7616bea29edfc91803c0e031f63c431c7c5ee17",
+    "captured_at": "2026-12-03T20:11:22.411659+07:00"
+  }
+]

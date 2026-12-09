@@ -9,23 +9,26 @@
 export interface ApiErrorShape {
   code: string;
   message: string;
+  details?: Record<string, unknown>;
 }
 
 export class ApiError extends Error {
   readonly code: string;
   /** HTTP status gốc, tiện phân nhánh UI (404 hiển thị khác 500). */
   readonly status: number;
+  readonly details?: Record<string, unknown>;
 
   constructor(err: ApiErrorShape, status: number) {
     super(err.message);
     this.name = "ApiError";
     this.code = err.code;
     this.status = status;
+    this.details = err.details;
   }
 }
 
 interface ErrorPayload {
-  error?: { code?: unknown; message?: unknown };
+  error?: { code?: unknown; message?: unknown; details?: Record<string, unknown> };
   detail?: unknown;
 }
 
@@ -38,6 +41,7 @@ function normalizeError(payload: unknown, status: number): ApiErrorShape {
     const e = body.error;
     return {
       code: typeof e.code === "string" ? e.code : "unknown_error",
+      details: e.details,
       message:
         typeof e.message === "string" && e.message.length > 0
           ? e.message

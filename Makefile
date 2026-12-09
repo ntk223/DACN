@@ -1,4 +1,4 @@
-.PHONY: all test lint run run-docker image proto test-docker clean init-db seed seed-big reset-db web web-dev
+.PHONY: all test lint run run-docker image proto test-docker test-recovery demo-e2e test-e2e clean init-db seed seed-big reset-db web web-dev
 
 all: lint test
 
@@ -29,6 +29,15 @@ image:     ## build image sandbox sandbox-kit/sandbox:w2
 
 test-docker:  ## chỉ chạy test cần Docker thật
 	PYTHONPATH=src pytest tests/ -q -m docker
+
+test-recovery:  ## kiểm chứng W4 (test Docker tự skip nếu daemon/image chưa có)
+	PYTHONPATH=src python -m pytest tests/test_lifecycle_recovery.py tests/test_maintenance_gateway.py tests/test_docker_provider.py tests/test_sync_push.py -q
+
+demo-e2e:  ## agent Codex → MCP HTTP → Docker → pull về VFS → stop → kiểm chứng
+	python3 scripts/demo_e2e.py --driver codex
+
+test-e2e:  ## cùng luồng, client SDK xác định; không cần tài khoản AI
+	python3 scripts/demo_e2e.py --driver sdk
 
 init-db:   ## tạo system.sqlite (idempotent)
 	python3 scripts/init_db.py

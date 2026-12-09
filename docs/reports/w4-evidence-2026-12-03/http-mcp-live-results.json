@@ -1,0 +1,117 @@
+{
+  "started_at": "2026-12-03T19:50:03.166998+07:00",
+  "base_url": "http://127.0.0.1:8000",
+  "provider": "docker",
+  "data_dir": "/home/ntkien/VDT-2026/sandbox-kit-clone/.run/w4-20261203/data",
+  "runtime_config": {
+    "maintenance_interval_seconds": 1,
+    "orphan_cleanup_enabled": false,
+    "policy_mode": "enforce",
+    "policy_layer2_mode": "audit"
+  },
+  "status": "PASS",
+  "server_pid": 19365,
+  "demo": {
+    "workspace_id": "19815a62acd9",
+    "session_id": "c1e1606176bd49f9a0d8ad4d66133076",
+    "sandbox_id": "skc-9e917f2085",
+    "ttl_seconds": 3600
+  },
+  "checks": [
+    {
+      "name": "Khởi động FastAPI, giao diện /admin/ và Docker provider",
+      "status": "PASS",
+      "details": {
+        "pid": 19119
+      }
+    },
+    {
+      "name": "Chạy lệnh Docker và nhận file về VFS",
+      "status": "PASS",
+      "details": {
+        "sandbox_id": "skc-c480a508ab",
+        "file": "generated.txt"
+      }
+    },
+    {
+      "name": "Chặn xóa hàng loạt trước khi thay đổi kho",
+      "status": "PASS",
+      "details": {
+        "deleted": 4,
+        "total": 11,
+        "http_status": 409
+      }
+    },
+    {
+      "name": "Token cũ bị từ chối; xác nhận mới áp dụng đúng danh sách xóa",
+      "status": "PASS",
+      "details": {
+        "deleted": 4,
+        "remaining_files": 8
+      }
+    },
+    {
+      "name": "Bộ chặn enforce từ chối lệnh nguy hiểm trước khi thực thi",
+      "status": "PASS",
+      "details": {
+        "code": "command_blocked"
+      }
+    },
+    {
+      "name": "Kill -9 server HTTP: nhận lại cùng sandbox, giữ gia hạn/file, không replay lệnh",
+      "status": "PASS",
+      "details": {
+        "old_pid": 19119,
+        "new_pid": 19365,
+        "sandbox_id": "skc-c480a508ab",
+        "execution_count": 1
+      }
+    },
+    {
+      "name": "Stop PAUSED nhận file về trước khi xóa container",
+      "status": "PASS",
+      "details": {
+        "file": "paused-result.txt"
+      }
+    },
+    {
+      "name": "Sandbox PAUSED được giữ sau khi vượt TTL",
+      "status": "PASS",
+      "details": {
+        "ttl_seconds": 8,
+        "waited_seconds": 9
+      }
+    },
+    {
+      "name": "Resume sau TTL: runner tự nhận file và dọn container",
+      "status": "PASS",
+      "details": {
+        "file": "ttl-result.txt"
+      }
+    },
+    {
+      "name": "Phát hiện và dọn orphan qua REST, xóa cả container lẫn volume",
+      "status": "PASS",
+      "details": {
+        "mode": "manual REST"
+      }
+    },
+    {
+      "name": "MCP streamable HTTP thật: initialize, 15 tools, gọi sync_status",
+      "status": "PASS",
+      "details": {
+        "tool_count": 15,
+        "sync_status": {
+          "workspace_revision": 4,
+          "status": "synced",
+          "sandbox_id": "skc-9e917f2085",
+          "synced_revision": 4,
+          "pending_push": 0,
+          "pending_put": 0,
+          "pending_delete": 0
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-12-03T19:50:25.169371+07:00"
+}

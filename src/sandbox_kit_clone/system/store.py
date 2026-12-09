@@ -112,6 +112,16 @@ class SystemStore:
     def set_session_expiry(self, session_id: str, expires_at: str | None) -> None:
         self._update_session_row(session_id, "expires_at", expires_at)
 
+    def set_session_runtime(
+        self, session_id: str, state: str, sandbox_id: str | None, expires_at: str | None
+    ) -> None:
+        """Ghi trọn bộ runtime trong một transaction (phục hồi/stop không để con trỏ cũ)."""
+        with self._lock, self._conn:
+            self._conn.execute(
+                "UPDATE sessions SET state = ?, sandbox_id = ?, expires_at = ? WHERE session_id = ?",
+                (state, sandbox_id, expires_at, session_id),
+            )
+
     def _update_session_row(self, session_id: str, column: str, value: object) -> None:
         # `column` chỉ nhận giá trị hằng từ các method ở trên, không phải input người dùng.
         with self._lock:
@@ -186,15 +196,16 @@ class SystemStore:
         sandbox_id: str | None,
         type: str,
         status: str = "running",
+        session_id: str | None = None,
     ) -> dict:
         """Ghi thao tác; trùng ``request_id`` → trả row cũ (idempotency, không tạo row 2)."""
         with self._lock:
             self._conn.execute(
                 "INSERT OR IGNORE INTO operations"
                 " (op_id, request_id, workspace_id, sandbox_id, type, status,"
-                "  result_digest, created_at)"
-                " VALUES (?, ?, ?, ?, ?, ?, NULL, ?)",
-                (op_id, request_id, workspace_id, sandbox_id, type, status, _utcnow_iso()),
+                "  result_digest, created_at, session_id)"
+                " VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)",
+                (op_id, request_id, workspace_id, sandbox_id, type, status, _utcnow_iso(), session_id),
             )
             self._conn.commit()
             row = self._conn.execute(

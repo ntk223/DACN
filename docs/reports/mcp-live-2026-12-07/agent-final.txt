@@ -1,0 +1,11 @@
+Acceptance scenario passed using only sandbox-kit MCP tools.
+
+- workspace_id: `b466ebf13c0b`
+- session_id: `3f7076bc84714af8b0db13bfc2bb0910`
+- First run: exit code `0`, total `55`, count `10`.
+- Second run: edit automatically pushed; exit code `0`, total `110`.
+- Both pulled results had run_id `20261207T063223Z-c51ba43d`.
+- Stopped with `force=false`; status confirmed `STANDBY`.
+- After stopping, `result.json` remained readable with total `110`, count `10`, and the correct run_id.
+
+Exactly one workspace was created. No extra files were created.

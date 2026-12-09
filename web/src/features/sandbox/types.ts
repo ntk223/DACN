@@ -162,13 +162,14 @@ export interface PullFailure {
 
 /** POST /sessions/{id}/pull — nhận thay đổi sandbox về kho (pull-back, W3). */
 export interface PullSummary {
-  pulled?: number;
+  pulled?: boolean;
   applied?: PullApplied[];
   conflicts?: PullConflict[];
   failures?: PullFailure[];
   bytes?: number;
   duration_ms?: number;
   policy?: string;
+  warnings?: string[];
 }
 
 /** GET /sessions/{id}/compare — so sha256 kho ↔ sandbox. */

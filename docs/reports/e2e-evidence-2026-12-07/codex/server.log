@@ -1,0 +1,107 @@
+Sandbox Kit Clone (W4) đang chạy:
+  - MCP endpoint : http://127.0.0.1:55779/mcp   (transport streamable-http)
+  - Upload       : http://127.0.0.1:55779/upload
+  - Health       : http://127.0.0.1:55779/health
+  - Quản trị     : http://127.0.0.1:55779/admin
+  - Provider     : docker (image sandbox-kit/sandbox:w2)
+  - Thư mục dữ liệu: /home/ntkien/VDT-2026/sandbox-kit-clone/.run/e2e/20261207T061310Z-706ffe7c/data
+INFO:     Started server process [308127]
+INFO:     Waiting for application startup.
+[12/07/26 13:13:11] INFO     sandbox recovery: {'adopted': [],   lifecycle.py:82
+                             'reset': [], 'interrupted': 0,                     
+                             'errors': []}                                      
+                    INFO     StreamableHTTP       streamable_http_manager.py:164
+                             session manager                                    
+                             started                                            
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:55779 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50850 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50864 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:50864 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:12] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:50878 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:50878 - "POST /mcp/ HTTP/1.1" 202 Accepted
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:50878 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:50878 - "POST /mcp/ HTTP/1.1" 200 OK
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:55670 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:55670 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:21] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:50880 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:50880 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:25] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:50892 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:50892 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:30] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:50892 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:50892 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:33] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+[12/07/26 13:13:34] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:49712 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:49712 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:37] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:49726 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:49726 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:40] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:49726 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:49726 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:43] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:49726 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:49726 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:47] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:46808 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:46808 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:49] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+[12/07/26 13:13:50] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:46810 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:46810 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:52] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:40572 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:40572 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:55] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:40572 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:40572 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:13:58] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:40588 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:40588 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:14:01] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:46118 - "POST /mcp HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:46118 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/07/26 13:14:05] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:46120 - "GET /download/0d21bcb2db26?path=result.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+[12/07/26 13:14:11] INFO     StreamableHTTP       streamable_http_manager.py:168
+                             session manager                                    
+                             shutting down                                      
+INFO:     Application shutdown complete.
+INFO:     Finished server process [308127]

@@ -21,6 +21,7 @@ class ErrorCode(str, Enum):
     capability_unavailable = "capability_unavailable"
     sync_unavailable = "sync_unavailable"
     command_blocked = "command_blocked"
+    mass_delete_blocked = "mass_delete_blocked"
     internal_error = "internal_error"
 
 

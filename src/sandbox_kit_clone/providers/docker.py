@@ -169,6 +169,15 @@ class DockerProvider(SandboxProvider):
             return  # "không hết hạn" giữ nguyên (khớp FakeProvider)
         self._expiry_override[sandbox_id] = current + timedelta(seconds=ttl_seconds)
 
+    def restore_expiry(self, sandbox_id: str, expires_at: datetime | None) -> None:
+        """Hạn gia hạn bền vững nằm trong system DB; khôi phục cache sau restart."""
+        self._expiry_override[sandbox_id] = expires_at
+
+    def list_workspace_volumes(self) -> list[dict]:
+        volumes = self.client.volumes.list(filters={"label": f"{LABEL}=1"})
+        return [{"session_id": (v.attrs.get("Labels") or {}).get(LABEL_SESSION),
+                 "created_at": v.attrs.get("CreatedAt"), "volume": v.name} for v in volumes]
+
     # ------------------------------------------------------- mã nguồn + mạng
 
     def prepare_workspace(self, session_id: str, host_project_path: str) -> str:

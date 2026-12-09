@@ -185,6 +185,16 @@ class FakeProvider(SandboxProvider):
     def get_expiry(self, sandbox_id: str) -> datetime | None:
         return self._get_or_raise(sandbox_id).expires_at
 
+    def restore_expiry(self, sandbox_id: str, expires_at: datetime | None) -> None:
+        self._get_or_raise(sandbox_id).expires_at = expires_at
+
+    def list_workspace_volumes(self) -> list[dict]:
+        root = self.base_dir / "volumes"
+        if not root.is_dir():
+            return []
+        return [{"session_id": p.name, "created_at": datetime.fromtimestamp(p.stat().st_mtime, UTC).isoformat()}
+                for p in root.iterdir() if p.is_dir()]
+
     def describe_sandbox(self, sandbox_id: str) -> dict:
         """Thông tin gọn cho trang quản trị — cùng khóa với ``DockerProvider``."""
         sandbox = self._get_or_raise(sandbox_id)

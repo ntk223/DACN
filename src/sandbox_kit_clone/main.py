@@ -16,7 +16,7 @@ def main() -> None:
     Path(settings.data_dir).mkdir(parents=True, exist_ok=True)
     app = create_app(settings)
     base = f"http://{settings.host}:{settings.port}"
-    print("Sandbox Kit Clone (W2) đang chạy:")
+    print("Sandbox Kit Clone (W4) đang chạy:")
     print(f"  - MCP endpoint : {base}/mcp   (transport streamable-http)")
     print(f"  - Upload       : {base}/upload")
     print(f"  - Health       : {base}/health")

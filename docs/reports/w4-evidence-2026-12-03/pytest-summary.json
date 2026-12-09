@@ -1,0 +1,13 @@
+{
+  "name": "pytest",
+  "errors": "0",
+  "failures": "0",
+  "skipped": "0",
+  "tests": "220",
+  "time": "42.782",
+  "timestamp": "2026-12-03T20:01:42.512677+07:00",
+  "hostname": "192.168.10.27",
+  "docker_cases": 8,
+  "w4_related_cases": 62,
+  "warning_count": 3
+}

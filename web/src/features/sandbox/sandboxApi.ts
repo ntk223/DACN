@@ -63,7 +63,10 @@ export const sandboxApi = {
   sync: (sessionId: string, full: boolean) =>
     post<SyncResult>(`${BASE}/sessions/${seg(sessionId)}/sync`, { full }),
 
-  pull: (sessionId: string) => post<PullSummary>(`${BASE}/sessions/${seg(sessionId)}/pull`),
+  pull: (sessionId: string, confirmDeletions?: string) =>
+    post<PullSummary>(`${BASE}/sessions/${seg(sessionId)}/pull`, undefined, {
+      query: { confirm_deletions: confirmDeletions },
+    }),
 
   compare: (sessionId: string) =>
     get<CompareResult>(`${BASE}/sessions/${seg(sessionId)}/compare`),

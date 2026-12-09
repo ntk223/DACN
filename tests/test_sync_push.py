@@ -117,7 +117,7 @@ def _volume(mgr: Manager, sid: str) -> Path:
     return Path(mgr.provider.describe_sandbox(_sandbox_id(mgr, sid))["volume"])
 
 
-def _pull(mgr: Manager, sid: str) -> dict:
+def _pull(mgr: Manager, sid: str, confirm_deletions: str | None = None) -> dict:
     """Gọi workspace_sync.pull trực tiếp với đúng client + policy của workspace."""
     session = mgr.store.get_session(sid)
     client = mgr.exec_clients.get(_sandbox_id(mgr, sid), mgr.provider.get_dial_target(_sandbox_id(mgr, sid)))
@@ -130,6 +130,7 @@ def _pull(mgr: Manager, sid: str) -> dict:
             sandbox_id=session["sandbox_id"],
             workspace_id=session["workspace_id"],
             policy=vfs.conflict_policy,
+            confirm_deletions=confirm_deletions,
         )
     finally:
         vfs.close()
@@ -189,6 +190,37 @@ def test_failed_push_blocks_command_and_retries(mgr: Manager) -> None:
     r = mgr.command_run(sid, "cat blocker")
     assert r["stdout"] == "là file trong kho\n" and r["sync"]["put"] == 1  # chỉ phần còn thiếu
     assert mgr.store.get_sync_state(sandbox_id)["status"] == "synced"
+
+
+def test_restart_between_project_ack_and_system_watermark_is_idempotent(mgr: Manager, monkeypatch) -> None:
+    """W4: mất điện giữa Tx-A và Tx-B; ack đã bền vững, watermark chỉ được trễ."""
+    class PowerLoss(BaseException):
+        pass
+
+    sid = _started(mgr)
+    bid = _sandbox_id(mgr, sid)
+    old_watermark = mgr.store.get_sync_state(bid)["last_synced_revision"]
+    _write(mgr, sid, **{"a.txt": "new durable content\n"})
+    upsert = mgr.store.upsert_sync_state
+    def interrupt(*args, **kwargs):
+        if "last_synced_revision" in kwargs:
+            raise PowerLoss()
+        return upsert(*args, **kwargs)
+    monkeypatch.setattr(mgr.store, "upsert_sync_state", interrupt)
+    with pytest.raises(PowerLoss):
+        mgr.sync_push(sid)
+    assert mgr.store.get_sync_state(bid)["last_synced_revision"] == old_watermark
+    reboot = Manager(mgr.settings, mgr.provider)
+    try:
+        reboot.recover()
+        result = reboot.sync_push(sid)
+        assert result["put"] == 0
+        state = reboot.store.get_sync_state(bid)
+        assert state["status"] == "synced" and state["last_synced_revision"] > old_watermark
+        assert reboot.command_run(sid, "cat a.txt")["stdout"] == "new durable content\n"
+    finally:
+        reboot.exec_clients.close()
+        reboot.store.close()
 
 
 def test_enforce_mode_blocks_and_logs(tmp_path: Path) -> None:
@@ -339,7 +371,10 @@ def test_pull_delete_vs_modify(policy: str, blocked: bool, mgr: Manager) -> None
         assert _with_vfs(mgr, sid, lambda v: v.read_file("a.txt")) == "kho sửa\n".encode()
         return
 
-    r = _pull(mgr, sid)
+    with pytest.raises(AppError) as guard:
+        _pull(mgr, sid)
+    assert guard.value.code.value == "mass_delete_blocked"
+    r = _pull(mgr, sid, guard.value.details["confirmation_token"])
     assert r["conflicts"][0]["kind"] == "delete_vs_modify"
     assert {"path": "a.txt", "kind": "delete"} in r["applied"]
 
@@ -355,7 +390,10 @@ def test_pull_tombstone_origin_sandbox_when_sandbox_loses_pushed_file(mgr: Manag
     sid = _started(mgr)
     (_volume(mgr, sid) / "a.txt").unlink()
 
-    r = _pull(mgr, sid)
+    with pytest.raises(AppError) as guard:
+        _pull(mgr, sid)
+    assert guard.value.code.value == "mass_delete_blocked"
+    r = _pull(mgr, sid, guard.value.details["confirmation_token"])
 
     assert {"path": "a.txt", "kind": "delete"} in r["applied"]
     assert r["conflicts"] == []

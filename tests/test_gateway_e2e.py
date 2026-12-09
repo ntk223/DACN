@@ -345,7 +345,7 @@ def test_sync_pull_imports_agent_file(mgr: Manager, monkeypatch: pytest.MonkeyPa
     """sync_pull: file agent tạo trong sandbox được nhận về kho VFS (pull thật + stub client)."""
     sid = _started(mgr)
     content = b"print('tu sandbox')\n"
-    client = _StubPullClient({"agent_made.py": content})
+    client = _StubPullClient({"agent_made.py": content, "src/app.py": b"def main():\n    print('hi')\n"})
     _stub_client(mgr, monkeypatch, client)
 
     summary = mgr.sync_pull(sid)
