@@ -32,7 +32,7 @@ stop sandbox. Nó đọc lại báo cáo sau stop để kiểm chứng dữ li�
 Log tool MCP được ghi ngay sau mỗi lời gọi vào `.run/express-demo/<run-id>/tool-calls.jsonl`.
 Thư viện `node_modules` chỉ có trong sandbox, không lưu vào VFS.
 
-`setup-node.sh` tải Node 22 từ nodejs.org và đối chiếu SHA-256 với checksum do
+`setup-node.sh` tải Node 22.23.5 từ nodejs.org và đối chiếu SHA-256 với checksum do
 nodejs.org cung cấp; runtime nằm ở `/tmp/skc-node` trong container. Sandbox cần
 truy cập được nodejs.org và registry.npmjs.org để cài dependency lần đầu.
 Không thay đổi image sandbox mặc định hoặc Node trên máy host.

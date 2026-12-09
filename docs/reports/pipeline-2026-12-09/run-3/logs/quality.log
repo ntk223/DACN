@@ -1,0 +1,31 @@
+COMMAND ["/home/ntkien/VDT-2026/sandbox-kit-clone/.run/pipeline-clean-final/bin/python", "-m", "ruff", "check", "src", "tests", "examples/python-api", "scripts/verify.py", "scripts/test_report.py", "scripts/demo_e2e.py", "scripts/demo_express.py", "scripts/demo_python_api.py"]
+All checks passed!
+COMMAND ["node", "--version"]
+v22.23.2
+COMMAND ["npm", "ci"]
+
+added 68 packages, and audited 69 packages in 1s
+
+7 packages are looking for funding
+  run `npm fund` for details
+
+2 vulnerabilities (1 moderate, 1 high)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+COMMAND ["npm", "run", "build"]
+
+> sandbox-kit-web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 100 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.68 kB │ gzip:  0.39 kB
+dist/assets/index-CE-1g5nO.css   36.10 kB │ gzip:  6.29 kB
+dist/assets/index-k3SRofOA.js   281.59 kB │ gzip: 86.15 kB
+✓ built in 1.39s

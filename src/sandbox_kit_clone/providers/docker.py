@@ -206,7 +206,7 @@ class DockerProvider(SandboxProvider):
             self.image,
             command=["true"],
             volumes={volume_name: {"bind": WORKSPACE_MOUNT, "mode": "rw"}},
-            labels={LABEL: "helper"},
+            labels={LABEL: "helper", LABEL_SESSION: session_id},
         )
         try:
             helper.put_archive(WORKSPACE_MOUNT, _tar_directory(source))

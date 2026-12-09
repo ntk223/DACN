@@ -1,0 +1,220 @@
+{
+  "run_id": "20261209T161151Z-c531855a",
+  "driver": "sdk",
+  "provider": "docker",
+  "started_at": "2026-12-09T16:11:51.110156+00:00",
+  "checks": [
+    {
+      "name": "Tạo đúng một workspace qua MCP",
+      "passed": true,
+      "actual": [
+        {
+          "session_id": "549a8953b39e4be4b593fee1cff6fd41",
+          "workspace_id": "2f9b17a4fe85",
+          "sandbox_id": null,
+          "state": "STANDBY",
+          "expires_at": null,
+          "created_at": "2026-12-09T16:11:52.231222+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Các tool trả kết quả thành công",
+      "passed": true,
+      "actual": 14
+    },
+    {
+      "name": "Đủ các thao tác MCP trên cùng phiên",
+      "passed": true,
+      "actual": [
+        "command_run",
+        "file_edit",
+        "file_read",
+        "file_write",
+        "sandbox_start",
+        "sandbox_status",
+        "sandbox_stop",
+        "sync_pull"
+      ]
+    },
+    {
+      "name": "Kết quả được sinh trong sandbox",
+      "passed": true,
+      "actual": [
+        "app.py",
+        "input.json"
+      ]
+    },
+    {
+      "name": "Hai lần thực thi Docker thành công",
+      "passed": true,
+      "actual": [
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 43,
+          "stdout": "{\"run_id\": \"20261209T161151Z-c531855a\", \"total\": 55, \"count\": 10}\n",
+          "stderr": "",
+          "stdout_bytes": 66,
+          "stderr_bytes": 0,
+          "truncated": false,
+          "sandbox_id": "skc-11a67a475b",
+          "sync": {
+            "pushed": false,
+            "skipped": true,
+            "revision": 2,
+            "put": 0,
+            "deleted": 0
+          },
+          "policy": {
+            "warnings": [],
+            "modes": {
+              "layer1": "enforce",
+              "layer2": "audit"
+            }
+          }
+        },
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 40,
+          "stdout": "{\"run_id\": \"20261209T161151Z-c531855a\", \"total\": 110, \"count\": 10}\n",
+          "stderr": "",
+          "stdout_bytes": 67,
+          "stderr_bytes": 0,
+          "truncated": false,
+          "sandbox_id": "skc-11a67a475b",
+          "sync": {
+            "pushed": true,
+            "skipped": false,
+            "revision": 4,
+            "put": 1,
+            "deleted": 0,
+            "bytes": 301,
+            "duration_ms": 3,
+            "guarded": []
+          },
+          "policy": {
+            "warnings": [],
+            "modes": {
+              "layer1": "enforce",
+              "layer2": "audit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lần đầu pull/đọc kết quả tổng 55",
+      "passed": true,
+      "actual": [
+        {
+          "run_id": "20261209T161151Z-c531855a",
+          "total": 55,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "name": "Sửa qua VFS, tự push, chạy lại ra 110",
+      "passed": true,
+      "actual": {
+        "read": [
+          {
+            "run_id": "20261209T161151Z-c531855a",
+            "total": 110,
+            "count": 10
+          }
+        ],
+        "edits": [
+          {
+            "session_id": "549a8953b39e4be4b593fee1cff6fd41",
+            "path": "app.py",
+            "old_text": "MULTIPLIER = 1",
+            "new_text": "MULTIPLIER = 2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hai lần nhận result.json về VFS",
+      "passed": true,
+      "actual": [
+        {
+          "pulled": true,
+          "applied": [
+            {
+              "path": "result.json",
+              "kind": "import"
+            }
+          ],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 65,
+          "duration_ms": 11,
+          "warnings": [],
+          "policy": "sandbox_wins"
+        },
+        {
+          "pulled": true,
+          "applied": [
+            {
+              "path": "result.json",
+              "kind": "update"
+            }
+          ],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 66,
+          "duration_ms": 9,
+          "warnings": [],
+          "policy": "sandbox_wins"
+        }
+      ]
+    },
+    {
+      "name": "Agent đọc được file sau khi stop",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Database về STANDBY, bỏ sandbox_id",
+      "passed": true,
+      "actual": {
+        "session_id": "549a8953b39e4be4b593fee1cff6fd41",
+        "workspace_id": "2f9b17a4fe85",
+        "sandbox_id": null,
+        "state": "STANDBY",
+        "expires_at": null,
+        "created_at": "2026-12-09T16:11:52.231222+00:00"
+      }
+    },
+    {
+      "name": "Container và volume đã được dọn",
+      "passed": true,
+      "actual": {
+        "containers": [],
+        "volumes": []
+      }
+    },
+    {
+      "name": "Kiểm chứng độc lập: file VFS còn nguyên",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "sha256": "9d08e046ab5337178d2015f2f97cd9b3c204ed9793891a9f64a67c07776c5614",
+        "body": "{\"run_id\": \"20261209T161151Z-c531855a\", \"total\": 110, \"count\": 10}"
+      }
+    }
+  ],
+  "errors": [],
+  "image_id": "sha256:62270bca6600021eeab3be82961bad2181d6257077d9350d62d855461417874f",
+  "base_url": "http://127.0.0.1:46589",
+  "duration_seconds": 4.22,
+  "passed": 12,
+  "total": 12,
+  "tool_calls": 14,
+  "status": "PASS"
+}

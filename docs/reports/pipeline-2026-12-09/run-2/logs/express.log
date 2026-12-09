@@ -1,0 +1,166 @@
+COMMAND ["/home/ntkien/VDT-2026/sandbox-kit-clone/.run/pipeline-env/bin/python", "scripts/demo_express.py", "--mcp-url", "http://127.0.0.1:48593/mcp/", "--output-dir", "/home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/repeat-two/express"]
+01 workspace_create: OK
+02 file_write: OK
+03 file_write: OK
+04 file_write: OK
+05 file_write: OK
+06 file_write: OK
+07 file_write: OK
+08 sandbox_start: OK
+09 command_run: OK
+10 command_run: OK
+11 command_run: OK
+
+> sandbox-express-api-demo@1.0.0 test
+> node --test --test-concurrency=1 test/api.test.js
+
+TAP version 13
+# Subtest: GET /health returns 200 and service identity
+ok 1 - GET /health returns 200 and service identity
+  ---
+  duration_ms: 46.965299
+  type: 'test'
+  ...
+# Subtest: GET /api/todos initially empty
+ok 2 - GET /api/todos initially empty
+  ---
+  duration_ms: 4.732835
+  type: 'test'
+  ...
+# Subtest: POST valid todo returns 201, trims title and sets Location
+ok 3 - POST valid todo returns 201, trims title and sets Location
+  ---
+  duration_ms: 12.257367
+  type: 'test'
+  ...
+# Subtest: GET created todo returns stored data
+ok 4 - GET created todo returns stored data
+  ---
+  duration_ms: 4.170479
+  type: 'test'
+  ...
+# Subtest: POST missing title returns 400
+ok 5 - POST missing title returns 400
+  ---
+  duration_ms: 4.484829
+  type: 'test'
+  ...
+# Subtest: POST whitespace title returns 400
+ok 6 - POST whitespace title returns 400
+  ---
+  duration_ms: 4.495709
+  type: 'test'
+  ...
+# Subtest: POST numeric title returns 400
+ok 7 - POST numeric title returns 400
+  ---
+  duration_ms: 4.349655
+  type: 'test'
+  ...
+# Subtest: POST title over 120 characters returns 400
+ok 8 - POST title over 120 characters returns 400
+  ---
+  duration_ms: 4.427171
+  type: 'test'
+  ...
+# Subtest: POST unsupported fields returns 400
+ok 9 - POST unsupported fields returns 400
+  ---
+  duration_ms: 5.105946
+  type: 'test'
+  ...
+# Subtest: PATCH completed=true returns updated todo
+ok 10 - PATCH completed=true returns updated todo
+  ---
+  duration_ms: 5.025015
+  type: 'test'
+  ...
+# Subtest: PATCH wrong completed type returns 400
+ok 11 - PATCH wrong completed type returns 400
+  ---
+  duration_ms: 6.745828
+  type: 'test'
+  ...
+# Subtest: PATCH extra fields returns 400
+ok 12 - PATCH extra fields returns 400
+  ---
+  duration_ms: 5.11335
+  type: 'test'
+  ...
+# Subtest: GET list preserves update and rejects invalid writes
+ok 13 - GET list preserves update and rejects invalid writes
+  ---
+  duration_ms: 6.463117
+  type: 'test'
+  ...
+# Subtest: GET unknown todo returns 404
+ok 14 - GET unknown todo returns 404
+  ---
+  duration_ms: 2.306656
+  type: 'test'
+  ...
+# Subtest: GET non-numeric id returns 400
+ok 15 - GET non-numeric id returns 400
+  ---
+  duration_ms: 2.187021
+  type: 'test'
+  ...
+# Subtest: POST malformed JSON returns JSON error 400
+ok 16 - POST malformed JSON returns JSON error 400
+  ---
+  duration_ms: 3.280335
+  type: 'test'
+  ...
+# Subtest: POST body over 16 KiB returns 413
+ok 17 - POST body over 16 KiB returns 413
+  ---
+  duration_ms: 3.254166
+  type: 'test'
+  ...
+# Subtest: GET unknown route returns JSON 404
+ok 18 - GET unknown route returns JSON 404
+  ---
+  duration_ms: 2.917363
+  type: 'test'
+  ...
+# Subtest: DELETE existing todo returns empty 204
+ok 19 - DELETE existing todo returns empty 204
+  ---
+  duration_ms: 3.168765
+  type: 'test'
+  ...
+# Subtest: GET deleted todo returns 404
+ok 20 - GET deleted todo returns 404
+  ---
+  duration_ms: 2.449173
+  type: 'test'
+  ...
+# Subtest: DELETE same todo again returns 404
+ok 21 - DELETE same todo again returns 404
+  ---
+  duration_ms: 1.935989
+  type: 'test'
+  ...
+# Subtest: GET final list is empty
+ok 22 - GET final list is empty
+  ---
+  duration_ms: 2.036197
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 287.81385
+
+12 sync_pull: OK
+13 file_read: OK
+14 file_read: OK
+15 sandbox_stop: OK
+16 file_read: OK
+17 file_list: OK
+PASS: /home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/repeat-two/express

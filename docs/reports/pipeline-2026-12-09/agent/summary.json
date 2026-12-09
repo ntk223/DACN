@@ -1,0 +1,67 @@
+{
+  "run_id": "20261209T160801Z-8728f115",
+  "suite": "agent",
+  "status": "PASS",
+  "stages": [
+    {
+      "name": "docker",
+      "status": "PASS",
+      "log": "logs/docker.log",
+      "duration_seconds": 0.176
+    },
+    {
+      "name": "agent",
+      "status": "PASS",
+      "log": "logs/agent.log",
+      "metrics": {
+        "status": "PASS",
+        "category": "conditions",
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "tool_calls": 14
+      },
+      "duration_seconds": 63.016
+    },
+    {
+      "name": "cleanup",
+      "status": "PASS",
+      "log": "logs/cleanup.log",
+      "duration_seconds": 0.005
+    }
+  ],
+  "started_at": "2026-12-09T16:08:01.599710+00:00",
+  "metadata": {
+    "python": "3.12.14 (main, Aug 14 2026, 15:34:45) [Clang 22.1.3 ]",
+    "platform": "Linux-7.2.11-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "commit": "be9e6b66cd42faa824564d22c284be1337514f4a",
+    "dirty": true,
+    "image": "sandbox-kit/sandbox:w2",
+    "packages": {
+      "fastapi": "0.141.1",
+      "uvicorn": "0.52.4",
+      "mcp": "1.30.0",
+      "grpcio": "1.86.0",
+      "protobuf": "7.36.2",
+      "docker": "7.2.0",
+      "pytest": "9.2.0",
+      "ruff": "0.17.6"
+    },
+    "image_id": "sha256:78cbcf3f46a34ddc28e9955610c065801c53a18365f89d117871600ece370949",
+    "docker": "29.9.2"
+  },
+  "totals_by_category": {
+    "conditions": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "cleanup": {
+    "owned_sessions": 1,
+    "fallback_removed": []
+  },
+  "finished_at": "2026-12-09T16:09:04.822894+00:00"
+}

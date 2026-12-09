@@ -1,0 +1,17 @@
+COMMAND ["codex", "login", "status"]
+Logged in using ChatGPT
+COMMAND ["/home/ntkien/VDT-2026/sandbox-kit-clone/.run/pipeline-env/bin/python", "scripts/demo_e2e.py", "--driver", "codex", "--output-dir", "/home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/agent-validation/agent"]
+E2E codex: /home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/agent-validation/agent
+PASS Tạo đúng một workspace qua MCP
+PASS Các tool trả kết quả thành công
+PASS Đủ các thao tác MCP trên cùng phiên
+PASS Kết quả được sinh trong sandbox
+PASS Hai lần thực thi Docker thành công
+PASS Lần đầu pull/đọc kết quả tổng 55
+PASS Sửa qua VFS, tự push, chạy lại ra 110
+PASS Hai lần nhận result.json về VFS
+PASS Agent đọc được file sau khi stop
+PASS Database về STANDBY, bỏ sandbox_id
+PASS Container và volume đã được dọn
+PASS Kiểm chứng độc lập: file VFS còn nguyên
+PASS: 12/12; /home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/agent-validation/agent/report.md

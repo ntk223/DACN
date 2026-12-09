@@ -4,6 +4,10 @@ Ngày lập: **09/12/2026**. Trạng thái: **kế hoạch triển khai**, chưa
 Ước lượng: **5 ngày làm việc cho một người**; phụ thuộc khả năng sử dụng runner Docker
 và tài khoản agent. Ưu tiên có pipeline xác định chạy ổn định trước, sau đó tích hợp agent và UAT.
 
+**Cập nhật triển khai 09/12:** pipeline local v1 và các file workflow đã được xây dựng;
+xem [hướng dẫn chạy hiện hành](../testing/README.md). Kế hoạch bên dưới được giữ làm
+mốc đối chiếu; UAT và lần chạy workflow trên GitHub cần được xác nhận riêng.
+
 ## 1. Mục tiêu và phạm vi
 
 Mỗi thay đổi mã nguồn có thể được kiểm tra tự động trên môi trường sạch, tạo báo cáo

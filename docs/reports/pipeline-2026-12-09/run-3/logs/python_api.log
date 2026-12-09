@@ -1,0 +1,107 @@
+COMMAND ["/home/ntkien/VDT-2026/sandbox-kit-clone/.run/pipeline-clean-final/bin/python", "scripts/demo_python_api.py", "--mcp-url", "http://127.0.0.1:50797/mcp/", "--output-dir", "/home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/final-full-run/python_api"]
+01 workspace_create
+02 file_write
+03 file_write
+04 file_write
+05 file_write
+06 file_write
+07 sandbox_start
+08 command_run
+09 command_run
+01 PASS [Service] Health checks server and SQLite
+02 PASS [Service] Initial inventory and orders are empty
+03 PASS [Service] OpenAPI lists product and order contracts
+04 PASS [Service] Swagger documentation is served
+05 PASS [Service] Unknown route returns 404
+06 PASS [Service] Unsupported method returns 405
+07 PASS [Validation] Malformed JSON is rejected
+08 PASS [Validation] Array instead of object is rejected
+09 PASS [Product CRUD] Create returns 201, trimmed name and Location
+10 PASS [Product CRUD] Minimum price and zero stock are accepted
+11 PASS [Product CRUD] Maximum allowed field values are accepted
+12 PASS [Product CRUD] Duplicate SKU returns 409 without replacing data
+13 PASS [Validation] Reject product: empty name; database unchanged
+14 PASS [Validation] Reject product: whitespace name; database unchanged
+15 PASS [Validation] Reject product: name longer than 100; database unchanged
+16 PASS [Validation] Reject product: numeric name; database unchanged
+17 PASS [Validation] Reject product: null name; database unchanged
+18 PASS [Validation] Reject product: lowercase SKU; database unchanged
+19 PASS [Validation] Reject product: SKU with slash; database unchanged
+20 PASS [Validation] Reject product: SKU longer than 40; database unchanged
+21 PASS [Validation] Reject product: empty SKU; database unchanged
+22 PASS [Validation] Reject product: null SKU; database unchanged
+23 PASS [Validation] Reject product: zero price; database unchanged
+24 PASS [Validation] Reject product: negative price; database unchanged
+25 PASS [Validation] Reject product: float price; database unchanged
+26 PASS [Validation] Reject product: string price; database unchanged
+27 PASS [Validation] Reject product: boolean price; database unchanged
+28 PASS [Validation] Reject product: price above maximum; database unchanged
+29 PASS [Validation] Reject product: negative stock; database unchanged
+30 PASS [Validation] Reject product: float stock; database unchanged
+31 PASS [Validation] Reject product: string stock; database unchanged
+32 PASS [Validation] Reject product: boolean stock; database unchanged
+33 PASS [Validation] Reject product: stock above maximum; database unchanged
+34 PASS [Validation] Reject product: extra field; database unchanged
+35 PASS [Validation] Reject product missing sku
+36 PASS [Validation] Reject product missing name
+37 PASS [Validation] Reject product missing price
+38 PASS [Validation] Reject product missing stock
+39 PASS [Validation] Reject invalid product ID: abc
+40 PASS [Validation] Reject invalid product ID: 0
+41 PASS [Validation] Reject invalid product ID: -1
+42 PASS [Validation] Reject invalid product ID: 1.5
+43 PASS [Product CRUD] Unknown product ID returns 404
+44 PASS [Product CRUD] Patch updates only requested fields
+45 PASS [Product CRUD] Patch updates price and stock together
+46 PASS [Validation] Reject empty patch; product unchanged
+47 PASS [Validation] Reject explicit null; product unchanged
+48 PASS [Validation] Reject negative stock; product unchanged
+49 PASS [Validation] Reject boolean stock; product unchanged
+50 PASS [Validation] Reject zero price; product unchanged
+51 PASS [Validation] Reject blank name; product unchanged
+52 PASS [Validation] Reject attempt to change immutable SKU; product unchanged
+53 PASS [Validation] Reject valid and unknown field together; product unchanged
+54 PASS [Product CRUD] Patch unknown product returns 404
+55 PASS [Search/pagination] Search is case-insensitive for ASCII names
+56 PASS [Search/pagination] Percent wildcard is treated as literal text
+57 PASS [Search/pagination] SQL-looking search cannot change query or data
+58 PASS [Search/pagination] Two pages are ordered, complete and non-overlapping
+59 PASS [Search/pagination] Offset beyond results returns an empty page
+60 PASS [Validation] Reject query limit=0
+61 PASS [Validation] Reject query limit=101
+62 PASS [Validation] Reject query limit=text
+63 PASS [Validation] Reject query offset=-1
+64 PASS [Validation] Reject query offset=1.5
+65 PASS [Orders] Order calculates total, reduces stock and returns Location
+66 PASS [Orders] Insufficient stock returns 409 with no order or stock change
+67 PASS [Orders] Retry same request key returns same order without decrementing twice
+68 PASS [Orders] Reusing request key with a different quantity returns 409
+69 PASS [Orders] Order retains original price after product price changes
+70 PASS [Orders] Delete a product referenced by orders returns 409
+71 PASS [Orders] Unknown product in order returns 404
+72 PASS [Orders] Unknown order returns 404
+73 PASS [Validation] Reject order zero quantity; database unchanged
+74 PASS [Validation] Reject order negative quantity; database unchanged
+75 PASS [Validation] Reject order float quantity; database unchanged
+76 PASS [Validation] Reject order string quantity; database unchanged
+77 PASS [Validation] Reject order boolean quantity; database unchanged
+78 PASS [Validation] Reject order quantity over 1000; database unchanged
+79 PASS [Validation] Reject order zero product ID; database unchanged
+80 PASS [Validation] Reject order boolean product ID; database unchanged
+81 PASS [Validation] Reject order short request key; database unchanged
+82 PASS [Validation] Reject order long request key; database unchanged
+83 PASS [Validation] Reject order invalid request key; database unchanged
+84 PASS [Validation] Reject order unknown order field; database unchanged
+85 PASS [Concurrency] 15 simultaneous purchases for stock 5: exactly 5 orders, no overselling
+86 PASS [Concurrency] 10 concurrent retries with one key create only one order
+87 PASS [Product CRUD] Delete returns 204; subsequent read and delete return 404
+88 PASS [Persistence] Restart Python server preserves product, order and inventory totals
+RESULT: PASS 88/88; HTTP=275
+
+10 sync_pull
+11 file_read
+12 file_read
+13 file_read
+14 sandbox_stop
+15 file_read
+PASS: /home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/final-full-run/python_api

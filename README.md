@@ -22,6 +22,16 @@ scripts/smoke_mcp_client.py        # smoke test bằng MCP client SDK thật
 
 ## Chạy nhanh
 
+Pipeline local/CI: xem [hướng dẫn kiểm thử và UAT](docs/testing/README.md).
+
+```bash
+uv sync --frozen --extra test --extra docker
+uv run --frozen --extra test --extra docker make verify
+```
+
+Lệnh tự build, test lõi, integration Docker/MCP và workload Express/Python; mở gateway
+riêng và xuất `artifacts/<run-id>/summary.md`. Agent thật chạy riêng bằng `make verify-agent`.
+
 ```bash
 make test; make lint   # pytest + ruff check src tests
 make web      # build giao diện quản trị React (web/dist) — cần Node.js

@@ -6,7 +6,7 @@ case "$(uname -m)" in
   aarch64) arch=arm64 ;;
   *) echo 'Unsupported architecture' >&2; exit 1 ;;
 esac
-base=https://nodejs.org/dist/latest-v22.x
+base=https://nodejs.org/dist/v22.23.5
 mkdir -p /tmp/skc-node
 curl --fail --silent --show-error --location --max-time 90 "$base/SHASUMS256.txt" -o /tmp/skc-node/SHASUMS256.txt
 archive=$(awk -v suffix="-linux-$arch.tar.gz" '$2 ~ suffix "$" { print $2 }' /tmp/skc-node/SHASUMS256.txt)

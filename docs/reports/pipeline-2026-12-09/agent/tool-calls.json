@@ -1,0 +1,265 @@
+[
+  {
+    "tool": "workspace_create",
+    "arguments": {
+      "name": "e2e-20261209T160802Z-eea1adcb"
+    },
+    "result": {
+      "workspace_id": "908284be9648",
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "name": "e2e-20261209T160802Z-eea1adcb",
+      "conflict_policy": "sandbox_wins",
+      "created_at": "2026-12-09T16:08:14.047583+00:00"
+    }
+  },
+  {
+    "tool": "file_write",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "path": "input.json",
+      "content": "{\"run_id\": \"20261209T160802Z-eea1adcb\", \"numbers\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}"
+    },
+    "result": {
+      "path": "input.json",
+      "rev": 1,
+      "sha256": "470a891e05cb36b4aa258462102c603e2703da3e33bb55c3a566e60ca56e88f8",
+      "size": 83,
+      "storage_class": "vfs"
+    }
+  },
+  {
+    "tool": "file_write",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "path": "app.py",
+      "content": "import json\n\nMULTIPLIER = 1\n\nwith open(\"input.json\", encoding=\"utf-8\") as f:\n    data = json.load(f)\nnumbers = data[\"numbers\"]\nresult = {\"run_id\": data[\"run_id\"], \"total\": sum(numbers) * MULTIPLIER, \"count\": len(numbers)}\nwith open(\"result.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(result, f)\nprint(json.dumps(result))\n"
+    },
+    "result": {
+      "path": "app.py",
+      "rev": 2,
+      "sha256": "e160c252c6218e24ab923ca7ed12bfbd467f194d5edd3d3e65b52e4a96d6150d",
+      "size": 327,
+      "storage_class": "vfs"
+    }
+  },
+  {
+    "tool": "sandbox_start",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "ttl_seconds": 600
+    },
+    "result": {
+      "sandbox_id": "skc-ec7f86b193",
+      "state": "RUNNING",
+      "dial_target": "127.0.0.1:32786",
+      "volume": "skc-vol-c0312d5139fb47dea80569efafc902f5",
+      "materialized_files": 2,
+      "synced_revision": 2
+    }
+  },
+  {
+    "tool": "command_run",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "command": "python3 app.py",
+      "timeout_seconds": 30
+    },
+    "result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 78,
+      "stdout": "{\"run_id\": \"20261209T160802Z-eea1adcb\", \"total\": 55, \"count\": 10}\n",
+      "stderr": "",
+      "stdout_bytes": 66,
+      "stderr_bytes": 0,
+      "truncated": false,
+      "sandbox_id": "skc-ec7f86b193",
+      "sync": {
+        "pushed": false,
+        "skipped": true,
+        "revision": 2,
+        "put": 0,
+        "deleted": 0
+      },
+      "policy": {
+        "warnings": [],
+        "modes": {
+          "layer1": "enforce",
+          "layer2": "audit"
+        }
+      }
+    }
+  },
+  {
+    "tool": "sync_pull",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5"
+    },
+    "result": {
+      "pulled": true,
+      "applied": [
+        {
+          "path": "result.json",
+          "kind": "import"
+        }
+      ],
+      "conflicts": [],
+      "failures": [],
+      "skipped_ignored": [],
+      "bytes": 65,
+      "duration_ms": 637,
+      "warnings": [],
+      "policy": "sandbox_wins"
+    }
+  },
+  {
+    "tool": "file_read",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "path": "result.json"
+    },
+    "result": {
+      "content": "{\"run_id\": \"20261209T160802Z-eea1adcb\", \"total\": 55, \"count\": 10}",
+      "size": 65,
+      "sha256": "11cc681ad65e19951b77404b4497cfccec63e36f223a360a7c11b69189a64125",
+      "is_binary": 0,
+      "storage_class": "vfs"
+    }
+  },
+  {
+    "tool": "file_edit",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "path": "app.py",
+      "old_text": "MULTIPLIER = 1",
+      "new_text": "MULTIPLIER = 2"
+    },
+    "result": {
+      "path": "app.py",
+      "rev": 4,
+      "sha256": "2f93e62c46c57af5f1d31664ac76eb03bf9381a49c1f7ccabf799a232231ed49",
+      "size": 327,
+      "used_fuzzy": false
+    }
+  },
+  {
+    "tool": "command_run",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "command": "python3 app.py",
+      "timeout_seconds": 30
+    },
+    "result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 45,
+      "stdout": "{\"run_id\": \"20261209T160802Z-eea1adcb\", \"total\": 110, \"count\": 10}\n",
+      "stderr": "",
+      "stdout_bytes": 67,
+      "stderr_bytes": 0,
+      "truncated": false,
+      "sandbox_id": "skc-ec7f86b193",
+      "sync": {
+        "pushed": true,
+        "skipped": false,
+        "revision": 4,
+        "put": 1,
+        "deleted": 0,
+        "bytes": 327,
+        "duration_ms": 4,
+        "guarded": []
+      },
+      "policy": {
+        "warnings": [],
+        "modes": {
+          "layer1": "enforce",
+          "layer2": "audit"
+        }
+      }
+    }
+  },
+  {
+    "tool": "sync_pull",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5"
+    },
+    "result": {
+      "pulled": true,
+      "applied": [
+        {
+          "path": "result.json",
+          "kind": "update"
+        }
+      ],
+      "conflicts": [],
+      "failures": [],
+      "skipped_ignored": [],
+      "bytes": 66,
+      "duration_ms": 9,
+      "warnings": [],
+      "policy": "sandbox_wins"
+    }
+  },
+  {
+    "tool": "file_read",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "path": "result.json"
+    },
+    "result": {
+      "content": "{\"run_id\": \"20261209T160802Z-eea1adcb\", \"total\": 110, \"count\": 10}",
+      "size": 66,
+      "sha256": "12807cdc44e789cdb9ce356d8fb5cb0be560f093d0a828a047f068c2a2d0b01a",
+      "is_binary": 0,
+      "storage_class": "vfs"
+    }
+  },
+  {
+    "tool": "sandbox_stop",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "force": false
+    },
+    "result": {
+      "state": "STANDBY",
+      "pulled": {
+        "pulled": false,
+        "applied": [],
+        "conflicts": [],
+        "failures": [],
+        "skipped_ignored": [],
+        "bytes": 0,
+        "duration_ms": 2,
+        "warnings": []
+      }
+    }
+  },
+  {
+    "tool": "sandbox_status",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5"
+    },
+    "result": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "state": "STANDBY",
+      "workspace_id": "908284be9648",
+      "sandbox_id": null,
+      "provider_state": null,
+      "expires_at": null
+    }
+  },
+  {
+    "tool": "file_read",
+    "arguments": {
+      "session_id": "c0312d5139fb47dea80569efafc902f5",
+      "path": "result.json"
+    },
+    "result": {
+      "content": "{\"run_id\": \"20261209T160802Z-eea1adcb\", \"total\": 110, \"count\": 10}",
+      "size": 66,
+      "sha256": "12807cdc44e789cdb9ce356d8fb5cb0be560f093d0a828a047f068c2a2d0b01a",
+      "is_binary": 0,
+      "storage_class": "vfs"
+    }
+  }
+]

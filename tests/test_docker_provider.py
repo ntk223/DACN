@@ -20,7 +20,18 @@ from sandbox_kit_clone.manager.manager import Manager
 
 pytestmark = pytest.mark.docker
 
-IMAGE = Settings().sandbox_image
+IMAGE = os.environ.get("SANDBOX_KIT_SANDBOX_IMAGE", Settings().sandbox_image)
+
+
+class _OwnedSessions(list):
+    def append(self, session_id):
+        super().append(session_id)
+        registry = os.environ.get("SANDBOX_KIT_TEST_ARTIFACT_DIR")
+        if registry:
+            path = Path(registry) / "owned-sessions.jsonl"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a") as log:
+                log.write(json.dumps({"session_id": session_id}) + "\n")
 
 
 def _docker_client():
@@ -42,7 +53,7 @@ def manager(tmp_path: Path):
 
     provider = DockerProvider(image=IMAGE, client=client)
     mgr = Manager(Settings(data_dir=str(tmp_path / "data"), provider="docker"), provider)
-    sessions: list[str] = []
+    sessions: list[str] = _OwnedSessions()
     mgr._test_sessions = sessions  # type: ignore[attr-defined]
     yield mgr
     # Dọn mọi thứ test đã tạo (kể cả khi test fail giữa chừng).
@@ -67,7 +78,8 @@ def test_http_mcp_end_to_end_demo(tmp_path: Path) -> None:
     """Real HTTP MCP → Docker exec → pull/edit/re-exec → stop → durable VFS result."""
     _docker_client().close()
     root = Path(__file__).resolve().parents[1]
-    output = tmp_path / "e2e"
+    artifacts = os.environ.get("SANDBOX_KIT_TEST_ARTIFACT_DIR")
+    output = Path(artifacts) / "mcp-e2e" if artifacts else tmp_path / "e2e"
     result = subprocess.run(
         [sys.executable, str(root / "scripts" / "demo_e2e.py"),
          "--driver", "sdk", "--output-dir", str(output)],

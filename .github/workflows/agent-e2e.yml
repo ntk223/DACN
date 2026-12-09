@@ -1,0 +1,38 @@
+name: Agent E2E (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sandbox-agent-e2e
+  cancel-in-progress: false
+
+jobs:
+  agent:
+    # The runner must be provisioned by its owner with Docker, uv, Python and authenticated Codex.
+    # Never run untrusted PR code on a machine carrying a logged-in agent account.
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, sandbox-kit-agent]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install locked environment
+        run: uv sync --frozen --extra test --extra docker
+      - name: Run real agent acceptance scenario
+        run: uv run --frozen --extra test --extra docker python scripts/verify.py --suite agent --output-dir artifacts/agent-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload agent evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: agent-e2e-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            artifacts/agent-${{ github.run_id }}-${{ github.run_attempt }}/**
+            !artifacts/**/data/**
+            !artifacts/**/*.sqlite*

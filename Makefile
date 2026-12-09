@@ -1,4 +1,13 @@
-.PHONY: all test lint run run-docker image proto test-docker test-recovery demo-e2e test-e2e clean init-db seed seed-big reset-db web web-dev
+.PHONY: all test lint run run-docker image proto test-docker test-recovery demo-e2e test-e2e clean init-db seed seed-big reset-db web web-dev verify verify-agent
+
+PYTHON ?= python3
+VERIFY_ARGS ?=
+
+verify:  ## pipeline đầy đủ: quality, core, Docker integration, Express/Python API, report
+	$(PYTHON) scripts/verify.py $(VERIFY_ARGS)
+
+verify-agent:  ## agent E2E thật; cần Codex đã đăng nhập và Docker
+	$(PYTHON) scripts/verify.py --suite agent $(VERIFY_ARGS)
 
 all: lint test
 

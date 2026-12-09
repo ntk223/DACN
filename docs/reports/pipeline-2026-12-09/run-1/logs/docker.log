@@ -1,0 +1,50 @@
+COMMAND ["docker", "build", "-t", "sandbox-kit/sandbox:w2", "-f", "sandbox-image/Dockerfile", "."]
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.05kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 180B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#4 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 1.53kB done
+#5 DONE 0.0s
+
+#6 [4/7] COPY src/sandbox_kit_clone/__init__.py /opt/skc/sandbox_kit_clone/__init__.py
+#6 CACHED
+
+#7 [5/7] COPY src/sandbox_kit_clone/agent /opt/skc/sandbox_kit_clone/agent
+#7 CACHED
+
+#8 [6/7] RUN mkdir -p /workspace /scratch
+#8 CACHED
+
+#9 [2/7] RUN apt-get update  && apt-get install -y --no-install-recommends git ca-certificates curl  && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [3/7] RUN pip install --no-cache-dir "grpcio==1.83.1" "protobuf==7.36.1"
+#10 CACHED
+
+#11 [7/7] WORKDIR /workspace
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:2dea7b7492e019d61e082fca3b99e844ef5007b5977ed1cf2b68994e2199c701 done
+#12 exporting config sha256:7336fe92efa2801c6932350fbb78d5bb1a3629153d52a5d967627a5b1d7e800c done
+#12 exporting attestation manifest sha256:d786feb5aebd9a63c04f5322b51521f2076697f406e6121822f03d55afec0bdb 0.0s done
+#12 exporting manifest list sha256:78cbcf3f46a34ddc28e9955610c065801c53a18365f89d117871600ece370949
+#12 exporting manifest list sha256:78cbcf3f46a34ddc28e9955610c065801c53a18365f89d117871600ece370949 0.0s done
+#12 naming to docker.io/sandbox-kit/sandbox:w2 done
+#12 unpacking to docker.io/sandbox-kit/sandbox:w2 0.0s done
+#12 DONE 0.2s

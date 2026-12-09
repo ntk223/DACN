@@ -97,10 +97,11 @@ async def run(url: str, folder: Path, report: dict) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mcp-url", default="http://127.0.0.1:8000/mcp/")
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     name = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:8]
-    folder = ROOT / ".run" / "express-demo" / name
-    folder.mkdir(parents=True)
+    folder = (args.output_dir or ROOT / ".run" / "express-demo" / name).resolve()
+    folder.mkdir(parents=True, exist_ok=False)
     report = {"status": "FAIL", "mcp_url": args.mcp_url, "calls": [],
               "started_at": datetime.now(UTC).isoformat()}
     try:

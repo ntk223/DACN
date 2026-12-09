@@ -1,0 +1,58 @@
+name: System verification
+
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install locked Python environment
+        run: |
+          python -m pip install uv==0.12.5
+          uv sync --frozen --extra test --extra docker
+      - name: Verify system and application workloads
+        run: uv run --frozen --extra test --extra docker python scripts/verify.py --output-dir artifacts/ci
+      - name: Publish job summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f artifacts/ci/summary.md ]; then
+            cat artifacts/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Pipeline did not reach reporting; inspect environment/bootstrap step logs.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: system-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            artifacts/ci/**
+            !artifacts/ci/**/tmp/**
+            !artifacts/ci/**/data/**
+            !artifacts/ci/**/*.sqlite*

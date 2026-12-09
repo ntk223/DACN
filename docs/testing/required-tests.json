@@ -1,0 +1,24 @@
+{
+  "core": [
+    "test_health",
+    "test_admin_serves_spa",
+    "test_upload_chunked_then_download_roundtrip",
+    "test_mcp_transport_over_real_http",
+    "test_crash_during_start_recovers_container_by_session_label",
+    "test_ttl_pulls_before_cleanup_and_repeated_cycle_is_safe",
+    "test_paused_sandbox_survives_ttl_and_recovery",
+    "test_orphan_age_starting_paused_and_switches",
+    "test_mass_delete_rest_and_mcp_confirmation_share_snapshot"
+  ],
+  "integration": [
+    "test_http_mcp_end_to_end_demo",
+    "test_lifecycle_with_materialized_files",
+    "test_command_run_inside_container",
+    "test_push_before_command_in_container",
+    "test_orphan_is_listed_and_cleaned",
+    "test_restart_recovers_container_renewal_and_unpulled_file",
+    "test_sigkill_manager_during_command_does_not_lose_or_replay_changes",
+    "test_prepare_workspace_recreates_stale_volume",
+    "test_missing_image_is_clear_error"
+  ]
+}

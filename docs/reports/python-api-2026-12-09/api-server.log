@@ -1,0 +1,289 @@
+INFO:     Started server process [37]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:44928 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44942 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44944 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44960 - "GET /api/products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44974 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44988 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45002 - "GET /not-found HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:45014 - "PUT /api/products HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:45018 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45024 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45034 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45042 - "GET /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45058 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45074 - "GET /api/products/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45086 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45098 - "GET /api/products/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45112 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45114 - "POST /api/products HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:45126 - "GET /api/products/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45134 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45144 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45156 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45158 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45160 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45164 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45168 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45174 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45180 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45196 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45204 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45208 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45220 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45236 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45248 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45252 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45264 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45276 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45288 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45304 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45316 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45324 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45338 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45340 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45356 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45358 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45368 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45382 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45398 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45402 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45406 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45414 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45430 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45432 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45448 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45452 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45466 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45474 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45486 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45494 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45498 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45502 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45512 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45524 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45530 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45544 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45556 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45572 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45588 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45598 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45600 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45610 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45620 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45626 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45628 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45638 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45650 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45664 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45680 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45694 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45710 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45714 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45724 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45736 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45738 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45748 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45764 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45766 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45770 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45782 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45784 - "GET /api/products/abc HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45800 - "GET /api/products/0 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45810 - "GET /api/products/-1 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45826 - "GET /api/products/1.5 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45834 - "GET /api/products/999999999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:45842 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45856 - "PATCH /api/products/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45868 - "GET /api/products/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45880 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45884 - "PATCH /api/products/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45886 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45900 - "PATCH /api/products/7 HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:45910 - "GET /api/products/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45914 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45920 - "PATCH /api/products/8 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45922 - "GET /api/products/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45936 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45952 - "PATCH /api/products/9 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45966 - "GET /api/products/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45980 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45986 - "PATCH /api/products/10 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45988 - "GET /api/products/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45990 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45994 - "PATCH /api/products/11 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:45998 - "GET /api/products/11 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46000 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46014 - "PATCH /api/products/12 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46022 - "GET /api/products/12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46028 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46030 - "PATCH /api/products/13 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46032 - "GET /api/products/13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46046 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46050 - "PATCH /api/products/14 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46052 - "GET /api/products/14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46062 - "PATCH /api/products/999999999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:46072 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46082 - "GET /api/products?q=unique-c5550895b92345a1b00cf2fd1e0b2f2c-laptop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46090 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46100 - "GET /api/products?q=%25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46102 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46108 - "GET /api/products?q=%27+OR+1%3D1+-- HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46120 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46130 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46140 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46146 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46156 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46158 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46172 - "GET /api/products?q=Page-b0f92dafd9e045ada54fa252536a3b9e&limit=2&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46184 - "GET /api/products?q=Page-b0f92dafd9e045ada54fa252536a3b9e&limit=3&offset=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46186 - "GET /api/products?offset=999999 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46202 - "GET /api/products?limit=0 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46210 - "GET /api/products?limit=101 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46226 - "GET /api/products?limit=text HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46240 - "GET /api/products?offset=-1 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46252 - "GET /api/products?offset=1.5 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46264 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46270 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46278 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46280 - "GET /api/products/22 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46284 - "GET /api/orders/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46290 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46298 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46310 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46314 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:46324 - "GET /api/products/23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46330 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46332 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46340 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46348 - "POST /api/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46364 - "GET /api/products/24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46366 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46368 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46378 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:46392 - "GET /api/products/25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46394 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46400 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46402 - "PATCH /api/products/26 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46412 - "GET /api/orders/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46428 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46440 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46454 - "DELETE /api/products/27 HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:46464 - "GET /api/products/27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46466 - "POST /api/orders HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:46470 - "GET /api/orders/999999999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:46480 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46484 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46498 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46504 - "GET /api/products/28 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46514 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46520 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46536 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46540 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46556 - "GET /api/products/29 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46572 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46584 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46594 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46598 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46614 - "GET /api/products/30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46630 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46632 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46648 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46656 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46670 - "GET /api/products/31 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46686 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46700 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46702 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46710 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46726 - "GET /api/products/32 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46740 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46744 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46756 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46772 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46784 - "GET /api/products/33 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46796 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46802 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46810 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46814 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46816 - "GET /api/products/34 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46820 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46822 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46824 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46826 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46838 - "GET /api/products/35 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46848 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46860 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46870 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46884 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46890 - "GET /api/products/36 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46894 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46904 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46914 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46922 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46930 - "GET /api/products/37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46946 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46950 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46966 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46968 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:46982 - "GET /api/products/38 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46984 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46988 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46994 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47010 - "POST /api/orders HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47016 - "GET /api/products/39 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47030 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47040 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47056 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47058 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47102 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47074 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47124 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47136 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47162 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47126 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47150 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47166 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47066 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47072 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47080 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47098 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47082 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47108 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47170 - "GET /api/products/40 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47182 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47192 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47208 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47218 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47258 - "POST /api/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47226 - "POST /api/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47292 - "POST /api/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47242 - "POST /api/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47228 - "POST /api/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47236 - "POST /api/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47274 - "POST /api/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47282 - "POST /api/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47284 - "POST /api/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47302 - "GET /api/products/41 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47308 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47312 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47326 - "DELETE /api/products/42 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:47334 - "GET /api/products/42 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:47350 - "DELETE /api/products/42 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:47360 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47366 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47372 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [37]
+INFO:     Started server process [68]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:47470 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47484 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47486 - "GET /api/products/43 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47490 - "GET /api/orders/12 HTTP/1.1" 200 OK
