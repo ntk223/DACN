@@ -47,7 +47,9 @@ class Pipeline:
                            "python": sys.version, "platform": platform.platform(),
                            "commit": self.git("rev-parse", "HEAD"),
                            "dirty": bool(self.git("status", "--porcelain")),
-                           "image": args.image, "packages": self.packages()}}
+                           "image": args.image, "packages": self.packages(),
+                           "test_scope": "backend-mcp",
+                           "excluded_pytest_files": ["tests/test_admin_ui.py"]}}
         self.source_manifest()
 
     def source_manifest(self):
@@ -152,6 +154,7 @@ class Pipeline:
         try:
             self.command([sys.executable, "-m", "pytest", "tests/", "-q", "-m",
                           "not docker" if group == "core" else "docker", "--strict-infrastructure",
+                          "--ignore=tests/test_admin_ui.py",
                           f"--junitxml={xml}", f"--basetemp={folder / 'tmp'}"], timeout=300)
         except RuntimeError as exc:
             code_error = exc
@@ -267,11 +270,9 @@ class Pipeline:
     def run(self):
         print(f"Pipeline artifacts: {self.folder}", flush=True)
         try:
-            if self.args.suite in ("all", "quality"):
+            if self.args.suite in ("all", "quality", "autotest"):
                 self.stage("quality", self.quality)
-            if self.args.suite == "core":
-                self.stage("frontend", self.frontend)
-            if self.args.suite in ("all", "core"):
+            if self.args.suite in ("all", "core", "autotest"):
                 self.stage("core", lambda: self.pytest("core"))
             if self.args.suite in ("all", "integration", "agent"):
                 self.stage("docker", self.docker)
@@ -292,7 +293,7 @@ class Pipeline:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=["all", "quality", "core", "integration", "agent"], default="all")
+    parser.add_argument("--suite", choices=["all", "autotest", "quality", "core", "integration", "agent"], default="all")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--image", default="sandbox-kit/sandbox:w2")
     parser.add_argument("--no-build-image", action="store_true", help="Use an existing image; fail if unavailable")

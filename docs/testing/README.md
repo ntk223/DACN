@@ -4,6 +4,11 @@ Pipeline v1 có cùng lệnh local/CI, môi trường khóa bằng `uv.lock`, in
 thật, hai workload mẫu và báo cáo phân loại. Agent E2E chạy riêng; UAT dùng checklist
 để người nghiệm thu xác nhận. Đây chưa phải công cụ nghiệm thu tự động toàn bộ A1–A7.
 
+**Phạm vi hiện tại: backend/MCP, chưa kiểm thử giao diện.** Pipeline và `make test`
+loại `tests/test_admin_ui.py` khỏi collection; không đánh dấu skip để che kết quả.
+Vẫn giữ các test REST API quản trị trong `test_admin_vfs.py` và `test_sandbox_admin.py`
+vì đây là kiểm thử backend. Build TypeScript/Vite là kiểm tra biên dịch, không chạy test UI.
+
 ## 1. Chạy từ máy sạch
 
 Yêu cầu: Linux, Python 3.12, uv 0.12.5, Node/npm 22, Docker daemon. Cho phép truy cập
@@ -31,7 +36,7 @@ Workload Python cài từ `requirements.lock` với `--require-hashes`; Express 
 | Bước | Nội dung | Điều kiện đạt |
 | :--- | :--- | :--- |
 | quality | Ruff; npm ci; TypeScript và Vite build | Mọi lệnh exit 0 |
-| core | Toàn bộ pytest không gắn marker docker | Không fail/error/skip; có các test bắt buộc |
+| core | Pytest không gắn marker docker, loại file test UI | Không fail/error/skip; có các test bắt buộc |
 | docker | Kiểm tra daemon và build image từ source | Docker dùng được, có image ID |
 | integration | Test Docker + HTTP MCP E2E + recovery | Không fail/error/skip; đủ test bắt buộc |
 | gateway | Mở gateway Docker riêng, chờ health | Server sẵn sàng trong 30 giây |
@@ -52,12 +57,13 @@ Danh sách test đại diện bắt buộc: [required-tests.json](required-tests
 
 ```bash
 python scripts/verify.py --suite quality
+python scripts/verify.py --suite autotest
 python scripts/verify.py --suite core
 python scripts/verify.py --suite integration
 python scripts/verify.py --suite all --output-dir artifacts/my-new-run
 ```
 
-`--suite core` tự build frontend để test phục vụ SPA không bị skip.
+`--suite core` chỉ chạy backend, không cần build frontend hoặc mở trình duyệt.
 `--suite integration` tự build image và mở gateway riêng, không phụ thuộc server đang chạy.
 Thư mục output phải chưa tồn tại để không trộn bằng chứng giữa các lần chạy.
 
@@ -124,7 +130,10 @@ sẽ chờ runner; local `make verify-agent` vẫn dùng được khi đáp ứn
 ## 6. GitHub Actions
 
 - [test.yml](../../.github/workflows/test.yml): PR/push/chạy thủ công → môi trường khóa
-  → pipeline xác định → job summary và artifact kể cả khi test lỗi.
+  → hai job riêng **Autotest → Integration test**.
+  Autotest chạy Ruff/build và backend không cần Docker; khi đạt mới chạy Integration test
+  trên runner mới, tự build image, kiểm tra MCP/Docker và hai workload Express/Python.
+  Mỗi job có summary và artifact riêng (`autotest-*`, `integration-test-*`), upload cả khi lỗi.
 - [agent-e2e.yml](../../.github/workflows/agent-e2e.yml): agent riêng, chạy thủ công.
 - Workflow chỉ có quyền `contents: read`; upload artifact không thay đổi exit status của test.
 - Nếu bootstrap dependency lỗi trước khi runner bắt đầu, xem log bước bootstrap;
@@ -141,5 +150,6 @@ và [upload-artifact](https://github.com/actions/upload-artifact).
 Dùng [checklist UAT](uat-checklist.md) và [ma trận kiểm chứng](test-matrix.md).
 Trước buổi demo, chọn đúng commit/image, chạy pipeline và agent, đính kèm báo cáo.
 Người nghiệm thu tự xác nhận từng yêu cầu; không tự đánh dấu UAT PASS từ số pytest.
+Các mục quan sát UI trong checklist UAT được hoãn theo phạm vi hiện tại.
 Những tiêu chí chưa có test đủ mức (ví dụ upload đúng 50 MB, scheduler orphan đầy đủ
 trên Docker) được ghi rõ thay vì coi là đã hoàn tất.

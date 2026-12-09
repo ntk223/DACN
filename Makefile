@@ -18,7 +18,7 @@ web-dev:  ## dev server React (proxy API về :8000, server Python phải đang 
 	cd web && npm run dev
 
 test:
-	PYTHONPATH=src pytest tests/ -q
+	PYTHONPATH=src pytest tests/ -q --ignore=tests/test_admin_ui.py
 
 lint:
 	PYTHONPATH=src ruff check src tests

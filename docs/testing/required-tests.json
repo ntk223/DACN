@@ -1,7 +1,6 @@
 {
   "core": [
     "test_health",
-    "test_admin_serves_spa",
     "test_upload_chunked_then_download_roundtrip",
     "test_mcp_transport_over_real_http",
     "test_crash_during_start_recovers_container_by_session_label",

@@ -2,6 +2,9 @@
 
 Trạng thái mẫu: **CHƯA THỰC HIỆN**. Không đánh dấu đạt trước khi người nghiệm thu kiểm tra.
 
+Phạm vi hiện tại ưu tiên backend/MCP. Các thao tác xác nhận/hủy trên giao diện trong
+UAT-04 được hoãn; trước mắt kiểm chứng token và bảo toàn dữ liệu qua MCP/API.
+
 - Commit / image ID: …
 - Run ID / đường dẫn summary: …
 - Ngày, người thực hiện, người nghiệm thu: …

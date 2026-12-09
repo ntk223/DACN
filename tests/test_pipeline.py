@@ -95,6 +95,15 @@ def test_workflows_upload_logs_even_on_failure():
         for job in doc["jobs"].values():
             uploads = [step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact@")]
             assert uploads and all(step.get("if") == "always()" for step in uploads)
+    system = yaml.safe_load((ROOT / ".github/workflows/test.yml").read_text())
+    assert set(system["jobs"]) == {"autotest", "integration"}
+    autotest, integration = system["jobs"]["autotest"], system["jobs"]["integration"]
+    assert integration["needs"] == "autotest"
+    assert any("--suite autotest" in step.get("run", "") for step in autotest["steps"])
+    assert any("--suite integration" in step.get("run", "") for step in integration["steps"])
+    names = [step["with"]["name"] for job in [autotest, integration] for step in job["steps"]
+             if step.get("uses", "").startswith("actions/upload-artifact@")]
+    assert len(names) == len(set(names)) == 2
     agent = yaml.safe_load((ROOT / ".github/workflows/agent-e2e.yml").read_text())
     assert "self-hosted" in agent["jobs"]["agent"]["runs-on"]
     assert "refs/heads/main" in agent["jobs"]["agent"]["if"]
