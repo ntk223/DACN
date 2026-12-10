@@ -1,39 +1,393 @@
 {
-  "run_id": 48470086606,
-  "url": "https://github.com/ntk223/DACN/actions/runs/48470086606",
-  "commit": "34af92e38a6f945957b594ab321d21931d791dac",
+  "run_id": 48504878556,
+  "url": "https://github.com/ntk223/DACN/actions/runs/48504878556",
+  "commit": "9b2ee41c2b99fbcb5c90476f58acd3cec2755c14",
+  "branch": "main",
+  "event": "push",
+  "run_attempt": 1,
   "status": "completed",
   "conclusion": "success",
-  "created_at": "2026-12-10T04:11:36Z",
-  "updated_at": "2026-12-10T04:18:24Z",
+  "created_at": "2026-12-10T08:28:08Z",
+  "updated_at": "2026-12-10T08:51:12Z",
+  "total_duration_seconds": 1384,
+  "completed_at_vietnam": "2026-12-10T15:51:12+07:00",
   "jobs": [
     {
-      "id": 148891816479,
+      "id": 149008115669,
       "name": "Autotest",
       "status": "completed",
       "conclusion": "success",
-      "html_url": "https://github.com/ntk223/DACN/actions/runs/48470086606/job/148891816479",
-      "started_at": "2026-12-10T04:11:39Z",
-      "completed_at": "2026-12-10T04:12:09Z"
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/48504878556/job/149008115669",
+      "started_at": "2026-12-10T08:28:12Z",
+      "completed_at": "2026-12-10T08:29:00Z",
+      "duration_seconds": 48,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T08:28:13Z",
+          "completed_at": "2026-12-10T08:28:16Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T08:28:16Z",
+          "completed_at": "2026-12-10T08:28:20Z"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T08:28:20Z",
+          "completed_at": "2026-12-10T08:28:20Z"
+        },
+        {
+          "name": "Run actions/setup-node@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T08:28:20Z",
+          "completed_at": "2026-12-10T08:28:26Z"
+        },
+        {
+          "name": "Install locked Python environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T08:28:26Z",
+          "completed_at": "2026-12-10T08:28:32Z"
+        },
+        {
+          "name": "Run quality checks and backend autotests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T08:28:32Z",
+          "completed_at": "2026-12-10T08:28:54Z"
+        },
+        {
+          "name": "Publish autotest summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T08:28:54Z",
+          "completed_at": "2026-12-10T08:28:54Z"
+        },
+        {
+          "name": "Upload autotest evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T08:28:54Z",
+          "completed_at": "2026-12-10T08:28:56Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T08:28:56Z",
+          "completed_at": "2026-12-10T08:28:56Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T08:28:56Z",
+          "completed_at": "2026-12-10T08:28:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T08:28:56Z",
+          "completed_at": "2026-12-10T08:28:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-10T08:28:56Z",
+          "completed_at": "2026-12-10T08:28:56Z"
+        }
+      ]
     },
     {
-      "id": 148892047394,
+      "id": 149008556747,
       "name": "Integration test",
       "status": "completed",
       "conclusion": "success",
-      "html_url": "https://github.com/ntk223/DACN/actions/runs/48470086606/job/148892047394",
-      "started_at": "2026-12-10T04:12:13Z",
-      "completed_at": "2026-12-10T04:13:12Z"
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/48504878556/job/149008556747",
+      "started_at": "2026-12-10T08:29:03Z",
+      "completed_at": "2026-12-10T08:30:00Z",
+      "duration_seconds": 57,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T08:29:04Z",
+          "completed_at": "2026-12-10T08:29:05Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T08:29:05Z",
+          "completed_at": "2026-12-10T08:29:06Z"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T08:29:06Z",
+          "completed_at": "2026-12-10T08:29:07Z"
+        },
+        {
+          "name": "Install locked Python environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T08:29:07Z",
+          "completed_at": "2026-12-10T08:29:10Z"
+        },
+        {
+          "name": "Run Docker MCP integration and application workloads",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T08:29:10Z",
+          "completed_at": "2026-12-10T08:29:56Z"
+        },
+        {
+          "name": "Publish integration summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T08:29:56Z",
+          "completed_at": "2026-12-10T08:29:56Z"
+        },
+        {
+          "name": "Upload integration evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T08:29:56Z",
+          "completed_at": "2026-12-10T08:29:57Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T08:29:57Z",
+          "completed_at": "2026-12-10T08:29:58Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T08:29:58Z",
+          "completed_at": "2026-12-10T08:29:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T08:29:58Z",
+          "completed_at": "2026-12-10T08:29:58Z"
+        }
+      ]
     },
     {
-      "id": 148892495526,
+      "id": 149009089339,
       "name": "OpenCode MCP testing / OpenCode MCP testing",
       "status": "completed",
       "conclusion": "success",
-      "html_url": "https://github.com/ntk223/DACN/actions/runs/48470086606/job/148892495526",
-      "started_at": "2026-12-10T04:13:16Z",
-      "completed_at": "2026-12-10T04:18:23Z"
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/48504878556/job/149009089339",
+      "started_at": "2026-12-10T08:30:03Z",
+      "completed_at": "2026-12-10T08:51:12Z",
+      "duration_seconds": 1269,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T08:30:04Z",
+          "completed_at": "2026-12-10T08:30:05Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T08:30:05Z",
+          "completed_at": "2026-12-10T08:30:07Z"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T08:30:07Z",
+          "completed_at": "2026-12-10T08:30:07Z"
+        },
+        {
+          "name": "Run actions/setup-node@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T08:30:07Z",
+          "completed_at": "2026-12-10T08:30:07Z"
+        },
+        {
+          "name": "Install locked environment and pinned OpenCode",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T08:30:07Z",
+          "completed_at": "2026-12-10T08:30:25Z"
+        },
+        {
+          "name": "Build Sandbox test image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T08:30:25Z",
+          "completed_at": "2026-12-10T08:30:46Z"
+        },
+        {
+          "name": "Deploy private Sandbox gateway",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T08:30:46Z",
+          "completed_at": "2026-12-10T08:30:48Z"
+        },
+        {
+          "name": "Health check and OpenCode MCP scenarios",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T08:30:48Z",
+          "completed_at": "2026-12-10T08:51:07Z"
+        },
+        {
+          "name": "Clean owned deployment even after failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T08:51:07Z",
+          "completed_at": "2026-12-10T08:51:08Z"
+        },
+        {
+          "name": "Publish MCP testing summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T08:51:08Z",
+          "completed_at": "2026-12-10T08:51:08Z"
+        },
+        {
+          "name": "Upload MCP testing evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T08:51:08Z",
+          "completed_at": "2026-12-10T08:51:09Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-10T08:51:09Z",
+          "completed_at": "2026-12-10T08:51:09Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-10T08:51:09Z",
+          "completed_at": "2026-12-10T08:51:09Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-10T08:51:09Z",
+          "completed_at": "2026-12-10T08:51:09Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-10T08:51:09Z",
+          "completed_at": "2026-12-10T08:51:09Z"
+        }
+      ]
     }
   ],
-  "scope": "GitHub API metadata confirms job outcomes; detailed per-test counts below are from separately saved local evidence."
+  "artifacts": [
+    {
+      "id": 16384987662,
+      "name": "opencode-mcp-48504878556-1",
+      "size_in_bytes": 141763,
+      "digest": "sha256:2b9ba80200162daee80e3d945cff9c9b9eb6df77403964e606a2b154051ad9c0",
+      "expired": false,
+      "expires_at": "2026-12-24T08:51:08Z",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16384987662/zip"
+    },
+    {
+      "id": 16382676663,
+      "name": "autotest-48504878556-1",
+      "size_in_bytes": 17315,
+      "digest": "sha256:db86a6bc1d7cb642e874374c0d6a7a82865ad16e715668094dcbcf9b3029f066",
+      "expired": false,
+      "expires_at": "2026-12-24T08:28:55Z",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16382676663/zip"
+    },
+    {
+      "id": 16382107206,
+      "name": "integration-test-48504878556-1",
+      "size_in_bytes": 204266,
+      "digest": "sha256:f2f6a4b0a2a794e5836a9fa294b2f95d44088e5c05322d36d5acfb1213a86f34",
+      "expired": false,
+      "expires_at": "2026-12-24T08:29:56Z",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16382107206/zip"
+    }
+  ],
+  "scenario_suite": {
+    "configured_total": 15,
+    "required": 14,
+    "conditional_auth": 1,
+    "source_commit": "9b2ee41c2b99fbcb5c90476f58acd3cec2755c14",
+    "per_case_results_downloaded": false,
+    "scope": "CI quality gate succeeded for the configured 15-scenario suite. Per-case counts and tool traces have not been read from CI artifacts; local counts retain their separate sources."
+  },
+  "screenshot": "screenshots/10-ci-expanded-success.jpg",
+  "sources": [
+    "https://api.github.com/repos/ntk223/DACN/actions/runs/48504878556",
+    "https://api.github.com/repos/ntk223/DACN/actions/runs/48504878556/jobs",
+    "https://api.github.com/repos/ntk223/DACN/actions/runs/48504878556/artifacts",
+    "https://github.com/ntk223/DACN/actions/runs/48504878556"
+  ],
+  "scope": "GitHub public API metadata confirms this run, job/step outcomes and uploaded artifact metadata. Browser screenshot independently shows Success and 23m 4s. Detailed test counts in the report come from explicitly labelled local evidence."
 }

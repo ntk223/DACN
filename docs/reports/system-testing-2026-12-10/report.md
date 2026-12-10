@@ -4,6 +4,11 @@ Ngày 10/12/2026. Phạm vi: backend, MCP, Docker sandbox và ứng dụng chạ
 sandbox. Pipeline gồm **Autotest → Integration test → OpenCode MCP testing**.
 Kiểm thử giao diện chưa nằm trong phạm vi hiện tại.
 
+**Kết quả CI mới nhất: 3/3 job SUCCESS**, run
+[48504878556](https://github.com/ntk223/DACN/actions/runs/48504878556), commit
+`9b2ee41`, bộ agent đã mở rộng lên 15 kịch bản. Hoàn tất lúc **15:51:12 ngày
+10/12/2026 (UTC+7)**, tổng thời gian **23 phút 04 giây**.
+
 ## 1. Công việc đã triển khai
 
 - Tách workflow thành ba job để theo dõi lỗi theo từng tầng.
@@ -68,8 +73,9 @@ Các API demo là workload dùng kiểm chứng khả năng chạy ứng dụng 
 ## 4. Agent OpenCode kiểm thử những gì
 
 Agent dùng native MCP client của OpenCode. Bộ xác minh đối chiếu tên tool, tham số,
-thứ tự gọi và output thực tế với các kịch bản JSON cố định. Bảng dưới tổng hợp kết
-quả mới nhất theo từng ca từ lượt đầy đủ và lượt kiểm tra lại ca 005 sau chỉnh prompt.
+thứ tự gọi và output thực tế với các kịch bản JSON cố định. **CI mới đã qua quality
+gate cho bộ 15 ca**. Bảng dưới giữ số liệu **local**, tổng hợp lượt đầy đủ và lượt
+kiểm tra lại ca 005 sau chỉnh prompt; chưa đối chiếu từng ca trong artifact CI.
 
 | Mã | Kịch bản | Kết quả local mới nhất |
 | :--- | :--- | :--- |
@@ -92,7 +98,8 @@ quả mới nhất theo từng ca từ lượt đầy đủ và lượt kiểm t
 **Lượt đầy đủ: 13 PASS, 1 FAIL, 1 auth SKIPPED, exit 1, 1149.436 giây.**
 Ca 005 FAIL do agent thiếu lời gọi status sau stop; đã làm rõ prompt và chạy lại
 riêng ca này: **PASS, exit 0**. Kết quả mới nhất có **14 ca bắt buộc đã PASS và 1 auth
-SKIPPED qua hai lượt**; chưa phải một lượt full-suite mới đạt exit 0.
+SKIPPED qua hai lượt local**. Sau đó bộ mở rộng được push và quality gate của
+lượt CI mới đã đạt; không ghi đè lịch sử FAIL của lượt local đầu tiên.
 Ca auth chưa bật không tính coverage. Ca thiếu path xác nhận validation tại OpenCode.
 
 [Báo cáo 7 ca ưu tiên cao](../mcp-priority-2026-12-10/report.md) ·
@@ -105,21 +112,33 @@ tự push và chạy ra **110**, pull rồi stop. Sau stop vẫn đọc được
 
 ## 5. Kết quả GitHub Actions mới nhất
 
-[Run 48470086606](https://github.com/ntk223/DACN/actions/runs/48470086606),
-commit `34af92e`, hoàn tất ngày 10/12/2026: **SUCCESS**.
+[Run 48504878556](https://github.com/ntk223/DACN/actions/runs/48504878556),
+commit `9b2ee41` trên `main`, kích hoạt bằng push: **SUCCESS**.
+Hoàn tất **15:51:12 ngày 10/12/2026 (UTC+7)**; tổng thời gian **23 phút 04 giây**.
 
-| Job | Kết quả |
-| :--- | :--- |
-| Autotest | SUCCESS |
-| Integration test | SUCCESS |
-| OpenCode MCP testing | SUCCESS |
+| Job | Kết quả | Thời gian |
+| :--- | :--- | :--- |
+| Autotest | SUCCESS | 48 giây |
+| Integration test | SUCCESS | 57 giây |
+| OpenCode MCP testing | SUCCESS | 21 phút 09 giây |
 
-**Run CI trên dùng bộ MCP 8 ca cũ. Bộ 15 ca mở rộng mới xác nhận local, chưa push
-và chưa chạy phiên bản mới trên GitHub.**
+**Bộ CI mới gồm 15 kịch bản MCP**, trong đó 14 ca bắt buộc và 1 ca xác thực có điều
+kiện. Bước chạy OpenCode/scenarios đã SUCCESS; cleanup, xuất summary và upload
+artifact cũng SUCCESS. Bộ mở rộng đã được kiểm tra trọn luồng CI trên GitHub.
 
-Thông tin trạng thái được lưu tại [github-ci.json](github-ci.json). Số lượng test
-chi tiết ở các mục trên lấy từ những lượt local có minh chứng tương ứng;
-không gán các số đếm local cho artifact CI chưa tải về.
+Ba artifact được lưu tới ngày **24/12/2026** tại run trên:
+
+- `autotest-48504878556-1`: kết quả Autotest.
+- `integration-test-48504878556-1`: kết quả Integration.
+- `opencode-mcp-48504878556-1`: báo cáo agent, kết quả từng ca, log tool và cleanup.
+
+![CI mới: Autotest, Integration và OpenCode đều thành công](screenshots/10-ci-expanded-success.jpg)
+
+[github-ci.json](github-ci.json) lưu commit, trạng thái từng job/bước, thời gian và
+metadata artifact từ GitHub API. Chưa tải ZIP artifact CI nên chưa công bố số
+PASS/SKIP hay số tool events của riêng lượt CI; số đếm chi tiết ở các mục trước
+vẫn dẫn về những lượt local tương ứng. Kết quả CI cũ cho bộ 8 ca được giữ tại
+[github-ci-48470086606.json](github-ci-48470086606.json) để truy vết.
 
 ## 6. Phạm vi còn cần bổ sung
 
