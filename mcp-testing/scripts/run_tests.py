@@ -306,6 +306,35 @@ def quality_gate(cases: list[dict]) -> int:
     return 0 if selected and all(case["status"] == "PASS" for case in selected) else 1
 
 
+def annotation_message(report: dict) -> str:
+    """Public CI diagnostics: never publish raw provider headers/body or tool output."""
+    message = report.get("infrastructure_error", "")
+    prefix = "OpenCode/LLM provider error: "
+    if message.startswith(prefix):
+        try:
+            errors = json.loads(message[len(prefix):])
+        except ValueError:
+            return "OpenCode/LLM provider failed; see the private CI artifact for details"
+        diagnostics = []
+        for error in errors:
+            name = re.sub(r"[^A-Za-z0-9_]", "", str(error.get("name", "UnknownError")))[:64]
+            data = error.get("data", {})
+            status = data.get("statusCode") if isinstance(data, dict) else None
+            detail = str(data.get("message", "")) if isinstance(data, dict) else ""
+            if type(status) is int and 100 <= status <= 599:
+                name += f" HTTP {status}"
+            if re.search(r"(?i)unauthorized|invalid api key|authentication|\b401\b", detail):
+                name += " (authentication rejected)"
+            elif re.search(r"(?i)fetch failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|network|timed out", detail):
+                name += " (network/connection failure)"
+            diagnostics.append(name)
+        return "OpenCode/LLM provider failed: " + ", ".join(diagnostics)
+    if message:
+        return message[:400]
+    failed = [case for case in report["cases"] if case["required"] and case["status"] != "PASS"]
+    return "Required MCP tests failed: " + ", ".join(case["id"] + " [" + case.get("error_category", "unknown") + "]" for case in failed)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", choices=["all", "integration", "automation", "acceptance"], default="all")
@@ -401,6 +430,9 @@ def main(argv=None) -> int:
         report.update(duration_seconds=round(time.monotonic() - started, 3), finished_at=datetime.now(UTC).isoformat())
         write_reports(folder, report, redactor)
         print(f"{report['status']} (exit {report['exit_code']}): {folder / 'summary.md'}", flush=True)
+        if report["exit_code"] and os.environ.get("GITHUB_ACTIONS") == "true":
+            message = redactor.text(annotation_message(report)).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print("::error title=OpenCode MCP testing::" + message, flush=True)
     return report["exit_code"]
 
 

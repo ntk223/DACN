@@ -14,6 +14,7 @@ import run_tests
 from generate_report import Redactor, write_reports
 from run_tests import (
     InfrastructureError,
+    annotation_message,
     auth_rejected,
     command,
     config_for,
@@ -160,6 +161,10 @@ def test_report_redacts_credentials_and_preserves_junit_failure_skip_counts(tmp_
     assert all("sensitive-value" not in file.read_text() for file in tmp_path.iterdir())
     xml = ElementTree.parse(tmp_path / "junit.xml").getroot()
     assert xml.get("failures") == "1" and xml.get("skipped") == "1"
+    raw = [{"name": "APIError", "data": {"statusCode": 401, "message": "invalid api key sensitive-value", "headers": {"Set-Cookie": "private-cookie"}}}]
+    message = annotation_message({"infrastructure_error": "OpenCode/LLM provider error: " + json.dumps(raw)})
+    assert "HTTP 401" in message and "authentication rejected" in message
+    assert "sensitive-value" not in message and "private-cookie" not in message
 
 
 def test_model_step_budget_interrupts_a_run_and_saves_events(tmp_path):
