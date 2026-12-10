@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "errors": [
+    "Configure the OPENAI_API_KEY repository Actions secret before running Agent E2E."
+  ],
+  "checks": [],
+  "passed": 0,
+  "total": 0
+}

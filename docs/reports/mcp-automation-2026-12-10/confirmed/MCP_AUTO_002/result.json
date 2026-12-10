@@ -1,0 +1,115 @@
+{
+  "id": "MCP_AUTO_002",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Invalid business parameter",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_002",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_002",
+        "observations": [
+          "Called sandbox_workspace_create with name='mcp-MCP_AUTO_002-20261210T023114Z-59846659' and conflict_policy='invalid-policy' (deliberately invalid).",
+          "Server returned error code 'invalid_request' with message: conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'.",
+          "No workspace was created (no workspace_id/session_id returned); no retry performed and no alternate workspace created, per scenario instructions."
+        ],
+        "errors": [
+          "expected_error (per scenario): sandbox_workspace_create → invalid_request: conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'"
+        ]
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create"
+      ],
+      "actual": [
+        "sandbox_workspace_create"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_002-20261210T023114Z-59846659",
+        "conflict_policy": "invalid-policy"
+      },
+      "actual": {
+        "conflict_policy": "invalid-policy",
+        "name": "mcp-MCP_AUTO_002-20261210T023114Z-59846659"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create expected error",
+      "passed": true,
+      "expected": {
+        "code": "invalid_request"
+      },
+      "actual": {
+        "error": {
+          "code": "invalid_request",
+          "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'"
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-8f8e0ad11e4f9ab2",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "conflict_policy": "invalid-policy",
+        "name": "mcp-MCP_AUTO_002-20261210T023114Z-59846659"
+      },
+      "result": {
+        "error": {
+          "code": "invalid_request",
+          "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869908154,
+        "end": 1796869908176
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_002/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_002",
+    "observations": [
+      "Called sandbox_workspace_create with name='mcp-MCP_AUTO_002-20261210T023114Z-59846659' and conflict_policy='invalid-policy' (deliberately invalid).",
+      "Server returned error code 'invalid_request' with message: conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'.",
+      "No workspace was created (no workspace_id/session_id returned); no retry performed and no alternate workspace created, per scenario instructions."
+    ],
+    "errors": [
+      "expected_error (per scenario): sandbox_workspace_create → invalid_request: conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'"
+    ]
+  },
+  "model_steps": 2,
+  "cleanup": [],
+  "duration_seconds": 10.688
+}

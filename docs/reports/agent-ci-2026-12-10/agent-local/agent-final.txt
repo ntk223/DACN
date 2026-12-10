@@ -1,0 +1,11 @@
+The acceptance scenario passed.
+
+- **Workspace ID:** `5c0eb22d7e69`
+- **Session ID:** `026b6630b98a439e9165cb6ad2127b61`
+- First run: exit code `0`; total `55`, count `10`.
+- Second run: exit code `0`; the edit was pushed automatically; total `110`, count `10`.
+- After stopping with `force=false`, sandbox status was `STANDBY`. Reading `result.json` after stopping returned:
+
+```json
+{"run_id": "20261209T171359Z-97c1d9cf", "total": 110, "count": 10}
+```

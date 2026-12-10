@@ -1,0 +1,38 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "gateway/target",
+  "default_agent": "mcp-tester",
+  "providers": {
+    "gateway": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {"baseURL": "{env:LLM_BASE_URL}", "apiKey": "{env:LLM_API_KEY}"},
+      "models": {
+        "target": {
+          "modelID": "{env:LLM_MODEL}",
+          "capabilities": {"tools": true, "input": ["text"], "output": ["text"]}
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "sandbox": {
+        "type": "remote",
+        "url": "{env:MCP_SERVER_URL}",
+        "oauth": false,
+        "protocol": "legacy",
+        "codemode": false,
+        "timeout": {"startup": 30000, "catalog": 30000, "execution": 120000}
+      }
+    }
+  },
+  "agents": {
+    "mcp-tester": {
+      "description": "Execute Sandbox MCP scenarios and report observed results",
+      "mode": "primary",
+      "steps": 20,
+      "system": "Read the scenario attachment. Use only allowed MCP tools; never modify source or expected results. Return JSON with test_id, observations, errors."
+    }
+  },
+  "permissions": [{"action": "*", "resource": "*", "effect": "deny"}]
+}

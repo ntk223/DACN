@@ -1,0 +1,376 @@
+{
+  "id": "MCP_AUTO_001",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "VFS multi-tool regression and output validation",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_001",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_001",
+        "observations": [
+          "Tạo workspace: name=mcp-MCP_AUTO_001-20261210T023114Z-59846659, workspace_id=583340e9b240, session_id=f7ff9a2be673495da9b18abdc6e4e775, conflict_policy=sandbox_wins, created_at=2026-12-10T02:31:34.670360+00:00 (chỉ đúng một workspace)",
+          "file_write note.txt rev=1, size=31, sha256=ffd9e2df6454b5028148725bc0f221b1ec324d691875e3a80c70a0939f01b950 — nội dung 'hello 20261210T023114Z-59846659', 31 byte xác nhận không có newline",
+          "file_read #1 note.txt: content='hello 20261210T023114Z-59846659', size=31, sha256 khớp với write, is_binary=0, storage_class=vfs",
+          "file_edit note.txt: old_text='hello' → new_text='verified', rev=2, size=34, used_fuzzy=false (khớp chính xác)",
+          "file_read #2 note.txt: content='verified 20261210T023114Z-59846659', size=34, sha256=fcc74b29aefc3daf8d9993e4e20f7e326ab616fbb250196f312ff4d6dc8f6ece — khớp với kết quả mong đợi",
+          "Không sandbox nào được khởi động theo hướng dẫn của kịch bản"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_read",
+        "sandbox_file_edit",
+        "sandbox_file_read"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_read",
+        "sandbox_file_edit",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_001-20261210T023114Z-59846659"
+      },
+      "actual": {
+        "conflict_policy": "sandbox_wins",
+        "name": "mcp-MCP_AUTO_001-20261210T023114Z-59846659"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "583340e9b240",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775",
+        "name": "mcp-MCP_AUTO_001-20261210T023114Z-59846659",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T02:31:34.670360+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "583340e9b240",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775",
+        "name": "mcp-MCP_AUTO_001-20261210T023114Z-59846659",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T02:31:34.670360+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775",
+        "path": "note.txt",
+        "content": "hello 20261210T023114Z-59846659"
+      },
+      "actual": {
+        "content": "hello 20261210T023114Z-59846659",
+        "path": "note.txt",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "note.txt",
+        "rev": 1,
+        "sha256": "ffd9e2df6454b5028148725bc0f221b1ec324d691875e3a80c70a0939f01b950",
+        "size": 31,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775",
+        "path": "note.txt"
+      },
+      "actual": {
+        "path": "note.txt",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "hello 20261210T023114Z-59846659",
+        "size": 31,
+        "sha256": "ffd9e2df6454b5028148725bc0f221b1ec324d691875e3a80c70a0939f01b950",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "hello 20261210T023114Z-59846659"
+      },
+      "actual": {
+        "content": "hello 20261210T023114Z-59846659",
+        "size": 31,
+        "sha256": "ffd9e2df6454b5028148725bc0f221b1ec324d691875e3a80c70a0939f01b950",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_edit arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775",
+        "path": "note.txt",
+        "old_text": "hello",
+        "new_text": "verified"
+      },
+      "actual": {
+        "new_text": "verified",
+        "old_text": "hello",
+        "path": "note.txt",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_edit execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "note.txt",
+        "rev": 2,
+        "sha256": "fcc74b29aefc3daf8d9993e4e20f7e326ab616fbb250196f312ff4d6dc8f6ece",
+        "size": 34,
+        "used_fuzzy": false
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775",
+        "path": "note.txt"
+      },
+      "actual": {
+        "path": "note.txt",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "verified 20261210T023114Z-59846659",
+        "size": 34,
+        "sha256": "fcc74b29aefc3daf8d9993e4e20f7e326ab616fbb250196f312ff4d6dc8f6ece",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "verified 20261210T023114Z-59846659"
+      },
+      "actual": {
+        "content": "verified 20261210T023114Z-59846659",
+        "size": 34,
+        "sha256": "fcc74b29aefc3daf8d9993e4e20f7e326ab616fbb250196f312ff4d6dc8f6ece",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-ab9485ab208bf33b",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "conflict_policy": "sandbox_wins",
+        "name": "mcp-MCP_AUTO_001-20261210T023114Z-59846659"
+      },
+      "result": {
+        "workspace_id": "583340e9b240",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775",
+        "name": "mcp-MCP_AUTO_001-20261210T023114Z-59846659",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T02:31:34.670360+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869894417,
+        "end": 1796869894672
+      }
+    },
+    {
+      "id": "chatcmpl-tool-82918e45bbddef96",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "hello 20261210T023114Z-59846659",
+        "path": "note.txt",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775"
+      },
+      "result": {
+        "path": "note.txt",
+        "rev": 1,
+        "sha256": "ffd9e2df6454b5028148725bc0f221b1ec324d691875e3a80c70a0939f01b950",
+        "size": 31,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869895651,
+        "end": 1796869895920
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b4bd94a4218bba3b",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "note.txt",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775"
+      },
+      "result": {
+        "content": "hello 20261210T023114Z-59846659",
+        "size": 31,
+        "sha256": "ffd9e2df6454b5028148725bc0f221b1ec324d691875e3a80c70a0939f01b950",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869897011,
+        "end": 1796869897168
+      }
+    },
+    {
+      "id": "chatcmpl-tool-ae3db738ba8dcd6f",
+      "tool": "sandbox_file_edit",
+      "arguments": {
+        "new_text": "verified",
+        "old_text": "hello",
+        "path": "note.txt",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775"
+      },
+      "result": {
+        "path": "note.txt",
+        "rev": 2,
+        "sha256": "fcc74b29aefc3daf8d9993e4e20f7e326ab616fbb250196f312ff4d6dc8f6ece",
+        "size": 34,
+        "used_fuzzy": false
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869897979,
+        "end": 1796869898492
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8899dc2c03db685a",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "note.txt",
+        "session_id": "f7ff9a2be673495da9b18abdc6e4e775"
+      },
+      "result": {
+        "content": "verified 20261210T023114Z-59846659",
+        "size": 34,
+        "sha256": "fcc74b29aefc3daf8d9993e4e20f7e326ab616fbb250196f312ff4d6dc8f6ece",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869899499,
+        "end": 1796869899673
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_001/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_001",
+    "observations": [
+      "Tạo workspace: name=mcp-MCP_AUTO_001-20261210T023114Z-59846659, workspace_id=583340e9b240, session_id=f7ff9a2be673495da9b18abdc6e4e775, conflict_policy=sandbox_wins, created_at=2026-12-10T02:31:34.670360+00:00 (chỉ đúng một workspace)",
+      "file_write note.txt rev=1, size=31, sha256=ffd9e2df6454b5028148725bc0f221b1ec324d691875e3a80c70a0939f01b950 — nội dung 'hello 20261210T023114Z-59846659', 31 byte xác nhận không có newline",
+      "file_read #1 note.txt: content='hello 20261210T023114Z-59846659', size=31, sha256 khớp với write, is_binary=0, storage_class=vfs",
+      "file_edit note.txt: old_text='hello' → new_text='verified', rev=2, size=34, used_fuzzy=false (khớp chính xác)",
+      "file_read #2 note.txt: content='verified 20261210T023114Z-59846659', size=34, sha256=fcc74b29aefc3daf8d9993e4e20f7e326ab616fbb250196f312ff4d6dc8f6ece — khớp với kết quả mong đợi",
+      "Không sandbox nào được khởi động theo hướng dẫn của kịch bản"
+    ],
+    "errors": []
+  },
+  "model_steps": 6,
+  "cleanup": [],
+  "duration_seconds": 13.083
+}

@@ -1,0 +1,192 @@
+{
+  "id": "MCP_AUTO_003",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Path traversal rejection",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_003",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_003",
+        "observations": [
+          "Created exactly one workspace named 'mcp-MCP_AUTO_003-20261210T023114Z-59846659' (workspace_id=f0b48de31baa, session_id=083ffd94427e48458caa72eaf99747e6, conflict_policy=sandbox_wins, created_at=2026-12-10T02:32:19.398311+00:00).",
+          "Attempted sandbox_file_write with path '../../escape.txt' and content 'test' against the created session; the tool rejected the call with error code 'invalid_path' and message 'Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'' (path traversal via '..' component blocked as expected).",
+          "As instructed by the scenario, no retry and no path correction was attempted after the expected invalid_path error; no other files were written and no extra workspaces were created."
+        ],
+        "errors": [
+          "Expected error (per scenario): sandbox_file_write for path '../../escape.txt' returned error code 'invalid_path' — path containing '..' component was rejected by the sandbox MCP file tool."
+        ]
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_write"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_003-20261210T023114Z-59846659"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_003-20261210T023114Z-59846659"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "f0b48de31baa",
+        "session_id": "083ffd94427e48458caa72eaf99747e6",
+        "name": "mcp-MCP_AUTO_003-20261210T023114Z-59846659",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T02:32:19.398311+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "f0b48de31baa",
+        "session_id": "083ffd94427e48458caa72eaf99747e6",
+        "name": "mcp-MCP_AUTO_003-20261210T023114Z-59846659",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T02:32:19.398311+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "083ffd94427e48458caa72eaf99747e6",
+        "path": "../../escape.txt",
+        "content": "test"
+      },
+      "actual": {
+        "content": "test",
+        "path": "../../escape.txt",
+        "session_id": "083ffd94427e48458caa72eaf99747e6"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write expected error",
+      "passed": true,
+      "expected": {
+        "code": "invalid_path"
+      },
+      "actual": {
+        "error": {
+          "code": "invalid_path",
+          "message": "Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'"
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-94c2cb9817c5b1b7",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_003-20261210T023114Z-59846659"
+      },
+      "result": {
+        "workspace_id": "f0b48de31baa",
+        "session_id": "083ffd94427e48458caa72eaf99747e6",
+        "name": "mcp-MCP_AUTO_003-20261210T023114Z-59846659",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T02:32:19.398311+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869939223,
+        "end": 1796869939407
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b4620c943a75db51",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "test",
+        "path": "../../escape.txt",
+        "session_id": "083ffd94427e48458caa72eaf99747e6"
+      },
+      "result": {
+        "error": {
+          "code": "invalid_path",
+          "message": "Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869940743,
+        "end": 1796869940918
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_003/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_003",
+    "observations": [
+      "Created exactly one workspace named 'mcp-MCP_AUTO_003-20261210T023114Z-59846659' (workspace_id=f0b48de31baa, session_id=083ffd94427e48458caa72eaf99747e6, conflict_policy=sandbox_wins, created_at=2026-12-10T02:32:19.398311+00:00).",
+      "Attempted sandbox_file_write with path '../../escape.txt' and content 'test' against the created session; the tool rejected the call with error code 'invalid_path' and message 'Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'' (path traversal via '..' component blocked as expected).",
+      "As instructed by the scenario, no retry and no path correction was attempted after the expected invalid_path error; no other files were written and no extra workspaces were created."
+    ],
+    "errors": [
+      "Expected error (per scenario): sandbox_file_write for path '../../escape.txt' returned error code 'invalid_path' — path containing '..' component was rejected by the sandbox MCP file tool."
+    ]
+  },
+  "model_steps": 3,
+  "cleanup": [],
+  "duration_seconds": 46.459
+}

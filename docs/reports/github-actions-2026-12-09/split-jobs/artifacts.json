@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 16308584853,
+      "node_id": "MDg6QXJ0aWZhY3QxNjMwODU4NDg1Mw==",
+      "name": "autotest-48352619115-1",
+      "size_in_bytes": 15253,
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16308584853",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16308584853/zip",
+      "expired": false,
+      "digest": "sha256:609a3be31678204f06b45b1b2efbb39af1e1b3e3b163f13374069fd7643a5932",
+      "created_at": "2026-12-09T16:44:10Z",
+      "updated_at": "2026-12-09T16:44:10Z",
+      "expires_at": "2026-12-23T16:44:09Z",
+      "workflow_run": {
+        "id": 48352619115,
+        "repository_id": 1455001546,
+        "head_repository_id": 1455001546,
+        "head_branch": "main",
+        "head_sha": "6a854f864c1581064254560a8fe5a7d0cf83b0de"
+      }
+    },
+    {
+      "id": 16307668875,
+      "node_id": "MDg6QXJ0aWZhY3QxNjMwNzY2ODg3NQ==",
+      "name": "integration-test-48352619115-1",
+      "size_in_bytes": 203210,
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16307668875",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16307668875/zip",
+      "expired": false,
+      "digest": "sha256:7cf539561a1270544a3ee7f26cc59cb860fa353372e9a07e8cb6ce6baa5787f3",
+      "created_at": "2026-12-09T16:45:16Z",
+      "updated_at": "2026-12-09T16:45:16Z",
+      "expires_at": "2026-12-23T16:45:15Z",
+      "workflow_run": {
+        "id": 48352619115,
+        "repository_id": 1455001546,
+        "head_repository_id": 1455001546,
+        "head_branch": "main",
+        "head_sha": "6a854f864c1581064254560a8fe5a7d0cf83b0de"
+      }
+    }
+  ]
+}

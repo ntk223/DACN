@@ -93,10 +93,12 @@ def test_workflows_upload_logs_even_on_failure():
         doc = yaml.safe_load((ROOT / ".github/workflows" / name).read_text())
         assert doc["permissions"] == {"contents": "read"}
         for job in doc["jobs"].values():
+            if "uses" in job:  # Reusable workflow owns its reporting/upload steps.
+                continue
             uploads = [step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact@")]
             assert uploads and all(step.get("if") == "always()" for step in uploads)
     system = yaml.safe_load((ROOT / ".github/workflows/test.yml").read_text())
-    assert set(system["jobs"]) == {"autotest", "integration"}
+    assert set(system["jobs"]) == {"autotest", "integration", "agent"}
     autotest, integration = system["jobs"]["autotest"], system["jobs"]["integration"]
     assert integration["needs"] == "autotest"
     assert any("--suite autotest" in step.get("run", "") for step in autotest["steps"])
@@ -105,5 +107,19 @@ def test_workflows_upload_logs_even_on_failure():
              if step.get("uses", "").startswith("actions/upload-artifact@")]
     assert len(names) == len(set(names)) == 2
     agent = yaml.safe_load((ROOT / ".github/workflows/agent-e2e.yml").read_text())
-    assert "self-hosted" in agent["jobs"]["agent"]["runs-on"]
+    assert system["jobs"]["agent"]["needs"] == "integration"
+    assert system["jobs"]["agent"]["uses"] == "./.github/workflows/agent-e2e.yml"
+    assert "refs/heads/main" in system["jobs"]["agent"]["if"]
+    assert "pull_request" in system["jobs"]["agent"]["if"]
+    assert agent["jobs"]["agent"]["runs-on"] == "ubuntu-24.04"
     assert "refs/heads/main" in agent["jobs"]["agent"]["if"]
+    steps = agent["jobs"]["agent"]["steps"]
+    assert any("@opencode/cli@2.4.5" in step.get("run", "") for step in steps)
+    deploy_index = next(i for i, step in enumerate(steps) if step.get("id") == "deploy")
+    run_index = next(i for i, step in enumerate(steps) if "mcp-testing/scripts/run_tests.py" in step.get("run", ""))
+    assert deploy_index < run_index
+    assert "LLM_API_KEY" in steps[run_index]["env"]
+    assert not any(step.get("uses", "").startswith("openai/codex-action") for step in steps)
+    assert not agent["jobs"]["agent"].get("env", {}).get("OPENAI_API_KEY")
+    finalizer = next(step for step in steps if "local_gateway.py stop" in step.get("run", ""))
+    assert finalizer["if"].startswith("always()")

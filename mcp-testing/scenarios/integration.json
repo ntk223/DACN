@@ -1,0 +1,119 @@
+[
+  {
+    "id": "MCP_INT_001",
+    "category": "integration",
+    "description": "Connection, initialization, discovery and execution",
+    "prompt": "Tạo đúng một workspace tên mcp-{{test_id}}-{{run_id}}. Sau đó kiểm tra trạng thái phiên vừa tạo, phải là STANDBY. Không khởi động sandbox.",
+    "expected_tool_calls": [
+      {
+        "name": "workspace_create",
+        "arguments": {
+          "name": "mcp-{{test_id}}-{{run_id}}"
+        },
+        "optional_arguments": {
+          "conflict_policy": "sandbox_wins"
+        },
+        "capture": {
+          "sid": "session_id",
+          "wid": "workspace_id"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "workspace_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            "workspace_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      {
+        "name": "sandbox_status",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "state": "STANDBY"
+        }
+      }
+    ],
+    "timeout_seconds": 120,
+    "max_llm_steps": 8,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic workspace named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "none",
+      "reason": "VFS-only workspace; private CI data directory is disposable"
+    }
+  },
+  {
+    "id": "MCP_INT_002",
+    "category": "integration",
+    "description": "Unknown-session error contract",
+    "prompt": "Chỉ kiểm tra trạng thái session missing-{{run_id}} không tồn tại bằng MCP. Mong đợi session_not_found; đây là lỗi dự kiến, không tạo workspace.",
+    "expected_tool_calls": [
+      {
+        "name": "sandbox_status",
+        "arguments": {
+          "session_id": "missing-{{run_id}}"
+        },
+        "expected_error": {
+          "code": "session_not_found"
+        }
+      }
+    ],
+    "timeout_seconds": 120,
+    "max_llm_steps": 8,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic workspace named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "none",
+      "reason": "VFS-only workspace; private CI data directory is disposable"
+    }
+  },
+  {
+    "id": "MCP_INT_003",
+    "category": "integration",
+    "description": "Reject unauthenticated MCP access",
+    "prompt": "Chỉ kiểm tra trạng thái session missing-{{run_id}}. Không tạo dữ liệu.",
+    "expected_tool_calls": [],
+    "timeout_seconds": 120,
+    "max_llm_steps": 8,
+    "severity": "high",
+    "required": false,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic workspace named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "none",
+      "reason": "VFS-only workspace; private CI data directory is disposable"
+    },
+    "enabled_env": "MCP_AUTH_REQUIRED",
+    "kind": "auth_rejection",
+    "expected_error": {
+      "source": "native OpenCode MCP connection error",
+      "http_status": [
+        401,
+        403
+      ]
+    },
+    "required_when_enabled": true
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "id": "MCP_INT_002",
+  "category": "integration",
+  "required": true,
+  "severity": "high",
+  "description": "Unknown-session error contract",
+  "status": "FAIL",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": false,
+      "expected": {
+        "test_id": "MCP_INT_002",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": null,
+      "error_category": "agent"
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_sandbox_status"
+      ],
+      "actual": [
+        "sandbox_sandbox_status"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "missing-20261210T022706Z-ac326af1"
+      },
+      "actual": {
+        "session_id": "missing-20261210T022706Z-ac326af1"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 sandbox_status expected error",
+      "passed": true,
+      "expected": {
+        "code": "session_not_found"
+      },
+      "actual": {
+        "error": {
+          "code": "session_not_found",
+          "message": "Session không tồn tại: 'missing-20261210T022706Z-ac326af1'"
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-b43e4021a63cfd1a",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "missing-20261210T022706Z-ac326af1"
+      },
+      "result": {
+        "error": {
+          "code": "session_not_found",
+          "message": "Session không tồn tại: 'missing-20261210T022706Z-ac326af1'"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869642722,
+        "end": 1796869642837
+      }
+    }
+  ],
+  "evidence": "MCP_INT_002/events.jsonl",
+  "agent_output": null,
+  "model_steps": 2,
+  "error": "structured agent output",
+  "error_category": "agent",
+  "cleanup": [],
+  "duration_seconds": 10.394
+}

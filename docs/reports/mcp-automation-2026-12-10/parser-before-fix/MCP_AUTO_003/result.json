@@ -1,0 +1,190 @@
+{
+  "id": "MCP_AUTO_003",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Path traversal rejection",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_003",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_003",
+        "observations": [
+          "Created exactly one workspace named 'mcp-MCP_AUTO_003-20261210T022706Z-ac326af1' (workspace_id=c0734e11606f, session_id=6d5807ef1d9842068dc59c72782f00c3, conflict_policy=sandbox_wins, created_at=2026-12-10T02:28:02.565193+00:00).",
+          "Called sandbox_file_write with the returned session_id, path='../../escape.txt', content='test' to test path traversal.",
+          "Received the expected error: code=invalid_path, message='Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'' — the MCP file tool rejected the '..' path-traversal component, so no file escaped the workspace.",
+          "Per scenario instruction, the path was not modified and no retry was attempted after the expected invalid_path error."
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_write"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_003-20261210T022706Z-ac326af1"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_003-20261210T022706Z-ac326af1"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "c0734e11606f",
+        "session_id": "6d5807ef1d9842068dc59c72782f00c3",
+        "name": "mcp-MCP_AUTO_003-20261210T022706Z-ac326af1",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T02:28:02.565193+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "c0734e11606f",
+        "session_id": "6d5807ef1d9842068dc59c72782f00c3",
+        "name": "mcp-MCP_AUTO_003-20261210T022706Z-ac326af1",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T02:28:02.565193+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "6d5807ef1d9842068dc59c72782f00c3",
+        "path": "../../escape.txt",
+        "content": "test"
+      },
+      "actual": {
+        "content": "test",
+        "path": "../../escape.txt",
+        "session_id": "6d5807ef1d9842068dc59c72782f00c3"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write expected error",
+      "passed": true,
+      "expected": {
+        "code": "invalid_path"
+      },
+      "actual": {
+        "error": {
+          "code": "invalid_path",
+          "message": "Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'"
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-8231552113e4ed79",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_003-20261210T022706Z-ac326af1"
+      },
+      "result": {
+        "workspace_id": "c0734e11606f",
+        "session_id": "6d5807ef1d9842068dc59c72782f00c3",
+        "name": "mcp-MCP_AUTO_003-20261210T022706Z-ac326af1",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T02:28:02.565193+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869682401,
+        "end": 1796869682567
+      }
+    },
+    {
+      "id": "chatcmpl-tool-af74e5e93dd592a4",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "test",
+        "path": "../../escape.txt",
+        "session_id": "6d5807ef1d9842068dc59c72782f00c3"
+      },
+      "result": {
+        "error": {
+          "code": "invalid_path",
+          "message": "Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869743959,
+        "end": 1796869744148
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_003/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_003",
+    "observations": [
+      "Created exactly one workspace named 'mcp-MCP_AUTO_003-20261210T022706Z-ac326af1' (workspace_id=c0734e11606f, session_id=6d5807ef1d9842068dc59c72782f00c3, conflict_policy=sandbox_wins, created_at=2026-12-10T02:28:02.565193+00:00).",
+      "Called sandbox_file_write with the returned session_id, path='../../escape.txt', content='test' to test path traversal.",
+      "Received the expected error: code=invalid_path, message='Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'' — the MCP file tool rejected the '..' path-traversal component, so no file escaped the workspace.",
+      "Per scenario instruction, the path was not modified and no retry was attempted after the expected invalid_path error."
+    ],
+    "errors": []
+  },
+  "model_steps": 3,
+  "cleanup": [],
+  "duration_seconds": 70.755
+}

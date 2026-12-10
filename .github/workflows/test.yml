@@ -97,3 +97,12 @@ jobs:
             !artifacts/integration/**/tmp/**
             !artifacts/integration/**/data/**
             !artifacts/integration/**/*.sqlite*
+
+  agent:
+    name: OpenCode MCP testing
+    needs: integration
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    uses: ./.github/workflows/agent-e2e.yml
+    secrets:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.VIETTEL_API_KEY }}
+      MCP_ACCESS_TOKEN: ${{ secrets.MCP_ACCESS_TOKEN }}

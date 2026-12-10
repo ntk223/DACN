@@ -1,0 +1,106 @@
+{
+  "id": "MCP_INT_002",
+  "category": "integration",
+  "required": true,
+  "severity": "high",
+  "description": "Unknown-session error contract",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_INT_002",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_INT_002",
+        "observations": [
+          "Called sandbox_sandbox_status with session_id='missing-20261210T023114Z-59846659' as the only action; no workspace was created.",
+          "Tool responded with error code 'session_not_found' and message \"Session không tồn tại: 'missing-20261210T023114Z-59846659'\" — this is the expected error per the scenario, confirming the session does not exist."
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_sandbox_status"
+      ],
+      "actual": [
+        "sandbox_sandbox_status"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "missing-20261210T023114Z-59846659"
+      },
+      "actual": {
+        "session_id": "missing-20261210T023114Z-59846659"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 sandbox_status expected error",
+      "passed": true,
+      "expected": {
+        "code": "session_not_found"
+      },
+      "actual": {
+        "error": {
+          "code": "session_not_found",
+          "message": "Session không tồn tại: 'missing-20261210T023114Z-59846659'"
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-a399e3b8c90e2644",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "missing-20261210T023114Z-59846659"
+      },
+      "result": {
+        "error": {
+          "code": "session_not_found",
+          "message": "Session không tồn tại: 'missing-20261210T023114Z-59846659'"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796869888387,
+        "end": 1796869888554
+      }
+    }
+  ],
+  "evidence": "MCP_INT_002/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_INT_002",
+    "observations": [
+      "Called sandbox_sandbox_status with session_id='missing-20261210T023114Z-59846659' as the only action; no workspace was created.",
+      "Tool responded with error code 'session_not_found' and message \"Session không tồn tại: 'missing-20261210T023114Z-59846659'\" — this is the expected error per the scenario, confirming the session does not exist."
+    ],
+    "errors": []
+  },
+  "model_steps": 2,
+  "cleanup": [],
+  "duration_seconds": 7.223
+}

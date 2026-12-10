@@ -1,38 +1,126 @@
-name: Agent E2E (manual)
+name: OpenCode MCP testing
 
 on:
   workflow_dispatch:
+    inputs:
+      mcp_server_url:
+        description: 'Optional staging MCP URL; empty deploys a private CI gateway'
+        type: string
+        default: ''
+      mcp_health_url:
+        description: 'Optional same-origin health URL'
+        type: string
+        default: ''
+      mcp_allowed_hosts:
+        description: 'Exact approved test hosts, comma separated'
+        type: string
+        default: '127.0.0.1,localhost'
+      mcp_environment:
+        type: choice
+        options: [ci, staging]
+        default: ci
+      mcp_auth_required:
+        description: 'Enable unauthenticated-access rejection case on an auth-enabled staging target'
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      mcp_server_url:
+        type: string
+        default: ''
+      mcp_health_url:
+        type: string
+        default: ''
+      mcp_allowed_hosts:
+        type: string
+        default: '127.0.0.1,localhost'
+      mcp_environment:
+        type: string
+        default: ci
+      mcp_auth_required:
+        type: boolean
+        default: false
+    secrets:
+      LLM_API_KEY:
+        required: false
+      VIETTEL_API_KEY:
+        required: false
+      MCP_ACCESS_TOKEN:
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: sandbox-agent-e2e
+  group: sandbox-mcp-testing-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   agent:
-    # The runner must be provisioned by its owner with Docker, uv, Python and authenticated Codex.
-    # Never run untrusted PR code on a machine carrying a logged-in agent account.
-    if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, linux, sandbox-kit-agent]
+    name: OpenCode MCP testing
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Install locked environment
-        run: uv sync --frozen --extra test --extra docker
-      - name: Run real agent acceptance scenario
-        run: uv run --frozen --extra test --extra docker python scripts/verify.py --suite agent --output-dir artifacts/agent-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Upload agent evidence
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install locked environment and pinned OpenCode
+        run: |
+          python -m pip install uv==0.12.5
+          uv sync --frozen --extra test --extra docker
+          npm install --global @opencode/cli@2.4.5
+      - name: Build Sandbox test image
+        if: inputs.mcp_server_url == ''
+        run: docker build -t sandbox-kit/sandbox:w2 -f sandbox-image/Dockerfile .
+      - name: Deploy private Sandbox gateway
+        id: deploy
+        if: inputs.mcp_server_url == ''
+        run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/local_gateway.py start --output-dir .run/mcp-testing-deployment
+      - name: Health check and OpenCode MCP scenarios
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.VIETTEL_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://netmind.viettel.vn/gateway/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'zai-org/GLM-5.3-Flash' }}
+          MCP_SERVER_URL: ${{ inputs.mcp_server_url || steps.deploy.outputs.mcp_server_url }}
+          MCP_HEALTH_URL: ${{ inputs.mcp_health_url || steps.deploy.outputs.mcp_health_url }}
+          MCP_ENVIRONMENT: ${{ inputs.mcp_environment || 'ci' }}
+          MCP_ALLOWED_HOSTS: ${{ inputs.mcp_allowed_hosts || '127.0.0.1,localhost' }}
+          MCP_ACCESS_TOKEN: ${{ secrets.MCP_ACCESS_TOKEN }}
+          MCP_AUTH_REQUIRED: ${{ inputs.mcp_auth_required && 'true' || 'false' }}
+          TEST_TIMEOUT_SECONDS: '300'
+          MAX_LLM_STEPS: '20'
+        run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/run_tests.py --output-dir artifacts/mcp-agent
+      - name: Clean owned deployment even after failure
+        if: always() && inputs.mcp_server_url == ''
+        run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/local_gateway.py stop --output-dir .run/mcp-testing-deployment
+      - name: Publish MCP testing summary
+        if: always()
+        run: |
+          if [ -f artifacts/mcp-agent/summary.md ]; then
+            cat artifacts/mcp-agent/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'MCP tests did not reach reporting; inspect deployment/bootstrap logs.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f .run/mcp-testing-deployment/cleanup.json ]; then
+            cat .run/mcp-testing-deployment/cleanup.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload MCP testing evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: agent-e2e-${{ github.run_id }}-${{ github.run_attempt }}
+          name: opencode-mcp-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 14
           if-no-files-found: warn
           path: |
-            artifacts/agent-${{ github.run_id }}-${{ github.run_attempt }}/**
-            !artifacts/**/data/**
-            !artifacts/**/*.sqlite*
+            artifacts/mcp-agent/**
+            .run/mcp-testing-deployment/server.log
+            .run/mcp-testing-deployment/cleanup.json
+            !artifacts/mcp-agent/**/data/**
+            !artifacts/mcp-agent/**/*.sqlite*

@@ -1,0 +1,89 @@
+{
+  "run_id": "20261210T021151Z-2106a5b9",
+  "status": "ERROR",
+  "exit_code": 2,
+  "cases": [
+    {
+      "id": "MCP_ACC_001",
+      "category": "acceptance",
+      "required": true,
+      "status": "ERROR",
+      "error_category": "infrastructure",
+      "error": "Not executed: MCP_ENVIRONMENT must explicitly be local, ci or staging; production is forbidden"
+    },
+    {
+      "id": "MCP_AUTO_001",
+      "category": "automation",
+      "required": true,
+      "status": "ERROR",
+      "error_category": "infrastructure",
+      "error": "Not executed: MCP_ENVIRONMENT must explicitly be local, ci or staging; production is forbidden"
+    },
+    {
+      "id": "MCP_AUTO_002",
+      "category": "automation",
+      "required": true,
+      "status": "ERROR",
+      "error_category": "infrastructure",
+      "error": "Not executed: MCP_ENVIRONMENT must explicitly be local, ci or staging; production is forbidden"
+    },
+    {
+      "id": "MCP_AUTO_003",
+      "category": "automation",
+      "required": true,
+      "status": "ERROR",
+      "error_category": "infrastructure",
+      "error": "Not executed: MCP_ENVIRONMENT must explicitly be local, ci or staging; production is forbidden"
+    },
+    {
+      "id": "MCP_AUTO_004",
+      "category": "automation",
+      "required": false,
+      "status": "ERROR",
+      "error_category": "infrastructure",
+      "error": "Not executed: MCP_ENVIRONMENT must explicitly be local, ci or staging; production is forbidden"
+    },
+    {
+      "id": "MCP_INT_001",
+      "category": "integration",
+      "required": true,
+      "status": "ERROR",
+      "error_category": "infrastructure",
+      "error": "Not executed: MCP_ENVIRONMENT must explicitly be local, ci or staging; production is forbidden"
+    },
+    {
+      "id": "MCP_INT_002",
+      "category": "integration",
+      "required": true,
+      "status": "ERROR",
+      "error_category": "infrastructure",
+      "error": "Not executed: MCP_ENVIRONMENT must explicitly be local, ci or staging; production is forbidden"
+    },
+    {
+      "id": "MCP_INT_003",
+      "category": "integration",
+      "required": false,
+      "status": "ERROR",
+      "error_category": "infrastructure",
+      "error": "Not executed: MCP_ENVIRONMENT must explicitly be local, ci or staging; production is forbidden"
+    }
+  ],
+  "model": null,
+  "scope": "MCP only; no unit/UI/code review",
+  "started_at": "2026-12-10T02:11:51.084518+00:00",
+  "scenario_sha256": {
+    "scenarios/acceptance.json": "238775e22ca6d6bd10d3dfcac135e2a52cd64208af4d15a2a65a9ffde7727ce6",
+    "scenarios/automation.json": "f91e683648abf1d7fd777177a81e0299af36be67c1073dad6f592fef7e0a17cc",
+    "scenarios/integration.json": "58648e112000091736061b76690131833532a6f36aee847ce2bb3422118d8487"
+  },
+  "infrastructure_error": "MCP_ENVIRONMENT must explicitly be local, ci or staging; production is forbidden",
+  "duration_seconds": 0.001,
+  "finished_at": "2026-12-10T02:11:51.085354+00:00",
+  "counts": {
+    "total": 8,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 8
+  }
+}

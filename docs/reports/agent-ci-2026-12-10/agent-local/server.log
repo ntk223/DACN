@@ -1,0 +1,69 @@
+Sandbox Kit Clone (W4) đang chạy:
+  - MCP endpoint : http://127.0.0.1:58035/mcp   (transport streamable-http)
+  - Upload       : http://127.0.0.1:58035/upload
+  - Health       : http://127.0.0.1:58035/health
+  - Quản trị     : http://127.0.0.1:58035/admin
+  - Provider     : docker (image sandbox-kit/sandbox:w2)
+  - Thư mục dữ liệu: /home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/agent-ci-local/data
+INFO:     Started server process [320897]
+INFO:     Waiting for application startup.
+sandbox recovery: {'adopted': [], 'reset': [], 'interrupted': 0, 'errors': []}
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:58035 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37384 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50000 - "POST /mcp/ HTTP/1.1" 200 OK
+Terminating session: None
+INFO:     127.0.0.1:50010 - "POST /mcp/ HTTP/1.1" 202 Accepted
+Terminating session: None
+INFO:     127.0.0.1:50026 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type ListToolsRequest
+Terminating session: None
+INFO:     127.0.0.1:59986 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:59994 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:36272 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:36288 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:36294 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:36752 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:36768 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:36770 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:54074 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:54088 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:54094 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:42562 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:42574 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:42584 - "POST /mcp/ HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: None
+INFO:     127.0.0.1:49948 - "GET /download/5c0eb22d7e69?path=result.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+StreamableHTTP session manager shutting down
+INFO:     Application shutdown complete.
+INFO:     Finished server process [320897]

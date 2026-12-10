@@ -1,0 +1,896 @@
+{
+  "version": 2,
+  "updated_on": "2026-12-10",
+  "scope": "backend-mcp-no-ui",
+  "excluded": [
+    "tests/test_admin_ui.py",
+    "browser/UI interaction tests"
+  ],
+  "baseline": {
+    "autotest_pytest": 223,
+    "integration_pytest": 9,
+    "express_tests": 22,
+    "python_api_tests": 88,
+    "agent_conditions": 12,
+    "reference_commit": "6a854f864c1581064254560a8fe5a7d0cf83b0de",
+    "ci_run_url": "https://github.com/ntk223/DACN/actions/runs/48352619115"
+  },
+  "jobs": {
+    "autotest": {
+      "label": "Autotest",
+      "suite": "autotest",
+      "description": "Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ."
+    },
+    "integration": {
+      "label": "Integration test",
+      "suite": "integration",
+      "description": "Docker/MCP thật + workload Express/Python; chạy sau Autotest."
+    },
+    "agent": {
+      "label": "Agent E2E",
+      "suite": "agent",
+      "description": "AI agent thật qua MCP, verifier độc lập; job thứ ba trên main sau Integration, cũng chạy thủ công; cần API key."
+    }
+  },
+  "scenarios": [
+    {
+      "id": "AT-01",
+      "job": "autotest",
+      "title": "Khởi tạo database và journal idempotent",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Database riêng, chưa có dữ liệu."
+      ],
+      "steps": [
+        "Khởi tạo schema hai lần.",
+        "Tạo workspace/session; thử tham chiếu workspace không tồn tại.",
+        "Ghi lại thao tác với cùng request ID."
+      ],
+      "expected": [
+        "Schema không bị tạo trùng hoặc mất dữ liệu.",
+        "Foreign key được áp dụng.",
+        "Request trùng không tạo thêm thao tác."
+      ],
+      "test_refs": [
+        "tests/test_schemas.py::test_workspace_db_init_idempotent",
+        "tests/test_schemas.py::test_system_store_session_fk",
+        "tests/test_schemas.py::test_operations_idempotent"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-02",
+      "job": "autotest",
+      "title": "VFS: ghi, đọc, revision và lịch sử",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Workspace VFS riêng; có file text và binary."
+      ],
+      "steps": [
+        "Ghi và đọc lại nội dung.",
+        "Ghi lại cùng SHA; sửa nội dung khác.",
+        "Sửa khớp mờ và xóa file."
+      ],
+      "expected": [
+        "Byte/hash đúng.",
+        "Ghi cùng SHA là no-op; thay đổi thật tăng revision.",
+        "Fuzzy edit đúng; xóa để lại tombstone; lịch sử giới hạn 20 bản."
+      ],
+      "test_refs": [
+        "tests/test_vfs_conformance.py::test_write_read_roundtrip_text_and_binary",
+        "tests/test_vfs_conformance.py::test_same_sha_write_is_noop",
+        "tests/test_vfs_conformance.py::test_revision_bumps_per_change",
+        "tests/test_vfs_conformance.py::test_edit_fuzzy_whitespace_and_indent",
+        "tests/test_vfs_conformance.py::test_delete_flow_tombstone",
+        "tests/test_vfs_conformance.py::test_revision_cap_20"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-03",
+      "job": "autotest",
+      "title": "Đường dẫn và quy tắc không lưu",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Workspace VFS riêng."
+      ],
+      "steps": [
+        "Thử path traversal và các đường dẫn cần chuẩn hóa.",
+        "Ghi node_modules/cache/build và file source hợp lệ."
+      ],
+      "expected": [
+        "Đường dẫn được chuẩn hóa, không thoát workspace.",
+        "Dependency/cache/build bị từ chối; source hợp lệ được lưu."
+      ],
+      "test_refs": [
+        "tests/test_vfs_conformance.py::test_path_canonicalization_cases",
+        "tests/test_vfs_conformance.py::test_path_nfc_normalized_in_db",
+        "tests/test_vfs_conformance.py::test_dependency_and_build_paths_not_stored",
+        "tests/test_vfs_conformance.py::test_source_paths_are_stored"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-04",
+      "job": "autotest",
+      "title": "Upload HTTP, blob và quota",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Gateway test và staging riêng; nội dung/hash kỳ vọng biết trước."
+      ],
+      "steps": [
+        "Upload theo chunk; thử thiếu chunk, SHA sai và retry.",
+        "Upload file 33 MiB, download và so hash.",
+        "Ghi vượt quota rồi đọc lại dữ liệu cũ."
+      ],
+      "expected": [
+        "Chỉ complete khi đủ chunk/hash đúng.",
+        "File lớn lưu blob; download khớp byte/hash.",
+        "Vượt quota bị từ chối, file và revision cũ không hỏng."
+      ],
+      "test_refs": [
+        "tests/test_upload.py::test_upload_small_3_chunks_storage_vfs",
+        "tests/test_upload.py::test_upload_large_33mb_storage_blob_and_download_stream",
+        "tests/test_upload.py::test_complete_with_missing_middle_chunk_400",
+        "tests/test_upload.py::test_complete_wrong_total_sha_409_keeps_staging_then_retry",
+        "tests/test_upload.py::test_quota_exceeded_413",
+        "tests/test_lifecycle_recovery.py::test_large_blob_quota_failure_keeps_existing_content_and_revision"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-05",
+      "job": "autotest",
+      "title": "Hợp đồng MCP và HTTP transport",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Gateway/FakeProvider test, MCP client SDK thật cho case transport."
+      ],
+      "steps": [
+        "Initialize, list tools và tạo workspace.",
+        "Ghi/đọc/sửa/xóa file qua tool.",
+        "Thử session sai và conflict_policy không hợp lệ."
+      ],
+      "expected": [
+        "MCP HTTP thật hoạt động; payload đúng schema.",
+        "File roundtrip đúng.",
+        "Lỗi chuẩn hóa, không traceback ra client."
+      ],
+      "test_refs": [
+        "tests/test_gateway_e2e.py::test_mcp_transport_over_real_http",
+        "tests/test_gateway_e2e.py::test_tool_file_lifecycle_with_fuzzy_and_ignore",
+        "tests/test_gateway_e2e.py::test_workspace_create_policy_invalid",
+        "tests/test_gateway_e2e.py::test_health"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-06",
+      "job": "autotest",
+      "title": "Thực thi gRPC, output và timeout",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Trình thực thi gRPC local và FakeProvider theo fixture; không yêu cầu Docker."
+      ],
+      "steps": [
+        "Chạy lệnh có stdout/stderr và exit code khác 0.",
+        "Nhận output theo dòng; thử cwd/env/path escape.",
+        "Chạy quá timeout, thử output vượt giới hạn."
+      ],
+      "expected": [
+        "Đúng exit code/output.",
+        "Cwd/env áp dụng đúng, path escape bị chặn.",
+        "Timeout dừng cả process group; output cap giữ tail và đánh dấu truncated."
+      ],
+      "test_refs": [
+        "tests/test_exec_agent.py::test_exit_code_stdout_stderr",
+        "tests/test_exec_agent.py::test_output_streams_while_running",
+        "tests/test_exec_agent.py::test_cwd_env_and_escape",
+        "tests/test_exec_agent.py::test_timeout_kills_whole_process_group",
+        "tests/test_exec_agent.py::test_output_cap_keeps_tail",
+        "tests/test_exec_agent.py::test_mcp_command_run_streams_log_notifications"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-07",
+      "job": "autotest",
+      "title": "Đẩy mã trước lệnh và nhận kết quả về kho",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Manager/FakeProvider và gRPC local hoặc stub theo fixture."
+      ],
+      "steps": [
+        "Ghi file vào VFS sau start rồi chạy lệnh.",
+        "Gây lỗi push, sau đó retry.",
+        "Pull file mới/sửa/xóa; pull lặp và xem drift."
+      ],
+      "expected": [
+        "Lệnh đọc được mã mới.",
+        "Push lỗi thì lệnh không chạy; lần sau tự phục hồi.",
+        "Pull đúng dữ liệu/tombstone, không ping-pong hoặc tăng revision vô ích."
+      ],
+      "test_refs": [
+        "tests/test_sync_push.py::test_gate_write_after_start_reaches_sandbox",
+        "tests/test_sync_push.py::test_failed_push_blocks_command_and_retries",
+        "tests/test_sync_push.py::test_pull_imports_new_agent_file",
+        "tests/test_sync_push.py::test_pull_takes_sandbox_only_edit",
+        "tests/test_sync_push.py::test_pull_tombstone_origin_sandbox_when_sandbox_loses_pushed_file",
+        "tests/test_sync_push.py::test_pull_does_not_retrigger_push_candidates",
+        "tests/test_sync_push.py::test_full_resync_and_compare_detects_drift"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-08",
+      "job": "autotest",
+      "title": "Xung đột và cửa sổ crash khi đồng bộ",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Hai bản file cùng baseline; chạy riêng policy error và sandbox_wins."
+      ],
+      "steps": [
+        "Sửa cùng file ở VFS và sandbox rồi push/pull.",
+        "Thử delete-vs-modify.",
+        "Chèn lỗi giữa project ACK và system watermark; sau khi pull ghi file nhưng chưa baseline."
+      ],
+      "expected": [
+        "Policy error giữ dữ liệu và không áp dụng dở dang.",
+        "Sandbox_wins nhận đúng bản và cảnh báo.",
+        "Khởi động lại không nhân đôi revision hoặc replay thay đổi."
+      ],
+      "test_refs": [
+        "tests/test_sync_push.py::test_pull_error_policy_blocks_everything_on_modify_vs_modify",
+        "tests/test_sync_push.py::test_pull_sandbox_wins_overwrites_vfs_on_modify_vs_modify",
+        "tests/test_sync_push.py::test_pull_delete_vs_modify",
+        "tests/test_sync_push.py::test_push_guard_error_policy_blocks_all_sends",
+        "tests/test_sync_push.py::test_restart_between_project_ack_and_system_watermark_is_idempotent",
+        "tests/test_lifecycle_recovery.py::test_restart_after_pull_write_before_baseline_does_not_duplicate_revision"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-09",
+      "job": "autotest",
+      "title": "Vòng đời và gia hạn với FakeProvider",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Session STANDBY; FakeProvider test."
+      ],
+      "steps": [
+        "Start → pause → resume → renew → stop.",
+        "Gia hạn phiên không hết hạn; stop lại."
+      ],
+      "expected": [
+        "Trạng thái hợp lệ; expiry gia hạn đúng.",
+        "Không biến phiên unlimited thành có hạn.",
+        "Terminate idempotent, dọn đúng tài nguyên test."
+      ],
+      "test_refs": [
+        "tests/test_gateway_e2e.py::test_tool_sandbox_lifecycle",
+        "tests/test_providers_fake.py::test_create_then_list_and_state",
+        "tests/test_providers_fake.py::test_renew_extends_expiry",
+        "tests/test_providers_fake.py::test_terminate_removes_and_is_idempotent",
+        "tests/test_lifecycle_recovery.py::test_renew_unlimited_sandbox_keeps_unlimited_expiry"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-10",
+      "job": "autotest",
+      "title": "Phục hồi metadata khi khởi động",
+      "automation_status": "implemented",
+      "preconditions": [
+        "DB/provider giả lập có phiên RUNNING/PAUSED/STARTING và trạng thái lỗi."
+      ],
+      "steps": [
+        "Restart Manager; đối chiếu inventory.",
+        "Chèn crash trước/sau khi ghi sandbox ID hoặc watermark.",
+        "Thử provider mất kết nối và sandbox thực sự mất."
+      ],
+      "expected": [
+        "Nhận lại sandbox đúng, giữ baseline/revision/expiry.",
+        "Tìm STARTING qua nhãn session.",
+        "Không coi provider outage là sandbox mất; chỉ reset khi có bằng chứng."
+      ],
+      "test_refs": [
+        "tests/test_lifecycle_recovery.py::test_restart_adopts_preserves_baseline_revision_and_renewal",
+        "tests/test_lifecycle_recovery.py::test_crash_during_start_recovers_container_by_session_label",
+        "tests/test_lifecycle_recovery.py::test_missing_container_resets_session_and_removes_abandoned_volume",
+        "tests/test_lifecycle_recovery.py::test_provider_outage_is_not_treated_as_missing_sandbox",
+        "tests/test_lifecycle_recovery.py::test_ambiguous_or_unreadable_inventory_preserves_resources"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-11",
+      "job": "autotest",
+      "title": "TTL, PAUSED và phiên đang bận",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Expiry/clock kiểm soát được; FakeProvider, pull stub."
+      ],
+      "steps": [
+        "Chạy maintenance với RUNNING đã hết hạn.",
+        "Thử PAUSED, lock bận, expiry thiếu/sai và pull lỗi."
+      ],
+      "expected": [
+        "Pull thành công trước khi dọn.",
+        "Không dọn PAUSED/busy/expiry không chắc chắn.",
+        "Pull lỗi giữ container/volume."
+      ],
+      "test_refs": [
+        "tests/test_lifecycle_recovery.py::test_ttl_pulls_before_cleanup_and_repeated_cycle_is_safe",
+        "tests/test_lifecycle_recovery.py::test_paused_sandbox_survives_ttl_and_recovery",
+        "tests/test_lifecycle_recovery.py::test_command_lock_defers_ttl_cleanup",
+        "tests/test_lifecycle_recovery.py::test_invalid_or_missing_expiry_never_triggers_cleanup",
+        "tests/test_lifecycle_recovery.py::test_ttl_with_pull_failure_keeps_sandbox_and_volume"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-12",
+      "job": "autotest",
+      "title": "Orphan và volume: không dọn nhầm",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Tài nguyên test có tuổi và ownership kiểm soát được trong FakeProvider."
+      ],
+      "steps": [
+        "Quét orphan già/trẻ, STARTING/PAUSED và tài nguyên không rõ tuổi.",
+        "Tắt công tắc cleanup; thử orphan volume riêng.",
+        "Gây cleanup đúng lúc container được tạo nhưng chưa ghi ID."
+      ],
+      "expected": [
+        "Chỉ dọn tài nguyên đủ tuổi và không được phiên đang dùng bảo vệ.",
+        "Tôn trọng công tắc.",
+        "Giữ container/volume trong cửa sổ tạo chưa hoàn tất."
+      ],
+      "test_refs": [
+        "tests/test_lifecycle_recovery.py::test_orphan_age_starting_paused_and_switches",
+        "tests/test_lifecycle_recovery.py::test_orphan_volume_cleanup_is_separate_from_active_volume",
+        "tests/test_lifecycle_recovery.py::test_cleanup_during_container_creation_protects_unrecorded_id"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-13",
+      "job": "autotest",
+      "title": "Stop an toàn, kể cả PAUSED",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Sandbox có file chưa pull; fixture chủ động tạo lỗi pull."
+      ],
+      "steps": [
+        "Stop RUNNING và PAUSED với force=false.",
+        "Thử pull lỗi; kiểm tra pause lại và volume.",
+        "Thử force qua API trong fixture riêng."
+      ],
+      "expected": [
+        "Nhận file trước terminate.",
+        "Pull lỗi thì giữ tài nguyên; phiên PAUSED được pause lại.",
+        "Force chỉ áp dụng khi được yêu cầu tường minh."
+      ],
+      "test_refs": [
+        "tests/test_gateway_e2e.py::test_sandbox_stop_blocks_on_pull_failure",
+        "tests/test_gateway_e2e.py::test_sandbox_stop_pulls_before_terminate",
+        "tests/test_lifecycle_recovery.py::test_paused_stop_resumes_pulls_and_stops",
+        "tests/test_lifecycle_recovery.py::test_paused_stop_failure_repauses_and_preserves_volume",
+        "tests/test_sandbox_admin.py::test_stop_endpoint_force_param"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-14",
+      "job": "autotest",
+      "title": "Chặn lệnh và xóa hàng loạt qua MCP/API",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Policy enforce; file dùng cho thử nghiệm xóa là disposable."
+      ],
+      "steps": [
+        "Kiểm tra nhận diện lệnh; thử lệnh bị chặn trong fixture.",
+        "Pull xóa 2/5 file không token; thử token cũ sau đổi inventory; thử token đúng.",
+        "Kiểm tra biên 30%, hơn 30%, 20 file và hơn 20 file."
+      ],
+      "expected": [
+        "command_blocked, lệnh không thực thi, journal/log ghi lỗi.",
+        "mass_delete_blocked trước khi thay VFS; token cũ không dùng được.",
+        "Token đúng áp dụng đúng danh sách và có cảnh báo; REST/MCP cùng snapshot."
+      ],
+      "test_refs": [
+        "tests/test_command_policy.py::test_layer1_destructive",
+        "tests/test_command_policy.py::test_layer2_shell_writes",
+        "tests/test_command_policy.py::test_ordinary_commands_not_flagged",
+        "tests/test_command_policy.py::test_modes",
+        "tests/test_lifecycle_recovery.py::test_enforce_policy_records_error_response_journal_and_log",
+        "tests/test_lifecycle_recovery.py::test_mass_delete_blocks_all_changes_confirmation_is_snapshot_bound",
+        "tests/test_lifecycle_recovery.py::test_mass_delete_strict_thresholds",
+        "tests/test_maintenance_gateway.py::test_mass_delete_rest_and_mcp_confirmation_share_snapshot"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-15",
+      "job": "autotest",
+      "title": "REST backend quản trị và worker lifecycle",
+      "automation_status": "implemented",
+      "preconditions": [
+        "HTTP TestClient với provider test; không mở browser."
+      ],
+      "steps": [
+        "Gọi API workspace, file, lịch sử, lifecycle và sync.",
+        "Thử workspace/session sai.",
+        "Khởi động/tắt app và worker; migration DB cũ."
+      ],
+      "expected": [
+        "HTTP status/payload đúng; API đi qua core guards.",
+        "Recovery chạy trước khi phục vụ; worker dừng hợp tác.",
+        "Migration không mất operation cũ."
+      ],
+      "test_refs": [
+        "tests/test_admin_vfs.py::test_overview_and_detail",
+        "tests/test_admin_vfs.py::test_write_read_history_restore",
+        "tests/test_admin_vfs.py::test_write_guards_go_through_core",
+        "tests/test_sandbox_admin.py::test_lifecycle_actions_and_overview",
+        "tests/test_sandbox_admin.py::test_pull_endpoint",
+        "tests/test_maintenance_gateway.py::test_lifespan_recovers_before_serving_and_stops_worker",
+        "tests/test_maintenance_gateway.py::test_runner_retries_failure_and_stop_wakes_sleep",
+        "tests/test_lifecycle_recovery.py::test_schema_migrates_existing_operation_rows_without_loss"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "AT-16",
+      "job": "autotest",
+      "title": "Pipeline không báo xanh khi thiếu bằng chứng",
+      "automation_status": "implemented",
+      "preconditions": [
+        "JUnit/JSON fixture và tiến trình con có lỗi/skip chủ đích."
+      ],
+      "steps": [
+        "Đọc report fail/error/skip/rỗng/thiếu test/trùng case và workload khai PASS sai.",
+        "Chạy lệnh exit 7 và pytest có skip.",
+        "Đọc workflow: Autotest → Integration → Agent trên main; PR không chạy agent. Kiểm tra audit relay và agent outcome lỗi không tạo PASS."
+      ],
+      "expected": [
+        "Report không đạt; bước phụ thuộc không chạy.",
+        "Pytest skip trong strict mode trả exit 1.",
+        "Autotest → Integration test, upload artifact kể cả lỗi."
+      ],
+      "test_refs": [
+        "tests/test_pipeline.py::test_junit_rejects_incomplete_evidence",
+        "tests/test_pipeline.py::test_workload_rejects_false_pass",
+        "tests/test_pipeline.py::test_command_failure_is_preserved_and_blocks_next_stage",
+        "tests/test_pipeline.py::test_strict_hook_changes_skipped_success_to_failure",
+        "tests/test_pipeline.py::test_summary_keeps_application_and_platform_counts_separate",
+        "tests/test_pipeline.py::test_workflows_upload_logs_even_on_failure",
+        "tests/test_agent_ci.py::test_relay_records_actual_response_and_failures",
+        "tests/test_agent_ci.py::test_relay_blocks_tools_outside_allowlist",
+        "tests/test_agent_ci.py::test_relay_records_interrupted_call_as_error",
+        "tests/test_agent_ci.py::test_finalizer_requires_successful_agent_and_checks_before_cleanup",
+        "tests/test_agent_ci.py::test_finalizer_rejects_missing_evidence_without_docker",
+        "tests/test_agent_ci.py::test_gateway_cleanup_refuses_reused_pid",
+        "tests/test_agent_ci.py::test_action_mcp_config_is_valid_toml_and_has_no_credentials",
+        "tests/test_agent_ci.py::test_verifier_keeps_checking_after_failed_command_with_empty_stdout",
+        "tests/test_agent_ci.py::test_opencode_only_reuses_credential_for_matching_gateway",
+        "tests/test_agent_ci.py::test_opencode_redacts_key_from_captured_logs",
+        "tests/test_mcp_testing.py::test_actual_tool_evidence_and_dynamic_id_binding_pass",
+        "tests/test_mcp_testing.py::test_model_pass_claim_cannot_override_bad_tool_evidence",
+        "tests/test_mcp_testing.py::test_single_fenced_json_is_parsed_but_not_arbitrary_prose",
+        "tests/test_mcp_testing.py::test_incomplete_conflicting_and_malformed_events_fail_closed",
+        "tests/test_mcp_testing.py::test_identical_duplicate_events_are_not_counted_as_extra_calls",
+        "tests/test_mcp_testing.py::test_expected_mcp_error_is_checked_by_code",
+        "tests/test_mcp_testing.py::test_json_numbers_booleans_and_run_ids_are_not_interchangeable",
+        "tests/test_mcp_testing.py::test_production_unapproved_and_credential_urls_are_rejected",
+        "tests/test_mcp_testing.py::test_allowlist_is_derived_from_scenario_without_copying_tool_definitions",
+        "tests/test_mcp_testing.py::test_missing_configuration_returns_two_and_generates_error_reports",
+        "tests/test_mcp_testing.py::test_report_redacts_credentials_and_preserves_junit_failure_skip_counts",
+        "tests/test_mcp_testing.py::test_model_step_budget_interrupts_a_run_and_saves_events",
+        "tests/test_mcp_testing.py::test_quality_gate_exit_codes_cannot_hide_empty_missing_or_infrastructure_cases",
+        "tests/test_mcp_testing.py::test_llm_auth_failure_is_not_misclassified_as_mcp_auth_rejection",
+        "tests/test_mcp_testing.py::test_cleanup_only_stops_observed_owned_sessions_and_does_not_repeat_stop"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "core/pytest.xml"
+    },
+    {
+      "id": "IT-01",
+      "job": "integration",
+      "title": "MCP HTTP E2E xuyên suốt",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Docker daemon và image test; database/session riêng từng fixture."
+      ],
+      "steps": [
+        "Tạo workspace, ghi input/app qua MCP HTTP.",
+        "Chạy lần đầu → pull → đọc; sửa hệ số → chạy lại → pull.",
+        "Stop, xem trạng thái và đọc kết quả sau stop."
+      ],
+      "expected": [
+        "Kết quả 55 → 110, tự push mã sửa.",
+        "12 điều kiện đạt; file còn trong VFS, container/volume đã dọn."
+      ],
+      "test_refs": [
+        "tests/test_docker_provider.py::test_http_mcp_end_to_end_demo"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "integration/pytest.xml"
+    },
+    {
+      "id": "IT-02",
+      "job": "integration",
+      "title": "Docker materialization và vòng đời",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Docker daemon và image test; database/session riêng từng fixture."
+      ],
+      "steps": [
+        "Tạo VFS text/binary rồi start với CPU/RAM/TTL.",
+        "Đọc file Docker; pause/resume/renew/stop."
+      ],
+      "expected": [
+        "Đúng byte, tài nguyên và state; expiry gia hạn đúng.",
+        "Dọn container/volume và terminate lại an toàn."
+      ],
+      "test_refs": [
+        "tests/test_docker_provider.py::test_lifecycle_with_materialized_files"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "integration/pytest.xml"
+    },
+    {
+      "id": "IT-03",
+      "job": "integration",
+      "title": "Thực thi trong container và timeout",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Docker daemon và image test; database/session riêng từng fixture."
+      ],
+      "steps": [
+        "Chạy lệnh đọc file, whoami, pwd và Python version.",
+        "Chạy output streaming, lệnh timeout rồi lệnh mới."
+      ],
+      "expected": [
+        "Lệnh chạy tại /workspace trong Docker, stdout/stderr đúng.",
+        "Timeout dừng lệnh; phiên vẫn chạy lệnh tiếp được."
+      ],
+      "test_refs": [
+        "tests/test_docker_provider.py::test_command_run_inside_container"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "integration/pytest.xml"
+    },
+    {
+      "id": "IT-04",
+      "job": "integration",
+      "title": "Tự đẩy file mới/sửa/xóa trước command",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Docker daemon và image test; database/session riêng từng fixture."
+      ],
+      "steps": [
+        "Start rồi thay VFS.",
+        "Chạy chương trình và liệt kê file trong container."
+      ],
+      "expected": [
+        "Chương trình dùng mã mới, file mới có mặt và file bị xóa không còn."
+      ],
+      "test_refs": [
+        "tests/test_docker_provider.py::test_push_before_command_in_container"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "integration/pytest.xml"
+    },
+    {
+      "id": "IT-05",
+      "job": "integration",
+      "title": "Dọn orphan Docker theo yêu cầu",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Docker daemon và image test; database/session riêng từng fixture."
+      ],
+      "steps": [
+        "Tạo orphan trong fixture riêng.",
+        "Liệt kê và gọi chức năng dọn."
+      ],
+      "expected": [
+        "Phát hiện đúng orphan, dọn container/volume.",
+        "Không suy ra scheduler tự quét theo tuổi đã được kiểm hết."
+      ],
+      "test_refs": [
+        "tests/test_docker_provider.py::test_orphan_is_listed_and_cleaned"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "integration/pytest.xml"
+    },
+    {
+      "id": "IT-06",
+      "job": "integration",
+      "title": "Restart Manager nhận lại Docker và expiry",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Docker daemon và image test; database/session riêng từng fixture."
+      ],
+      "steps": [
+        "Tạo file trong Docker, gia hạn expiry; đóng Manager.",
+        "Dựng lại Manager/provider cùng DB và recover."
+      ],
+      "expected": [
+        "Nhận lại sandbox cũ, file chưa pull vẫn còn; giữ expiry đã gia hạn và sync metadata."
+      ],
+      "test_refs": [
+        "tests/test_docker_provider.py::test_restart_recovers_container_renewal_and_unpulled_file"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "integration/pytest.xml"
+    },
+    {
+      "id": "IT-07",
+      "job": "integration",
+      "title": "SIGKILL giữa command: không mất hoặc replay dữ liệu",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Docker daemon và image test; database/session riêng từng fixture."
+      ],
+      "steps": [
+        "Manager ở tiến trình con chạy lệnh có marker và sleep.",
+        "SIGKILL đúng tiến trình test; recover từ Manager mới."
+      ],
+      "expected": [
+        "Marker chỉ ghi một lần; file durable còn.",
+        "Operation bị ngắt không tự replay shell. Không mô phỏng mất host/volume."
+      ],
+      "test_refs": [
+        "tests/test_docker_provider.py::test_sigkill_manager_during_command_does_not_lose_or_replay_changes"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "integration/pytest.xml"
+    },
+    {
+      "id": "IT-08",
+      "job": "integration",
+      "title": "Prepare workspace loại bỏ file rác lần trước",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Docker daemon và image test; database/session riêng từng fixture."
+      ],
+      "steps": [
+        "Chuẩn bị volume có file cũ/rác.",
+        "Prepare lại từ cây source kỳ vọng."
+      ],
+      "expected": [
+        "Volume có đúng source mới, không làm sống lại file thừa."
+      ],
+      "test_refs": [
+        "tests/test_docker_provider.py::test_prepare_workspace_recreates_stale_volume"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "integration/pytest.xml"
+    },
+    {
+      "id": "IT-09",
+      "job": "integration",
+      "title": "Image thiếu trả lỗi rõ ràng",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Docker daemon và image test; database/session riêng từng fixture."
+      ],
+      "steps": [
+        "Yêu cầu image không có trong fixture test."
+      ],
+      "expected": [
+        "Trả provider_unavailable rõ ràng; không coi là test skip hoặc start thành công."
+      ],
+      "test_refs": [
+        "tests/test_docker_provider.py::test_missing_image_is_clear_error"
+      ],
+      "runner_refs": [],
+      "required": true,
+      "evidence": "integration/pytest.xml"
+    },
+    {
+      "id": "IT-10",
+      "job": "integration",
+      "title": "Ứng dụng Express: 22 test HTTP",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Gateway Docker riêng; Node 22.23.5 và package-lock; có mạng cài dependency."
+      ],
+      "steps": [
+        "Ghi source bằng MCP; start sandbox; cài runtime/dependency.",
+        "Chạy 22 test HTTP health/CRUD/validation/404/413.",
+        "Pull report, stop và đọc lại; kiểm tra không lưu node_modules."
+      ],
+      "expected": [
+        "22/22 test ứng dụng đạt; exit 0; không skip.",
+        "Đúng Docker runtime; report còn sau stop; dependency không vào VFS."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "scripts/demo_express.py::run"
+      ],
+      "required": false,
+      "evidence": "express/test-results.json và express/tool-calls.jsonl"
+    },
+    {
+      "id": "IT-11",
+      "job": "integration",
+      "title": "Ứng dụng Python: 88 kịch bản, 275 HTTP request",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Gateway Docker riêng; requirements.lock; SQLite trong container."
+      ],
+      "steps": [
+        "Ghi source qua MCP và cài dependency bằng hash.",
+        "Chạy CRUD, search/pagination, validation, orders, concurrency và restart API.",
+        "Pull report, stop và đọc lại kết quả."
+      ],
+      "expected": [
+        "88/88 kịch bản đạt; lượt chuẩn hiện tại có 275 request.",
+        "15 lượt mua stock=5 chỉ có 5 đơn; 10 retry cùng key chỉ có 1 đơn.",
+        "Restart tiến trình API giữ SQLite; không suy ra DB còn sau xóa sandbox."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "scripts/demo_python_api.py::run"
+      ],
+      "required": false,
+      "evidence": "python_api/test-results.json và python_api/tool-calls.jsonl"
+    },
+    {
+      "id": "AG-01",
+      "job": "agent",
+      "title": "Agent tự chạy, sửa mã và giữ kết quả",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Docker và gateway test riêng, hoặc staging MCP được cho phép. OpenCode 2.4.5 và LLM_API_KEY hợp lệ; CI chỉ main tin cậy."
+      ],
+      "steps": [
+        "Giao prompt yêu cầu tạo app và input.",
+        "Agent tự gọi tool để start/chạy/pull/đọc, sửa mã và chạy lại.",
+        "Agent stop/đọc lại; verifier độc lập đối chiếu DB/Docker/VFS."
+      ],
+      "expected": [
+        "55 → 110, đúng run_id/count; mã sửa tự push.",
+        "12 điều kiện verifier đạt; có tool trace thực tế.",
+        "Workflow agent chạy riêng, không tính vào job Autotest/Integration test."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "scripts/demo_e2e.py::codex_flow",
+        "scripts/demo_e2e.py::verify",
+        "scripts/agent_ci.py::prepare",
+        "scripts/agent_ci.py::finalize",
+        "scripts/agent_mcp_relay.py::serve",
+        "scripts/demo_opencode.py::main",
+        "scripts/demo_opencode.py::run_agent",
+        "mcp-testing/scripts/run_tests.py::main",
+        "mcp-testing/scripts/validate_results.py::validate"
+      ],
+      "required": false,
+      "evidence": "MVP OpenCode native: mcp-testing/reports/<run>/report.json, junit.xml, summary.md và native CLI events; CI artifacts opencode-mcp-<run>-<attempt>. Các báo cáo Codex/relay trước đó là lịch sử, không phải GitHub run mới."
+    },
+    {
+      "id": "AG-02",
+      "job": "agent",
+      "title": "Agent kiểm tra hợp đồng và dữ liệu đầu vào sai",
+      "automation_status": "planned",
+      "preconditions": [
+        "Bộ kịch bản agent chuyên biệt và verifier mới: cần bổ sung."
+      ],
+      "steps": [
+        "Giao nhiệm vụ tạo/đọc/sửa/xóa file và thử session/path/input không hợp lệ qua MCP."
+      ],
+      "expected": [
+        "Agent ghi được bằng chứng lỗi chuẩn; không sửa mã nền tảng hoặc hạ kỳ vọng để tự báo PASS."
+      ],
+      "test_refs": [],
+      "runner_refs": [],
+      "required": false,
+      "evidence": "agent/tool-calls.json và agent/report.json"
+    },
+    {
+      "id": "AG-03",
+      "job": "agent",
+      "title": "Agent kiểm tra xóa hàng loạt bằng token",
+      "automation_status": "planned",
+      "preconditions": [
+        "Disposable workspace 5 file, agent runner/verifier chuyên biệt: cần bổ sung."
+      ],
+      "steps": [
+        "Agent tạo thay đổi xóa 2/5, gọi pull không token.",
+        "Trong phạm vi test được phép, dùng token đúng và thử token cũ sau đổi inventory."
+      ],
+      "expected": [
+        "Bị chặn trước khi đổi VFS; chỉ đúng snapshot được xác nhận mới áp dụng.",
+        "Không dùng UI; có log paths/token và đối chiếu trạng thái VFS."
+      ],
+      "test_refs": [],
+      "runner_refs": [],
+      "required": false,
+      "evidence": "agent/tool-calls.json và agent/report.json"
+    },
+    {
+      "id": "AG-04",
+      "job": "agent",
+      "title": "Agent thao tác pause/resume/renew và stop lỗi",
+      "automation_status": "planned",
+      "preconditions": [
+        "Runner/verifier agent chuyên biệt và cơ chế chèn lỗi pull: cần bổ sung."
+      ],
+      "steps": [
+        "Agent pause/resume/renew, đọc file, stop.",
+        "Runner gây lỗi pull có kiểm soát trong phiên test."
+      ],
+      "expected": [
+        "Đúng state/expiry; lỗi stop không xóa dữ liệu hoặc volume."
+      ],
+      "test_refs": [],
+      "runner_refs": [],
+      "required": false,
+      "evidence": "agent/tool-calls.json và agent/report.json"
+    },
+    {
+      "id": "AG-05",
+      "job": "agent",
+      "title": "Agent tiếp tục sau khi gateway bị tắt",
+      "automation_status": "planned",
+      "preconditions": [
+        "Runner sở hữu gateway/DB test và điểm chèn lỗi; verifier agent chuyên biệt: cần bổ sung."
+      ],
+      "steps": [
+        "Agent tạo file và chạy command.",
+        "Runner tắt đúng gateway test rồi khởi động lại cùng DB.",
+        "Agent kết nối lại và tiếp tục qua MCP."
+      ],
+      "expected": [
+        "Nhận sandbox cũ, file còn, không replay lệnh.",
+        "Phân biệt lỗi agent, hệ thống và hạ tầng; không cho agent tự kill host."
+      ],
+      "test_refs": [],
+      "runner_refs": [],
+      "required": false,
+      "evidence": "agent/tool-calls.json và agent/report.json"
+    }
+  ]
+}

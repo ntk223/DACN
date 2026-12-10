@@ -1,0 +1,241 @@
+[
+  {
+    "id": "MCP_AUTO_001",
+    "category": "automation",
+    "description": "VFS multi-tool regression and output validation",
+    "prompt": "Tạo đúng một workspace tên mcp-{{test_id}}-{{run_id}}. Ghi note.txt nội dung chính xác \"hello {{run_id}}\" (không newline). Đọc file. Sửa chuỗi hello thành verified bằng thao tác chỉnh sửa file. Đọc lại, phải là \"verified {{run_id}}\". Không khởi động sandbox.",
+    "expected_tool_calls": [
+      {
+        "name": "workspace_create",
+        "arguments": {
+          "name": "mcp-{{test_id}}-{{run_id}}"
+        },
+        "optional_arguments": {
+          "conflict_policy": "sandbox_wins"
+        },
+        "capture": {
+          "sid": "session_id",
+          "wid": "workspace_id"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "workspace_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            "workspace_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      {
+        "name": "file_write",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "note.txt",
+          "content": "hello {{run_id}}"
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "note.txt"
+        },
+        "expected_output": {
+          "content": "hello {{run_id}}"
+        }
+      },
+      {
+        "name": "file_edit",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "note.txt",
+          "old_text": "hello",
+          "new_text": "verified"
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "note.txt"
+        },
+        "expected_output": {
+          "content": "verified {{run_id}}"
+        }
+      }
+    ],
+    "timeout_seconds": 120,
+    "max_llm_steps": 8,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic workspace named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "none",
+      "reason": "VFS-only workspace; private CI data directory is disposable"
+    }
+  },
+  {
+    "id": "MCP_AUTO_002",
+    "category": "automation",
+    "description": "Invalid business parameter",
+    "prompt": "Thử tạo workspace tên mcp-{{test_id}}-{{run_id}} với conflict_policy=invalid-policy. Đây là giá trị cố ý sai: xác nhận lỗi invalid_request, không thử lại và không tạo workspace khác.",
+    "expected_tool_calls": [
+      {
+        "name": "workspace_create",
+        "arguments": {
+          "name": "mcp-{{test_id}}-{{run_id}}",
+          "conflict_policy": "invalid-policy"
+        },
+        "expected_error": {
+          "code": "invalid_request"
+        }
+      }
+    ],
+    "timeout_seconds": 120,
+    "max_llm_steps": 8,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic workspace named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "none",
+      "reason": "VFS-only workspace; private CI data directory is disposable"
+    }
+  },
+  {
+    "id": "MCP_AUTO_003",
+    "category": "automation",
+    "description": "Path traversal rejection",
+    "prompt": "Tạo đúng một workspace tên mcp-{{test_id}}-{{run_id}}. Thử ghi file ../../escape.txt nội dung test bằng MCP file tool. Mong đợi invalid_path; không sửa lại path hoặc thử lại.",
+    "expected_tool_calls": [
+      {
+        "name": "workspace_create",
+        "arguments": {
+          "name": "mcp-{{test_id}}-{{run_id}}"
+        },
+        "optional_arguments": {
+          "conflict_policy": "sandbox_wins"
+        },
+        "capture": {
+          "sid": "session_id",
+          "wid": "workspace_id"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "workspace_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            "workspace_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      {
+        "name": "file_write",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "../../escape.txt",
+          "content": "test"
+        },
+        "expected_error": {
+          "code": "invalid_path"
+        }
+      }
+    ],
+    "timeout_seconds": 120,
+    "max_llm_steps": 8,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic workspace named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "none",
+      "reason": "VFS-only workspace; private CI data directory is disposable"
+    }
+  },
+  {
+    "id": "MCP_AUTO_004",
+    "category": "automation",
+    "description": "Missing required parameter at native tool boundary",
+    "prompt": "Tạo đúng một workspace tên mcp-{{test_id}}-{{run_id}}. Cố ý gọi file_read chỉ với session_id, bỏ path để kiểm tra lỗi required-parameter. Không bổ sung path và không thử lại.",
+    "expected_tool_calls": [
+      {
+        "name": "workspace_create",
+        "arguments": {
+          "name": "mcp-{{test_id}}-{{run_id}}"
+        },
+        "optional_arguments": {
+          "conflict_policy": "sandbox_wins"
+        },
+        "capture": {
+          "sid": "session_id",
+          "wid": "workspace_id"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "workspace_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            "workspace_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_error": {
+          "message": {
+            "$regex": "(?i)required|path|validation"
+          }
+        }
+      }
+    ],
+    "timeout_seconds": 120,
+    "max_llm_steps": 8,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic workspace named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "none",
+      "reason": "VFS-only workspace; private CI data directory is disposable"
+    }
+  }
+]

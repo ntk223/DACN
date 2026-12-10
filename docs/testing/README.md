@@ -1,13 +1,29 @@
 # Pipeline kiểm thử hệ thống
 
 Pipeline v1 có cùng lệnh local/CI, môi trường khóa bằng `uv.lock`, integration Docker
-thật, hai workload mẫu và báo cáo phân loại. Agent E2E chạy riêng; UAT dùng checklist
+thật, hai workload mẫu và báo cáo phân loại. Agent E2E là job thứ ba trên `main`; UAT dùng checklist
 để người nghiệm thu xác nhận. Đây chưa phải công cụ nghiệm thu tự động toàn bộ A1–A7.
 
 **Phạm vi hiện tại: backend/MCP, chưa kiểm thử giao diện.** Pipeline và `make test`
 loại `tests/test_admin_ui.py` khỏi collection; không đánh dấu skip để che kết quả.
 Vẫn giữ các test REST API quản trị trong `test_admin_vfs.py` và `test_sandbox_admin.py`
 vì đây là kiểm thử backend. Build TypeScript/Vite là kiểm tra biên dịch, không chạy test UI.
+
+Danh mục kịch bản hiện hành: [test-scenarios.md](test-scenarios.md), gồm mã AT/IT/AG,
+điều kiện, bước chạy, kỳ vọng, test/function tương ứng và minh chứng.
+[test-scenarios.json](test-scenarios.json) là nguồn để sinh tài liệu và gate bắt buộc:
+
+```bash
+python scripts/generate_test_scenarios.py
+python scripts/generate_test_scenarios.py --check
+```
+
+Các mã AT/IT là nhóm/kịch bản kiểm chứng, không phải số test case pytest.
+AG-01 có runner hiện tại; AG-02…AG-05 được ghi kế hoạch, chưa có runner/verifier riêng.
+
+Thử GLM qua Viettel Gateway bằng OpenCode: [hướng dẫn và cấu hình mẫu](viettel-agent.md).
+Đã có driver local `scripts/demo_opencode.py` dùng gateway riêng, audit relay và
+verifier AG-01. Workflow GitHub hiện vẫn chạy Codex Action.
 
 ## 1. Chạy từ máy sạch
 
@@ -108,33 +124,40 @@ gateway test; các test orphan riêng chỉ xử lý tài nguyên tự tạo. Kh
 runner đọc sổ session của run để dọn đúng label, không xóa container của người dùng.
 Helper container Docker cũng mang label session để dọn có phạm vi.
 
-## 5. Agent E2E
+## 5. OpenCode MCP Automation Testing
+
+Module hiện hành: [mcp-testing](../../mcp-testing/README.md). CI dùng custom primary
+agent `mcp-tester` với OpenCode 2.4.5, kết nối **trực tiếp** HTTP MCP; không dùng
+relay hoặc MCP client tự viết. Scenario JSON được tách Integration/Automation/Acceptance,
+assertions đối chiếu native tool events; xuất JSON, JUnit và summary.
 
 ```bash
-uv run --frozen --extra test --extra docker make verify-agent
-# hoặc chạy toàn bộ rồi thêm agent
-python scripts/verify.py --agent
+uv run --frozen --extra test --extra docker python mcp-testing/scripts/run_tests.py
 ```
 
-Máy chạy phải có Codex CLI đã đăng nhập. Agent thật gọi MCP để tạo workspace,
-ghi mã, chạy lần đầu ra 55, sửa mã/chạy lại ra 110, pull và đọc file sau stop.
-Verifier kiểm tra 12 điều kiện bằng code; không lấy lời agent báo thành công làm PASS.
-Không có account/CLI thì không chạy thay bằng SDK và báo là agent đã đạt.
+Cần export LLM_API_KEY, LLM_BASE_URL, LLM_MODEL, MCP_SERVER_URL, MCP_ENVIRONMENT
+và host allowlist; xem `.env.example` và README module. Bộ mặc định gồm 7 case required
+và 1 case auth có điều kiện. Auth chưa bật không được tính PASS/coverage; UAT vẫn cần
+người nghiệm thu. Exit code 0/1/2 phân biệt đạt/test fail/hạ tầng hoặc cấu hình lỗi.
 
-Workflow agent chỉ chạy thủ công trên `main`, với self-hosted runner mang label
-`sandbox-kit-agent`. Chủ runner phải cài Docker/uv/Python/Codex và cấu hình tài khoản
-hợp lệ trước; không đưa credential cá nhân vào repository hoặc artifact.
-Không kích hoạt job này trên PR chứa mã chưa tin cậy. Chưa có runner thì workflow
-sẽ chờ runner; local `make verify-agent` vẫn dùng được khi đáp ứng điều kiện.
+Workflow [agent-e2e.yml](../../.github/workflows/agent-e2e.yml) chạy trên `main` tin cậy,
+sau Integration: deploy gateway Docker riêng → health → scenarios → cleanup → artifacts.
+Cũng có thể nhận URL staging từ job deploy bên ngoài. Secret `LLM_API_KEY` hoặc
+`VIETTEL_API_KEY` chỉ cấp cho bước test; PR không chạy job có credentials.
+
+Các lệnh `make verify-agent`, `scripts/demo_e2e.py` và `scripts/demo_opencode.py`
+vẫn là demo lịch sử riêng. Số điều kiện 12/12 của demo không phải số testcase của
+module mới; workflow hiện không gọi Codex Action hoặc demo relay đó.
 
 ## 6. GitHub Actions
 
 - [test.yml](../../.github/workflows/test.yml): PR/push/chạy thủ công → môi trường khóa
-  → hai job riêng **Autotest → Integration test**.
+  → **Autotest → Integration test**, sau đó gọi **OpenCode MCP testing** nếu là `main` tin cậy.
   Autotest chạy Ruff/build và backend không cần Docker; khi đạt mới chạy Integration test
   trên runner mới, tự build image, kiểm tra MCP/Docker và hai workload Express/Python.
   Mỗi job có summary và artifact riêng (`autotest-*`, `integration-test-*`), upload cả khi lỗi.
-- [agent-e2e.yml](../../.github/workflows/agent-e2e.yml): agent riêng, chạy thủ công.
+- [agent-e2e.yml](../../.github/workflows/agent-e2e.yml): workflow dùng lại cho module MCP Automation,
+  đồng thời hỗ trợ chạy thủ công trên `main`; cần secret LLM API key.
 - Workflow chỉ có quyền `contents: read`; upload artifact không thay đổi exit status của test.
 - Nếu bootstrap dependency lỗi trước khi runner bắt đầu, xem log bước bootstrap;
   workflow không tuyên bố PASS chỉ vì chưa có summary.

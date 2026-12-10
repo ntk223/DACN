@@ -55,7 +55,9 @@ class Pipeline:
     def source_manifest(self):
         paths = ["src", "tests", "web/src", "web/package.json", "web/package-lock.json", "examples",
                  "scripts/verify.py", "scripts/test_report.py", "scripts/demo_e2e.py", "scripts/demo_express.py",
-                 "scripts/demo_python_api.py", "pyproject.toml", "uv.lock", ".python-version", ".github",
+                 "scripts/demo_python_api.py", "scripts/demo_opencode.py", "scripts/agent_ci.py", "scripts/agent_mcp_relay.py",
+                 "scripts/generate_test_scenarios.py",
+                 "mcp-testing", "pyproject.toml", "uv.lock", ".python-version", ".github",
                  "docs/testing/required-tests.json", "sandbox-image/Dockerfile"]
         result = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *paths],
                                 cwd=ROOT, capture_output=True, check=True)
@@ -142,7 +144,8 @@ class Pipeline:
 
     def quality(self):
         paths = ["src", "tests", "examples/python-api", "scripts/verify.py", "scripts/test_report.py",
-                 "scripts/demo_e2e.py", "scripts/demo_express.py", "scripts/demo_python_api.py"]
+                 "scripts/demo_e2e.py", "scripts/demo_express.py", "scripts/demo_python_api.py", "scripts/demo_opencode.py",
+                 "scripts/agent_ci.py", "scripts/agent_mcp_relay.py", "scripts/generate_test_scenarios.py", "mcp-testing/scripts"]
         self.command([sys.executable, "-m", "ruff", "check", *paths], timeout=60)
         self.frontend()
 

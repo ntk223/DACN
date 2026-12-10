@@ -1,0 +1,20 @@
+COMMAND ["/home/ntkien/VDT-2026/sandbox-kit-clone/.run/pipeline-clean-final/bin/python", "-m", "pytest", "tests/", "-q", "-m", "not docker", "--strict-infrastructure", "--ignore=tests/test_admin_ui.py", "--junitxml=/home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/agent-ci-core/core/pytest.xml", "--basetemp=/home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/agent-ci-core/core/tmp"]
+Traceback (most recent call last):
+  File "/home/ntkien/VDT-2026/sandbox-kit-clone/scripts/verify.py", line 118, in stage
+    try:
+         
+  File "/home/ntkien/VDT-2026/sandbox-kit-clone/scripts/verify.py", line 278, in <lambda>
+    if self.args.suite in ("all", "core", "autotest"):
+                                   ^^^^^^^^^^^^^^^^^^^
+  File "/home/ntkien/VDT-2026/sandbox-kit-clone/scripts/verify.py", line 157, in pytest
+    try:
+        
+  File "/home/ntkien/VDT-2026/sandbox-kit-clone/scripts/verify.py", line 92, in command
+    try:
+         
+  File "/home/ntkien/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ntkien/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2045, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/home/ntkien/VDT-2026/sandbox-kit-clone/.run/pipeline-clean-final/bin/python', '-m', 'pytest', 'tests/', '-q', '-m', 'not docker', '--strict-infrastructure', '--ignore=tests/test_admin_ui.py', '--junitxml=/home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/agent-ci-core/core/pytest.xml', '--basetemp=/home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/agent-ci-core/core/tmp']' timed out after 300 seconds
