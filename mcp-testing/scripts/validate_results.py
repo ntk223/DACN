@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime, timedelta
 from typing import Any
 
 import jsonschema
@@ -36,6 +37,20 @@ def field(value: Any, path: str) -> Any:
 
 def matches(actual: Any, expected: Any) -> bool:
     if isinstance(expected, dict):
+        if set(expected) == {"$datetime_delta"}:
+            # Renew must extend the observed expiry by the requested duration,
+            # rather than merely return another timestamp or a model's claim.
+            spec = expected["$datetime_delta"]
+            if not isinstance(actual, str) or not isinstance(spec, dict) or set(spec) != {"from", "seconds"}:
+                return False
+            if not isinstance(spec["from"], str) or type(spec["seconds"]) is not int or spec["seconds"] <= 0:
+                return False
+            try:
+                before, after = datetime.fromisoformat(spec["from"]), datetime.fromisoformat(actual)
+                return (before.utcoffset() is not None and after.utcoffset() is not None
+                        and after - before == timedelta(seconds=spec["seconds"]))
+            except (ValueError, TypeError, OverflowError):
+                return False
         if set(expected) == {"$contains"}:
             return isinstance(actual, str) and expected["$contains"] in actual
         if set(expected) == {"$regex"}:

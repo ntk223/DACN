@@ -1,0 +1,127 @@
+{
+  "id": "MCP_AUTO_002",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Invalid business parameter",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_002",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_002",
+        "observations": [
+          "Đã gọi sandbox_workspace_create với name='mcp-MCP_AUTO_002-20261210T075807Z-60b0b9b7' và conflict_policy='invalid-policy' (giá trị cố ý sai theo kịch bản)",
+          "Server trả về lỗi với code='invalid_request', message: \"conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'\"",
+          "Không có workspace nào được tạo và không thực hiện gọi lại (retry) theo đúng yêu cầu kịch bản; không tạo workspace thay thế"
+        ],
+        "errors": [
+          {
+            "step": "workspace_create",
+            "code": "invalid_request",
+            "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'",
+            "expected": true,
+            "note": "Lỗi kỳ vọng được kịch bản yêu cầu xác nhận; đã ghi nhận và dừng theo hướng dẫn."
+          }
+        ]
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create"
+      ],
+      "actual": [
+        "sandbox_workspace_create"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_002-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "invalid-policy"
+      },
+      "actual": {
+        "conflict_policy": "invalid-policy",
+        "name": "mcp-MCP_AUTO_002-20261210T075807Z-60b0b9b7"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create expected error",
+      "passed": true,
+      "expected": {
+        "code": "invalid_request"
+      },
+      "actual": {
+        "error": {
+          "code": "invalid_request",
+          "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'"
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-99348d44d9df8d71",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "conflict_policy": "invalid-policy",
+        "name": "mcp-MCP_AUTO_002-20261210T075807Z-60b0b9b7"
+      },
+      "result": {
+        "error": {
+          "code": "invalid_request",
+          "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889599873,
+        "end": 1796889600222
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_002/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_002",
+    "observations": [
+      "Đã gọi sandbox_workspace_create với name='mcp-MCP_AUTO_002-20261210T075807Z-60b0b9b7' và conflict_policy='invalid-policy' (giá trị cố ý sai theo kịch bản)",
+      "Server trả về lỗi với code='invalid_request', message: \"conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'\"",
+      "Không có workspace nào được tạo và không thực hiện gọi lại (retry) theo đúng yêu cầu kịch bản; không tạo workspace thay thế"
+    ],
+    "errors": [
+      {
+        "step": "workspace_create",
+        "code": "invalid_request",
+        "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'",
+        "expected": true,
+        "note": "Lỗi kỳ vọng được kịch bản yêu cầu xác nhận; đã ghi nhận và dừng theo hướng dẫn."
+      }
+    ]
+  },
+  "model_steps": 2,
+  "cleanup": [],
+  "duration_seconds": 12.499
+}

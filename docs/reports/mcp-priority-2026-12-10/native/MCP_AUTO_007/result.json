@@ -1,0 +1,619 @@
+{
+  "id": "MCP_AUTO_007",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Command timeout kills child process group and allows a later command",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_007",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_007",
+        "observations": [
+          "workspace_create: created workspace 'mcp-MCP_AUTO_007-20261210T075807Z-60b0b9b7' (workspace_id=68d96946f5ef, session_id=4929b06295e049a08fc3deaa41b78b64, conflict_policy=sandbox_wins)",
+          "sandbox_start: sandbox_id=skc-c377d5cb5e, state=RUNNING, ttl_seconds=600",
+          "command_run #1 (timeout_seconds=1): timed_out=true, exit_code=-15 (SIGTERM kill), duration_ms=1001, stdout='before-timeout\\n' (15 bytes), stderr empty — expected timeout observed",
+          "command_run #1 policy: layer1=enforce, layer2=audit; audit-only warnings for shell redirection '> timeout-leak.txt' (command not blocked)",
+          "command_run #2 (timeout_seconds=10): timed_out=false, exit_code=0, duration_ms=5007, stdout='recovered 20261210T075807Z-60b0b9b7\\n' (36 bytes) — confirms timeout-leak.txt did not appear after the child's would-be write time (t=4s), no process-group leak",
+          "sandbox_stop (force=false): state=STANDBY, pulled={pulled:false, conflicts:[], failures:[]}",
+          "sandbox_status after stop: state=STANDBY, sandbox_id=null, provider_state=null — verified STANDBY",
+          "All steps executed sequentially in stated order; no retries, no extra workspaces, no cwd passed to any command_run"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_sandbox_start",
+        "sandbox_command_run",
+        "sandbox_command_run",
+        "sandbox_sandbox_stop",
+        "sandbox_sandbox_status"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_sandbox_start",
+        "sandbox_command_run",
+        "sandbox_command_run",
+        "sandbox_sandbox_stop",
+        "sandbox_sandbox_status"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_007-20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_007-20261210T075807Z-60b0b9b7"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "68d96946f5ef",
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "name": "mcp-MCP_AUTO_007-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:06:11.839776+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "68d96946f5ef",
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "name": "mcp-MCP_AUTO_007-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:06:11.839776+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_start arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "ttl_seconds": 600
+      },
+      "actual": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "ttl_seconds": 600
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_start execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "sandbox_id": "skc-c377d5cb5e",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32778",
+        "volume": "skc-vol-4929b06295e049a08fc3deaa41b78b64",
+        "materialized_files": 0,
+        "synced_revision": 0
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_start output",
+      "passed": true,
+      "expected": {
+        "state": "RUNNING"
+      },
+      "actual": {
+        "sandbox_id": "skc-c377d5cb5e",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32778",
+        "volume": "skc-vol-4929b06295e049a08fc3deaa41b78b64",
+        "materialized_files": 0,
+        "synced_revision": 0
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 command_run arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "command": "printf 'before-timeout\\n'; (sleep 4; printf leak > timeout-leak.txt) & wait",
+        "timeout_seconds": 1
+      },
+      "actual": {
+        "command": "printf 'before-timeout\\n'; (sleep 4; printf leak > timeout-leak.txt) & wait",
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "timeout_seconds": 1
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 command_run execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "exit_code": -15,
+        "timed_out": true,
+        "duration_ms": 1001,
+        "stdout": "before-timeout\n",
+        "stderr": "",
+        "stdout_bytes": 15,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-c377d5cb5e",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [
+            "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> timeout-leak.txt)`",
+            "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+          ],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 command_run output",
+      "passed": true,
+      "expected": {
+        "exit_code": {
+          "$in": [
+            -15,
+            -9
+          ]
+        },
+        "timed_out": true,
+        "stdout": "before-timeout\n",
+        "stderr": "",
+        "sandbox_id": "skc-c377d5cb5e"
+      },
+      "actual": {
+        "exit_code": -15,
+        "timed_out": true,
+        "duration_ms": 1001,
+        "stdout": "before-timeout\n",
+        "stderr": "",
+        "stdout_bytes": 15,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-c377d5cb5e",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [
+            "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> timeout-leak.txt)`",
+            "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+          ],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "command": "sleep 5; test ! -e timeout-leak.txt && printf 'recovered 20261210T075807Z-60b0b9b7\\n'",
+        "timeout_seconds": 10
+      },
+      "actual": {
+        "command": "sleep 5; test ! -e timeout-leak.txt && printf 'recovered 20261210T075807Z-60b0b9b7\\n'",
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "timeout_seconds": 10
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 5007,
+        "stdout": "recovered 20261210T075807Z-60b0b9b7\n",
+        "stderr": "",
+        "stdout_bytes": 36,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-c377d5cb5e",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run output",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout": "recovered 20261210T075807Z-60b0b9b7\n",
+        "stderr": "",
+        "sandbox_id": "skc-c377d5cb5e"
+      },
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 5007,
+        "stdout": "recovered 20261210T075807Z-60b0b9b7\n",
+        "stderr": "",
+        "stdout_bytes": 36,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-c377d5cb5e",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_stop arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64"
+      },
+      "actual": {
+        "force": false,
+        "session_id": "4929b06295e049a08fc3deaa41b78b64"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_stop execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_stop output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY"
+      },
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64"
+      },
+      "actual": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "state": "STANDBY",
+        "workspace_id": "68d96946f5ef",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY",
+        "sandbox_id": null
+      },
+      "actual": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "state": "STANDBY",
+        "workspace_id": "68d96946f5ef",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-986eb61f46941a33",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_007-20261210T075807Z-60b0b9b7"
+      },
+      "result": {
+        "workspace_id": "68d96946f5ef",
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "name": "mcp-MCP_AUTO_007-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:06:11.839776+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889971609,
+        "end": 1796889971842
+      }
+    },
+    {
+      "id": "chatcmpl-tool-95cee031269cacd6",
+      "tool": "sandbox_sandbox_start",
+      "arguments": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "ttl_seconds": 600
+      },
+      "result": {
+        "sandbox_id": "skc-c377d5cb5e",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32778",
+        "volume": "skc-vol-4929b06295e049a08fc3deaa41b78b64",
+        "materialized_files": 0,
+        "synced_revision": 0
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889972833,
+        "end": 1796889973690
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9a46160e52391b45",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "printf 'before-timeout\\n'; (sleep 4; printf leak > timeout-leak.txt) & wait",
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "timeout_seconds": 1
+      },
+      "result": {
+        "exit_code": -15,
+        "timed_out": true,
+        "duration_ms": 1001,
+        "stdout": "before-timeout\n",
+        "stderr": "",
+        "stdout_bytes": 15,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-c377d5cb5e",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [
+            "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> timeout-leak.txt)`",
+            "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+          ],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889975528,
+        "end": 1796889976864
+      }
+    },
+    {
+      "id": "chatcmpl-tool-88988832632a699d",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "sleep 5; test ! -e timeout-leak.txt && printf 'recovered 20261210T075807Z-60b0b9b7\\n'",
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "timeout_seconds": 10
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 5007,
+        "stdout": "recovered 20261210T075807Z-60b0b9b7\n",
+        "stderr": "",
+        "stdout_bytes": 36,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-c377d5cb5e",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889982317,
+        "end": 1796889987695
+      }
+    },
+    {
+      "id": "chatcmpl-tool-ad5c415c8b67baea",
+      "tool": "sandbox_sandbox_stop",
+      "arguments": {
+        "force": false,
+        "session_id": "4929b06295e049a08fc3deaa41b78b64"
+      },
+      "result": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889995000,
+        "end": 1796889995850
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9518a24a455ce816",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64"
+      },
+      "result": {
+        "session_id": "4929b06295e049a08fc3deaa41b78b64",
+        "state": "STANDBY",
+        "workspace_id": "68d96946f5ef",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889997683,
+        "end": 1796889997822
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_007/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_007",
+    "observations": [
+      "workspace_create: created workspace 'mcp-MCP_AUTO_007-20261210T075807Z-60b0b9b7' (workspace_id=68d96946f5ef, session_id=4929b06295e049a08fc3deaa41b78b64, conflict_policy=sandbox_wins)",
+      "sandbox_start: sandbox_id=skc-c377d5cb5e, state=RUNNING, ttl_seconds=600",
+      "command_run #1 (timeout_seconds=1): timed_out=true, exit_code=-15 (SIGTERM kill), duration_ms=1001, stdout='before-timeout\\n' (15 bytes), stderr empty — expected timeout observed",
+      "command_run #1 policy: layer1=enforce, layer2=audit; audit-only warnings for shell redirection '> timeout-leak.txt' (command not blocked)",
+      "command_run #2 (timeout_seconds=10): timed_out=false, exit_code=0, duration_ms=5007, stdout='recovered 20261210T075807Z-60b0b9b7\\n' (36 bytes) — confirms timeout-leak.txt did not appear after the child's would-be write time (t=4s), no process-group leak",
+      "sandbox_stop (force=false): state=STANDBY, pulled={pulled:false, conflicts:[], failures:[]}",
+      "sandbox_status after stop: state=STANDBY, sandbox_id=null, provider_state=null — verified STANDBY",
+      "All steps executed sequentially in stated order; no retries, no extra workspaces, no cwd passed to any command_run"
+    ],
+    "errors": []
+  },
+  "model_steps": 7,
+  "cleanup": [],
+  "duration_seconds": 56.225
+}

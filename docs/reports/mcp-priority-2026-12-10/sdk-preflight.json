@@ -1,0 +1,2045 @@
+{
+  "driver": "MCP SDK authoring preflight, not OpenCode evidence",
+  "cases": [
+    {
+      "id": "MCP_AUTO_005",
+      "status": "PASS",
+      "duration_seconds": 2.31,
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "mcp-MCP_AUTO_005-sdk-preflight"
+          },
+          "output": {
+            "workspace_id": "af4c5649bc34",
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "name": "mcp-MCP_AUTO_005-sdk-preflight",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-10T07:57:05.976595+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "schema": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "path": "keep.txt",
+            "content": "kept sdk-preflight\n"
+          },
+          "output": {
+            "path": "keep.txt",
+            "rev": 1,
+            "sha256": "01362c0b1b2f708d9c902e781da375aacd2c1337799d697e890702c2f88b1389",
+            "size": 19,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "ttl_seconds": 600
+          },
+          "output": {
+            "sandbox_id": "skc-65a3d64844",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32768",
+            "volume": "skc-vol-1441f12d8b6e4d4c85eed8e855fcdb70",
+            "materialized_files": 1,
+            "synced_revision": 1
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70"
+          },
+          "output": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "state": "RUNNING",
+            "workspace_id": "af4c5649bc34",
+            "sandbox_id": "skc-65a3d64844",
+            "provider_state": "running",
+            "expires_at": "2026-12-10T08:07:05.999945+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_pause",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70"
+          },
+          "output": {
+            "state": "PAUSED"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70"
+          },
+          "output": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "state": "PAUSED",
+            "workspace_id": "af4c5649bc34",
+            "sandbox_id": "skc-65a3d64844",
+            "provider_state": "paused",
+            "expires_at": "2026-12-10T08:07:05.999945+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "command": "cat keep.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "error": {
+              "code": "invalid_request",
+              "message": "session đang PAUSED — cần RUNNING (gọi sandbox_resume trước)"
+            }
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sandbox_renew",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "ttl_seconds": 120
+          },
+          "output": {
+            "state": "PAUSED",
+            "expires_at": "2026-12-10T08:09:05.999945+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70"
+          },
+          "output": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "state": "PAUSED",
+            "workspace_id": "af4c5649bc34",
+            "sandbox_id": "skc-65a3d64844",
+            "provider_state": "paused",
+            "expires_at": "2026-12-10T08:09:05.999945+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_resume",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70"
+          },
+          "output": {
+            "state": "RUNNING"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70"
+          },
+          "output": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "state": "RUNNING",
+            "workspace_id": "af4c5649bc34",
+            "sandbox_id": "skc-65a3d64844",
+            "provider_state": "running",
+            "expires_at": "2026-12-10T08:09:05.999945+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "command": "cat keep.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 21,
+            "stdout": "kept sdk-preflight\n",
+            "stderr": "",
+            "stdout_bytes": 19,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-65a3d64844",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 1,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70"
+          },
+          "output": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70"
+          },
+          "output": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "state": "STANDBY",
+            "workspace_id": "af4c5649bc34",
+            "sandbox_id": null,
+            "provider_state": null,
+            "expires_at": null
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "1441f12d8b6e4d4c85eed8e855fcdb70",
+            "path": "keep.txt"
+          },
+          "output": {
+            "content": "kept sdk-preflight\n",
+            "size": 19,
+            "sha256": "01362c0b1b2f708d9c902e781da375aacd2c1337799d697e890702c2f88b1389",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "MCP_AUTO_006",
+      "status": "PASS",
+      "duration_seconds": 1.892,
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "mcp-MCP_AUTO_006-sdk-preflight"
+          },
+          "output": {
+            "workspace_id": "74479ea1cde1",
+            "session_id": "e71e97a127d24bb9b2af7674d9bdd278",
+            "name": "mcp-MCP_AUTO_006-sdk-preflight",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-10T07:57:08.270943+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "schema": true
+          }
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "e71e97a127d24bb9b2af7674d9bdd278",
+            "ttl_seconds": 600
+          },
+          "output": {
+            "sandbox_id": "skc-e75c51882d",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32769",
+            "volume": "skc-vol-e71e97a127d24bb9b2af7674d9bdd278",
+            "materialized_files": 0,
+            "synced_revision": 0
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "e71e97a127d24bb9b2af7674d9bdd278",
+            "command": "printf 'expected failure sdk-preflight\\n' >&2; exit 7",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 7,
+            "timed_out": false,
+            "duration_ms": 6,
+            "stdout": "",
+            "stderr": "expected failure sdk-preflight\n",
+            "stdout_bytes": 0,
+            "stderr_bytes": 31,
+            "truncated": false,
+            "sandbox_id": "skc-e75c51882d",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "e71e97a127d24bb9b2af7674d9bdd278",
+            "command": "printf 'recovered sdk-preflight\\n'",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 5,
+            "stdout": "recovered sdk-preflight\n",
+            "stderr": "",
+            "stdout_bytes": 24,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-e75c51882d",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "e71e97a127d24bb9b2af7674d9bdd278"
+          },
+          "output": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 0,
+              "warnings": []
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "e71e97a127d24bb9b2af7674d9bdd278"
+          },
+          "output": {
+            "session_id": "e71e97a127d24bb9b2af7674d9bdd278",
+            "state": "STANDBY",
+            "workspace_id": "74479ea1cde1",
+            "sandbox_id": null,
+            "provider_state": null,
+            "expires_at": null
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "MCP_AUTO_007",
+      "status": "PASS",
+      "duration_seconds": 8.163,
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "mcp-MCP_AUTO_007-sdk-preflight"
+          },
+          "output": {
+            "workspace_id": "2aa73cb02c33",
+            "session_id": "57634bbc470549e3b6772cb6829e68e4",
+            "name": "mcp-MCP_AUTO_007-sdk-preflight",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-10T07:57:10.164677+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "schema": true
+          }
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "57634bbc470549e3b6772cb6829e68e4",
+            "ttl_seconds": 600
+          },
+          "output": {
+            "sandbox_id": "skc-84696c616e",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32770",
+            "volume": "skc-vol-57634bbc470549e3b6772cb6829e68e4",
+            "materialized_files": 0,
+            "synced_revision": 0
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "57634bbc470549e3b6772cb6829e68e4",
+            "command": "printf 'before-timeout\\n'; (sleep 4; printf leak > timeout-leak.txt) & wait",
+            "timeout_seconds": 1
+          },
+          "output": {
+            "exit_code": -15,
+            "timed_out": true,
+            "duration_ms": 1001,
+            "stdout": "before-timeout\n",
+            "stderr": "",
+            "stdout_bytes": 15,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-84696c616e",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [
+                "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> timeout-leak.txt)`",
+                "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+              ],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "57634bbc470549e3b6772cb6829e68e4",
+            "command": "sleep 5; test ! -e timeout-leak.txt && printf 'recovered sdk-preflight\\n'",
+            "timeout_seconds": 10
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 5007,
+            "stdout": "recovered sdk-preflight\n",
+            "stderr": "",
+            "stdout_bytes": 24,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-84696c616e",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "57634bbc470549e3b6772cb6829e68e4"
+          },
+          "output": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "57634bbc470549e3b6772cb6829e68e4"
+          },
+          "output": {
+            "session_id": "57634bbc470549e3b6772cb6829e68e4",
+            "state": "STANDBY",
+            "workspace_id": "2aa73cb02c33",
+            "sandbox_id": null,
+            "provider_state": null,
+            "expires_at": null
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "MCP_AUTO_008",
+      "status": "PASS",
+      "duration_seconds": 2.314,
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "mcp-MCP_AUTO_008-sdk-preflight"
+          },
+          "output": {
+            "workspace_id": "1d354f2d0faf",
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "name": "mcp-MCP_AUTO_008-sdk-preflight",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-10T07:57:18.328102+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "schema": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "path": "existing.txt",
+            "content": "old\n"
+          },
+          "output": {
+            "path": "existing.txt",
+            "rev": 1,
+            "sha256": "01d09d19c2139a46aebfb577780d123d7396e97201bc7ead210a2ebff8239dee",
+            "size": 4,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "path": "delete.txt",
+            "content": "obsolete\n"
+          },
+          "output": {
+            "path": "delete.txt",
+            "rev": 2,
+            "sha256": "abdcccf4a6a5fae3da2c8232d6fbf33b61d5db886742c35218e724b8e5c6b0e0",
+            "size": 9,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "ttl_seconds": 600
+          },
+          "output": {
+            "sandbox_id": "skc-541af0ad52",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32771",
+            "volume": "skc-vol-fee687320a7749fc819d69112448ea74",
+            "materialized_files": 2,
+            "synced_revision": 2
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "path": "new.txt",
+            "content": "new sdk-preflight\n"
+          },
+          "output": {
+            "path": "new.txt",
+            "rev": 3,
+            "sha256": "05ef1bc05ef18e45b8be822ab0eecd45f63a2f72b43994309f7f9ddcf3571cd3",
+            "size": 18,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "file_edit",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "path": "existing.txt",
+            "old_text": "old",
+            "new_text": "updated"
+          },
+          "output": {
+            "path": "existing.txt",
+            "rev": 4,
+            "sha256": "e06f60fa8cf5bea891e59dc0ed5b7af55b8cccd081ba9cfbca0ff1acadd9a47f",
+            "size": 8,
+            "used_fuzzy": false
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "file_delete",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "path": "delete.txt"
+          },
+          "output": {
+            "path": "delete.txt",
+            "rev": 5,
+            "sha256": "abdcccf4a6a5fae3da2c8232d6fbf33b61d5db886742c35218e724b8e5c6b0e0",
+            "origin": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sync_status",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74"
+          },
+          "output": {
+            "workspace_revision": 5,
+            "status": "synced",
+            "sandbox_id": "skc-541af0ad52",
+            "synced_revision": 2,
+            "pending_push": 3,
+            "pending_put": 2,
+            "pending_delete": 1
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "command": "cat existing.txt new.txt && test ! -e delete.txt && printf 'generated sdk-preflight' > generated.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 8,
+            "stdout": "updated\nnew sdk-preflight\n",
+            "stderr": "",
+            "stdout_bytes": 26,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-541af0ad52",
+            "sync": {
+              "pushed": true,
+              "skipped": false,
+              "revision": 5,
+              "put": 2,
+              "deleted": 1,
+              "bytes": 26,
+              "duration_ms": 5,
+              "guarded": []
+            },
+            "policy": {
+              "warnings": [
+                "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> generated.txt`",
+                "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+              ],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sync_pull",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74"
+          },
+          "output": {
+            "pulled": true,
+            "applied": [
+              {
+                "path": "generated.txt",
+                "kind": "import"
+              }
+            ],
+            "conflicts": [],
+            "failures": [],
+            "skipped_ignored": [],
+            "bytes": 23,
+            "duration_ms": 7,
+            "warnings": [],
+            "policy": "sandbox_wins"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "path": "generated.txt"
+          },
+          "output": {
+            "content": "generated sdk-preflight",
+            "size": 23,
+            "sha256": "8fea5aebf2e1c1a5c293528d70cbc2499f669b71b5b39974852a13a847bfd05f",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "path": "existing.txt"
+          },
+          "output": {
+            "content": "updated\n",
+            "size": 8,
+            "sha256": "e06f60fa8cf5bea891e59dc0ed5b7af55b8cccd081ba9cfbca0ff1acadd9a47f",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "path": "delete.txt"
+          },
+          "output": {
+            "error": {
+              "code": "file_not_found",
+              "message": "File không tồn tại: 'delete.txt'"
+            }
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sync_status",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74"
+          },
+          "output": {
+            "workspace_revision": 6,
+            "status": "synced",
+            "sandbox_id": "skc-541af0ad52",
+            "synced_revision": 5,
+            "pending_push": 0,
+            "pending_put": 0,
+            "pending_delete": 0
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74"
+          },
+          "output": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 2,
+              "warnings": []
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74"
+          },
+          "output": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "state": "STANDBY",
+            "workspace_id": "1d354f2d0faf",
+            "sandbox_id": null,
+            "provider_state": null,
+            "expires_at": null
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "fee687320a7749fc819d69112448ea74",
+            "path": "generated.txt"
+          },
+          "output": {
+            "content": "generated sdk-preflight",
+            "size": 23,
+            "sha256": "8fea5aebf2e1c1a5c293528d70cbc2499f669b71b5b39974852a13a847bfd05f",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "MCP_AUTO_009",
+      "status": "PASS",
+      "duration_seconds": 2.996,
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "mcp-MCP_AUTO_009-sdk-preflight-a"
+          },
+          "output": {
+            "workspace_id": "4f1eadebb7cd",
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194",
+            "name": "mcp-MCP_AUTO_009-sdk-preflight-a",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-10T07:57:20.642688+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "schema": true
+          }
+        },
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "mcp-MCP_AUTO_009-sdk-preflight-b"
+          },
+          "output": {
+            "workspace_id": "172e37a2f8c7",
+            "session_id": "a3257e97e96e48fe81fa66d9fc480c33",
+            "name": "mcp-MCP_AUTO_009-sdk-preflight-b",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-10T07:57:20.667096+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "schema": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194",
+            "path": "shared.txt",
+            "content": "alpha sdk-preflight"
+          },
+          "output": {
+            "path": "shared.txt",
+            "rev": 1,
+            "sha256": "fbd03531fc7f68520366e15b9c579fa67b87b485d64192866b409234cb7e5676",
+            "size": 19,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "a3257e97e96e48fe81fa66d9fc480c33",
+            "path": "shared.txt",
+            "content": "beta sdk-preflight"
+          },
+          "output": {
+            "path": "shared.txt",
+            "rev": 1,
+            "sha256": "044d52268fd38322f087172217a3365f45cd9fdc7c12e4bc4bacbeb29432d986",
+            "size": 18,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194",
+            "ttl_seconds": 600
+          },
+          "output": {
+            "sandbox_id": "skc-85e2e0ff7d",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32772",
+            "volume": "skc-vol-9e5d40f1be8f4f93a03a815822a7d194",
+            "materialized_files": 1,
+            "synced_revision": 1
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "a3257e97e96e48fe81fa66d9fc480c33",
+            "ttl_seconds": 600
+          },
+          "output": {
+            "sandbox_id": "skc-6afcdb33d9",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32773",
+            "volume": "skc-vol-a3257e97e96e48fe81fa66d9fc480c33",
+            "materialized_files": 1,
+            "synced_revision": 1
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194",
+            "command": "cat shared.txt && printf 'only-a sdk-preflight' > only-a.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 8,
+            "stdout": "alpha sdk-preflight",
+            "stderr": "",
+            "stdout_bytes": 19,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-85e2e0ff7d",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 1,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [
+                "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> only-a.txt`",
+                "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+              ],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "a3257e97e96e48fe81fa66d9fc480c33",
+            "command": "test ! -e only-a.txt && cat shared.txt && printf 'only-b sdk-preflight' > only-b.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 9,
+            "stdout": "beta sdk-preflight",
+            "stderr": "",
+            "stdout_bytes": 18,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-6afcdb33d9",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 1,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [
+                "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> only-b.txt`",
+                "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+              ],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194",
+            "command": "test ! -e only-b.txt && cat shared.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 6,
+            "stdout": "alpha sdk-preflight",
+            "stderr": "",
+            "stdout_bytes": 19,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-85e2e0ff7d",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 1,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sync_pull",
+          "arguments": {
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194"
+          },
+          "output": {
+            "pulled": true,
+            "applied": [
+              {
+                "path": "only-a.txt",
+                "kind": "import"
+              }
+            ],
+            "conflicts": [],
+            "failures": [],
+            "skipped_ignored": [],
+            "bytes": 20,
+            "duration_ms": 7,
+            "warnings": [],
+            "policy": "sandbox_wins"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sync_pull",
+          "arguments": {
+            "session_id": "a3257e97e96e48fe81fa66d9fc480c33"
+          },
+          "output": {
+            "pulled": true,
+            "applied": [
+              {
+                "path": "only-b.txt",
+                "kind": "import"
+              }
+            ],
+            "conflicts": [],
+            "failures": [],
+            "skipped_ignored": [],
+            "bytes": 20,
+            "duration_ms": 8,
+            "warnings": [],
+            "policy": "sandbox_wins"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194",
+            "path": "only-a.txt"
+          },
+          "output": {
+            "content": "only-a sdk-preflight",
+            "size": 20,
+            "sha256": "8f994a7ebc132bf2592774cb0d5d1272fd825cf3d65764d4002fe5cda11400e6",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "a3257e97e96e48fe81fa66d9fc480c33",
+            "path": "only-b.txt"
+          },
+          "output": {
+            "content": "only-b sdk-preflight",
+            "size": 20,
+            "sha256": "f668949812ad8ff54a382191361317eaeb1c3d320531a613076099b29fe161d5",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194",
+            "path": "only-b.txt"
+          },
+          "output": {
+            "error": {
+              "code": "file_not_found",
+              "message": "File không tồn tại: 'only-b.txt'"
+            }
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "a3257e97e96e48fe81fa66d9fc480c33",
+            "path": "only-a.txt"
+          },
+          "output": {
+            "error": {
+              "code": "file_not_found",
+              "message": "File không tồn tại: 'only-a.txt'"
+            }
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194"
+          },
+          "output": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 2,
+              "warnings": []
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "a3257e97e96e48fe81fa66d9fc480c33"
+          },
+          "output": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194"
+          },
+          "output": {
+            "session_id": "9e5d40f1be8f4f93a03a815822a7d194",
+            "state": "STANDBY",
+            "workspace_id": "4f1eadebb7cd",
+            "sandbox_id": null,
+            "provider_state": null,
+            "expires_at": null
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "a3257e97e96e48fe81fa66d9fc480c33"
+          },
+          "output": {
+            "session_id": "a3257e97e96e48fe81fa66d9fc480c33",
+            "state": "STANDBY",
+            "workspace_id": "172e37a2f8c7",
+            "sandbox_id": null,
+            "provider_state": null,
+            "expires_at": null
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "MCP_AUTO_010",
+      "status": "PASS",
+      "duration_seconds": 2.381,
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "mcp-MCP_AUTO_010-sdk-preflight",
+            "conflict_policy": "sandbox_wins"
+          },
+          "output": {
+            "workspace_id": "08c7e42aae06",
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475",
+            "name": "mcp-MCP_AUTO_010-sdk-preflight",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-10T07:57:23.648062+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "schema": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475",
+            "path": "shared.txt",
+            "content": "base sdk-preflight"
+          },
+          "output": {
+            "path": "shared.txt",
+            "rev": 1,
+            "sha256": "7aa4683ea63568dd5f7cdda17d9018005a235aef918a68da543ebaa5c069f80a",
+            "size": 18,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475",
+            "ttl_seconds": 600
+          },
+          "output": {
+            "sandbox_id": "skc-019693e667",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32774",
+            "volume": "skc-vol-2228b2aea8eb4c81b3b5d41e0b359475",
+            "materialized_files": 1,
+            "synced_revision": 1
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475",
+            "command": "printf 'sandbox sdk-preflight' > shared.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 8,
+            "stdout": "",
+            "stderr": "",
+            "stdout_bytes": 0,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-019693e667",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 1,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [
+                "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> shared.txt`",
+                "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+              ],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475",
+            "path": "shared.txt",
+            "content": "vfs sdk-preflight"
+          },
+          "output": {
+            "path": "shared.txt",
+            "rev": 2,
+            "sha256": "5dbf4a5450e817d5c89e2d01a887485c8fe3c6f7a6f32e7a05316dd3ad5b0fca",
+            "size": 17,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sync_pull",
+          "arguments": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475"
+          },
+          "output": {
+            "pulled": true,
+            "applied": [
+              {
+                "path": "shared.txt",
+                "kind": "update"
+              }
+            ],
+            "conflicts": [
+              {
+                "path": "shared.txt",
+                "kind": "modify_vs_modify",
+                "sandbox_sha256": "a673bbf7b5d29c1d27072497e790b5c4e1537eeb2f568e50fbb1d64940398441",
+                "vfs_sha256": "5dbf4a5450e817d5c89e2d01a887485c8fe3c6f7a6f32e7a05316dd3ad5b0fca"
+              }
+            ],
+            "failures": [],
+            "skipped_ignored": [],
+            "bytes": 21,
+            "duration_ms": 8,
+            "warnings": [
+              "Sandbox thắng: ghi đè 1 xung đột trong kho"
+            ],
+            "policy": "sandbox_wins"
+          },
+          "checks": {
+            "execution": true,
+            "output": true,
+            "schema": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475",
+            "path": "shared.txt"
+          },
+          "output": {
+            "content": "sandbox sdk-preflight",
+            "size": 21,
+            "sha256": "a673bbf7b5d29c1d27072497e790b5c4e1537eeb2f568e50fbb1d64940398441",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475",
+            "command": "cat shared.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 6,
+            "stdout": "sandbox sdk-preflight",
+            "stderr": "",
+            "stdout_bytes": 21,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-019693e667",
+            "sync": {
+              "pushed": true,
+              "skipped": false,
+              "revision": 3,
+              "put": 0,
+              "deleted": 0,
+              "bytes": 0,
+              "duration_ms": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475"
+          },
+          "output": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475"
+          },
+          "output": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475",
+            "state": "STANDBY",
+            "workspace_id": "08c7e42aae06",
+            "sandbox_id": null,
+            "provider_state": null,
+            "expires_at": null
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "2228b2aea8eb4c81b3b5d41e0b359475",
+            "path": "shared.txt"
+          },
+          "output": {
+            "content": "sandbox sdk-preflight",
+            "size": 21,
+            "sha256": "a673bbf7b5d29c1d27072497e790b5c4e1537eeb2f568e50fbb1d64940398441",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "MCP_AUTO_011",
+      "status": "PASS",
+      "duration_seconds": 11.049,
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "mcp-MCP_AUTO_011-sdk-preflight",
+            "conflict_policy": "error"
+          },
+          "output": {
+            "workspace_id": "dd1827ccf946",
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "name": "mcp-MCP_AUTO_011-sdk-preflight",
+            "conflict_policy": "error",
+            "created_at": "2026-12-10T07:57:26.027182+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "schema": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "path": "shared.txt",
+            "content": "base sdk-preflight"
+          },
+          "output": {
+            "path": "shared.txt",
+            "rev": 1,
+            "sha256": "7aa4683ea63568dd5f7cdda17d9018005a235aef918a68da543ebaa5c069f80a",
+            "size": 18,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "ttl_seconds": 600
+          },
+          "output": {
+            "sandbox_id": "skc-045d78f167",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32775",
+            "volume": "skc-vol-6de0077878ae41a4928c10f12fed9d7c",
+            "materialized_files": 1,
+            "synced_revision": 1
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "command": "printf 'sandbox sdk-preflight' > shared.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 7,
+            "stdout": "",
+            "stderr": "",
+            "stdout_bytes": 0,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-045d78f167",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 1,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [
+                "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> shared.txt`",
+                "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+              ],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "path": "shared.txt",
+            "content": "vfs sdk-preflight"
+          },
+          "output": {
+            "path": "shared.txt",
+            "rev": 2,
+            "sha256": "5dbf4a5450e817d5c89e2d01a887485c8fe3c6f7a6f32e7a05316dd3ad5b0fca",
+            "size": 17,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sync_pull",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c"
+          },
+          "output": {
+            "error": {
+              "code": "conflict",
+              "message": "Pull-back phát hiện 1 xung đột với kho (chính sách 'error') — không nhận gì về",
+              "details": {
+                "conflicts": [
+                  {
+                    "path": "shared.txt",
+                    "kind": "modify_vs_modify",
+                    "sandbox_sha256": "a673bbf7b5d29c1d27072497e790b5c4e1537eeb2f568e50fbb1d64940398441",
+                    "vfs_sha256": "5dbf4a5450e817d5c89e2d01a887485c8fe3c6f7a6f32e7a05316dd3ad5b0fca"
+                  }
+                ]
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "schema": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "path": "shared.txt"
+          },
+          "output": {
+            "content": "vfs sdk-preflight",
+            "size": 17,
+            "sha256": "5dbf4a5450e817d5c89e2d01a887485c8fe3c6f7a6f32e7a05316dd3ad5b0fca",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "command": "printf 'must-not-run' > blocked.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "error": {
+              "code": "conflict",
+              "message": "Sandbox có 1 thay đổi chưa về kho mà push sắp đè — pull-back trước hoặc đổi chính sách xung đột",
+              "details": {
+                "guarded": [
+                  {
+                    "path": "shared.txt",
+                    "kind": "put"
+                  }
+                ]
+              }
+            }
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c"
+          },
+          "output": {
+            "error": {
+              "code": "conflict",
+              "message": "Sandbox có thay đổi chưa nhận về kho — pull thất bại/bị chặn. Gọi lại với force=true để bỏ thay đổi.",
+              "details": {
+                "pull": {
+                  "code": "conflict",
+                  "message": "Pull-back phát hiện 1 xung đột với kho (chính sách 'error') — không nhận gì về",
+                  "conflicts": [
+                    {
+                      "path": "shared.txt",
+                      "kind": "modify_vs_modify",
+                      "sandbox_sha256": "a673bbf7b5d29c1d27072497e790b5c4e1537eeb2f568e50fbb1d64940398441",
+                      "vfs_sha256": "5dbf4a5450e817d5c89e2d01a887485c8fe3c6f7a6f32e7a05316dd3ad5b0fca"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c"
+          },
+          "output": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "state": "RUNNING",
+            "workspace_id": "dd1827ccf946",
+            "sandbox_id": "skc-045d78f167",
+            "provider_state": "running",
+            "expires_at": "2026-12-10T08:07:26.045235+00:00"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "path": "shared.txt",
+            "content": "sandbox sdk-preflight"
+          },
+          "output": {
+            "path": "shared.txt",
+            "rev": 3,
+            "sha256": "a673bbf7b5d29c1d27072497e790b5c4e1537eeb2f568e50fbb1d64940398441",
+            "size": 21,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true
+          }
+        },
+        {
+          "tool": "sync_pull",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c"
+          },
+          "output": {
+            "pulled": true,
+            "applied": [
+              {
+                "path": "shared.txt",
+                "kind": "mark"
+              }
+            ],
+            "conflicts": [],
+            "failures": [],
+            "skipped_ignored": [],
+            "bytes": 0,
+            "duration_ms": 1,
+            "warnings": [],
+            "policy": "error"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "command": "test ! -e blocked.txt && cat shared.txt",
+            "timeout_seconds": 30
+          },
+          "output": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 6,
+            "stdout": "sandbox sdk-preflight",
+            "stderr": "",
+            "stdout_bytes": 21,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-045d78f167",
+            "sync": {
+              "pushed": true,
+              "skipped": false,
+              "revision": 3,
+              "put": 0,
+              "deleted": 0,
+              "bytes": 0,
+              "duration_ms": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c"
+          },
+          "output": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "sandbox_status",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c"
+          },
+          "output": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "state": "STANDBY",
+            "workspace_id": "dd1827ccf946",
+            "sandbox_id": null,
+            "provider_state": null,
+            "expires_at": null
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "session_id": "6de0077878ae41a4928c10f12fed9d7c",
+            "path": "shared.txt"
+          },
+          "output": {
+            "content": "sandbox sdk-preflight",
+            "size": 21,
+            "sha256": "a673bbf7b5d29c1d27072497e790b5c4e1537eeb2f568e50fbb1d64940398441",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "checks": {
+            "execution": true,
+            "output": true
+          }
+        }
+      ]
+    }
+  ]
+}

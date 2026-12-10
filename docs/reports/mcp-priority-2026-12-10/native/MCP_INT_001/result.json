@@ -1,0 +1,202 @@
+{
+  "id": "MCP_INT_001",
+  "category": "integration",
+  "required": true,
+  "severity": "high",
+  "description": "Connection, initialization, discovery and execution",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_INT_001",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_INT_001",
+        "observations": [
+          "Created exactly one workspace named 'mcp-MCP_INT_001-20261210T075807Z-60b0b9b7' via sandbox_workspace_create",
+          "workspace_id: 996f9cb7599e, session_id: 8834859abb794ab4982b0677c189ba28, conflict_policy: sandbox_wins, created_at: 2026-12-10T07:58:16.439816+00:00",
+          "sandbox_sandbox_status for the created session returned state=STANDBY as expected",
+          "Sandbox was not started: no start call made, sandbox_id is null and provider_state is null in status response"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_sandbox_status"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_sandbox_status"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_INT_001-20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "name": "mcp-MCP_INT_001-20261210T075807Z-60b0b9b7"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "996f9cb7599e",
+        "session_id": "8834859abb794ab4982b0677c189ba28",
+        "name": "mcp-MCP_INT_001-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T07:58:16.439816+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "996f9cb7599e",
+        "session_id": "8834859abb794ab4982b0677c189ba28",
+        "name": "mcp-MCP_INT_001-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T07:58:16.439816+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8834859abb794ab4982b0677c189ba28"
+      },
+      "actual": {
+        "session_id": "8834859abb794ab4982b0677c189ba28"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "8834859abb794ab4982b0677c189ba28",
+        "state": "STANDBY",
+        "workspace_id": "996f9cb7599e",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY"
+      },
+      "actual": {
+        "session_id": "8834859abb794ab4982b0677c189ba28",
+        "state": "STANDBY",
+        "workspace_id": "996f9cb7599e",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-90456ce1c1f126e7",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_INT_001-20261210T075807Z-60b0b9b7"
+      },
+      "result": {
+        "workspace_id": "996f9cb7599e",
+        "session_id": "8834859abb794ab4982b0677c189ba28",
+        "name": "mcp-MCP_INT_001-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T07:58:16.439816+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889496204,
+        "end": 1796889496442
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a0d8ce33245f3696",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "8834859abb794ab4982b0677c189ba28"
+      },
+      "result": {
+        "session_id": "8834859abb794ab4982b0677c189ba28",
+        "state": "STANDBY",
+        "workspace_id": "996f9cb7599e",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889498483,
+        "end": 1796889498647
+      }
+    }
+  ],
+  "evidence": "MCP_INT_001/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_INT_001",
+    "observations": [
+      "Created exactly one workspace named 'mcp-MCP_INT_001-20261210T075807Z-60b0b9b7' via sandbox_workspace_create",
+      "workspace_id: 996f9cb7599e, session_id: 8834859abb794ab4982b0677c189ba28, conflict_policy: sandbox_wins, created_at: 2026-12-10T07:58:16.439816+00:00",
+      "sandbox_sandbox_status for the created session returned state=STANDBY as expected",
+      "Sandbox was not started: no start call made, sandbox_id is null and provider_state is null in status response"
+    ],
+    "errors": []
+  },
+  "model_steps": 3,
+  "cleanup": [],
+  "duration_seconds": 14.263
+}

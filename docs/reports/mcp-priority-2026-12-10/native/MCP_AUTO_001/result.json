@@ -1,0 +1,374 @@
+{
+  "id": "MCP_AUTO_001",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "VFS multi-tool regression and output validation",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_001",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_001",
+        "observations": [
+          "Created exactly one workspace: name=mcp-MCP_AUTO_001-20261210T075807Z-60b0b9b7, workspace_id=725a3e97596d, session_id=bdcffdb2e89e4ee1a5d06402f6f6d741, conflict_policy=sandbox_wins",
+          "sandbox_file_write note.txt rev=1 sha256=91d3f9599d7770c2291fd0bb563f926c0ae3610c78a9c2db5a2a247726fb8be4 size=31 bytes (content 'hello 20261210T075807Z-60b0b9b7', no newline)",
+          "First sandbox_file_read returned exact content 'hello 20261210T075807Z-60b0b9b7', size=31, is_binary=0, sha256 matched the write",
+          "sandbox_file_edit replaced 'hello' -> 'verified': rev=2, used_fuzzy=false (exact match), sha256=8f4bf0187e9a6ec191cb60dc91474c656e71306cbb0bf79769618053c4ce1e6d, size=34",
+          "Second sandbox_file_read returned exact content 'verified 20261210T075807Z-60b0b9b7', size=34, is_binary=0, sha256 matched the edit — verification requirement satisfied",
+          "Sandbox was never started (no sandbox start tool invoked), per scenario restriction"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_read",
+        "sandbox_file_edit",
+        "sandbox_file_read"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_read",
+        "sandbox_file_edit",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_001-20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_001-20261210T075807Z-60b0b9b7"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "725a3e97596d",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741",
+        "name": "mcp-MCP_AUTO_001-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T07:59:34.812265+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "725a3e97596d",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741",
+        "name": "mcp-MCP_AUTO_001-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T07:59:34.812265+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741",
+        "path": "note.txt",
+        "content": "hello 20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "content": "hello 20261210T075807Z-60b0b9b7",
+        "path": "note.txt",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "note.txt",
+        "rev": 1,
+        "sha256": "91d3f9599d7770c2291fd0bb563f926c0ae3610c78a9c2db5a2a247726fb8be4",
+        "size": 31,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741",
+        "path": "note.txt"
+      },
+      "actual": {
+        "path": "note.txt",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "hello 20261210T075807Z-60b0b9b7",
+        "size": 31,
+        "sha256": "91d3f9599d7770c2291fd0bb563f926c0ae3610c78a9c2db5a2a247726fb8be4",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "hello 20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "content": "hello 20261210T075807Z-60b0b9b7",
+        "size": 31,
+        "sha256": "91d3f9599d7770c2291fd0bb563f926c0ae3610c78a9c2db5a2a247726fb8be4",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_edit arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741",
+        "path": "note.txt",
+        "old_text": "hello",
+        "new_text": "verified"
+      },
+      "actual": {
+        "new_text": "verified",
+        "old_text": "hello",
+        "path": "note.txt",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_edit execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "note.txt",
+        "rev": 2,
+        "sha256": "8f4bf0187e9a6ec191cb60dc91474c656e71306cbb0bf79769618053c4ce1e6d",
+        "size": 34,
+        "used_fuzzy": false
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741",
+        "path": "note.txt"
+      },
+      "actual": {
+        "path": "note.txt",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "verified 20261210T075807Z-60b0b9b7",
+        "size": 34,
+        "sha256": "8f4bf0187e9a6ec191cb60dc91474c656e71306cbb0bf79769618053c4ce1e6d",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "verified 20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "content": "verified 20261210T075807Z-60b0b9b7",
+        "size": 34,
+        "sha256": "8f4bf0187e9a6ec191cb60dc91474c656e71306cbb0bf79769618053c4ce1e6d",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-bff241e2b88068a6",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_001-20261210T075807Z-60b0b9b7"
+      },
+      "result": {
+        "workspace_id": "725a3e97596d",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741",
+        "name": "mcp-MCP_AUTO_001-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T07:59:34.812265+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889574639,
+        "end": 1796889574814
+      }
+    },
+    {
+      "id": "chatcmpl-tool-bb03d37b7119cab6",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "hello 20261210T075807Z-60b0b9b7",
+        "path": "note.txt",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741"
+      },
+      "result": {
+        "path": "note.txt",
+        "rev": 1,
+        "sha256": "91d3f9599d7770c2291fd0bb563f926c0ae3610c78a9c2db5a2a247726fb8be4",
+        "size": 31,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889575606,
+        "end": 1796889576103
+      }
+    },
+    {
+      "id": "chatcmpl-tool-86c8e3df55381184",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "note.txt",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741"
+      },
+      "result": {
+        "content": "hello 20261210T075807Z-60b0b9b7",
+        "size": 31,
+        "sha256": "91d3f9599d7770c2291fd0bb563f926c0ae3610c78a9c2db5a2a247726fb8be4",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889577196,
+        "end": 1796889577331
+      }
+    },
+    {
+      "id": "chatcmpl-tool-bd0c7603352b97ff",
+      "tool": "sandbox_file_edit",
+      "arguments": {
+        "new_text": "verified",
+        "old_text": "hello",
+        "path": "note.txt",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741"
+      },
+      "result": {
+        "path": "note.txt",
+        "rev": 2,
+        "sha256": "8f4bf0187e9a6ec191cb60dc91474c656e71306cbb0bf79769618053c4ce1e6d",
+        "size": 34,
+        "used_fuzzy": false
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889591096,
+        "end": 1796889591125
+      }
+    },
+    {
+      "id": "chatcmpl-tool-819c49a2050b299f",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "note.txt",
+        "session_id": "bdcffdb2e89e4ee1a5d06402f6f6d741"
+      },
+      "result": {
+        "content": "verified 20261210T075807Z-60b0b9b7",
+        "size": 34,
+        "sha256": "8f4bf0187e9a6ec191cb60dc91474c656e71306cbb0bf79769618053c4ce1e6d",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889592181,
+        "end": 1796889592448
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_001/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_001",
+    "observations": [
+      "Created exactly one workspace: name=mcp-MCP_AUTO_001-20261210T075807Z-60b0b9b7, workspace_id=725a3e97596d, session_id=bdcffdb2e89e4ee1a5d06402f6f6d741, conflict_policy=sandbox_wins",
+      "sandbox_file_write note.txt rev=1 sha256=91d3f9599d7770c2291fd0bb563f926c0ae3610c78a9c2db5a2a247726fb8be4 size=31 bytes (content 'hello 20261210T075807Z-60b0b9b7', no newline)",
+      "First sandbox_file_read returned exact content 'hello 20261210T075807Z-60b0b9b7', size=31, is_binary=0, sha256 matched the write",
+      "sandbox_file_edit replaced 'hello' -> 'verified': rev=2, used_fuzzy=false (exact match), sha256=8f4bf0187e9a6ec191cb60dc91474c656e71306cbb0bf79769618053c4ce1e6d, size=34",
+      "Second sandbox_file_read returned exact content 'verified 20261210T075807Z-60b0b9b7', size=34, is_binary=0, sha256 matched the edit — verification requirement satisfied",
+      "Sandbox was never started (no sandbox start tool invoked), per scenario restriction"
+    ],
+    "errors": []
+  },
+  "model_steps": 6,
+  "cleanup": [],
+  "duration_seconds": 89.308
+}

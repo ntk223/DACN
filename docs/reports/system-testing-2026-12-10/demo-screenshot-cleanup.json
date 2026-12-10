@@ -1,0 +1,6 @@
+{
+  "sandbox_container_remaining": false,
+  "owned_volume_remaining": false,
+  "gateway_running": false,
+  "scope": "only screenshot demo session"
+}

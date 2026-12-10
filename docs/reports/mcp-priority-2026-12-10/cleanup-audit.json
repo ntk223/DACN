@@ -1,0 +1,7 @@
+{
+  "owned_sessions": 22,
+  "containers_remaining": [],
+  "volumes_remaining": [],
+  "gateway_process_remaining": false,
+  "scope": "sessions from the private mcp-priority-deployment database only"
+}

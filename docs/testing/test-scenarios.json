@@ -27,9 +27,9 @@
       "description": "Docker/MCP thật + workload Express/Python; chạy sau Autotest."
     },
     "agent": {
-      "label": "Agent E2E",
+      "label": "OpenCode MCP testing",
       "suite": "agent",
-      "description": "AI agent thật qua MCP, verifier độc lập; job thứ ba trên main sau Integration, cũng chạy thủ công; cần API key."
+      "description": "OpenCode native MCP, đối chiếu tool events độc lập; job thứ ba trên main sau Integration, cũng chạy thủ công; cần API key. Các kết quả Codex/relay cũ giữ làm mốc lịch sử."
     }
   },
   "scenarios": [
@@ -814,20 +814,24 @@
       "id": "AG-02",
       "job": "agent",
       "title": "Agent kiểm tra hợp đồng và dữ liệu đầu vào sai",
-      "automation_status": "planned",
+      "automation_status": "implemented",
       "preconditions": [
-        "Bộ kịch bản agent chuyên biệt và verifier mới: cần bổ sung."
+        "Gateway test riêng; OpenCode và LLM key hợp lệ."
       ],
       "steps": [
-        "Giao nhiệm vụ tạo/đọc/sửa/xóa file và thử session/path/input không hợp lệ qua MCP."
+        "Chạy MCP_INT_001/002 và MCP_AUTO_001…004; MCP_AUTO_008 kiểm tra thêm file_delete và đồng bộ."
       ],
       "expected": [
-        "Agent ghi được bằng chứng lỗi chuẩn; không sửa mã nền tảng hoặc hạ kỳ vọng để tự báo PASS."
+        "Đúng tool/order/session/output và mã lỗi; không lấy lời model làm bằng chứng.",
+        "Thiếu path được xác nhận tại native OpenCode boundary, auth MCP vẫn tùy điều kiện."
       ],
       "test_refs": [],
-      "runner_refs": [],
+      "runner_refs": [
+        "mcp-testing/scripts/run_tests.py::main",
+        "mcp-testing/scripts/validate_results.py::validate"
+      ],
       "required": false,
-      "evidence": "agent/tool-calls.json và agent/report.json"
+      "evidence": "mcp-testing/reports/<run>/report.json và native events của từng MCP case"
     },
     {
       "id": "AG-03",
@@ -854,21 +858,25 @@
       "id": "AG-04",
       "job": "agent",
       "title": "Agent thao tác pause/resume/renew và stop lỗi",
-      "automation_status": "planned",
+      "automation_status": "implemented",
       "preconditions": [
-        "Runner/verifier agent chuyên biệt và cơ chế chèn lỗi pull: cần bổ sung."
+        "Docker gateway test riêng, pause/resume/renew qua MCP."
       ],
       "steps": [
-        "Agent pause/resume/renew, đọc file, stop.",
-        "Runner gây lỗi pull có kiểm soát trong phiên test."
+        "MCP_AUTO_005: pause, command bị từ chối, renew thêm 120 giây, resume và đọc dữ liệu.",
+        "MCP_AUTO_011: tạo conflict theo policy error, thử stop không force, xác nhận vẫn RUNNING rồi giải quyết và stop."
       ],
       "expected": [
-        "Đúng state/expiry; lỗi stop không xóa dữ liệu hoặc volume."
+        "Expiry mới bằng expiry đã quan sát cộng đúng 120 giây; giữ sandbox ID và nội dung file.",
+        "Stop bị conflict giữ tài nguyên; sau giải quyết thì stop và đọc được dữ liệu VFS."
       ],
       "test_refs": [],
-      "runner_refs": [],
+      "runner_refs": [
+        "mcp-testing/scripts/run_tests.py::main",
+        "mcp-testing/scripts/validate_results.py::validate"
+      ],
       "required": false,
-      "evidence": "agent/tool-calls.json và agent/report.json"
+      "evidence": "MCP_AUTO_005 và MCP_AUTO_011/result.json, events.jsonl"
     },
     {
       "id": "AG-05",
@@ -891,6 +899,99 @@
       "runner_refs": [],
       "required": false,
       "evidence": "agent/tool-calls.json và agent/report.json"
+    },
+    {
+      "id": "AG-06",
+      "job": "agent",
+      "title": "Agent kiểm tra tạo sửa xóa và đồng bộ hai chiều",
+      "automation_status": "implemented",
+      "preconditions": [
+        "OpenCode, LLM key và Docker gateway test riêng; synthetic data."
+      ],
+      "steps": [
+        "MCP_AUTO_008: start rồi tạo, sửa, xóa file VFS.",
+        "Đối chiếu pending, command tự push 2 file/xóa 1, pull file kết quả và đọc sau stop."
+      ],
+      "expected": [
+        "Đúng nội dung trong Docker; file xóa không tồn tại; kết quả được lưu VFS; không ping-pong."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "mcp-testing/scripts/run_tests.py::main",
+        "mcp-testing/scripts/validate_results.py::validate"
+      ],
+      "required": false,
+      "evidence": "mcp-testing/reports/<run>/report.json, junit.xml và native events; kết quả chạy được báo riêng"
+    },
+    {
+      "id": "AG-07",
+      "job": "agent",
+      "title": "Agent kiểm tra cô lập hai workspace",
+      "automation_status": "implemented",
+      "preconditions": [
+        "OpenCode, LLM key và Docker gateway test riêng; synthetic data."
+      ],
+      "steps": [
+        "MCP_AUTO_009: tạo hai workspace với cùng tên file, nội dung riêng.",
+        "Chạy command, tạo output riêng, pull và đọc chéo rồi stop từng phiên."
+      ],
+      "expected": [
+        "Đúng session/sandbox ID; không thấy file của workspace kia; dữ liệu mỗi phiên đúng."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "mcp-testing/scripts/run_tests.py::main",
+        "mcp-testing/scripts/validate_results.py::validate"
+      ],
+      "required": false,
+      "evidence": "mcp-testing/reports/<run>/report.json, junit.xml và native events; kết quả chạy được báo riêng"
+    },
+    {
+      "id": "AG-08",
+      "job": "agent",
+      "title": "Agent kiểm tra command lỗi và timeout",
+      "automation_status": "implemented",
+      "preconditions": [
+        "OpenCode, LLM key và Docker gateway test riêng; synthetic data."
+      ],
+      "steps": [
+        "MCP_AUTO_006: command exit 7 có stderr, rồi chạy lệnh hợp lệ.",
+        "MCP_AUTO_007: timeout 1 giây với process con, chờ 5 giây rồi kiểm tra không có file ghi muộn."
+      ],
+      "expected": [
+        "Đúng exit code/stdout/stderr/timed_out; kill process group; sandbox vẫn chạy được command tiếp."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "mcp-testing/scripts/run_tests.py::main",
+        "mcp-testing/scripts/validate_results.py::validate"
+      ],
+      "required": false,
+      "evidence": "mcp-testing/reports/<run>/report.json, junit.xml và native events; kết quả chạy được báo riêng"
+    },
+    {
+      "id": "AG-09",
+      "job": "agent",
+      "title": "Agent kiểm tra hai policy xung đột",
+      "automation_status": "implemented",
+      "preconditions": [
+        "OpenCode, LLM key và Docker gateway test riêng; synthetic data."
+      ],
+      "steps": [
+        "MCP_AUTO_010: hai phía sửa cùng file với sandbox_wins.",
+        "MCP_AUTO_011: error chặn pull, command và stop; giữ dữ liệu, giải quyết conflict rồi tiếp tục."
+      ],
+      "expected": [
+        "sandbox_wins báo modify_vs_modify và giữ bản Docker.",
+        "error bảo toàn bản VFS và sandbox; command bị chặn không tạo side effect; stop không force sau giải quyết."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "mcp-testing/scripts/run_tests.py::main",
+        "mcp-testing/scripts/validate_results.py::validate"
+      ],
+      "required": false,
+      "evidence": "mcp-testing/reports/<run>/report.json, junit.xml và native events; kết quả chạy được báo riêng"
     }
   ]
 }

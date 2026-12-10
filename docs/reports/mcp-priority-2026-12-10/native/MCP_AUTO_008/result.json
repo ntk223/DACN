@@ -1,0 +1,1233 @@
+{
+  "id": "MCP_AUTO_008",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Auto-push create/edit/delete and pull generated output without ping-pong",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_008",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_008",
+        "observations": [
+          "workspace_create: tạo workspace 'mcp-MCP_AUTO_008-20261210T075807Z-60b0b9b7' thành công (workspace_id=bb6c552d5733, session_id=0a397cbbaca34747bd4c4374f080b306, conflict_policy=sandbox_wins)",
+          "file_write existing.txt=\"old\\n\" (rev 1, size 4), file_write delete.txt=\"obsolete\\n\" (rev 2, size 9)",
+          "sandbox_start TTL=600: state=RUNNING, sandbox_id=skc-d60673c8e6, materialized_files=2, synced_revision=2",
+          "file_write new.txt=\"new 20261210T075807Z-60b0b9b7\\n\" (rev 3, size 30)",
+          "file_edit existing.txt old→updated thành công, used_fuzzy=false (rev 4, size 8)",
+          "file_delete delete.txt thành công (rev 5, origin=vfs)",
+          "sync_status trước command: pending_put=2, pending_delete=1, pending_push=3, synced_revision=2 — khớp kỳ vọng",
+          "command_run (timeout_seconds=30, bỏ cwd): exit_code=0, timed_out=false, stdout=\"updated\\nnew 20261210T075807Z-60b0b9b7\\n\" đúng kỳ vọng; sync.pushed=true, sync.put=2, sync.deleted=1 (tự push 2 file, xóa 1 file); policy layer2=audit chỉ cảnh báo về chuyển hướng > generated.txt",
+          "sync_pull: pulled=true, applied=[{path:generated.txt, kind:import}], conflicts=[], failures=[], bytes=35",
+          "file_read generated.txt sau pull: content=\"generated 20261210T075807Z-60b0b9b7\" không newline (size 35, sha256=9ea679f7...)",
+          "file_read existing.txt: content=\"updated\\n\" (size 8)",
+          "file_read delete.txt: nhận lỗi file_not_found ('File không tồn tại: delete.txt') — đây là lỗi DỰ KIẾN theo kịch bản, đã ghi nhận và tiếp tục",
+          "sync_status sau pull: pending_push=0, pending_put=0, pending_delete=0, workspace_revision=6, synced_revision=5",
+          "sandbox_stop không force: state=STANDBY, pulled không có thay đổi mới",
+          "sandbox_status sau stop: state=STANDBY, sandbox_id=null, expires_at=null",
+          "file_read generated.txt sau stop (từ kho VFS): content=\"generated 20261210T075807Z-60b0b9b7\" không newline, size 35 — dữ liệu được giữ nguyên sau khi dừng sandbox",
+          "Thực hiện đúng thứ tự mọi bước, không retry, không tạo thêm workspace, mọi command bỏ cwd"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_write",
+        "sandbox_sandbox_start",
+        "sandbox_file_write",
+        "sandbox_file_edit",
+        "sandbox_file_delete",
+        "sandbox_sync_status",
+        "sandbox_command_run",
+        "sandbox_sync_pull",
+        "sandbox_file_read",
+        "sandbox_file_read",
+        "sandbox_file_read",
+        "sandbox_sync_status",
+        "sandbox_sandbox_stop",
+        "sandbox_sandbox_status",
+        "sandbox_file_read"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_write",
+        "sandbox_sandbox_start",
+        "sandbox_file_write",
+        "sandbox_file_edit",
+        "sandbox_file_delete",
+        "sandbox_sync_status",
+        "sandbox_command_run",
+        "sandbox_sync_pull",
+        "sandbox_file_read",
+        "sandbox_file_read",
+        "sandbox_file_read",
+        "sandbox_sync_status",
+        "sandbox_sandbox_stop",
+        "sandbox_sandbox_status",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_008-20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_008-20261210T075807Z-60b0b9b7"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "bb6c552d5733",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "name": "mcp-MCP_AUTO_008-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:07:17.435149+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "bb6c552d5733",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "name": "mcp-MCP_AUTO_008-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:07:17.435149+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "path": "existing.txt",
+        "content": "old\n"
+      },
+      "actual": {
+        "content": "old\n",
+        "path": "existing.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "existing.txt",
+        "rev": 1,
+        "sha256": "01d09d19c2139a46aebfb577780d123d7396e97201bc7ead210a2ebff8239dee",
+        "size": 4,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "path": "delete.txt",
+        "content": "obsolete\n"
+      },
+      "actual": {
+        "content": "obsolete\n",
+        "path": "delete.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "delete.txt",
+        "rev": 2,
+        "sha256": "abdcccf4a6a5fae3da2c8232d6fbf33b61d5db886742c35218e724b8e5c6b0e0",
+        "size": 9,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 sandbox_start arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "ttl_seconds": 600
+      },
+      "actual": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "ttl_seconds": 600
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 sandbox_start execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "sandbox_id": "skc-d60673c8e6",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32779",
+        "volume": "skc-vol-0a397cbbaca34747bd4c4374f080b306",
+        "materialized_files": 2,
+        "synced_revision": 2
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 sandbox_start output",
+      "passed": true,
+      "expected": {
+        "state": "RUNNING"
+      },
+      "actual": {
+        "sandbox_id": "skc-d60673c8e6",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32779",
+        "volume": "skc-vol-0a397cbbaca34747bd4c4374f080b306",
+        "materialized_files": 2,
+        "synced_revision": 2
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "path": "new.txt",
+        "content": "new 20261210T075807Z-60b0b9b7\n"
+      },
+      "actual": {
+        "content": "new 20261210T075807Z-60b0b9b7\n",
+        "path": "new.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "new.txt",
+        "rev": 3,
+        "sha256": "57723d64522d9cc759342b8ee5975a2c8a5dc0699c74fcd5166e103c0b1b1781",
+        "size": 30,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 file_edit arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "path": "existing.txt",
+        "old_text": "old",
+        "new_text": "updated"
+      },
+      "actual": {
+        "new_text": "updated",
+        "old_text": "old",
+        "path": "existing.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 file_edit execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "existing.txt",
+        "rev": 4,
+        "sha256": "e06f60fa8cf5bea891e59dc0ed5b7af55b8cccd081ba9cfbca0ff1acadd9a47f",
+        "size": 8,
+        "used_fuzzy": false
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 7 file_delete arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "path": "delete.txt"
+      },
+      "actual": {
+        "path": "delete.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 7 file_delete execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "delete.txt",
+        "rev": 5,
+        "sha256": "abdcccf4a6a5fae3da2c8232d6fbf33b61d5db886742c35218e724b8e5c6b0e0",
+        "origin": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 8 sync_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "actual": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 8 sync_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_revision": 5,
+        "status": "synced",
+        "sandbox_id": "skc-d60673c8e6",
+        "synced_revision": 2,
+        "pending_push": 3,
+        "pending_put": 2,
+        "pending_delete": 1
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 8 sync_status output",
+      "passed": true,
+      "expected": {
+        "pending_put": 2,
+        "pending_delete": 1,
+        "sandbox_id": "skc-d60673c8e6"
+      },
+      "actual": {
+        "workspace_revision": 5,
+        "status": "synced",
+        "sandbox_id": "skc-d60673c8e6",
+        "synced_revision": 2,
+        "pending_push": 3,
+        "pending_put": 2,
+        "pending_delete": 1
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 9 command_run arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "command": "cat existing.txt new.txt && test ! -e delete.txt && printf 'generated 20261210T075807Z-60b0b9b7' > generated.txt",
+        "timeout_seconds": 30
+      },
+      "actual": {
+        "command": "cat existing.txt new.txt && test ! -e delete.txt && printf 'generated 20261210T075807Z-60b0b9b7' > generated.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "timeout_seconds": 30
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 9 command_run execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 9,
+        "stdout": "updated\nnew 20261210T075807Z-60b0b9b7\n",
+        "stderr": "",
+        "stdout_bytes": 38,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-d60673c8e6",
+        "sync": {
+          "pushed": true,
+          "skipped": false,
+          "revision": 5,
+          "put": 2,
+          "deleted": 1,
+          "bytes": 38,
+          "duration_ms": 22,
+          "guarded": []
+        },
+        "policy": {
+          "warnings": [
+            "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> generated.txt`",
+            "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+          ],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 9 command_run output",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout": "updated\nnew 20261210T075807Z-60b0b9b7\n",
+        "stderr": "",
+        "sandbox_id": "skc-d60673c8e6",
+        "sync": {
+          "pushed": true,
+          "put": 2,
+          "deleted": 1
+        }
+      },
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 9,
+        "stdout": "updated\nnew 20261210T075807Z-60b0b9b7\n",
+        "stderr": "",
+        "stdout_bytes": 38,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-d60673c8e6",
+        "sync": {
+          "pushed": true,
+          "skipped": false,
+          "revision": 5,
+          "put": 2,
+          "deleted": 1,
+          "bytes": 38,
+          "duration_ms": 22,
+          "guarded": []
+        },
+        "policy": {
+          "warnings": [
+            "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> generated.txt`",
+            "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+          ],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 10 sync_pull arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "actual": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 10 sync_pull execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "pulled": true,
+        "applied": [
+          {
+            "path": "generated.txt",
+            "kind": "import"
+          }
+        ],
+        "conflicts": [],
+        "failures": [],
+        "skipped_ignored": [],
+        "bytes": 35,
+        "duration_ms": 17,
+        "warnings": [],
+        "policy": "sandbox_wins"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 10 sync_pull output",
+      "passed": true,
+      "expected": {
+        "pulled": true,
+        "failures": []
+      },
+      "actual": {
+        "pulled": true,
+        "applied": [
+          {
+            "path": "generated.txt",
+            "kind": "import"
+          }
+        ],
+        "conflicts": [],
+        "failures": [],
+        "skipped_ignored": [],
+        "bytes": 35,
+        "duration_ms": 17,
+        "warnings": [],
+        "policy": "sandbox_wins"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 11 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "path": "generated.txt"
+      },
+      "actual": {
+        "path": "generated.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 11 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "generated 20261210T075807Z-60b0b9b7",
+        "size": 35,
+        "sha256": "9ea679f707318b7a2626f56d89e3652e6ce92f6b49ed216d5bd364a6647c40fc",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 11 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "generated 20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "content": "generated 20261210T075807Z-60b0b9b7",
+        "size": 35,
+        "sha256": "9ea679f707318b7a2626f56d89e3652e6ce92f6b49ed216d5bd364a6647c40fc",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 12 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "path": "existing.txt"
+      },
+      "actual": {
+        "path": "existing.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 12 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "updated\n",
+        "size": 8,
+        "sha256": "e06f60fa8cf5bea891e59dc0ed5b7af55b8cccd081ba9cfbca0ff1acadd9a47f",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 12 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "updated\n"
+      },
+      "actual": {
+        "content": "updated\n",
+        "size": 8,
+        "sha256": "e06f60fa8cf5bea891e59dc0ed5b7af55b8cccd081ba9cfbca0ff1acadd9a47f",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 13 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "path": "delete.txt"
+      },
+      "actual": {
+        "path": "delete.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 13 file_read expected error",
+      "passed": true,
+      "expected": {
+        "code": "file_not_found"
+      },
+      "actual": {
+        "error": {
+          "code": "file_not_found",
+          "message": "File không tồn tại: 'delete.txt'"
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 14 sync_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "actual": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 14 sync_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_revision": 6,
+        "status": "synced",
+        "sandbox_id": "skc-d60673c8e6",
+        "synced_revision": 5,
+        "pending_push": 0,
+        "pending_put": 0,
+        "pending_delete": 0
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 14 sync_status output",
+      "passed": true,
+      "expected": {
+        "pending_push": 0,
+        "sandbox_id": "skc-d60673c8e6"
+      },
+      "actual": {
+        "workspace_revision": 6,
+        "status": "synced",
+        "sandbox_id": "skc-d60673c8e6",
+        "synced_revision": 5,
+        "pending_push": 0,
+        "pending_put": 0,
+        "pending_delete": 0
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 15 sandbox_stop arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "actual": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 15 sandbox_stop execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 15 sandbox_stop output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY"
+      },
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 16 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "actual": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 16 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "state": "STANDBY",
+        "workspace_id": "bb6c552d5733",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 16 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY",
+        "sandbox_id": null
+      },
+      "actual": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "state": "STANDBY",
+        "workspace_id": "bb6c552d5733",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 17 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "path": "generated.txt"
+      },
+      "actual": {
+        "path": "generated.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 17 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "generated 20261210T075807Z-60b0b9b7",
+        "size": 35,
+        "sha256": "9ea679f707318b7a2626f56d89e3652e6ce92f6b49ed216d5bd364a6647c40fc",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 17 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "generated 20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "content": "generated 20261210T075807Z-60b0b9b7",
+        "size": 35,
+        "sha256": "9ea679f707318b7a2626f56d89e3652e6ce92f6b49ed216d5bd364a6647c40fc",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-8ddc0b2f57c35370",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_008-20261210T075807Z-60b0b9b7"
+      },
+      "result": {
+        "workspace_id": "bb6c552d5733",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "name": "mcp-MCP_AUTO_008-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:07:17.435149+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890037194,
+        "end": 1796890037437
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b5754816c2e21bc1",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "old\n",
+        "path": "existing.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "path": "existing.txt",
+        "rev": 1,
+        "sha256": "01d09d19c2139a46aebfb577780d123d7396e97201bc7ead210a2ebff8239dee",
+        "size": 4,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890040992,
+        "end": 1796890043756
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b7ecbd7bb0f859d1",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "obsolete\n",
+        "path": "delete.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "path": "delete.txt",
+        "rev": 2,
+        "sha256": "abdcccf4a6a5fae3da2c8232d6fbf33b61d5db886742c35218e724b8e5c6b0e0",
+        "size": 9,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890105000,
+        "end": 1796890105157
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9f30a2c8a536a1c6",
+      "tool": "sandbox_sandbox_start",
+      "arguments": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "ttl_seconds": 600
+      },
+      "result": {
+        "sandbox_id": "skc-d60673c8e6",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32779",
+        "volume": "skc-vol-0a397cbbaca34747bd4c4374f080b306",
+        "materialized_files": 2,
+        "synced_revision": 2
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890105814,
+        "end": 1796890106782
+      }
+    },
+    {
+      "id": "chatcmpl-tool-88903084ab48cc02",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "new 20261210T075807Z-60b0b9b7\n",
+        "path": "new.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "path": "new.txt",
+        "rev": 3,
+        "sha256": "57723d64522d9cc759342b8ee5975a2c8a5dc0699c74fcd5166e103c0b1b1781",
+        "size": 30,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890115816,
+        "end": 1796890116240
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9f1c3755c30b794d",
+      "tool": "sandbox_file_edit",
+      "arguments": {
+        "new_text": "updated",
+        "old_text": "old",
+        "path": "existing.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "path": "existing.txt",
+        "rev": 4,
+        "sha256": "e06f60fa8cf5bea891e59dc0ed5b7af55b8cccd081ba9cfbca0ff1acadd9a47f",
+        "size": 8,
+        "used_fuzzy": false
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890116878,
+        "end": 1796890117053
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a4c9e36f01a7c777",
+      "tool": "sandbox_file_delete",
+      "arguments": {
+        "path": "delete.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "path": "delete.txt",
+        "rev": 5,
+        "sha256": "abdcccf4a6a5fae3da2c8232d6fbf33b61d5db886742c35218e724b8e5c6b0e0",
+        "origin": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890117529,
+        "end": 1796890117656
+      }
+    },
+    {
+      "id": "chatcmpl-tool-861488095e77c81f",
+      "tool": "sandbox_sync_status",
+      "arguments": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "workspace_revision": 5,
+        "status": "synced",
+        "sandbox_id": "skc-d60673c8e6",
+        "synced_revision": 2,
+        "pending_push": 3,
+        "pending_put": 2,
+        "pending_delete": 1
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890127142,
+        "end": 1796890127254
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a8987492735a2fc7",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "cat existing.txt new.txt && test ! -e delete.txt && printf 'generated 20261210T075807Z-60b0b9b7' > generated.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "timeout_seconds": 30
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 9,
+        "stdout": "updated\nnew 20261210T075807Z-60b0b9b7\n",
+        "stderr": "",
+        "stdout_bytes": 38,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-d60673c8e6",
+        "sync": {
+          "pushed": true,
+          "skipped": false,
+          "revision": 5,
+          "put": 2,
+          "deleted": 1,
+          "bytes": 38,
+          "duration_ms": 22,
+          "guarded": []
+        },
+        "policy": {
+          "warnings": [
+            "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> generated.txt`",
+            "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+          ],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890129083,
+        "end": 1796890129169
+      }
+    },
+    {
+      "id": "chatcmpl-tool-89d94ad47d5e07fa",
+      "tool": "sandbox_sync_pull",
+      "arguments": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "pulled": true,
+        "applied": [
+          {
+            "path": "generated.txt",
+            "kind": "import"
+          }
+        ],
+        "conflicts": [],
+        "failures": [],
+        "skipped_ignored": [],
+        "bytes": 35,
+        "duration_ms": 17,
+        "warnings": [],
+        "policy": "sandbox_wins"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890130442,
+        "end": 1796890130548
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9e4066b8c1586e79",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "generated.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "content": "generated 20261210T075807Z-60b0b9b7",
+        "size": 35,
+        "sha256": "9ea679f707318b7a2626f56d89e3652e6ce92f6b49ed216d5bd364a6647c40fc",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890131216,
+        "end": 1796890131382
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8e9e32874d920c4a",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "existing.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "content": "updated\n",
+        "size": 8,
+        "sha256": "e06f60fa8cf5bea891e59dc0ed5b7af55b8cccd081ba9cfbca0ff1acadd9a47f",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890132021,
+        "end": 1796890132132
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b17110e355015a1d",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "delete.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "error": {
+          "code": "file_not_found",
+          "message": "File không tồn tại: 'delete.txt'"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890132851,
+        "end": 1796890132963
+      }
+    },
+    {
+      "id": "chatcmpl-tool-89fee8dc63b64518",
+      "tool": "sandbox_sync_status",
+      "arguments": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "workspace_revision": 6,
+        "status": "synced",
+        "sandbox_id": "skc-d60673c8e6",
+        "synced_revision": 5,
+        "pending_push": 0,
+        "pending_put": 0,
+        "pending_delete": 0
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890133862,
+        "end": 1796890133931
+      }
+    },
+    {
+      "id": "chatcmpl-tool-808fc36af70fd250",
+      "tool": "sandbox_sandbox_stop",
+      "arguments": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890135542,
+        "end": 1796890136032
+      }
+    },
+    {
+      "id": "chatcmpl-tool-aa69b2bf7448690f",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "session_id": "0a397cbbaca34747bd4c4374f080b306",
+        "state": "STANDBY",
+        "workspace_id": "bb6c552d5733",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890136717,
+        "end": 1796890136774
+      }
+    },
+    {
+      "id": "chatcmpl-tool-acd370485f265581",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "generated.txt",
+        "session_id": "0a397cbbaca34747bd4c4374f080b306"
+      },
+      "result": {
+        "content": "generated 20261210T075807Z-60b0b9b7",
+        "size": 35,
+        "sha256": "9ea679f707318b7a2626f56d89e3652e6ce92f6b49ed216d5bd364a6647c40fc",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890137435,
+        "end": 1796890137534
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_008/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_008",
+    "observations": [
+      "workspace_create: tạo workspace 'mcp-MCP_AUTO_008-20261210T075807Z-60b0b9b7' thành công (workspace_id=bb6c552d5733, session_id=0a397cbbaca34747bd4c4374f080b306, conflict_policy=sandbox_wins)",
+      "file_write existing.txt=\"old\\n\" (rev 1, size 4), file_write delete.txt=\"obsolete\\n\" (rev 2, size 9)",
+      "sandbox_start TTL=600: state=RUNNING, sandbox_id=skc-d60673c8e6, materialized_files=2, synced_revision=2",
+      "file_write new.txt=\"new 20261210T075807Z-60b0b9b7\\n\" (rev 3, size 30)",
+      "file_edit existing.txt old→updated thành công, used_fuzzy=false (rev 4, size 8)",
+      "file_delete delete.txt thành công (rev 5, origin=vfs)",
+      "sync_status trước command: pending_put=2, pending_delete=1, pending_push=3, synced_revision=2 — khớp kỳ vọng",
+      "command_run (timeout_seconds=30, bỏ cwd): exit_code=0, timed_out=false, stdout=\"updated\\nnew 20261210T075807Z-60b0b9b7\\n\" đúng kỳ vọng; sync.pushed=true, sync.put=2, sync.deleted=1 (tự push 2 file, xóa 1 file); policy layer2=audit chỉ cảnh báo về chuyển hướng > generated.txt",
+      "sync_pull: pulled=true, applied=[{path:generated.txt, kind:import}], conflicts=[], failures=[], bytes=35",
+      "file_read generated.txt sau pull: content=\"generated 20261210T075807Z-60b0b9b7\" không newline (size 35, sha256=9ea679f7...)",
+      "file_read existing.txt: content=\"updated\\n\" (size 8)",
+      "file_read delete.txt: nhận lỗi file_not_found ('File không tồn tại: delete.txt') — đây là lỗi DỰ KIẾN theo kịch bản, đã ghi nhận và tiếp tục",
+      "sync_status sau pull: pending_push=0, pending_put=0, pending_delete=0, workspace_revision=6, synced_revision=5",
+      "sandbox_stop không force: state=STANDBY, pulled không có thay đổi mới",
+      "sandbox_status sau stop: state=STANDBY, sandbox_id=null, expires_at=null",
+      "file_read generated.txt sau stop (từ kho VFS): content=\"generated 20261210T075807Z-60b0b9b7\" không newline, size 35 — dữ liệu được giữ nguyên sau khi dừng sandbox",
+      "Thực hiện đúng thứ tự mọi bước, không retry, không tạo thêm workspace, mọi command bỏ cwd"
+    ],
+    "errors": []
+  },
+  "model_steps": 18,
+  "cleanup": [],
+  "duration_seconds": 141.82
+}

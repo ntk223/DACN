@@ -1,0 +1,220 @@
+{
+  "id": "MCP_AUTO_004",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Missing required parameter at native tool boundary",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_004",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_004",
+        "observations": [
+          {
+            "step": "workspace_create",
+            "status": "success",
+            "workspace_id": "c01b03b93aa1",
+            "session_id": "2e27cc59c21f44ec956246887e084ac7",
+            "name": "mcp-MCP_AUTO_004-20261210T075807Z-60b0b9b7",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-10T08:00:29.997597+00:00"
+          },
+          {
+            "step": "file_read_missing_path",
+            "status": "expected_error_received",
+            "detail": "Called sandbox_file_read with only session_id (path omitted). Tool rejected with required-parameter validation error: type=tool.execution, message='Invalid arguments for tool \"sandbox_file_read\": - path: Missing key'. Per scenario, path was not added and the call was not retried."
+          }
+        ],
+        "errors": [
+          {
+            "tool": "sandbox_file_read",
+            "type": "tool.execution",
+            "message": "Invalid arguments for tool \"sandbox_file_read\":\n- path: Missing key\n\nArguments provided:\n{\n  \"session_id\": \"2e27cc59c21f44ec956246887e084ac7\"\n}",
+            "expected": true,
+            "note": "Intentional required-parameter error requested by scenario MCP_AUTO_004; collected and not retried."
+          }
+        ]
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_read"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_004-20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_004-20261210T075807Z-60b0b9b7"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "c01b03b93aa1",
+        "session_id": "2e27cc59c21f44ec956246887e084ac7",
+        "name": "mcp-MCP_AUTO_004-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:00:29.997597+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "c01b03b93aa1",
+        "session_id": "2e27cc59c21f44ec956246887e084ac7",
+        "name": "mcp-MCP_AUTO_004-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:00:29.997597+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "2e27cc59c21f44ec956246887e084ac7"
+      },
+      "actual": {
+        "session_id": "2e27cc59c21f44ec956246887e084ac7"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_read expected error",
+      "passed": true,
+      "expected": {
+        "message": {
+          "$regex": "(?i)required|path|validation"
+        }
+      },
+      "actual": {
+        "error": {
+          "message": "Invalid arguments for tool \"sandbox_file_read\":\n- path: Missing key\n\nArguments provided:\n{\n  \"session_id\": \"2e27cc59c21f44ec956246887e084ac7\"\n}\n\nUpdate the arguments and call the tool again."
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-b7ae28c4d6e8a58b",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_004-20261210T075807Z-60b0b9b7"
+      },
+      "result": {
+        "workspace_id": "c01b03b93aa1",
+        "session_id": "2e27cc59c21f44ec956246887e084ac7",
+        "name": "mcp-MCP_AUTO_004-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:00:29.997597+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796889627630,
+        "end": 1796889630000
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a09fce4e14bcf6c4",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "session_id": "2e27cc59c21f44ec956246887e084ac7"
+      },
+      "result": {
+        "error": {
+          "message": "Invalid arguments for tool \"sandbox_file_read\":\n- path: Missing key\n\nArguments provided:\n{\n  \"session_id\": \"2e27cc59c21f44ec956246887e084ac7\"\n}\n\nUpdate the arguments and call the tool again."
+        }
+      },
+      "status": "error",
+      "time": {
+        "start": 1796889691396,
+        "end": 1796889691495
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_004/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_004",
+    "observations": [
+      {
+        "step": "workspace_create",
+        "status": "success",
+        "workspace_id": "c01b03b93aa1",
+        "session_id": "2e27cc59c21f44ec956246887e084ac7",
+        "name": "mcp-MCP_AUTO_004-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:00:29.997597+00:00"
+      },
+      {
+        "step": "file_read_missing_path",
+        "status": "expected_error_received",
+        "detail": "Called sandbox_file_read with only session_id (path omitted). Tool rejected with required-parameter validation error: type=tool.execution, message='Invalid arguments for tool \"sandbox_file_read\": - path: Missing key'. Per scenario, path was not added and the call was not retried."
+      }
+    ],
+    "errors": [
+      {
+        "tool": "sandbox_file_read",
+        "type": "tool.execution",
+        "message": "Invalid arguments for tool \"sandbox_file_read\":\n- path: Missing key\n\nArguments provided:\n{\n  \"session_id\": \"2e27cc59c21f44ec956246887e084ac7\"\n}",
+        "expected": true,
+        "note": "Intentional required-parameter error requested by scenario MCP_AUTO_004; collected and not retried."
+      }
+    ]
+  },
+  "model_steps": 3,
+  "cleanup": [],
+  "duration_seconds": 90.471
+}

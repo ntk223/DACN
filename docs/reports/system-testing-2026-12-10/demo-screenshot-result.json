@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "driver": "MCP SDK, screenshot demonstration",
+  "first_total": 55,
+  "second_total": 110,
+  "after_stop_total": 110,
+  "state": "STANDBY"
+}

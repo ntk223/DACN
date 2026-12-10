@@ -61,11 +61,15 @@ Cập nhật: **2026-12-10**. Nguồn chuẩn: [test-scenarios.json](test-scenar
 | IT-09 | Integration test | Image thiếu trả lỗi rõ ràng | Đã có |
 | IT-10 | Integration test | Ứng dụng Express: 22 test HTTP | Đã có |
 | IT-11 | Integration test | Ứng dụng Python: 88 kịch bản, 275 HTTP request | Đã có |
-| AG-01 | Agent E2E | Agent tự chạy, sửa mã và giữ kết quả | Đã có |
-| AG-02 | Agent E2E | Agent kiểm tra hợp đồng và dữ liệu đầu vào sai | Cần bổ sung |
-| AG-03 | Agent E2E | Agent kiểm tra xóa hàng loạt bằng token | Cần bổ sung |
-| AG-04 | Agent E2E | Agent thao tác pause/resume/renew và stop lỗi | Cần bổ sung |
-| AG-05 | Agent E2E | Agent tiếp tục sau khi gateway bị tắt | Cần bổ sung |
+| AG-01 | OpenCode MCP testing | Agent tự chạy, sửa mã và giữ kết quả | Đã có |
+| AG-02 | OpenCode MCP testing | Agent kiểm tra hợp đồng và dữ liệu đầu vào sai | Đã có |
+| AG-03 | OpenCode MCP testing | Agent kiểm tra xóa hàng loạt bằng token | Cần bổ sung |
+| AG-04 | OpenCode MCP testing | Agent thao tác pause/resume/renew và stop lỗi | Đã có |
+| AG-05 | OpenCode MCP testing | Agent tiếp tục sau khi gateway bị tắt | Cần bổ sung |
+| AG-06 | OpenCode MCP testing | Agent kiểm tra tạo sửa xóa và đồng bộ hai chiều | Đã có |
+| AG-07 | OpenCode MCP testing | Agent kiểm tra cô lập hai workspace | Đã có |
+| AG-08 | OpenCode MCP testing | Agent kiểm tra command lỗi và timeout | Đã có |
+| AG-09 | OpenCode MCP testing | Agent kiểm tra hai policy xung đột | Đã có |
 
 ## Autotest
 
@@ -794,9 +798,9 @@ Docker/MCP thật + workload Express/Python; chạy sau Autotest.
 **Minh chứng khi chạy:** `python_api/test-results.json và python_api/tool-calls.jsonl`.
 
 
-## Agent E2E
+## OpenCode MCP testing
 
-AI agent thật qua MCP, verifier độc lập; job thứ ba trên main sau Integration, cũng chạy thủ công; cần API key.
+OpenCode native MCP, đối chiếu tool events độc lập; job thứ ba trên main sau Integration, cũng chạy thủ công; cần API key. Các kết quả Codex/relay cũ giữ làm mốc lịch sử.
 
 ### AG-01 — Agent tự chạy, sửa mã và giữ kết quả
 
@@ -832,19 +836,25 @@ AI agent thật qua MCP, verifier độc lập; job thứ ba trên main sau Inte
 
 ### AG-02 — Agent kiểm tra hợp đồng và dữ liệu đầu vào sai
 
-**Trạng thái:** Kế hoạch, chưa có runner/verifier chuyên biệt.
+**Trạng thái:** Đã có mã tự động hóa.
 
-**Điều kiện:** Bộ kịch bản agent chuyên biệt và verifier mới: cần bổ sung.
+**Điều kiện:** Gateway test riêng; OpenCode và LLM key hợp lệ.
 
 **Bước chạy:**
 
-1. Giao nhiệm vụ tạo/đọc/sửa/xóa file và thử session/path/input không hợp lệ qua MCP.
+1. Chạy MCP_INT_001/002 và MCP_AUTO_001…004; MCP_AUTO_008 kiểm tra thêm file_delete và đồng bộ.
 
 **Kỳ vọng:**
 
-- Agent ghi được bằng chứng lỗi chuẩn; không sửa mã nền tảng hoặc hạ kỳ vọng để tự báo PASS.
+- Đúng tool/order/session/output và mã lỗi; không lấy lời model làm bằng chứng.
+- Thiếu path được xác nhận tại native OpenCode boundary, auth MCP vẫn tùy điều kiện.
 
-**Minh chứng khi chạy:** `agent/tool-calls.json và agent/report.json`.
+**Ánh xạ mã:**
+
+- [mcp-testing/scripts/run_tests.py](../../mcp-testing/scripts/run_tests.py) — `main`.
+- [mcp-testing/scripts/validate_results.py](../../mcp-testing/scripts/validate_results.py) — `validate`.
+
+**Minh chứng khi chạy:** `mcp-testing/reports/<run>/report.json và native events của từng MCP case`.
 
 ### AG-03 — Agent kiểm tra xóa hàng loạt bằng token
 
@@ -866,20 +876,26 @@ AI agent thật qua MCP, verifier độc lập; job thứ ba trên main sau Inte
 
 ### AG-04 — Agent thao tác pause/resume/renew và stop lỗi
 
-**Trạng thái:** Kế hoạch, chưa có runner/verifier chuyên biệt.
+**Trạng thái:** Đã có mã tự động hóa.
 
-**Điều kiện:** Runner/verifier agent chuyên biệt và cơ chế chèn lỗi pull: cần bổ sung.
+**Điều kiện:** Docker gateway test riêng, pause/resume/renew qua MCP.
 
 **Bước chạy:**
 
-1. Agent pause/resume/renew, đọc file, stop.
-2. Runner gây lỗi pull có kiểm soát trong phiên test.
+1. MCP_AUTO_005: pause, command bị từ chối, renew thêm 120 giây, resume và đọc dữ liệu.
+2. MCP_AUTO_011: tạo conflict theo policy error, thử stop không force, xác nhận vẫn RUNNING rồi giải quyết và stop.
 
 **Kỳ vọng:**
 
-- Đúng state/expiry; lỗi stop không xóa dữ liệu hoặc volume.
+- Expiry mới bằng expiry đã quan sát cộng đúng 120 giây; giữ sandbox ID và nội dung file.
+- Stop bị conflict giữ tài nguyên; sau giải quyết thì stop và đọc được dữ liệu VFS.
 
-**Minh chứng khi chạy:** `agent/tool-calls.json và agent/report.json`.
+**Ánh xạ mã:**
+
+- [mcp-testing/scripts/run_tests.py](../../mcp-testing/scripts/run_tests.py) — `main`.
+- [mcp-testing/scripts/validate_results.py](../../mcp-testing/scripts/validate_results.py) — `validate`.
+
+**Minh chứng khi chạy:** `MCP_AUTO_005 và MCP_AUTO_011/result.json, events.jsonl`.
 
 ### AG-05 — Agent tiếp tục sau khi gateway bị tắt
 
@@ -900,9 +916,98 @@ AI agent thật qua MCP, verifier độc lập; job thứ ba trên main sau Inte
 
 **Minh chứng khi chạy:** `agent/tool-calls.json và agent/report.json`.
 
+### AG-06 — Agent kiểm tra tạo sửa xóa và đồng bộ hai chiều
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** OpenCode, LLM key và Docker gateway test riêng; synthetic data.
+
+**Bước chạy:**
+
+1. MCP_AUTO_008: start rồi tạo, sửa, xóa file VFS.
+2. Đối chiếu pending, command tự push 2 file/xóa 1, pull file kết quả và đọc sau stop.
+
+**Kỳ vọng:**
+
+- Đúng nội dung trong Docker; file xóa không tồn tại; kết quả được lưu VFS; không ping-pong.
+
+**Ánh xạ mã:**
+
+- [mcp-testing/scripts/run_tests.py](../../mcp-testing/scripts/run_tests.py) — `main`.
+- [mcp-testing/scripts/validate_results.py](../../mcp-testing/scripts/validate_results.py) — `validate`.
+
+**Minh chứng khi chạy:** `mcp-testing/reports/<run>/report.json, junit.xml và native events; kết quả chạy được báo riêng`.
+
+### AG-07 — Agent kiểm tra cô lập hai workspace
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** OpenCode, LLM key và Docker gateway test riêng; synthetic data.
+
+**Bước chạy:**
+
+1. MCP_AUTO_009: tạo hai workspace với cùng tên file, nội dung riêng.
+2. Chạy command, tạo output riêng, pull và đọc chéo rồi stop từng phiên.
+
+**Kỳ vọng:**
+
+- Đúng session/sandbox ID; không thấy file của workspace kia; dữ liệu mỗi phiên đúng.
+
+**Ánh xạ mã:**
+
+- [mcp-testing/scripts/run_tests.py](../../mcp-testing/scripts/run_tests.py) — `main`.
+- [mcp-testing/scripts/validate_results.py](../../mcp-testing/scripts/validate_results.py) — `validate`.
+
+**Minh chứng khi chạy:** `mcp-testing/reports/<run>/report.json, junit.xml và native events; kết quả chạy được báo riêng`.
+
+### AG-08 — Agent kiểm tra command lỗi và timeout
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** OpenCode, LLM key và Docker gateway test riêng; synthetic data.
+
+**Bước chạy:**
+
+1. MCP_AUTO_006: command exit 7 có stderr, rồi chạy lệnh hợp lệ.
+2. MCP_AUTO_007: timeout 1 giây với process con, chờ 5 giây rồi kiểm tra không có file ghi muộn.
+
+**Kỳ vọng:**
+
+- Đúng exit code/stdout/stderr/timed_out; kill process group; sandbox vẫn chạy được command tiếp.
+
+**Ánh xạ mã:**
+
+- [mcp-testing/scripts/run_tests.py](../../mcp-testing/scripts/run_tests.py) — `main`.
+- [mcp-testing/scripts/validate_results.py](../../mcp-testing/scripts/validate_results.py) — `validate`.
+
+**Minh chứng khi chạy:** `mcp-testing/reports/<run>/report.json, junit.xml và native events; kết quả chạy được báo riêng`.
+
+### AG-09 — Agent kiểm tra hai policy xung đột
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** OpenCode, LLM key và Docker gateway test riêng; synthetic data.
+
+**Bước chạy:**
+
+1. MCP_AUTO_010: hai phía sửa cùng file với sandbox_wins.
+2. MCP_AUTO_011: error chặn pull, command và stop; giữ dữ liệu, giải quyết conflict rồi tiếp tục.
+
+**Kỳ vọng:**
+
+- sandbox_wins báo modify_vs_modify và giữ bản Docker.
+- error bảo toàn bản VFS và sandbox; command bị chặn không tạo side effect; stop không force sau giải quyết.
+
+**Ánh xạ mã:**
+
+- [mcp-testing/scripts/run_tests.py](../../mcp-testing/scripts/run_tests.py) — `main`.
+- [mcp-testing/scripts/validate_results.py](../../mcp-testing/scripts/validate_results.py) — `validate`.
+
+**Minh chứng khi chạy:** `mcp-testing/reports/<run>/report.json, junit.xml và native events; kết quả chạy được báo riêng`.
+
 ## Chưa nằm trong kết luận đạt
 
-- AG-02…AG-05 mới là kịch bản đề xuất; không tự gắn PASS hoặc cộng vào kết quả AG-01.
+- Các nhóm còn planned: AG-03, AG-05. Không tự gắn PASS cho kịch bản chưa chạy.
 - Upload đúng 50 MB còn cần bổ sung; test blob/upload 33 MiB không thay thế tiêu chí này.
 - Quét orphan định kỳ theo tuổi chưa được chứng minh đủ mọi nhánh trên Docker; AT-12 là FakeProvider, IT-05 là dọn theo yêu cầu.
 - Restart API Python trong IT-11 không tương đương restart Manager/gateway hoặc mất host.

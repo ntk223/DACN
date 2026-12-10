@@ -1,0 +1,39 @@
+{
+  "run_id": 48470086606,
+  "url": "https://github.com/ntk223/DACN/actions/runs/48470086606",
+  "commit": "34af92e38a6f945957b594ab321d21931d791dac",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-10T04:11:36Z",
+  "updated_at": "2026-12-10T04:18:24Z",
+  "jobs": [
+    {
+      "id": 148891816479,
+      "name": "Autotest",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/48470086606/job/148891816479",
+      "started_at": "2026-12-10T04:11:39Z",
+      "completed_at": "2026-12-10T04:12:09Z"
+    },
+    {
+      "id": 148892047394,
+      "name": "Integration test",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/48470086606/job/148892047394",
+      "started_at": "2026-12-10T04:12:13Z",
+      "completed_at": "2026-12-10T04:13:12Z"
+    },
+    {
+      "id": 148892495526,
+      "name": "OpenCode MCP testing / OpenCode MCP testing",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/48470086606/job/148892495526",
+      "started_at": "2026-12-10T04:13:16Z",
+      "completed_at": "2026-12-10T04:18:23Z"
+    }
+  ],
+  "scope": "GitHub API metadata confirms job outcomes; detailed per-test counts below are from separately saved local evidence."
+}

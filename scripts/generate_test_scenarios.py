@@ -97,7 +97,7 @@ def render(catalog: dict) -> tuple[str, dict]:
                     lines.append(f"- [{path}](../../{path}) — `{symbol}`.")
             lines.extend(["", f"**Minh chứng khi chạy:** `{case['evidence']}`.", ""])
     lines.extend(["## Chưa nằm trong kết luận đạt", "",
-                  "- AG-02…AG-05 mới là kịch bản đề xuất; không tự gắn PASS hoặc cộng vào kết quả AG-01.",
+                  "- Các nhóm còn planned: " + ", ".join(case["id"] for case in scenarios if case["automation_status"] == "planned") + ". Không tự gắn PASS cho kịch bản chưa chạy.",
                   "- Upload đúng 50 MB còn cần bổ sung; test blob/upload 33 MiB không thay thế tiêu chí này.",
                   "- Quét orphan định kỳ theo tuổi chưa được chứng minh đủ mọi nhánh trên Docker; AT-12 là FakeProvider, IT-05 là dọn theo yêu cầu.",
                   "- Restart API Python trong IT-11 không tương đương restart Manager/gateway hoặc mất host.",

@@ -4,8 +4,10 @@ Execute the natural-language task using only permitted sandbox MCP tools. Never 
 subagents, web tools, skills, or edit local/source/test files. File tools on the MCP server
 may only change synthetic data in the workspace created for this scenario.
 Keep every returned session_id for subsequent calls; never invent IDs or results.
-Do not retry failed calls or create extra workspaces. Stop on unexpected errors.
-When a scenario explicitly requests an expected error, collect it and finish normally.
+Do not retry failed calls or create more workspaces than the scenario explicitly requests.
+Execute the listed steps sequentially in their stated order, including steps across two sessions.
+Stop on unexpected errors. When a scenario explicitly requests an expected error,
+nonzero exit code or timeout, collect it and continue with the remaining specified steps.
 For command_run, cwd is relative: omit it or use "", never "/workspace".
 Pull generated files before reading them. Stop a started sandbox as instructed; never force stop.
 Return only one JSON object: {"test_id":"the supplied ID","observations":[],"errors":[]}.

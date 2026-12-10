@@ -112,6 +112,46 @@ def test_json_numbers_booleans_and_run_ids_are_not_interchangeable():
     assert not matches('{"total":55,"run_id":"other"}', {"$json": {"total": 55, "run_id": "own"}})
 
 
+@pytest.mark.parametrize("actual", [
+    "2026-12-10T11:02:00+07:00", "2026-12-10T04:02:00Z",
+])
+def test_renew_matcher_compares_the_observed_timestamp_instant(actual):
+    expected = {"$datetime_delta": {"from": "2026-12-10T04:00:00+00:00", "seconds": 120}}
+    assert matches(actual, expected)
+
+
+@pytest.mark.parametrize("actual,spec", [
+    ("2026-12-10T04:00:00Z", {"from": "2026-12-10T04:00:00Z", "seconds": 120}),
+    ("2026-12-10T04:01:59Z", {"from": "2026-12-10T04:00:00Z", "seconds": 120}),
+    ("2026-12-10T04:02:00", {"from": "2026-12-10T04:00:00Z", "seconds": 120}),
+    ("not-a-timestamp", {"from": "2026-12-10T04:00:00Z", "seconds": 120}),
+    (None, {"from": "2026-12-10T04:00:00Z", "seconds": 120}),
+    ("2026-12-10T04:02:00Z", {"from": "invalid", "seconds": 120}),
+    ("2026-12-10T04:02:00Z", {"from": "2026-12-10T04:00:00Z", "seconds": True}),
+    ("2026-12-10T04:02:00Z", {"from": "2026-12-10T04:00:00Z", "seconds": -120}),
+])
+def test_renew_matcher_rejects_unchanged_wrong_or_untrusted_expiry(actual, spec):
+    assert not matches(actual, {"$datetime_delta": spec})
+
+
+def test_renew_gate_uses_expiry_from_tool_evidence_not_model_claim():
+    case = {"id": "MCP_AUTO_005", "expected_tool_calls": [
+        {"name": "sandbox_status", "arguments": {"session_id": "own"},
+         "capture": {"before": "expires_at"}},
+        {"name": "sandbox_renew", "arguments": {"session_id": "own", "ttl_seconds": 120},
+         "expected_output": {"expires_at": {"$datetime_delta": {"from": "{{before}}", "seconds": 120}}}},
+    ]}
+    rows = [event("sandbox_sandbox_status", {"session_id": "own"},
+                  {"expires_at": "2026-12-10T04:00:00Z"}),
+            event("sandbox_sandbox_renew", {"session_id": "own", "ttl_seconds": 120},
+                  {"expires_at": "2026-12-10T04:02:00Z"}, "two"),
+            {"type": "text", "part": {"text": json.dumps({"test_id": case["id"], "observations": [], "errors": []})}},
+            {"type": "step_finish", "part": {"reason": "stop"}}]
+    assert all(a["passed"] for a in validate(case, evidence(rows), {}))
+    rows[1]["part"]["state"]["output"] = '{"expires_at":"2026-12-10T04:00:00Z"}'
+    assert any(not a["passed"] for a in validate(case, evidence(rows), {}))
+
+
 @pytest.mark.parametrize("changes", [{"MCP_ENVIRONMENT": "production"},
     {"MCP_SERVER_URL": "https://prod.example/mcp", "MCP_ALLOWED_HOSTS": "prod.example"},
     {"MCP_SERVER_URL": "https://unapproved.example/mcp"},

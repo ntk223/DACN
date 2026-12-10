@@ -1,0 +1,257 @@
+[
+  {
+    "id": "MCP_ACC_001",
+    "category": "acceptance",
+    "description": "Natural-language Python edit/run/persist acceptance",
+    "prompt": "Tạo đúng một workspace tên mcp-{{test_id}}-{{run_id}}. Ghi input.json trước: run_id=\"{{run_id}}\", numbers=[1,2,3,4,5,6,7,8,9,10]. Sau đó tự viết app.py Python chuẩn có dòng MULTIPLIER = 1, đọc input.json, tính sum(numbers)*MULTIPLIER, sinh result.json và in JSON gồm run_id, total, count. Không tự ghi result.json bằng file tool. Khởi động sandbox TTL 600 giây. Chạy python3 app.py timeout 30 giây, không truyền cwd tuyệt đối. Phải ra total=55, count=10. Pull, đọc result.json. Sửa đúng dòng MULTIPLIER = 1 thành MULTIPLIER = 2 bằng thao tác sửa file. Chạy lại cùng lệnh (tự push mã mới), phải ra total=110. Pull, đọc kết quả. Dừng sandbox không force, kiểm tra STANDBY, rồi đọc lại result.json sau stop, vẫn là 110. Mọi bước không được tự retry.",
+    "expected_tool_calls": [
+      {
+        "name": "workspace_create",
+        "arguments": {
+          "name": "mcp-{{test_id}}-{{run_id}}"
+        },
+        "optional_arguments": {
+          "conflict_policy": "sandbox_wins"
+        },
+        "capture": {
+          "sid": "session_id",
+          "wid": "workspace_id"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "workspace_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            "workspace_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      {
+        "name": "file_write",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "input.json",
+          "content": {
+            "$json": {
+              "run_id": "{{run_id}}",
+              "numbers": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "file_write",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "app.py",
+          "content": {
+            "$contains": "MULTIPLIER = 1"
+          }
+        }
+      },
+      {
+        "name": "sandbox_start",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "ttl_seconds": 600
+        },
+        "expected_output": {
+          "state": "RUNNING"
+        },
+        "capture": {
+          "sb": "sandbox_id"
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "command": "python3 app.py",
+          "timeout_seconds": 30
+        },
+        "optional_arguments": {
+          "cwd": {
+            "$in": [
+              "",
+              "."
+            ]
+          }
+        },
+        "expected_output": {
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": {
+            "$json": {
+              "run_id": "{{run_id}}",
+              "total": 55,
+              "count": 10
+            }
+          },
+          "sandbox_id": "{{sb}}"
+        }
+      },
+      {
+        "name": "sync_pull",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "pulled": true
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "result.json"
+        },
+        "expected_output": {
+          "content": {
+            "$json": {
+              "run_id": "{{run_id}}",
+              "total": 55,
+              "count": 10
+            }
+          }
+        }
+      },
+      {
+        "name": "file_edit",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "app.py",
+          "old_text": "MULTIPLIER = 1",
+          "new_text": "MULTIPLIER = 2"
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "command": "python3 app.py",
+          "timeout_seconds": 30
+        },
+        "optional_arguments": {
+          "cwd": {
+            "$in": [
+              "",
+              "."
+            ]
+          }
+        },
+        "expected_output": {
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": {
+            "$json": {
+              "run_id": "{{run_id}}",
+              "total": 110,
+              "count": 10
+            }
+          },
+          "sync": {
+            "pushed": true,
+            "put": 1
+          },
+          "sandbox_id": "{{sb}}"
+        }
+      },
+      {
+        "name": "sync_pull",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "pulled": true
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "result.json"
+        },
+        "expected_output": {
+          "content": {
+            "$json": {
+              "run_id": "{{run_id}}",
+              "total": 110,
+              "count": 10
+            }
+          }
+        }
+      },
+      {
+        "name": "sandbox_stop",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "optional_arguments": {
+          "force": false
+        },
+        "expected_output": {
+          "state": "STANDBY"
+        }
+      },
+      {
+        "name": "sandbox_status",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "state": "STANDBY",
+          "sandbox_id": null
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "result.json"
+        },
+        "expected_output": {
+          "content": {
+            "$json": {
+              "run_id": "{{run_id}}",
+              "total": 110,
+              "count": 10
+            }
+          }
+        }
+      }
+    ],
+    "timeout_seconds": 300,
+    "max_llm_steps": 20,
+    "severity": "critical",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic workspace named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "stop_owned_sandbox",
+      "via": "sandbox_stop",
+      "force": false
+    }
+  }
+]

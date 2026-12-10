@@ -1,0 +1,8 @@
+{
+  "changed_fields": [
+    "MCP_AUTO_005.prompt"
+  ],
+  "expected_calls_and_assertions_unchanged": true,
+  "before_sha256": "f40fed870641308e0c2717167cb899adb65b464fe1fcbb3f9d9af961f555d1f2",
+  "after_sha256": "b23b412e674c0270085fbb9718c6d5de7d6b61d993d3cea14b5f4c9c58989cae"
+}

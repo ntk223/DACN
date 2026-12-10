@@ -1,0 +1,133 @@
+# Báo cáo kiểm thử hệ thống Sandbox Kit Clone
+
+Ngày 10/12/2026. Phạm vi: backend, MCP, Docker sandbox và ứng dụng chạy trong
+sandbox. Pipeline gồm **Autotest → Integration test → OpenCode MCP testing**.
+Kiểm thử giao diện chưa nằm trong phạm vi hiện tại.
+
+## 1. Công việc đã triển khai
+
+- Tách workflow thành ba job để theo dõi lỗi theo từng tầng.
+- Tự động dựng gateway, database và sandbox riêng cho mỗi lượt kiểm thử.
+- Tích hợp OpenCode với Viettel AI Gateway, model `zai-org/GLM-5.3-Flash`;
+  agent nhận kịch bản và gọi trực tiếp các tool MCP của hệ thống.
+- Xây dựng bộ đối chiếu tên tool, tham số, thứ tự gọi, dữ liệu trả về và mã lỗi.
+  Kết luận PASS dựa trên sự kiện thực tế, không dựa vào lời agent tự báo.
+- Xuất Markdown, JSON, JUnit XML và nhật ký tool; dọn tài nguyên test sau khi chạy.
+- Mở rộng bộ agent lên **15 ca**, gồm 7 ca mới cho vòng đời, lỗi lệnh/timeout,
+  đồng bộ, cô lập workspace và conflict.
+- Thiết lập quality gate: mã thoát `0` là đạt, `1` là kiểm thử không đạt,
+  `2` là lỗi cấu hình hoặc hạ tầng đối với runner OpenCode.
+
+## 2. Autotest kiểm thử những gì
+
+Nhóm này kiểm tra logic backend tự động, sử dụng FakeProvider ở các ca vòng đời
+để kiểm tra nhiều tình huống mà không cần khởi động container thật.
+
+| Nhóm chức năng | Các tình huống được kiểm tra |
+| :--- | :--- |
+| Database và journal | Khởi tạo nhiều lần; ràng buộc dữ liệu; request trùng không tạo thao tác lặp. |
+| VFS và file | Ghi/đọc/sửa/xóa; nội dung và hash; revision, lịch sử; chuẩn hóa đường dẫn; chặn thoát workspace. |
+| Upload và quota | Upload nhiều chunk; thiếu chunk; hash sai; download; vượt quota không làm hỏng dữ liệu cũ. |
+| MCP và thực thi lệnh | Hợp đồng tool/HTTP; kết quả gRPC; stdout, exit code và timeout. |
+| Đồng bộ | Tự đẩy file trước command; nhận kết quả về VFS; xung đột và các cửa sổ crash. |
+| Vòng đời và phục hồi | Start/stop, gia hạn, TTL, PAUSED, phiên đang bận; khôi phục metadata; dọn orphan/volume đúng phạm vi. |
+| Chính sách và quản trị | Chặn lệnh; xác nhận xóa hàng loạt; REST backend quản trị và worker lifecycle. |
+| Tính đúng bộ kiểm thử | Chặn báo xanh khi thiếu test, skip bắt buộc, thiếu bằng chứng hoặc agent tự nhận PASS; kiểm tra parser, che key và cleanup. |
+
+**Kết quả local đã lưu ngày 10/12: 284/284 pytest PASS**, không fail/error/skip.
+Trong đó **77 test** kiểm tra runner, pipeline và agent; đây là tập con của 284.
+[Minh chứng backend](../mcp-priority-2026-12-10/backend/summary.md) ·
+[JUnit 77 test](../mcp-priority-2026-12-10/unit/pytest.xml).
+
+## 3. Integration test kiểm thử những gì
+
+Nhóm này dùng gateway và Docker thật để xác nhận các thành phần phối hợp được
+với nhau, đồng thời chạy thử ứng dụng trong sandbox.
+
+| Kịch bản | Kết quả cần xác nhận |
+| :--- | :--- |
+| MCP HTTP E2E | Tạo workspace, thao tác file, chạy chương trình và nhận kết quả xuyên suốt. |
+| Docker và vòng đời | Dữ liệu được đưa vào container; trạng thái sandbox chuyển đúng. |
+| Command và timeout | Lệnh chạy trong container; output, exit code và timeout đúng. |
+| Tự đồng bộ | File mới/sửa/xóa được đẩy trước command. |
+| Dọn orphan | Dọn tài nguyên Docker thuộc phạm vi test theo yêu cầu. |
+| Restart Manager | Nhận lại sandbox Docker và thông tin expiry sau restart. |
+| SIGKILL giữa command | Kiểm tra phục hồi, bảo toàn dữ liệu và tránh replay command. |
+| Chuẩn bị workspace | Loại bỏ file rác của lượt thực thi trước. |
+| Image không tồn tại | Trả lỗi rõ ràng thay vì báo thành công. |
+| API Express | 22 test HTTP: health, CRUD công việc, validation, JSON lỗi, body quá lớn và 404. |
+| API Python | 88 kịch bản: health, validation, CRUD sản phẩm, tìm kiếm/phân trang, đơn hàng, đồng thời và dữ liệu sau restart. |
+
+**Số liệu chi tiết từ các lượt đã lưu ngày 09/12:** Docker **9/9 pytest PASS**;
+Express **22/22 PASS**; Python API **88/88 PASS**, ghi nhận **275 HTTP request**.
+Các API demo là workload dùng kiểm chứng khả năng chạy ứng dụng của sandbox.
+[JUnit Docker](../pipeline-2026-12-09/run-3/integration/pytest.xml) ·
+[Báo cáo Express](../express-api-2026-12-09/report.md) ·
+[Báo cáo Python API](../python-api-2026-12-09/report.md).
+
+## 4. Agent OpenCode kiểm thử những gì
+
+Agent dùng native MCP client của OpenCode. Bộ xác minh đối chiếu tên tool, tham số,
+thứ tự gọi và output thực tế với các kịch bản JSON cố định. Bảng dưới tổng hợp kết
+quả mới nhất theo từng ca từ lượt đầy đủ và lượt kiểm tra lại ca 005 sau chỉnh prompt.
+
+| Mã | Kịch bản | Kết quả local mới nhất |
+| :--- | :--- | :--- |
+| MCP_INT_001 | Kết nối MCP, tạo workspace và kiểm tra STANDBY | PASS |
+| MCP_INT_002 | Session không tồn tại trả session_not_found | PASS |
+| MCP_INT_003 | MCP thiếu xác thực phải trả 401/403 khi auth bật | SKIPPED |
+| MCP_AUTO_001 | Ghi, đọc, sửa và đọc lại file VFS | PASS |
+| MCP_AUTO_002 | conflict_policy sai trả invalid_request | PASS |
+| MCP_AUTO_003 | Path traversal trả invalid_path | PASS |
+| MCP_AUTO_004 | Thiếu path bị native OpenCode validation chặn | PASS |
+| MCP_AUTO_005 | Pause/resume, command khi PAUSED bị chặn, renew đúng +120 giây | PASS sau chỉnh prompt |
+| MCP_AUTO_006 | Command exit 7 giữ stderr, command sau vẫn thành công | PASS |
+| MCP_AUTO_007 | Timeout kill process con, không có file ghi muộn, phục hồi command | PASS |
+| MCP_AUTO_008 | Tạo/sửa/xóa sau start, pending 2 put/1 delete, auto push/pull, đọc sau stop | PASS |
+| MCP_AUTO_009 | Hai workspace cùng tên file, nội dung riêng, không đọc được output của nhau | PASS |
+| MCP_AUTO_010 | sandbox_wins báo conflict và nhận bản sandbox về VFS | PASS |
+| MCP_AUTO_011 | error chặn pull/command/stop, giữ dữ liệu, giải quyết và stop an toàn | PASS |
+| MCP_ACC_001 | Python ra 55, sửa ra 110, pull/stop và đọc lại | PASS |
+
+**Lượt đầy đủ: 13 PASS, 1 FAIL, 1 auth SKIPPED, exit 1, 1149.436 giây.**
+Ca 005 FAIL do agent thiếu lời gọi status sau stop; đã làm rõ prompt và chạy lại
+riêng ca này: **PASS, exit 0**. Kết quả mới nhất có **14 ca bắt buộc đã PASS và 1 auth
+SKIPPED qua hai lượt**; chưa phải một lượt full-suite mới đạt exit 0.
+Ca auth chưa bật không tính coverage. Ca thiếu path xác nhận validation tại OpenCode.
+
+[Báo cáo 7 ca ưu tiên cao](../mcp-priority-2026-12-10/report.md) ·
+[Kết quả từng ca](../mcp-priority-2026-12-10/native/summary.md) ·
+[JSON lượt đầy đủ](../mcp-priority-2026-12-10/native/report.json) ·
+[Kiểm tra lại ca 005](../mcp-priority-2026-12-10/recheck/summary.md).
+
+Luồng E2E tiêu biểu: tạo workspace và mã Python, chạy ra **55**, sửa hệ số thành 2,
+tự push và chạy ra **110**, pull rồi stop. Sau stop vẫn đọc được kết quả **110** trong VFS.
+
+## 5. Kết quả GitHub Actions mới nhất
+
+[Run 48470086606](https://github.com/ntk223/DACN/actions/runs/48470086606),
+commit `34af92e`, hoàn tất ngày 10/12/2026: **SUCCESS**.
+
+| Job | Kết quả |
+| :--- | :--- |
+| Autotest | SUCCESS |
+| Integration test | SUCCESS |
+| OpenCode MCP testing | SUCCESS |
+
+**Run CI trên dùng bộ MCP 8 ca cũ. Bộ 15 ca mở rộng mới xác nhận local, chưa push
+và chưa chạy phiên bản mới trên GitHub.**
+
+Thông tin trạng thái được lưu tại [github-ci.json](github-ci.json). Số lượng test
+chi tiết ở các mục trên lấy từ những lượt local có minh chứng tương ứng;
+không gán các số đếm local cho artifact CI chưa tải về.
+
+## 6. Phạm vi còn cần bổ sung
+
+- Xác thực/phân quyền MCP và RBAC: chưa được xác nhận; cần bật cơ chế auth thực tế.
+- Chưa đủ bằng chứng cho upload đúng 50 MB, toàn bộ nhánh scheduler dọn orphan
+  trên Docker và đối chiếu đầy đủ các case chuẩn giữa hai provider.
+- Kiểm thử giao diện, tải/hiệu năng chuyên biệt và UAT có người nghiệm thu chưa thực hiện.
+
+Không cộng test ứng dụng, số lần gọi tool, nhóm kịch bản hoặc các lượt chạy lặp
+vào tổng pytest. Các kết quả trên xác nhận những luồng đã nêu; không đồng nghĩa
+toàn bộ yêu cầu hệ thống đã được nghiệm thu.

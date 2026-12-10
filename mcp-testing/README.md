@@ -50,6 +50,7 @@ export MCP_SERVER_URL='http://127.0.0.1:8000/mcp/'
 export MCP_ENVIRONMENT='local'
 export MCP_ALLOWED_HOSTS='127.0.0.1,localhost'
 export TEST_TIMEOUT_SECONDS='300'
+export MAX_LLM_STEPS='30'
 ```
 
 ```bash
@@ -99,7 +100,18 @@ quan sát được; không tự retry bài test. Cleanup bù có budget 30 giây
 | MCP_AUTO_002 | Automation | conflict_policy sai trả invalid_request | Required |
 | MCP_AUTO_003 | Automation | Path traversal bị chặn bằng invalid_path | Required |
 | MCP_AUTO_004 | Automation | Bỏ required path của file_read, native runtime báo validation error | Required |
+| MCP_AUTO_005 | Automation | Pause/resume giữ dữ liệu và sandbox ID; command khi PAUSED bị chặn; renew tăng expiry đúng 120 giây | Required |
+| MCP_AUTO_006 | Automation | Command exit 7 giữ đúng stderr; command tiếp theo vẫn thành công | Required |
+| MCP_AUTO_007 | Automation | Timeout 1 giây kill cả process con; không ghi file muộn; command sau vẫn chạy được | Required |
+| MCP_AUTO_008 | Automation | Sau start: tạo/sửa/xóa VFS, pending 2 put/1 delete; auto push và pull kết quả; đọc sau stop | Required |
+| MCP_AUTO_009 | Automation | Hai workspace cùng tên file, nội dung và output tách biệt; kiểm tra đọc chéo bị file_not_found | Required |
+| MCP_AUTO_010 | Automation | Conflict modify_vs_modify với sandbox_wins được báo và bản sandbox về VFS | Required |
+| MCP_AUTO_011 | Automation | Policy error chặn pull/command/stop; giữ dữ liệu; giải quyết conflict và stop không force | Required |
 | MCP_ACC_001 | Acceptance | Python chạy ra 55 → sửa → tự push → chạy ra 110 → pull/stop/đọc lại | Required |
+
+Bộ hiện hành có **15 ca**, gồm **14 ca bắt buộc** và một ca auth tùy điều kiện.
+Kịch bản hai workspace chỉ kiểm tra cô lập dữ liệu và giữ đúng ID, không phải bài
+kiểm thử đồng thời hoặc vượt ranh giới bảo mật của container.
 
 Mỗi JSON case có ID, category, description, natural-language prompt, expected tool
 calls/arguments/output/error, timeout, severity, required, setup và cleanup.
@@ -113,7 +125,13 @@ Final response cần một JSON object có test_id/observations/errors; có th�
 một fenced JSON block hoặc là object hoàn chỉnh cuối phần giải thích. Không nhận
 nhiều report mâu thuẫn. Các lời PASS/FAIL của model không quyết định quality gate.
 
+`$datetime_delta: {"from": "{{expiry_before}}", "seconds": 120}` so sánh thời điểm
+ISO có timezone từ tool event, yêu cầu expiry tăng chính xác 120 giây. Mốc không đổi,
+sai mức tăng hoặc thiếu timezone đều không đạt; lời agent báo gia hạn không thay thế assertion.
+
 `MAX_LLM_STEPS` mặc định 20, giới hạn tối đa 30; mỗi case còn có budget riêng.
+Với bộ 15 ca, đặt `MAX_LLM_STEPS=30` như ví dụ; CI đã dùng mức này. Giữ mức thấp hơn
+là giới hạn có chủ đích và có thể dừng các ca dài như cô lập hai workspace.
 OpenCode áp dụng `steps`, runner cũng dừng process khi số `step_start` vượt budget,
 quá timeout hoặc log lớn hơn 16 MiB. Cleanup bù có budget riêng như trên. Đây là giới
 hạn logical model steps; CLI không cung cấp số HTTP retry nội bộ hoặc chi phí billing.
@@ -145,6 +163,8 @@ Workflow [agent-e2e.yml](../.github/workflows/agent-e2e.yml) chạy sau Integrat
 trên `main`: cài OpenCode đã pin → build/deploy gateway test → health/scenarios →
 cleanup luôn chạy → summary/artifact `opencode-mcp-<run>-<attempt>` giữ 14 ngày.
 Hai job Autotest/Integration hiện có được giữ nguyên. PR không nhận LLM credentials.
+Job agent có giới hạn 40 phút; bước scenarios tối đa 30 phút để dành thời gian cho
+cleanup và upload artifact ngay cả khi bộ scenario bị timeout.
 
 Cấu hình repository secret **LLM_API_KEY** (hoặc **VIETTEL_API_KEY**). Có thể đặt
 repository variables **LLM_BASE_URL**, **LLM_MODEL**; mặc định là Viettel/GLM phía trên.

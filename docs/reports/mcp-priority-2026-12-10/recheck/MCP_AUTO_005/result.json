@@ -1,0 +1,1079 @@
+{
+  "id": "MCP_AUTO_005",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Pause/resume preserves data and renew extends observed expiry by 120 seconds",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_005",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_005",
+        "observations": [
+          "Step 1: workspace_create created workspace e4d5af4c161b named 'mcp-MCP_AUTO_005-20261210T081818Z-49c0151b'; session_id ac13333d650e4196b986f171431d38b0 kept for all calls",
+          "Step 2: file_write keep.txt stored 31 bytes 'kept 20261210T081818Z-49c0151b\\n' (rev 1, sha256 672a6ce8cbc7a0f406e8a1f43fb4ed06b732f37290ee4649a1990185014d6b30, storage_class vfs)",
+          "Step 3: sandbox_start ttl_seconds=600 returned sandbox_id skc-f98ea7e709, state RUNNING, materialized_files=1, synced_revision=1",
+          "Step 4: sandbox_status showed state RUNNING, sandbox_id skc-f98ea7e709, expires_at 2026-12-10T08:28:27.481129+00:00 recorded as pre-renew marker",
+          "Step 5: sandbox_pause returned state PAUSED",
+          "Step 6: sandbox_status showed state PAUSED, same sandbox_id skc-f98ea7e709, provider_state paused",
+          "Step 7: command_run 'cat keep.txt' (timeout_seconds=30) while PAUSED returned invalid_request 'session đang PAUSED — cần RUNNING (gọi sandbox_resume trước)'; collected as the expected error and not retried while PAUSED",
+          "Step 8: sandbox_renew ttl_seconds=120 while PAUSED returned expires_at 2026-12-10T08:30:27.481129+00:00, exactly pre-renew marker + 120s, state still PAUSED",
+          "Step 9: sandbox_status confirmed PAUSED with expires_at 2026-12-10T08:30:27.481129+00:00 matching step 8",
+          "Step 10: sandbox_resume returned state RUNNING",
+          "Step 11: sandbox_status confirmed RUNNING with unchanged sandbox_id skc-f98ea7e709, expires_at still 2026-12-10T08:30:27.481129+00:00",
+          "Step 12: command_run 'cat keep.txt' (timeout_seconds=30) exit_code=0, timed_out=false, stdout exactly 'kept 20261210T081818Z-49c0151b\\n' (31 bytes), duration 7ms, no policy warnings",
+          "Step 13: sandbox_stop without force returned state STANDBY, no pull failures or conflicts",
+          "Step 14: separate sandbox_status after stop confirmed state STANDBY and sandbox_id null (provider_state null, expires_at null), verified independently of stop output",
+          "Step 15: file_read keep.txt from VFS after stop returned content 'kept 20261210T081818Z-49c0151b\\n', 31 bytes, sha256 identical to step 2 (672a6ce8cbc7a0f406e8a1f43fb4ed06b732f37290ee4649a1990185014d6b30)"
+        ],
+        "errors": [
+          "Step 7 (expected per scenario): command_run while PAUSED returned {code: invalid_request, message: 'session đang PAUSED — cần RUNNING (gọi sandbox_resume trước)'}"
+        ]
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_sandbox_start",
+        "sandbox_sandbox_status",
+        "sandbox_sandbox_pause",
+        "sandbox_sandbox_status",
+        "sandbox_command_run",
+        "sandbox_sandbox_renew",
+        "sandbox_sandbox_status",
+        "sandbox_sandbox_resume",
+        "sandbox_sandbox_status",
+        "sandbox_command_run",
+        "sandbox_sandbox_stop",
+        "sandbox_sandbox_status",
+        "sandbox_file_read"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_sandbox_start",
+        "sandbox_sandbox_status",
+        "sandbox_sandbox_pause",
+        "sandbox_sandbox_status",
+        "sandbox_command_run",
+        "sandbox_sandbox_renew",
+        "sandbox_sandbox_status",
+        "sandbox_sandbox_resume",
+        "sandbox_sandbox_status",
+        "sandbox_command_run",
+        "sandbox_sandbox_stop",
+        "sandbox_sandbox_status",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_005-20261210T081818Z-49c0151b"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_005-20261210T081818Z-49c0151b"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "e4d5af4c161b",
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "name": "mcp-MCP_AUTO_005-20261210T081818Z-49c0151b",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:18:25.374594+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "e4d5af4c161b",
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "name": "mcp-MCP_AUTO_005-20261210T081818Z-49c0151b",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:18:25.374594+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "path": "keep.txt",
+        "content": "kept 20261210T081818Z-49c0151b\n"
+      },
+      "actual": {
+        "content": "kept 20261210T081818Z-49c0151b\n",
+        "path": "keep.txt",
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "keep.txt",
+        "rev": 1,
+        "sha256": "672a6ce8cbc7a0f406e8a1f43fb4ed06b732f37290ee4649a1990185014d6b30",
+        "size": 31,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 sandbox_start arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "ttl_seconds": 600
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "ttl_seconds": 600
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 sandbox_start execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "sandbox_id": "skc-f98ea7e709",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32786",
+        "volume": "skc-vol-ac13333d650e4196b986f171431d38b0",
+        "materialized_files": 1,
+        "synced_revision": 1
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 sandbox_start output",
+      "passed": true,
+      "expected": {
+        "state": "RUNNING"
+      },
+      "actual": {
+        "sandbox_id": "skc-f98ea7e709",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32786",
+        "volume": "skc-vol-ac13333d650e4196b986f171431d38b0",
+        "materialized_files": 1,
+        "synced_revision": 1
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "RUNNING",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "running",
+        "expires_at": "2026-12-10T08:28:27.481129+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "RUNNING",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "running"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "RUNNING",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "running",
+        "expires_at": "2026-12-10T08:28:27.481129+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_pause arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_pause execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "state": "PAUSED"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_pause output",
+      "passed": true,
+      "expected": {
+        "state": "PAUSED"
+      },
+      "actual": {
+        "state": "PAUSED"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "PAUSED",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "paused",
+        "expires_at": "2026-12-10T08:28:27.481129+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "PAUSED",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "paused"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "PAUSED",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "paused",
+        "expires_at": "2026-12-10T08:28:27.481129+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 7 command_run arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "command": "cat keep.txt",
+        "timeout_seconds": 30
+      },
+      "actual": {
+        "command": "cat keep.txt",
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "timeout_seconds": 30
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 7 command_run expected error",
+      "passed": true,
+      "expected": {
+        "code": "invalid_request"
+      },
+      "actual": {
+        "error": {
+          "code": "invalid_request",
+          "message": "session đang PAUSED — cần RUNNING (gọi sandbox_resume trước)"
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 8 sandbox_renew arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "ttl_seconds": 120
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "ttl_seconds": 120
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 8 sandbox_renew execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "state": "PAUSED",
+        "expires_at": "2026-12-10T08:30:27.481129+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 8 sandbox_renew output",
+      "passed": true,
+      "expected": {
+        "state": "PAUSED",
+        "expires_at": {
+          "$datetime_delta": {
+            "from": "2026-12-10T08:28:27.481129+00:00",
+            "seconds": 120
+          }
+        }
+      },
+      "actual": {
+        "state": "PAUSED",
+        "expires_at": "2026-12-10T08:30:27.481129+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 9 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 9 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "PAUSED",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "paused",
+        "expires_at": "2026-12-10T08:30:27.481129+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 9 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "PAUSED",
+        "provider_state": "paused",
+        "sandbox_id": "skc-f98ea7e709",
+        "expires_at": "2026-12-10T08:30:27.481129+00:00"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "PAUSED",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "paused",
+        "expires_at": "2026-12-10T08:30:27.481129+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 10 sandbox_resume arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 10 sandbox_resume execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "state": "RUNNING"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 10 sandbox_resume output",
+      "passed": true,
+      "expected": {
+        "state": "RUNNING"
+      },
+      "actual": {
+        "state": "RUNNING"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 11 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 11 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "RUNNING",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "running",
+        "expires_at": "2026-12-10T08:30:27.481129+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 11 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "RUNNING",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "running"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "RUNNING",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "running",
+        "expires_at": "2026-12-10T08:30:27.481129+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 12 command_run arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "command": "cat keep.txt",
+        "timeout_seconds": 30
+      },
+      "actual": {
+        "command": "cat keep.txt",
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "timeout_seconds": 30
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 12 command_run execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 7,
+        "stdout": "kept 20261210T081818Z-49c0151b\n",
+        "stderr": "",
+        "stdout_bytes": 31,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-f98ea7e709",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 1,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 12 command_run output",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout": "kept 20261210T081818Z-49c0151b\n",
+        "stderr": "",
+        "sandbox_id": "skc-f98ea7e709"
+      },
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 7,
+        "stdout": "kept 20261210T081818Z-49c0151b\n",
+        "stderr": "",
+        "stdout_bytes": 31,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-f98ea7e709",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 1,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 13 sandbox_stop arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 13 sandbox_stop execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 13 sandbox_stop output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY"
+      },
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 14 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 14 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "STANDBY",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 14 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY",
+        "sandbox_id": null
+      },
+      "actual": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "STANDBY",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 15 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "path": "keep.txt"
+      },
+      "actual": {
+        "path": "keep.txt",
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 15 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "kept 20261210T081818Z-49c0151b\n",
+        "size": 31,
+        "sha256": "672a6ce8cbc7a0f406e8a1f43fb4ed06b732f37290ee4649a1990185014d6b30",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 15 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "kept 20261210T081818Z-49c0151b\n"
+      },
+      "actual": {
+        "content": "kept 20261210T081818Z-49c0151b\n",
+        "size": 31,
+        "sha256": "672a6ce8cbc7a0f406e8a1f43fb4ed06b732f37290ee4649a1990185014d6b30",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-8aef6f5ba4b648c0",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_005-20261210T081818Z-49c0151b"
+      },
+      "result": {
+        "workspace_id": "e4d5af4c161b",
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "name": "mcp-MCP_AUTO_005-20261210T081818Z-49c0151b",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T08:18:25.374594+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890705209,
+        "end": 1796890705377
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8cd71cc4a0456f57",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "kept 20261210T081818Z-49c0151b\n",
+        "path": "keep.txt",
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "result": {
+        "path": "keep.txt",
+        "rev": 1,
+        "sha256": "672a6ce8cbc7a0f406e8a1f43fb4ed06b732f37290ee4649a1990185014d6b30",
+        "size": 31,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890706335,
+        "end": 1796890706555
+      }
+    },
+    {
+      "id": "chatcmpl-tool-ade3214a7ee51d1f",
+      "tool": "sandbox_sandbox_start",
+      "arguments": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "ttl_seconds": 600
+      },
+      "result": {
+        "sandbox_id": "skc-f98ea7e709",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32786",
+        "volume": "skc-vol-ac13333d650e4196b986f171431d38b0",
+        "materialized_files": 1,
+        "synced_revision": 1
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890707358,
+        "end": 1796890708116
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a25847c1af7ea8bc",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "result": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "RUNNING",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "running",
+        "expires_at": "2026-12-10T08:28:27.481129+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890711259,
+        "end": 1796890711369
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a6354d6c0616195c",
+      "tool": "sandbox_sandbox_pause",
+      "arguments": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "result": {
+        "state": "PAUSED"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890714389,
+        "end": 1796890714846
+      }
+    },
+    {
+      "id": "chatcmpl-tool-90e702c9664c24fd",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "result": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "PAUSED",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "paused",
+        "expires_at": "2026-12-10T08:28:27.481129+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890715502,
+        "end": 1796890715744
+      }
+    },
+    {
+      "id": "chatcmpl-tool-ab31f32e0e3c5ff3",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "cat keep.txt",
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "timeout_seconds": 30
+      },
+      "result": {
+        "error": {
+          "code": "invalid_request",
+          "message": "session đang PAUSED — cần RUNNING (gọi sandbox_resume trước)"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890716724,
+        "end": 1796890716938
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b3795ddf57d32666",
+      "tool": "sandbox_sandbox_renew",
+      "arguments": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "ttl_seconds": 120
+      },
+      "result": {
+        "state": "PAUSED",
+        "expires_at": "2026-12-10T08:30:27.481129+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890718083,
+        "end": 1796890718213
+      }
+    },
+    {
+      "id": "chatcmpl-tool-bbdabaaab1d77c36",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "result": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "PAUSED",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "paused",
+        "expires_at": "2026-12-10T08:30:27.481129+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890722440,
+        "end": 1796890722735
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9fca9546c508e8dd",
+      "tool": "sandbox_sandbox_resume",
+      "arguments": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "result": {
+        "state": "RUNNING"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890723550,
+        "end": 1796890723757
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b4dfd4aba8a1f33e",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "result": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "RUNNING",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": "skc-f98ea7e709",
+        "provider_state": "running",
+        "expires_at": "2026-12-10T08:30:27.481129+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890724681,
+        "end": 1796890724846
+      }
+    },
+    {
+      "id": "chatcmpl-tool-886fe60f50698f25",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "cat keep.txt",
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "timeout_seconds": 30
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 7,
+        "stdout": "kept 20261210T081818Z-49c0151b\n",
+        "stderr": "",
+        "stdout_bytes": 31,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-f98ea7e709",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 1,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890725776,
+        "end": 1796890726023
+      }
+    },
+    {
+      "id": "chatcmpl-tool-86bf47c063499e55",
+      "tool": "sandbox_sandbox_stop",
+      "arguments": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "result": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890728762,
+        "end": 1796890730553
+      }
+    },
+    {
+      "id": "chatcmpl-tool-92bcb75c97b20786",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "result": {
+        "session_id": "ac13333d650e4196b986f171431d38b0",
+        "state": "STANDBY",
+        "workspace_id": "e4d5af4c161b",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890732695,
+        "end": 1796890732707
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a0929e8e2c23001a",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "keep.txt",
+        "session_id": "ac13333d650e4196b986f171431d38b0"
+      },
+      "result": {
+        "content": "kept 20261210T081818Z-49c0151b\n",
+        "size": 31,
+        "sha256": "672a6ce8cbc7a0f406e8a1f43fb4ed06b732f37290ee4649a1990185014d6b30",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890733759,
+        "end": 1796890734094
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_005/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_005",
+    "observations": [
+      "Step 1: workspace_create created workspace e4d5af4c161b named 'mcp-MCP_AUTO_005-20261210T081818Z-49c0151b'; session_id ac13333d650e4196b986f171431d38b0 kept for all calls",
+      "Step 2: file_write keep.txt stored 31 bytes 'kept 20261210T081818Z-49c0151b\\n' (rev 1, sha256 672a6ce8cbc7a0f406e8a1f43fb4ed06b732f37290ee4649a1990185014d6b30, storage_class vfs)",
+      "Step 3: sandbox_start ttl_seconds=600 returned sandbox_id skc-f98ea7e709, state RUNNING, materialized_files=1, synced_revision=1",
+      "Step 4: sandbox_status showed state RUNNING, sandbox_id skc-f98ea7e709, expires_at 2026-12-10T08:28:27.481129+00:00 recorded as pre-renew marker",
+      "Step 5: sandbox_pause returned state PAUSED",
+      "Step 6: sandbox_status showed state PAUSED, same sandbox_id skc-f98ea7e709, provider_state paused",
+      "Step 7: command_run 'cat keep.txt' (timeout_seconds=30) while PAUSED returned invalid_request 'session đang PAUSED — cần RUNNING (gọi sandbox_resume trước)'; collected as the expected error and not retried while PAUSED",
+      "Step 8: sandbox_renew ttl_seconds=120 while PAUSED returned expires_at 2026-12-10T08:30:27.481129+00:00, exactly pre-renew marker + 120s, state still PAUSED",
+      "Step 9: sandbox_status confirmed PAUSED with expires_at 2026-12-10T08:30:27.481129+00:00 matching step 8",
+      "Step 10: sandbox_resume returned state RUNNING",
+      "Step 11: sandbox_status confirmed RUNNING with unchanged sandbox_id skc-f98ea7e709, expires_at still 2026-12-10T08:30:27.481129+00:00",
+      "Step 12: command_run 'cat keep.txt' (timeout_seconds=30) exit_code=0, timed_out=false, stdout exactly 'kept 20261210T081818Z-49c0151b\\n' (31 bytes), duration 7ms, no policy warnings",
+      "Step 13: sandbox_stop without force returned state STANDBY, no pull failures or conflicts",
+      "Step 14: separate sandbox_status after stop confirmed state STANDBY and sandbox_id null (provider_state null, expires_at null), verified independently of stop output",
+      "Step 15: file_read keep.txt from VFS after stop returned content 'kept 20261210T081818Z-49c0151b\\n', 31 bytes, sha256 identical to step 2 (672a6ce8cbc7a0f406e8a1f43fb4ed06b732f37290ee4649a1990185014d6b30)"
+    ],
+    "errors": [
+      "Step 7 (expected per scenario): command_run while PAUSED returned {code: invalid_request, message: 'session đang PAUSED — cần RUNNING (gọi sandbox_resume trước)'}"
+    ]
+  },
+  "model_steps": 16,
+  "cleanup": [],
+  "duration_seconds": 47.276
+}

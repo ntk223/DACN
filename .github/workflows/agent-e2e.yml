@@ -60,7 +60,7 @@ jobs:
     name: OpenCode MCP testing
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
         with:
@@ -84,6 +84,7 @@ jobs:
         if: inputs.mcp_server_url == ''
         run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/local_gateway.py start --output-dir .run/mcp-testing-deployment
       - name: Health check and OpenCode MCP scenarios
+        timeout-minutes: 30
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.VIETTEL_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://netmind.viettel.vn/gateway/v1' }}
@@ -95,7 +96,7 @@ jobs:
           MCP_ACCESS_TOKEN: ${{ secrets.MCP_ACCESS_TOKEN }}
           MCP_AUTH_REQUIRED: ${{ inputs.mcp_auth_required && 'true' || 'false' }}
           TEST_TIMEOUT_SECONDS: '300'
-          MAX_LLM_STEPS: '20'
+          MAX_LLM_STEPS: '30'
         run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/run_tests.py --output-dir artifacts/mcp-agent
       - name: Clean owned deployment even after failure
         if: always() && inputs.mcp_server_url == ''

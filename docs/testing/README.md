@@ -19,11 +19,14 @@ python scripts/generate_test_scenarios.py --check
 ```
 
 Các mã AT/IT là nhóm/kịch bản kiểm chứng, không phải số test case pytest.
-AG-01 có runner hiện tại; AG-02…AG-05 được ghi kế hoạch, chưa có runner/verifier riêng.
+AG-01/02/04/06…09 đã có runner OpenCode native MCP; AG-03 (mass-delete bằng token)
+và AG-05 (agent tiếp tục sau restart gateway) còn kế hoạch. Danh mục MCP hiện hành có
+15 ca, gồm 14 ca bắt buộc và một ca auth tùy điều kiện.
 
 Thử GLM qua Viettel Gateway bằng OpenCode: [hướng dẫn và cấu hình mẫu](viettel-agent.md).
-Đã có driver local `scripts/demo_opencode.py` dùng gateway riêng, audit relay và
-verifier AG-01. Workflow GitHub hiện vẫn chạy Codex Action.
+Driver `scripts/demo_opencode.py` dùng relay là minh chứng lịch sử. Workflow GitHub
+hiện chạy module [mcp-testing](../../mcp-testing/README.md) bằng native MCP client
+của OpenCode, không dùng relay hoặc Codex Action cho job này.
 
 ## 1. Chạy từ máy sạch
 

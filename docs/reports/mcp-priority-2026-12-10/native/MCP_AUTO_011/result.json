@@ -1,0 +1,1349 @@
+{
+  "id": "MCP_AUTO_011",
+  "category": "automation",
+  "required": true,
+  "severity": "critical",
+  "description": "error policy blocks pull/command/stop without losing data then resolves safely",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_AUTO_011",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_AUTO_011",
+        "observations": [
+          "workspace_create: name=mcp-MCP_AUTO_011-20261210T075807Z-60b0b9b7, conflict_policy=error, workspace_id=612316b9bf7b, session_id=8daf959f211a4fd98aabefa8671e37f9",
+          "file_write shared.txt (VFS) = 'base 20261210T075807Z-60b0b9b7', no newline, rev=1, size=30",
+          "sandbox_start ttl_seconds=600: sandbox_id=skc-deee6c53d5, state=RUNNING, materialized_files=1",
+          "command_run 'printf 'sandbox 20261210T075807Z-60b0b9b7' > shared.txt' timeout=30: exit_code=0, modified Docker-side shared.txt; layer2 audit warning only",
+          "file_write shared.txt (VFS) = 'vfs 20261210T075807Z-60b0b9b7', no newline, rev=2, size=29",
+          "sync_pull #1: EXPECTED error code=conflict, shared.txt kind=modify_vs_modify (sandbox_sha=2ee72b50..., vfs_sha=82ad905f...), policy 'error' pulled nothing; not retried",
+          "file_read shared.txt (VFS) after conflict: still 'vfs 20261210T075807Z-60b0b9b7' (sha 82ad905f...)",
+          "command_run 'printf 'must-not-run' > blocked.txt' timeout=30: EXPECTED error code=conflict BEFORE execution — pending sandbox change on shared.txt (put) guarded, command never ran; not retried",
+          "sandbox_stop (no force): EXPECTED error code=conflict — auto pull-back failed with modify_vs_modify on shared.txt, data kept, no force used; not retried",
+          "sandbox_status after failed stop: state=RUNNING, same sandbox_id=skc-deee6c53d5, expires_at=2026-12-10T08:24:02Z",
+          "file_write shared.txt (VFS) = 'sandbox 20261210T075807Z-60b0b9b7' (resolution, no newline): rev=3, size=33, sha256=2ee72b50... exactly matching sandbox-side sha from conflict report",
+          "sync_pull #2: pulled=true, applied=[shared.txt mark], conflicts=[], failures=[] — success with zero conflicts",
+          "command_run 'test ! -e blocked.txt && cat shared.txt' timeout=30: exit_code=0, stdout='sandbox 20261210T075807Z-60b0b9b7' (33 bytes) — proves blocked.txt was never created by the refused command",
+          "sandbox_stop (no force, final): succeeded, state=STANDBY, auto-pull conflicts=[]",
+          "final sandbox_status: state=STANDBY, sandbox_id=null; final file_read shared.txt (VFS) = 'sandbox 20261210T075807Z-60b0b9b7' (sha 2ee72b50...) — resolved version retained"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_sandbox_start",
+        "sandbox_command_run",
+        "sandbox_file_write",
+        "sandbox_sync_pull",
+        "sandbox_file_read",
+        "sandbox_command_run",
+        "sandbox_sandbox_stop",
+        "sandbox_sandbox_status",
+        "sandbox_file_write",
+        "sandbox_sync_pull",
+        "sandbox_command_run",
+        "sandbox_sandbox_stop",
+        "sandbox_sandbox_status",
+        "sandbox_file_read"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_sandbox_start",
+        "sandbox_command_run",
+        "sandbox_file_write",
+        "sandbox_sync_pull",
+        "sandbox_file_read",
+        "sandbox_command_run",
+        "sandbox_sandbox_stop",
+        "sandbox_sandbox_status",
+        "sandbox_file_write",
+        "sandbox_sync_pull",
+        "sandbox_command_run",
+        "sandbox_sandbox_stop",
+        "sandbox_sandbox_status",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_011-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "error"
+      },
+      "actual": {
+        "conflict_policy": "error",
+        "name": "mcp-MCP_AUTO_011-20261210T075807Z-60b0b9b7"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "612316b9bf7b",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "name": "mcp-MCP_AUTO_011-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "error",
+        "created_at": "2026-12-10T08:14:00.475630+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "612316b9bf7b",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "name": "mcp-MCP_AUTO_011-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "error",
+        "created_at": "2026-12-10T08:14:00.475630+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "path": "shared.txt",
+        "content": "base 20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "content": "base 20261210T075807Z-60b0b9b7",
+        "path": "shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "shared.txt",
+        "rev": 1,
+        "sha256": "d1c3ecc4cd0fa2482b4997228261b8f7d6aad735ed20565751c86f88c65f7ab0",
+        "size": 30,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 sandbox_start arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "ttl_seconds": 600
+      },
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "ttl_seconds": 600
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 sandbox_start execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "sandbox_id": "skc-deee6c53d5",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32784",
+        "volume": "skc-vol-8daf959f211a4fd98aabefa8671e37f9",
+        "materialized_files": 1,
+        "synced_revision": 1
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 sandbox_start output",
+      "passed": true,
+      "expected": {
+        "state": "RUNNING"
+      },
+      "actual": {
+        "sandbox_id": "skc-deee6c53d5",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32784",
+        "volume": "skc-vol-8daf959f211a4fd98aabefa8671e37f9",
+        "materialized_files": 1,
+        "synced_revision": 1
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "command": "printf 'sandbox 20261210T075807Z-60b0b9b7' > shared.txt",
+        "timeout_seconds": 30
+      },
+      "actual": {
+        "command": "printf 'sandbox 20261210T075807Z-60b0b9b7' > shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "timeout_seconds": 30
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 8,
+        "stdout": "",
+        "stderr": "",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-deee6c53d5",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 1,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [
+            "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> shared.txt`",
+            "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+          ],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run output",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout": "",
+        "stderr": "",
+        "sandbox_id": "skc-deee6c53d5"
+      },
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 8,
+        "stdout": "",
+        "stderr": "",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-deee6c53d5",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 1,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [
+            "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> shared.txt`",
+            "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+          ],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "path": "shared.txt",
+        "content": "vfs 20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "content": "vfs 20261210T075807Z-60b0b9b7",
+        "path": "shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "shared.txt",
+        "rev": 2,
+        "sha256": "82ad905fa90b2567e32d715cdb076a3e990a3ab1a3657a33dc99f5b51f2b90e8",
+        "size": 29,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sync_pull arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sync_pull expected error",
+      "passed": true,
+      "expected": {
+        "code": "conflict"
+      },
+      "actual": {
+        "error": {
+          "code": "conflict",
+          "message": "Pull-back phát hiện 1 xung đột với kho (chính sách 'error') — không nhận gì về",
+          "details": {
+            "conflicts": [
+              {
+                "path": "shared.txt",
+                "kind": "modify_vs_modify",
+                "sandbox_sha256": "2ee72b50f985963cb7a10225fbd029ca4fa1681ba8ed0a6128779b4a67639ff5",
+                "vfs_sha256": "82ad905fa90b2567e32d715cdb076a3e990a3ab1a3657a33dc99f5b51f2b90e8"
+              }
+            ]
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sync_pull output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "details"
+            ],
+            "properties": {
+              "details": {
+                "type": "object",
+                "required": [
+                  "conflicts"
+                ],
+                "properties": {
+                  "conflicts": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "kind",
+                        "sandbox_sha256",
+                        "vfs_sha256"
+                      ],
+                      "properties": {
+                        "path": {
+                          "const": "shared.txt"
+                        },
+                        "kind": {
+                          "const": "modify_vs_modify"
+                        },
+                        "sandbox_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "vfs_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "actual": {
+        "error": {
+          "code": "conflict",
+          "message": "Pull-back phát hiện 1 xung đột với kho (chính sách 'error') — không nhận gì về",
+          "details": {
+            "conflicts": [
+              {
+                "path": "shared.txt",
+                "kind": "modify_vs_modify",
+                "sandbox_sha256": "2ee72b50f985963cb7a10225fbd029ca4fa1681ba8ed0a6128779b4a67639ff5",
+                "vfs_sha256": "82ad905fa90b2567e32d715cdb076a3e990a3ab1a3657a33dc99f5b51f2b90e8"
+              }
+            ]
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 7 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "path": "shared.txt"
+      },
+      "actual": {
+        "path": "shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 7 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "vfs 20261210T075807Z-60b0b9b7",
+        "size": 29,
+        "sha256": "82ad905fa90b2567e32d715cdb076a3e990a3ab1a3657a33dc99f5b51f2b90e8",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 7 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "vfs 20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "content": "vfs 20261210T075807Z-60b0b9b7",
+        "size": 29,
+        "sha256": "82ad905fa90b2567e32d715cdb076a3e990a3ab1a3657a33dc99f5b51f2b90e8",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 8 command_run arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "command": "printf 'must-not-run' > blocked.txt",
+        "timeout_seconds": 30
+      },
+      "actual": {
+        "command": "printf 'must-not-run' > blocked.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "timeout_seconds": 30
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 8 command_run expected error",
+      "passed": true,
+      "expected": {
+        "code": "conflict"
+      },
+      "actual": {
+        "error": {
+          "code": "conflict",
+          "message": "Sandbox có 1 thay đổi chưa về kho mà push sắp đè — pull-back trước hoặc đổi chính sách xung đột",
+          "details": {
+            "guarded": [
+              {
+                "path": "shared.txt",
+                "kind": "put"
+              }
+            ]
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 9 sandbox_stop arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 9 sandbox_stop expected error",
+      "passed": true,
+      "expected": {
+        "code": "conflict"
+      },
+      "actual": {
+        "error": {
+          "code": "conflict",
+          "message": "Sandbox có thay đổi chưa nhận về kho — pull thất bại/bị chặn. Gọi lại với force=true để bỏ thay đổi.",
+          "details": {
+            "pull": {
+              "code": "conflict",
+              "message": "Pull-back phát hiện 1 xung đột với kho (chính sách 'error') — không nhận gì về",
+              "conflicts": [
+                {
+                  "path": "shared.txt",
+                  "kind": "modify_vs_modify",
+                  "sandbox_sha256": "2ee72b50f985963cb7a10225fbd029ca4fa1681ba8ed0a6128779b4a67639ff5",
+                  "vfs_sha256": "82ad905fa90b2567e32d715cdb076a3e990a3ab1a3657a33dc99f5b51f2b90e8"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 10 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 10 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "state": "RUNNING",
+        "workspace_id": "612316b9bf7b",
+        "sandbox_id": "skc-deee6c53d5",
+        "provider_state": "running",
+        "expires_at": "2026-12-10T08:24:02.850673+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 10 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "RUNNING",
+        "sandbox_id": "skc-deee6c53d5",
+        "provider_state": "running"
+      },
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "state": "RUNNING",
+        "workspace_id": "612316b9bf7b",
+        "sandbox_id": "skc-deee6c53d5",
+        "provider_state": "running",
+        "expires_at": "2026-12-10T08:24:02.850673+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 11 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "path": "shared.txt",
+        "content": "sandbox 20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "content": "sandbox 20261210T075807Z-60b0b9b7",
+        "path": "shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 11 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "shared.txt",
+        "rev": 3,
+        "sha256": "2ee72b50f985963cb7a10225fbd029ca4fa1681ba8ed0a6128779b4a67639ff5",
+        "size": 33,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 12 sync_pull arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 12 sync_pull execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "pulled": true,
+        "applied": [
+          {
+            "path": "shared.txt",
+            "kind": "mark"
+          }
+        ],
+        "conflicts": [],
+        "failures": [],
+        "skipped_ignored": [],
+        "bytes": 0,
+        "duration_ms": 7,
+        "warnings": [],
+        "policy": "error"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 12 sync_pull output",
+      "passed": true,
+      "expected": {
+        "pulled": true,
+        "policy": "error",
+        "conflicts": [],
+        "failures": []
+      },
+      "actual": {
+        "pulled": true,
+        "applied": [
+          {
+            "path": "shared.txt",
+            "kind": "mark"
+          }
+        ],
+        "conflicts": [],
+        "failures": [],
+        "skipped_ignored": [],
+        "bytes": 0,
+        "duration_ms": 7,
+        "warnings": [],
+        "policy": "error"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 13 command_run arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "command": "test ! -e blocked.txt && cat shared.txt",
+        "timeout_seconds": 30
+      },
+      "actual": {
+        "command": "test ! -e blocked.txt && cat shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "timeout_seconds": 30
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 13 command_run execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 7,
+        "stdout": "sandbox 20261210T075807Z-60b0b9b7",
+        "stderr": "",
+        "stdout_bytes": 33,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-deee6c53d5",
+        "sync": {
+          "pushed": true,
+          "skipped": false,
+          "revision": 3,
+          "put": 0,
+          "deleted": 0,
+          "bytes": 0,
+          "duration_ms": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 13 command_run output",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout": "sandbox 20261210T075807Z-60b0b9b7",
+        "stderr": "",
+        "sandbox_id": "skc-deee6c53d5"
+      },
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 7,
+        "stdout": "sandbox 20261210T075807Z-60b0b9b7",
+        "stderr": "",
+        "stdout_bytes": 33,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-deee6c53d5",
+        "sync": {
+          "pushed": true,
+          "skipped": false,
+          "revision": 3,
+          "put": 0,
+          "deleted": 0,
+          "bytes": 0,
+          "duration_ms": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 14 sandbox_stop arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 14 sandbox_stop execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 14 sandbox_stop output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY"
+      },
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 15 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 15 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "state": "STANDBY",
+        "workspace_id": "612316b9bf7b",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 15 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY",
+        "sandbox_id": null
+      },
+      "actual": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "state": "STANDBY",
+        "workspace_id": "612316b9bf7b",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 16 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "path": "shared.txt"
+      },
+      "actual": {
+        "path": "shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 16 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "sandbox 20261210T075807Z-60b0b9b7",
+        "size": 33,
+        "sha256": "2ee72b50f985963cb7a10225fbd029ca4fa1681ba8ed0a6128779b4a67639ff5",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 16 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "sandbox 20261210T075807Z-60b0b9b7"
+      },
+      "actual": {
+        "content": "sandbox 20261210T075807Z-60b0b9b7",
+        "size": 33,
+        "sha256": "2ee72b50f985963cb7a10225fbd029ca4fa1681ba8ed0a6128779b4a67639ff5",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-a99904035c0c2f66",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "conflict_policy": "error",
+        "name": "mcp-MCP_AUTO_011-20261210T075807Z-60b0b9b7"
+      },
+      "result": {
+        "workspace_id": "612316b9bf7b",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "name": "mcp-MCP_AUTO_011-20261210T075807Z-60b0b9b7",
+        "conflict_policy": "error",
+        "created_at": "2026-12-10T08:14:00.475630+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890440204,
+        "end": 1796890440478
+      }
+    },
+    {
+      "id": "chatcmpl-tool-baf1a5dbb60180c1",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "base 20261210T075807Z-60b0b9b7",
+        "path": "shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "path": "shared.txt",
+        "rev": 1,
+        "sha256": "d1c3ecc4cd0fa2482b4997228261b8f7d6aad735ed20565751c86f88c65f7ab0",
+        "size": 30,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890441837,
+        "end": 1796890441937
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b67208ee1520d1b3",
+      "tool": "sandbox_sandbox_start",
+      "arguments": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "ttl_seconds": 600
+      },
+      "result": {
+        "sandbox_id": "skc-deee6c53d5",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32784",
+        "volume": "skc-vol-8daf959f211a4fd98aabefa8671e37f9",
+        "materialized_files": 1,
+        "synced_revision": 1
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890442820,
+        "end": 1796890443514
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b30c79b00c3f93f3",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "printf 'sandbox 20261210T075807Z-60b0b9b7' > shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "timeout_seconds": 30
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 8,
+        "stdout": "",
+        "stderr": "",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-deee6c53d5",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 1,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [
+            "[lớp 2 · cảnh báo] ghi file bằng chuyển hướng > / >>: `> shared.txt`",
+            "Lưu ý: thay đổi file bằng shell chưa được nhận về kho (W3) — nên dùng file_write / file_edit / file_delete."
+          ],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890447775,
+        "end": 1796890447824
+      }
+    },
+    {
+      "id": "chatcmpl-tool-aa86da97051cd92a",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "vfs 20261210T075807Z-60b0b9b7",
+        "path": "shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "path": "shared.txt",
+        "rev": 2,
+        "sha256": "82ad905fa90b2567e32d715cdb076a3e990a3ab1a3657a33dc99f5b51f2b90e8",
+        "size": 29,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890448742,
+        "end": 1796890449135
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9248306d44807241",
+      "tool": "sandbox_sync_pull",
+      "arguments": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "error": {
+          "code": "conflict",
+          "message": "Pull-back phát hiện 1 xung đột với kho (chính sách 'error') — không nhận gì về",
+          "details": {
+            "conflicts": [
+              {
+                "path": "shared.txt",
+                "kind": "modify_vs_modify",
+                "sandbox_sha256": "2ee72b50f985963cb7a10225fbd029ca4fa1681ba8ed0a6128779b4a67639ff5",
+                "vfs_sha256": "82ad905fa90b2567e32d715cdb076a3e990a3ab1a3657a33dc99f5b51f2b90e8"
+              }
+            ]
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890452092,
+        "end": 1796890453959
+      }
+    },
+    {
+      "id": "chatcmpl-tool-87856ee4d332d1a0",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "content": "vfs 20261210T075807Z-60b0b9b7",
+        "size": 29,
+        "sha256": "82ad905fa90b2567e32d715cdb076a3e990a3ab1a3657a33dc99f5b51f2b90e8",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890458739,
+        "end": 1796890458933
+      }
+    },
+    {
+      "id": "chatcmpl-tool-aecf197dcbe6e3bb",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "printf 'must-not-run' > blocked.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "timeout_seconds": 30
+      },
+      "result": {
+        "error": {
+          "code": "conflict",
+          "message": "Sandbox có 1 thay đổi chưa về kho mà push sắp đè — pull-back trước hoặc đổi chính sách xung đột",
+          "details": {
+            "guarded": [
+              {
+                "path": "shared.txt",
+                "kind": "put"
+              }
+            ]
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890459977,
+        "end": 1796890460206
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a00e33c844475132",
+      "tool": "sandbox_sandbox_stop",
+      "arguments": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "error": {
+          "code": "conflict",
+          "message": "Sandbox có thay đổi chưa nhận về kho — pull thất bại/bị chặn. Gọi lại với force=true để bỏ thay đổi.",
+          "details": {
+            "pull": {
+              "code": "conflict",
+              "message": "Pull-back phát hiện 1 xung đột với kho (chính sách 'error') — không nhận gì về",
+              "conflicts": [
+                {
+                  "path": "shared.txt",
+                  "kind": "modify_vs_modify",
+                  "sandbox_sha256": "2ee72b50f985963cb7a10225fbd029ca4fa1681ba8ed0a6128779b4a67639ff5",
+                  "vfs_sha256": "82ad905fa90b2567e32d715cdb076a3e990a3ab1a3657a33dc99f5b51f2b90e8"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890461187,
+        "end": 1796890461320
+      }
+    },
+    {
+      "id": "chatcmpl-tool-97433e5799d46243",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "state": "RUNNING",
+        "workspace_id": "612316b9bf7b",
+        "sandbox_id": "skc-deee6c53d5",
+        "provider_state": "running",
+        "expires_at": "2026-12-10T08:24:02.850673+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890465414,
+        "end": 1796890465576
+      }
+    },
+    {
+      "id": "chatcmpl-tool-832e54a950ace45e",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "sandbox 20261210T075807Z-60b0b9b7",
+        "path": "shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "path": "shared.txt",
+        "rev": 3,
+        "sha256": "2ee72b50f985963cb7a10225fbd029ca4fa1681ba8ed0a6128779b4a67639ff5",
+        "size": 33,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890466639,
+        "end": 1796890466884
+      }
+    },
+    {
+      "id": "chatcmpl-tool-aff6c3b5e29a646b",
+      "tool": "sandbox_sync_pull",
+      "arguments": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "pulled": true,
+        "applied": [
+          {
+            "path": "shared.txt",
+            "kind": "mark"
+          }
+        ],
+        "conflicts": [],
+        "failures": [],
+        "skipped_ignored": [],
+        "bytes": 0,
+        "duration_ms": 7,
+        "warnings": [],
+        "policy": "error"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890469771,
+        "end": 1796890469902
+      }
+    },
+    {
+      "id": "chatcmpl-tool-88c00f28254e2956",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "test ! -e blocked.txt && cat shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "timeout_seconds": 30
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 7,
+        "stdout": "sandbox 20261210T075807Z-60b0b9b7",
+        "stderr": "",
+        "stdout_bytes": 33,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-deee6c53d5",
+        "sync": {
+          "pushed": true,
+          "skipped": false,
+          "revision": 3,
+          "put": 0,
+          "deleted": 0,
+          "bytes": 0,
+          "duration_ms": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890470709,
+        "end": 1796890471266
+      }
+    },
+    {
+      "id": "chatcmpl-tool-92892cdb3f3d6205",
+      "tool": "sandbox_sandbox_stop",
+      "arguments": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890473311,
+        "end": 1796890473936
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a5b242088d8ea56b",
+      "tool": "sandbox_sandbox_status",
+      "arguments": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9",
+        "state": "STANDBY",
+        "workspace_id": "612316b9bf7b",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890475568,
+        "end": 1796890475849
+      }
+    },
+    {
+      "id": "chatcmpl-tool-827a7187fb8bb6c3",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "shared.txt",
+        "session_id": "8daf959f211a4fd98aabefa8671e37f9"
+      },
+      "result": {
+        "content": "sandbox 20261210T075807Z-60b0b9b7",
+        "size": 33,
+        "sha256": "2ee72b50f985963cb7a10225fbd029ca4fa1681ba8ed0a6128779b4a67639ff5",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796890475693,
+        "end": 1796890475853
+      }
+    }
+  ],
+  "evidence": "MCP_AUTO_011/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_AUTO_011",
+    "observations": [
+      "workspace_create: name=mcp-MCP_AUTO_011-20261210T075807Z-60b0b9b7, conflict_policy=error, workspace_id=612316b9bf7b, session_id=8daf959f211a4fd98aabefa8671e37f9",
+      "file_write shared.txt (VFS) = 'base 20261210T075807Z-60b0b9b7', no newline, rev=1, size=30",
+      "sandbox_start ttl_seconds=600: sandbox_id=skc-deee6c53d5, state=RUNNING, materialized_files=1",
+      "command_run 'printf 'sandbox 20261210T075807Z-60b0b9b7' > shared.txt' timeout=30: exit_code=0, modified Docker-side shared.txt; layer2 audit warning only",
+      "file_write shared.txt (VFS) = 'vfs 20261210T075807Z-60b0b9b7', no newline, rev=2, size=29",
+      "sync_pull #1: EXPECTED error code=conflict, shared.txt kind=modify_vs_modify (sandbox_sha=2ee72b50..., vfs_sha=82ad905f...), policy 'error' pulled nothing; not retried",
+      "file_read shared.txt (VFS) after conflict: still 'vfs 20261210T075807Z-60b0b9b7' (sha 82ad905f...)",
+      "command_run 'printf 'must-not-run' > blocked.txt' timeout=30: EXPECTED error code=conflict BEFORE execution — pending sandbox change on shared.txt (put) guarded, command never ran; not retried",
+      "sandbox_stop (no force): EXPECTED error code=conflict — auto pull-back failed with modify_vs_modify on shared.txt, data kept, no force used; not retried",
+      "sandbox_status after failed stop: state=RUNNING, same sandbox_id=skc-deee6c53d5, expires_at=2026-12-10T08:24:02Z",
+      "file_write shared.txt (VFS) = 'sandbox 20261210T075807Z-60b0b9b7' (resolution, no newline): rev=3, size=33, sha256=2ee72b50... exactly matching sandbox-side sha from conflict report",
+      "sync_pull #2: pulled=true, applied=[shared.txt mark], conflicts=[], failures=[] — success with zero conflicts",
+      "command_run 'test ! -e blocked.txt && cat shared.txt' timeout=30: exit_code=0, stdout='sandbox 20261210T075807Z-60b0b9b7' (33 bytes) — proves blocked.txt was never created by the refused command",
+      "sandbox_stop (no force, final): succeeded, state=STANDBY, auto-pull conflicts=[]",
+      "final sandbox_status: state=STANDBY, sandbox_id=null; final file_read shared.txt (VFS) = 'sandbox 20261210T075807Z-60b0b9b7' (sha 2ee72b50...) — resolved version retained"
+    ],
+    "errors": []
+  },
+  "model_steps": 16,
+  "cleanup": [],
+  "duration_seconds": 114.296
+}
