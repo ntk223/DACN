@@ -317,10 +317,10 @@ def annotation_message(report: dict) -> str:
             return "OpenCode/LLM provider failed; see the private CI artifact for details"
         diagnostics = []
         for error in errors:
-            name = re.sub(r"[^A-Za-z0-9_]", "", str(error.get("name", "UnknownError")))[:64]
+            name = re.sub(r"[^A-Za-z0-9_]", "", str(error.get("name") or error.get("type", "UnknownError")))[:64]
             data = error.get("data", {})
-            status = data.get("statusCode") if isinstance(data, dict) else None
-            detail = str(data.get("message", "")) if isinstance(data, dict) else ""
+            status = error.get("status") or (data.get("statusCode") if isinstance(data, dict) else None)
+            detail = str(error.get("message") or (data.get("message", "") if isinstance(data, dict) else ""))
             if type(status) is int and 100 <= status <= 599:
                 name += f" HTTP {status}"
             if re.search(r"(?i)unauthorized|invalid api key|authentication|\b401\b", detail):

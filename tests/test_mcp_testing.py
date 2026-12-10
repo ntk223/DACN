@@ -165,6 +165,10 @@ def test_report_redacts_credentials_and_preserves_junit_failure_skip_counts(tmp_
     message = annotation_message({"infrastructure_error": "OpenCode/LLM provider error: " + json.dumps(raw)})
     assert "HTTP 401" in message and "authentication rejected" in message
     assert "sensitive-value" not in message and "private-cookie" not in message
+    raw = [{"type": "provider.auth", "message": "Authentication Error: sensitive-value", "status": 401}]
+    message = annotation_message({"infrastructure_error": "OpenCode/LLM provider error: " + json.dumps(raw)})
+    assert "HTTP 401" in message and "authentication rejected" in message
+    assert "sensitive-value" not in message
 
 
 def test_model_step_budget_interrupts_a_run_and_saves_events(tmp_path):
