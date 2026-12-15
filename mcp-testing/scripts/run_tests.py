@@ -90,6 +90,14 @@ def load_cases(suite: str, only: list[str], scenario_pack: Path | None = None) -
         if case["severity"] not in {"critical", "high", "medium", "low"}:
             raise InfrastructureError("Invalid scenario severity")
         bindings = {"run_id": "test", "test_id": case["id"]}
+        try:
+            if not isinstance(case["prompt"], str):
+                raise EvidenceError("Scenario prompt must be a string")
+            # Only these IDs exist before execution; captured session IDs belong
+            # in expected observations, never unresolved task attachments.
+            resolve(case["prompt"], bindings)
+        except EvidenceError as exc:
+            raise InfrastructureError(str(exc)) from exc
         for call in case["expected_tool_calls"]:
             if not isinstance(call, dict) or not isinstance(call.get("name"), str) or not re.fullmatch(r"[a-z][a-z0-9_]+", call["name"]):
                 raise InfrastructureError("Unsafe allowlist tool name")

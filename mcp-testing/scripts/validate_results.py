@@ -164,6 +164,10 @@ def validate(case: dict, evidence: dict, initial: dict) -> list[dict]:
           ["sandbox_" + c["name"] for c in expected_calls], [c["tool"] for c in calls])
     for index, (actual, template) in enumerate(zip(calls, expected_calls)):
         prefix = f"call {index + 1} {template['name']}"
+        if actual["tool"] != "sandbox_" + template["name"]:
+            # A shifted tool call is an agent plan error, not evidence of a bad MCP output.
+            check(prefix + " tool identity", False, "sandbox_" + template["name"], actual["tool"])
+            continue
         try:
             expected = resolve(template, bindings)
             args = actual["arguments"]

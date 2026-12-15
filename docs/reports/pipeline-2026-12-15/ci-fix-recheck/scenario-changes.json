@@ -1,0 +1,18 @@
+{
+  "changes": [
+    {
+      "id": "MCP_AUTO_008",
+      "fields": [
+        "prompt"
+      ]
+    },
+    {
+      "id": "MCP_AUTO_010",
+      "fields": [
+        "prompt"
+      ]
+    }
+  ],
+  "expected_tool_calls_required_budgets_unchanged": true,
+  "MCP_AUTO_002_unchanged": true
+}

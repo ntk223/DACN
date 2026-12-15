@@ -85,7 +85,40 @@ Prompt mới đã chạy native MCP local **PASS đủ 6 tool calls**, có sandb
 riêng sau stop; [recheck](timeout-prompt-fix/recheck/summary.md). Unit runner
 **43/43 PASS**, là tập con backend. Lượt diagnostic với prompt cũ cũng PASS local,
 cho thấy sự không ổn định ở việc agent diễn giải yêu cầu kiểm tra trạng thái.
-Không thay thế kết quả CI FAIL cũ bằng kết quả local; đang chuẩn bị chạy CI mới.
+Không thay thế kết quả CI FAIL cũ bằng kết quả local.
+
+### CI sau sửa ca 007 — run 49448355275
+
+[Lượt CI](https://github.com/ntk223/DACN/actions/runs/49448355275) trên commit
+`d76690f` có **13 PASS, 4 FAIL, 1 auth SKIPPED**. Ca 007 đã PASS.
+Đã đọc trực tiếp artifact người dùng tải về; giữ nguyên [report gốc](ci-main-second-failure/report.json),
+[events của bốn ca lỗi](ci-main-second-failure/) và [nguồn/hash](ci-main-second-failure/provenance.json).
+
+| Ca | Bằng chứng nguyên nhân | Thay đổi |
+| :--- | :--- | :--- |
+| AUTO_002 | 120.182 giây; events và stderr rỗng; 0 model steps/tool calls | Chưa xác định thành phần bị treo; không tăng timeout, không bỏ gate hoặc tự retry |
+| AUTO_008 | Thiếu status sau stop; thay `old\n` bằng `updated\n` trong khi ca yêu cầu chính xác `old` → `updated` | Nêu rõ từng lời gọi và tham số trong prompt; giữ nguyên expected |
+| AUTO_010 | Thiếu status sau stop; các kết quả conflict đã đối chiếu đều đạt | Nêu rõ lời gọi status riêng; giữ nguyên expected |
+| GOAL_002 | Chạy đúng file Python hai lần, đạt output/persistence; bị từ chối vì thêm `pwd && ls -la && cat input.json` | Sửa oracle để cho phép ngữ pháp quan sát chỉ đọc; vẫn bắt buộc hai kết quả từ chính chương trình và chặn ghi giả |
+
+Validator cũng ngừng gán output của `file_read` cho `sandbox_status` khi chuỗi tool
+bị lệch: đây là lỗi kế hoạch agent, không phải bằng chứng MCP trả sai schema.
+Không thay đổi kết luận FAIL của ca thiếu tool. Summary các lượt sau có chi tiết
+assertion thất bại và `failure-details.json` đã redact để dễ chẩn đoán trên Actions.
+
+[Đối chiếu offline](ci-main-second-failure/offline-revalidation.json) với oracle sửa
+xác nhận GOAL_002 được chấp nhận, AUTO_008/010 vẫn FAIL; đây **không phải lượt chạy
+test mới**. Core pytest sau sửa: **362 PASS**, 9 Docker tests deselected; không cộng
+với 345 test của lượt local trước. [JUnit](ci-fix-recheck/core-pytest.xml).
+
+Lượt native OpenCode/MCP sau sửa đạt **4/4 PASS**, exit 0; cleanup gateway PASS.
+[Summary](ci-fix-recheck/native-confirmed/summary.md), [raw report/events](ci-fix-recheck/native-confirmed/report.json),
+[cleanup](ci-fix-recheck/cleanup.json). Ca 002 PASS với cùng giới hạn 120 giây;
+không tái hiện được tình trạng 0 event của CI, chưa khẳng định nguyên nhân gốc.
+Một lượt local trước đó dừng vì prompt mới tham chiếu biến session chưa tồn tại;
+đã sửa prompt và thêm preflight để chặn lỗi này trước khi chạy agent.
+[Bằng chứng lỗi local giữ nguyên](ci-fix-recheck/earlier-prompt-preflight-error/report.json).
+Kết quả local này chưa xác nhận toàn bộ pipeline CI đã xanh.
 
 ## Phạm vi
 

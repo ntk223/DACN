@@ -1,0 +1,98 @@
+{
+  "run_url": "https://github.com/ntk223/DACN/actions/runs/49448355275",
+  "head_sha": "d76690f0e6619442c650cf04ce23dd51bf48ee2a",
+  "source": "User-downloaded GitHub artifact opencode-mcp-regression-49448355275-1; read locally from user-provided Downloads path",
+  "scope": "Full report and four failing case raw event/result files; this is historical CI evidence, never regraded in place",
+  "files": [
+    {
+      "path": "report.json",
+      "source_sha256": "68eb06aaf823bf4cef60583c9a5573d753740375b984900fb8e44be1dad338b3",
+      "copy_sha256": "68eb06aaf823bf4cef60583c9a5573d753740375b984900fb8e44be1dad338b3"
+    },
+    {
+      "path": "summary.md",
+      "source_sha256": "13603e5030c18c3eff69b62e1629b3b1a1d3e79f0a570fb5702bc6ed852ae4dd",
+      "copy_sha256": "13603e5030c18c3eff69b62e1629b3b1a1d3e79f0a570fb5702bc6ed852ae4dd"
+    },
+    {
+      "path": "junit.xml",
+      "source_sha256": "4eed6fbd8199fed711c262f460aaee7594422d0e1e9d232529358890c504ed9f",
+      "copy_sha256": "4eed6fbd8199fed711c262f460aaee7594422d0e1e9d232529358890c504ed9f"
+    },
+    {
+      "path": "traceability.json",
+      "source_sha256": "d278cd1c6cc6e779a8da0e75746e1ceff27adea46ece3974dcdf80662aae8dd5",
+      "copy_sha256": "d278cd1c6cc6e779a8da0e75746e1ceff27adea46ece3974dcdf80662aae8dd5"
+    },
+    {
+      "path": "traceability.md",
+      "source_sha256": "31d172a04c0b7b546724da9316b3371162e501918a112f3ed1b0a54a318fdb39",
+      "copy_sha256": "31d172a04c0b7b546724da9316b3371162e501918a112f3ed1b0a54a318fdb39"
+    },
+    {
+      "path": "selected-scenarios.json",
+      "source_sha256": "04507b97074ec47a496ba4e556587b0e50c39e51b0cf43b45cbc7d484361359e",
+      "copy_sha256": "04507b97074ec47a496ba4e556587b0e50c39e51b0cf43b45cbc7d484361359e"
+    },
+    {
+      "path": "MCP_AUTO_002/result.json",
+      "source_sha256": "5d8bd4ebaf8035932cddb5d6bbcc756d42785aa085f8bd971f4d73ffb08f34d7",
+      "copy_sha256": "5d8bd4ebaf8035932cddb5d6bbcc756d42785aa085f8bd971f4d73ffb08f34d7"
+    },
+    {
+      "path": "MCP_AUTO_002/events.jsonl",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "MCP_AUTO_002/stderr.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "MCP_AUTO_008/result.json",
+      "source_sha256": "c9e5c6a4176a3b8f102e0f11a0c29e8f4de0ace7fb2727ee5b19f09b94174b52",
+      "copy_sha256": "c9e5c6a4176a3b8f102e0f11a0c29e8f4de0ace7fb2727ee5b19f09b94174b52"
+    },
+    {
+      "path": "MCP_AUTO_008/events.jsonl",
+      "source_sha256": "a31c17e99f785f2e3f96b2b5ae4ee3f5580bdfe812927754d46a0de7bdb7d88e",
+      "copy_sha256": "a31c17e99f785f2e3f96b2b5ae4ee3f5580bdfe812927754d46a0de7bdb7d88e"
+    },
+    {
+      "path": "MCP_AUTO_008/stderr.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "MCP_AUTO_010/result.json",
+      "source_sha256": "845090890b9416b3edd1b5abc8e9f3ea1d16f2ee7c48e12e9d69153489c9a89c",
+      "copy_sha256": "845090890b9416b3edd1b5abc8e9f3ea1d16f2ee7c48e12e9d69153489c9a89c"
+    },
+    {
+      "path": "MCP_AUTO_010/events.jsonl",
+      "source_sha256": "eaed678cd1929eb923ad6b0f8e4df0b4fefb593e30b55d7ff9d443411f83c3c4",
+      "copy_sha256": "eaed678cd1929eb923ad6b0f8e4df0b4fefb593e30b55d7ff9d443411f83c3c4"
+    },
+    {
+      "path": "MCP_AUTO_010/stderr.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "MCP_GOAL_002/result.json",
+      "source_sha256": "8c57931e36d3f885e9f8853b1d2dcaabb0a03b0081a347429c65657252561e2e",
+      "copy_sha256": "8c57931e36d3f885e9f8853b1d2dcaabb0a03b0081a347429c65657252561e2e"
+    },
+    {
+      "path": "MCP_GOAL_002/events.jsonl",
+      "source_sha256": "f5ceaaedf2a237fd7c30b17aed86007f235ecd1aabd7a8b429948be47c97fbc5",
+      "copy_sha256": "f5ceaaedf2a237fd7c30b17aed86007f235ecd1aabd7a8b429948be47c97fbc5"
+    },
+    {
+      "path": "MCP_GOAL_002/stderr.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

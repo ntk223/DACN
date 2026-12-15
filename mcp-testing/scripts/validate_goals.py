@@ -47,6 +47,33 @@ def python_script(command, path):
         return False
 
 
+def readonly_inspection(command, paths):
+    """Recognize a small read-only grammar; shell writes/expansion are never accepted."""
+    if not isinstance(command, str) or any(c in command for c in "\n\r$`\\"):
+        return False
+    try:
+        tokens = list(shlex.shlex(command, posix=True, punctuation_chars=True))
+    except ValueError:
+        return False
+    groups = [[]]
+    for token in tokens:
+        if token == "&&":
+            groups.append([])
+        else:
+            groups[-1].append(token)
+    for args in groups:
+        if not args:
+            return False
+        if args == ["pwd"]:
+            continue
+        if args[0] == "ls" and all(a in {"-l", "-a", "-la", "-al", "."} for a in args[1:]):
+            continue
+        if args[0] == "cat" and len(args) > 1 and all(a in paths or a in {"./" + p for p in paths} for a in args[1:]):
+            continue
+        return False
+    return True
+
+
 def validate_goal(case, evidence, initial):
     check_definition(case)
     oracle = resolve(case["oracle"], initial)
@@ -114,10 +141,13 @@ def validate_goal(case, evidence, initial):
                  c["result"].get("state") == "STANDBY" and not c["arguments"].get("force")]
         check("one sandbox started and stopped without force", len(starts) == len(stops) == 1, "one start/stop", [len(starts), len(stops)])
         commands = [(i, c) for i, c in enumerate(calls) if c["tool"] == "sandbox_command_run"]
-        check("commands run the requested Python file", bool(commands) and all(
-            python_script(c["arguments"].get("command"), oracle["program_path"]) for _, c in commands),
-            "python or python3 <program path>", [c["arguments"].get("command") for _, c in commands])
-        outputs = {k: [i for i, c in commands if c["result"].get("exit_code") == 0 and
+        program_commands = [(i, c) for i, c in commands if python_script(c["arguments"].get("command"), oracle["program_path"])]
+        paths = {oracle[k] for k in ["input_path", "program_path", "result_path"]}
+        check("commands run the requested Python file", bool(program_commands) and all(
+            python_script(c["arguments"].get("command"), oracle["program_path"]) or
+            readonly_inspection(c["arguments"].get("command"), paths) for _, c in commands),
+            "run the requested Python file; optional read-only pwd/ls/cat inspection", [c["arguments"].get("command") for _, c in commands])
+        outputs = {k: [i for i, c in program_commands if c["result"].get("exit_code") == 0 and
                        c["result"].get("timed_out") is False and json_equal(c["result"].get("stdout"), oracle[k])]
                    for k in ["initial", "final"]}
         inputs = writes(sid, oracle["input_path"], oracle["input"])

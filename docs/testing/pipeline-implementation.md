@@ -42,6 +42,12 @@ Ca chương trình yêu cầu chạy đúng file Python, không cho ghi giả `r
 file tool. Đây là kiểm chứng luồng sử dụng sandbox, không phải chứng minh hình thức
 rằng chương trình do agent viết đúng cho mọi input có thể có.
 
+Oracle chương trình cho phép lệnh quan sát chỉ đọc theo ngữ pháp hẹp: `pwd`,
+`ls` với các cờ liệt kê, `cat` các file input/source/result của bài, có thể nối
+bằng `&&`. Không chấp nhận chuyển hướng, pipeline, shell expansion hoặc chương
+trình khác. Chỉ output từ lời gọi chạy chính file Python được dùng làm bằng chứng
+20/80; đọc hoặc in lại JSON không thay thế việc chạy chương trình.
+
 ## Traceability và bằng chứng
 
 [requirements-map.json](../../mcp-testing/requirements-map.json) nối yêu cầu với
@@ -51,6 +57,8 @@ các mã testcase. Mỗi lượt chạy xuất:
 - `report.json`, `junit.xml`, `summary.md`: kết quả và chi tiết lỗi.
 - `traceability.json`, `traceability.md`: yêu cầu → case → kết quả trong đúng run → log.
 - `<case>/events.jsonl`, `result.json`: native tool history và expected/actual.
+- `failure-details.json`: gom assertion thất bại và tool arguments; Summary cũng
+  hiển thị nội dung này, giới hạn 60.000 ký tự, bản đầy đủ nằm trong artifact.
 
 `NOT_SELECTED`/`NOT_EXECUTED` và auth `SKIPPED` không chuyển thành PASS. `PASS_SELECTED`
 chỉ nói các ca đã chọn trong run này đạt, không khẳng định toàn bộ yêu cầu đã được

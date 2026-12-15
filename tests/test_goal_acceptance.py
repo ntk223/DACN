@@ -12,6 +12,7 @@ import yaml
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'mcp-testing/scripts'))
 from generate_report import Redactor, write_reports
 from run_tests import config_for, load_cases, quality_gate
+from validate_goals import readonly_inspection
 from validate_results import resolve, validate
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -95,6 +96,27 @@ def test_program_goal_checks_real_commands_sync_and_persistence(attack):
     elif attack=='changed-input':calls.insert(6,call('file_edit',{'session_id':'a'*32,'path':'input.json','old_text':'8','new_text':'9'},{}))
     elif attack=='read-before-stop':calls[-1],calls[-2]=calls[-2],calls[-1]
     assert all(c['passed'] for c in checks(case,calls)) is (attack in {None,'start-before-write'})
+
+
+def test_program_goal_accepts_readonly_inspection_without_using_it_as_program_output():
+    case,calls=fixture_program()
+    observation=copy.deepcopy(calls[4])
+    observation['arguments']['command']='pwd && ls -la && cat input.json'
+    calls.insert(4,observation)
+    assert all(c['passed'] for c in checks(case,calls))
+    # Even an inspection emitting the expected JSON cannot replace running the program.
+    del calls[5]
+    assert not all(c['passed'] for c in checks(case,calls))
+
+
+@pytest.mark.parametrize('command',[
+    'cat input.json > result.json', 'printf fake', 'cat ../input.json',
+    'cat /etc/passwd', 'pwd; python3 other.py', 'pwd || true', 'pwd &',
+    'ls $(touch result.json)', 'cat `pwd`', 'cat input.json | tee result.json',
+    'pwd &&', 'python3 other.py', 'cat result.json; rm input.json',
+])
+def test_inspection_allowlist_rejects_writes_expansion_other_paths_and_programs(command):
+    assert not readonly_inspection(command,{'input.json','invoice.py','result.json'})
 
 
 def fixture_isolation():

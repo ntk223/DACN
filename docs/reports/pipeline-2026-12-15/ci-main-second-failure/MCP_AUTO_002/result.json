@@ -1,0 +1,17 @@
+{
+  "id": "MCP_AUTO_002",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Invalid business parameter",
+  "status": "FAIL",
+  "assertions": [],
+  "tool_calls": [],
+  "evidence": "MCP_AUTO_002/events.jsonl",
+  "agent_output": null,
+  "model_steps": 0,
+  "error": "timeout",
+  "error_category": "agent",
+  "cleanup": [],
+  "duration_seconds": 120.182
+}

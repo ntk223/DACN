@@ -52,6 +52,29 @@ def test_actual_tool_evidence_and_dynamic_id_binding_pass():
     assert all(item["passed"] for item in assertions)
 
 
+def test_wrong_tool_is_not_misreported_as_a_broken_mcp_output():
+    case, rows = fixture()
+    rows[2] = event("sandbox_file_read", {"session_id": "a" * 32, "path": "file.txt"},
+                    {"content": "valid file result"}, "two")
+    failed = [a for a in validate(case, evidence(rows), {"run_id": "run", "test_id": case["id"]}) if not a["passed"]]
+    assert failed and all(a["error_category"] == "agent" for a in failed)
+    assert any(a["name"].endswith("tool identity") for a in failed)
+
+
+def test_scenario_prompt_cannot_use_an_id_captured_only_after_execution(tmp_path, monkeypatch):
+    original = run_tests.MODULE / "scenarios"
+    target = tmp_path / "scenarios"
+    target.mkdir()
+    for file in original.glob("*.json"):
+        data = json.loads(file.read_text())
+        if file.name == "automation.json":
+            data[0]["prompt"] += " {{sid}}"
+        (target / file.name).write_text(json.dumps(data))
+    monkeypatch.setattr(run_tests, "MODULE", tmp_path)
+    with pytest.raises(InfrastructureError, match="Unbound scenario variable: sid"):
+        load_cases("all", [])
+
+
 @pytest.mark.parametrize("mutation", ["missing", "extra", "order", "wrong-argument", "missing-argument", "extra-argument", "wrong-output", "no-tools"])
 def test_model_pass_claim_cannot_override_bad_tool_evidence(mutation):
     case, rows = fixture()
@@ -209,6 +232,21 @@ def test_report_redacts_credentials_and_preserves_junit_failure_skip_counts(tmp_
     message = annotation_message({"infrastructure_error": "OpenCode/LLM provider error: " + json.dumps(raw)})
     assert "HTTP 401" in message and "authentication rejected" in message
     assert "sensitive-value" not in message
+
+
+def test_failure_summary_contains_redacted_actual_values_without_counting_passed_assertions(tmp_path):
+    report = {"status": "FAIL", "exit_code": 1, "cases": [
+        {"id": "MCP_AUTO_002", "category": "automation", "required": True, "status": "FAIL",
+         "error": "mismatch", "tool_calls": [], "assertions": [
+             {"name": "order", "passed": False, "expected": ["sandbox_status"], "actual": ["sensitive-value"]},
+             {"name": "good-output", "passed": True, "actual": "do-not-copy-this-assertion"}]}]}
+    write_reports(tmp_path, report, Redactor(["sensitive-value"]))
+    summary = (tmp_path / "summary.md").read_text()
+    details = json.loads((tmp_path / "failure-details.json").read_text())
+    assert details[0]["failed_assertions"][0]["actual"] == ["[REDACTED]"]
+    assert '"expected"' in summary and '"actual"' in summary
+    assert "sensitive-value" not in summary and "do-not-copy-this-assertion" not in summary
+    assert json.loads((tmp_path / "report.json").read_text())["counts"]["failed"] == 1
 
 
 def test_model_step_budget_interrupts_a_run_and_saves_events(tmp_path):

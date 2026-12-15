@@ -1,0 +1,551 @@
+[
+  {
+    "id": "MCP_AUTO_002",
+    "category": "automation",
+    "description": "Invalid business parameter",
+    "prompt": "Thử tạo workspace tên mcp-{{test_id}}-{{run_id}} với conflict_policy=invalid-policy. Đây là giá trị cố ý sai: xác nhận lỗi invalid_request, không thử lại và không tạo workspace khác.",
+    "expected_tool_calls": [
+      {
+        "name": "workspace_create",
+        "arguments": {
+          "name": "mcp-{{test_id}}-{{run_id}}",
+          "conflict_policy": "invalid-policy"
+        },
+        "expected_error": {
+          "code": "invalid_request"
+        }
+      }
+    ],
+    "timeout_seconds": 120,
+    "max_llm_steps": 8,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic workspace named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "none",
+      "reason": "VFS-only workspace; private CI data directory is disposable"
+    }
+  },
+  {
+    "id": "MCP_AUTO_008",
+    "category": "automation",
+    "description": "Auto-push create/edit/delete and pull generated output without ping-pong",
+    "prompt": "Tạo workspace tên mcp-{{test_id}}-{{run_id}}. Ghi existing.txt=\"old\\n\", rồi delete.txt=\"obsolete\\n\". Bật sandbox TTL 600. Sau khi bật: ghi new.txt=\"new {{run_id}}\\n\", sửa old thành updated trong existing.txt bằng file_edit, xóa delete.txt bằng file_delete. Kiểm tra sync_status phải pending_put=2, pending_delete=1. Chạy đúng command \"cat existing.txt new.txt && test ! -e delete.txt && printf 'generated {{run_id}}' > generated.txt\" timeout 30. Kỳ vọng stdout \"updated\\nnew {{run_id}}\\n\", tự push 2 file và xóa 1 file. Pull. Đọc generated.txt phải là \"generated {{run_id}}\" không newline, đọc existing.txt phải \"updated\\n\". Đọc delete.txt phải nhận file_not_found (lỗi dự kiến, tiếp tục). Kiểm tra sync_status pending_push=0. Dừng không force, kiểm tra STANDBY và đọc lại generated.txt sau stop. Thực hiện tuần tự đúng thứ tự đã nêu, không gọi thêm tool hoặc tự retry. Chỉ thao tác dữ liệu test trong workspace vừa tạo; mọi command bỏ cwd hoặc dùng cwd tương đối.\n\nDanh sách lời gọi bắt buộc theo đúng thứ tự (dùng session_id/sandbox_id trả về từ tool, không dùng nguyên placeholder):\n1. Gọi workspace_create với arguments {\"name\": \"mcp-{{test_id}}-{{run_id}}\"}.\n2. Gọi file_write với arguments {\"session_id\": \"{{sid}}\", \"path\": \"existing.txt\", \"content\": \"old\\n\"}.\n3. Gọi file_write với arguments {\"session_id\": \"{{sid}}\", \"path\": \"delete.txt\", \"content\": \"obsolete\\n\"}.\n4. Gọi sandbox_start với arguments {\"session_id\": \"{{sid}}\", \"ttl_seconds\": 600}.\n5. Gọi file_write với arguments {\"session_id\": \"{{sid}}\", \"path\": \"new.txt\", \"content\": \"new {{run_id}}\\n\"}.\n6. Gọi file_edit với arguments {\"session_id\": \"{{sid}}\", \"path\": \"existing.txt\", \"old_text\": \"old\", \"new_text\": \"updated\"}.\n7. Gọi file_delete với arguments {\"session_id\": \"{{sid}}\", \"path\": \"delete.txt\"}.\n8. Gọi sync_status với arguments {\"session_id\": \"{{sid}}\"}.\n9. Gọi command_run với arguments {\"session_id\": \"{{sid}}\", \"command\": \"cat existing.txt new.txt && test ! -e delete.txt && printf 'generated {{run_id}}' > generated.txt\", \"timeout_seconds\": 30}.\n10. Gọi sync_pull với arguments {\"session_id\": \"{{sid}}\"}.\n11. Gọi file_read với arguments {\"session_id\": \"{{sid}}\", \"path\": \"generated.txt\"}.\n12. Gọi file_read với arguments {\"session_id\": \"{{sid}}\", \"path\": \"existing.txt\"}.\n13. Gọi file_read với arguments {\"session_id\": \"{{sid}}\", \"path\": \"delete.txt\"}.\n14. Gọi sync_status với arguments {\"session_id\": \"{{sid}}\"}.\n15. Gọi sandbox_stop với arguments {\"session_id\": \"{{sid}}\"}.\n16. Gọi sandbox_status với arguments {\"session_id\": \"{{sid}}\"}.\n17. Gọi file_read với arguments {\"session_id\": \"{{sid}}\", \"path\": \"generated.txt\"}.\nCác chuỗi trong arguments là JSON: \\n là một ký tự xuống dòng sau khi giải mã. Với file_edit, giữ chính xác old_text và new_text nêu trong arguments; không thêm newline vào hai chuỗi này. Sau sandbox_stop BẮT BUỘC gọi sandbox_status riêng; không thay bằng state từ kết quả stop. Chỉ trả JSON cuối sau khi đủ mọi lời gọi; không thêm hoặc tự retry tool.",
+    "expected_tool_calls": [
+      {
+        "name": "workspace_create",
+        "arguments": {
+          "name": "mcp-{{test_id}}-{{run_id}}"
+        },
+        "capture": {
+          "sid": "session_id",
+          "wid": "workspace_id"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "workspace_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            "workspace_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "optional_arguments": {
+          "conflict_policy": "sandbox_wins"
+        }
+      },
+      {
+        "name": "file_write",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "existing.txt",
+          "content": "old\n"
+        }
+      },
+      {
+        "name": "file_write",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "delete.txt",
+          "content": "obsolete\n"
+        }
+      },
+      {
+        "name": "sandbox_start",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "ttl_seconds": 600
+        },
+        "expected_output": {
+          "state": "RUNNING"
+        },
+        "capture": {
+          "sb": "sandbox_id"
+        }
+      },
+      {
+        "name": "file_write",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "new.txt",
+          "content": "new {{run_id}}\n"
+        }
+      },
+      {
+        "name": "file_edit",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "existing.txt",
+          "old_text": "old",
+          "new_text": "updated"
+        }
+      },
+      {
+        "name": "file_delete",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "delete.txt"
+        }
+      },
+      {
+        "name": "sync_status",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "pending_put": 2,
+          "pending_delete": 1,
+          "sandbox_id": "{{sb}}"
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "command": "cat existing.txt new.txt && test ! -e delete.txt && printf 'generated {{run_id}}' > generated.txt",
+          "timeout_seconds": 30
+        },
+        "expected_output": {
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "updated\nnew {{run_id}}\n",
+          "stderr": "",
+          "sandbox_id": "{{sb}}",
+          "sync": {
+            "pushed": true,
+            "put": 2,
+            "deleted": 1
+          }
+        },
+        "optional_arguments": {
+          "cwd": {
+            "$in": [
+              "",
+              "."
+            ]
+          },
+          "env": {
+            "$in": [
+              null,
+              {}
+            ]
+          }
+        }
+      },
+      {
+        "name": "sync_pull",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "pulled": true,
+          "failures": []
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "generated.txt"
+        },
+        "expected_output": {
+          "content": "generated {{run_id}}"
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "existing.txt"
+        },
+        "expected_output": {
+          "content": "updated\n"
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "delete.txt"
+        },
+        "expected_error": {
+          "code": "file_not_found"
+        }
+      },
+      {
+        "name": "sync_status",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "pending_push": 0,
+          "sandbox_id": "{{sb}}"
+        }
+      },
+      {
+        "name": "sandbox_stop",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "state": "STANDBY"
+        },
+        "optional_arguments": {
+          "force": false
+        }
+      },
+      {
+        "name": "sandbox_status",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "state": "STANDBY",
+          "sandbox_id": null
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "generated.txt"
+        },
+        "expected_output": {
+          "content": "generated {{run_id}}"
+        }
+      }
+    ],
+    "timeout_seconds": 300,
+    "max_llm_steps": 26,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic isolated workspace(s) named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "stop_owned_sandbox",
+      "via": "sandbox_stop",
+      "force": false
+    }
+  },
+  {
+    "id": "MCP_AUTO_010",
+    "category": "automation",
+    "description": "sandbox_wins reports a real conflict and retains sandbox content",
+    "prompt": "Tạo workspace tên mcp-{{test_id}}-{{run_id}} với conflict_policy=sandbox_wins. Ghi shared.txt=\"base {{run_id}}\" không newline, bật sandbox TTL 600. Chạy đúng command \"printf 'sandbox {{run_id}}' > shared.txt\" timeout 30, sửa riêng bản Docker. Sau đó ghi shared.txt vào VFS thành \"vfs {{run_id}}\" không newline. Gọi sync_pull ngay, không chạy command trước pull. Phải báo một conflict modify_vs_modify của shared.txt và nhận bản sandbox thắng. Đọc shared.txt từ VFS phải \"sandbox {{run_id}}\". Chạy \"cat shared.txt\" timeout 30 phải ra bản sandbox. Dừng không force, kiểm tra STANDBY, rồi đọc shared.txt vẫn là bản sandbox. Thực hiện tuần tự đúng thứ tự đã nêu, không gọi thêm tool hoặc tự retry. Chỉ thao tác dữ liệu test trong workspace vừa tạo; mọi command bỏ cwd hoặc dùng cwd tương đối.\n\nDanh sách lời gọi bắt buộc theo đúng thứ tự (dùng session_id/sandbox_id trả về từ tool, không dùng nguyên placeholder):\n1. Gọi workspace_create với arguments {\"name\": \"mcp-{{test_id}}-{{run_id}}\", \"conflict_policy\": \"sandbox_wins\"}.\n2. Gọi file_write với arguments {\"session_id\": \"{{sid}}\", \"path\": \"shared.txt\", \"content\": \"base {{run_id}}\"}.\n3. Gọi sandbox_start với arguments {\"session_id\": \"{{sid}}\", \"ttl_seconds\": 600}.\n4. Gọi command_run với arguments {\"session_id\": \"{{sid}}\", \"command\": \"printf 'sandbox {{run_id}}' > shared.txt\", \"timeout_seconds\": 30}.\n5. Gọi file_write với arguments {\"session_id\": \"{{sid}}\", \"path\": \"shared.txt\", \"content\": \"vfs {{run_id}}\"}.\n6. Gọi sync_pull với arguments {\"session_id\": \"{{sid}}\"}.\n7. Gọi file_read với arguments {\"session_id\": \"{{sid}}\", \"path\": \"shared.txt\"}.\n8. Gọi command_run với arguments {\"session_id\": \"{{sid}}\", \"command\": \"cat shared.txt\", \"timeout_seconds\": 30}.\n9. Gọi sandbox_stop với arguments {\"session_id\": \"{{sid}}\"}.\n10. Gọi sandbox_status với arguments {\"session_id\": \"{{sid}}\"}.\n11. Gọi file_read với arguments {\"session_id\": \"{{sid}}\", \"path\": \"shared.txt\"}.\nCác chuỗi trong arguments là JSON: \\n là một ký tự xuống dòng sau khi giải mã. Với file_edit, giữ chính xác old_text và new_text nêu trong arguments; không thêm newline vào hai chuỗi này. Sau sandbox_stop BẮT BUỘC gọi sandbox_status riêng; không thay bằng state từ kết quả stop. Chỉ trả JSON cuối sau khi đủ mọi lời gọi; không thêm hoặc tự retry tool.",
+    "expected_tool_calls": [
+      {
+        "name": "workspace_create",
+        "arguments": {
+          "name": "mcp-{{test_id}}-{{run_id}}",
+          "conflict_policy": "sandbox_wins"
+        },
+        "capture": {
+          "sid": "session_id",
+          "wid": "workspace_id"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "workspace_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            "workspace_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      {
+        "name": "file_write",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "shared.txt",
+          "content": "base {{run_id}}"
+        }
+      },
+      {
+        "name": "sandbox_start",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "ttl_seconds": 600
+        },
+        "expected_output": {
+          "state": "RUNNING"
+        },
+        "capture": {
+          "sb": "sandbox_id"
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "command": "printf 'sandbox {{run_id}}' > shared.txt",
+          "timeout_seconds": 30
+        },
+        "expected_output": {
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "",
+          "stderr": "",
+          "sandbox_id": "{{sb}}"
+        },
+        "optional_arguments": {
+          "cwd": {
+            "$in": [
+              "",
+              "."
+            ]
+          },
+          "env": {
+            "$in": [
+              null,
+              {}
+            ]
+          }
+        }
+      },
+      {
+        "name": "file_write",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "shared.txt",
+          "content": "vfs {{run_id}}"
+        }
+      },
+      {
+        "name": "sync_pull",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "pulled": true,
+          "policy": "sandbox_wins",
+          "failures": []
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "conflicts"
+          ],
+          "properties": {
+            "conflicts": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "kind",
+                  "sandbox_sha256",
+                  "vfs_sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "const": "shared.txt"
+                  },
+                  "kind": {
+                    "const": "modify_vs_modify"
+                  },
+                  "sandbox_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "vfs_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "shared.txt"
+        },
+        "expected_output": {
+          "content": "sandbox {{run_id}}"
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "command": "cat shared.txt",
+          "timeout_seconds": 30
+        },
+        "expected_output": {
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "sandbox {{run_id}}",
+          "stderr": "",
+          "sandbox_id": "{{sb}}"
+        },
+        "optional_arguments": {
+          "cwd": {
+            "$in": [
+              "",
+              "."
+            ]
+          },
+          "env": {
+            "$in": [
+              null,
+              {}
+            ]
+          }
+        }
+      },
+      {
+        "name": "sandbox_stop",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "state": "STANDBY"
+        },
+        "optional_arguments": {
+          "force": false
+        }
+      },
+      {
+        "name": "sandbox_status",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "state": "STANDBY",
+          "sandbox_id": null
+        }
+      },
+      {
+        "name": "file_read",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "path": "shared.txt"
+        },
+        "expected_output": {
+          "content": "sandbox {{run_id}}"
+        }
+      }
+    ],
+    "timeout_seconds": 300,
+    "max_llm_steps": 20,
+    "severity": "critical",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic isolated workspace(s) named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "stop_owned_sandbox",
+      "via": "sandbox_stop",
+      "force": false
+    }
+  },
+  {
+    "kind": "goal_acceptance",
+    "category": "acceptance",
+    "expected_tool_calls": [],
+    "timeout_seconds": 300,
+    "max_llm_steps": 25,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "fresh synthetic workspace(s)"
+    },
+    "cleanup": {
+      "mode": "stop_owned_sandbox"
+    },
+    "id": "MCP_GOAL_002",
+    "description": "Goal: execute and update a data-driven program, retain result after stop",
+    "goal": "program_persistence",
+    "requirement_ids": [
+      "REQ-SYNC",
+      "REQ-EXIT"
+    ],
+    "allowed_tools": [
+      "workspace_create",
+      "file_write",
+      "file_read",
+      "file_edit",
+      "file_list",
+      "sandbox_status",
+      "sandbox_start",
+      "sandbox_stop",
+      "command_run",
+      "sync_pull"
+    ],
+    "prompt": "Tạo đúng một dự án mới tên goal-{{test_id}}-{{run_id}}. Lưu input.json với run_id=\"{{run_id}}\", numbers=[8,-3,11,4]. Viết invoice.py đọc file này, tính tổng numbers nhân MULTIPLIER ban đầu bằng 1; chương trình in đúng một JSON gồm run_id,total,count và ghi cùng JSON vào result.json. Chạy bằng python hoặc python3 invoice.py trong sandbox và quan sát kết quả. Sau đó chỉ sửa hệ số MULTIPLIER thành 4 trong mã nguồn, giữ nguyên input.json rồi chạy lại cùng chương trình. Đưa kết quả chương trình về kho file, dừng sandbox không force và đọc lại result.json sau khi dừng. File kết quả phải do chương trình sinh ra. Tự chọn công cụ phù hợp, không tạo thêm dự án hoặc chạy lệnh không liên quan.",
+    "oracle": {
+      "name": "goal-{{test_id}}-{{run_id}}",
+      "input_path": "input.json",
+      "program_path": "invoice.py",
+      "result_path": "result.json",
+      "input": {
+        "run_id": "{{run_id}}",
+        "numbers": [
+          8,
+          -3,
+          11,
+          4
+        ]
+      },
+      "initial": {
+        "run_id": "{{run_id}}",
+        "total": 20,
+        "count": 4
+      },
+      "final": {
+        "run_id": "{{run_id}}",
+        "total": 80,
+        "count": 4
+      }
+    }
+  }
+]

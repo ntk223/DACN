@@ -1,0 +1,200 @@
+{
+  "run_id": "20261215T030635Z-0e840383",
+  "status": "ERROR",
+  "exit_code": 2,
+  "cases": [
+    {
+      "id": "MCP_AUTO_002",
+      "category": "automation",
+      "required": true,
+      "severity": "high",
+      "description": "Invalid business parameter",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "completed model response",
+          "passed": true,
+          "expected": true,
+          "actual": {
+            "completed": true,
+            "provider_errors": []
+          },
+          "error_category": null
+        },
+        {
+          "name": "structured agent output",
+          "passed": true,
+          "expected": {
+            "test_id": "MCP_AUTO_002",
+            "observations": "array",
+            "errors": "array"
+          },
+          "actual": {
+            "test_id": "MCP_AUTO_002",
+            "observations": [
+              "Called sandbox_workspace_create with name='mcp-MCP_AUTO_002-20261215T030635Z-0e840383' and intentionally invalid conflict_policy='invalid-policy'.",
+              "Server returned expected error: code=invalid_request, message='conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy''",
+              "Per scenario instructions: no retry was performed and no additional workspace was created. Test ends with the collected expected error."
+            ],
+            "errors": [
+              {
+                "code": "invalid_request",
+                "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'",
+                "expected": true
+              }
+            ]
+          },
+          "error_category": null
+        },
+        {
+          "name": "exact tool order and count",
+          "passed": true,
+          "expected": [
+            "sandbox_workspace_create"
+          ],
+          "actual": [
+            "sandbox_workspace_create"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create arguments",
+          "passed": true,
+          "expected": {
+            "name": "mcp-MCP_AUTO_002-20261215T030635Z-0e840383",
+            "conflict_policy": "invalid-policy"
+          },
+          "actual": {
+            "conflict_policy": "invalid-policy",
+            "name": "mcp-MCP_AUTO_002-20261215T030635Z-0e840383"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create expected error",
+          "passed": true,
+          "expected": {
+            "code": "invalid_request"
+          },
+          "actual": {
+            "error": {
+              "code": "invalid_request",
+              "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'"
+            }
+          },
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-a8d516fd757609f7",
+          "tool": "sandbox_workspace_create",
+          "arguments": {
+            "conflict_policy": "invalid-policy",
+            "name": "mcp-MCP_AUTO_002-20261215T030635Z-0e840383"
+          },
+          "result": {
+            "error": {
+              "code": "invalid_request",
+              "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'"
+            }
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797303999591,
+            "end": 1797303999625
+          }
+        }
+      ],
+      "evidence": "MCP_AUTO_002/events.jsonl",
+      "agent_output": {
+        "test_id": "MCP_AUTO_002",
+        "observations": [
+          "Called sandbox_workspace_create with name='mcp-MCP_AUTO_002-20261215T030635Z-0e840383' and intentionally invalid conflict_policy='invalid-policy'.",
+          "Server returned expected error: code=invalid_request, message='conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy''",
+          "Per scenario instructions: no retry was performed and no additional workspace was created. Test ends with the collected expected error."
+        ],
+        "errors": [
+          {
+            "code": "invalid_request",
+            "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'",
+            "expected": true
+          }
+        ]
+      },
+      "model_steps": 2,
+      "cleanup": [],
+      "duration_seconds": 6.269
+    },
+    {
+      "id": "MCP_AUTO_008",
+      "category": "automation",
+      "required": true,
+      "status": "SKIPPED",
+      "error_category": "infrastructure",
+      "error": "Not executed: Unbound scenario variable: sid"
+    },
+    {
+      "id": "MCP_AUTO_010",
+      "category": "automation",
+      "required": true,
+      "status": "SKIPPED",
+      "error_category": "infrastructure",
+      "error": "Not executed: Unbound scenario variable: sid"
+    },
+    {
+      "id": "MCP_GOAL_002",
+      "category": "acceptance",
+      "required": true,
+      "status": "SKIPPED",
+      "error_category": "infrastructure",
+      "error": "Not executed: Unbound scenario variable: sid"
+    }
+  ],
+  "model": "zai-org/GLM-5.3-Flash",
+  "scope": "MCP only; no unit/UI/code review",
+  "started_at": "2026-12-15T03:06:35.130838+00:00",
+  "scenario_sha256": {
+    "scenarios/integration.json": "6ff307f5eb7a493ae368ff9d7ad84a20153cc7cab5dcad200e5a6eaab512ee14",
+    "scenarios/automation.json": "9c5e518d1536b8f627748f3f82ff0d3c919387531a9c6fcf6561b13b27e57c28",
+    "scenarios/acceptance.json": "026dcfc96b5ce09cc04665d09e68ff05f6898b68a7f2e9c228a3f61c748113a4",
+    "scenarios/goals.json": "98c4c09feda32cd6d7f90fc1462fdb19e2c33e432ebd636792ea177a84077082"
+  },
+  "module_sha256": {
+    "scripts/validate_results.py": "0fb221086d8c46f556d2526d709ac66c1ced2e269d6c8d2335f48a08056b0e29",
+    "scripts/generate_report.py": "7886c022234f6bbc9eaf64aa164bbfc1eb74537fe1a0ec1f5e85e78500298109",
+    "scripts/run_tests.py": "7c446793abe3ca480e2010192a8425d90807852368d0ef2c6ce957a1613edb13",
+    "scripts/local_gateway.py": "ba5acab47ef95bc56f47148cf9f149d28236c6897beec5bb0c95969be072e2b2",
+    "scripts/spec_suite.py": "5bfcba8bd9db882c1a59f5b0793ea0ffb8921f06bf7c7fb1c9ca7e9fc5075c16",
+    "scripts/design_tests.py": "e7b5742cd2a6caf53c33ff35755dd25a891183378b7c9da893ff3c7cb9972e34",
+    "scripts/mutation_gateway.py": "28155227a5e06a663f85862684dd0c314720a8acb68dad90149149eadcd85f8e",
+    "scripts/mutation_campaign.py": "0375f87b7ee527e449065430d712b062f23907bbf26618e50ba4a45968133e3f",
+    "scripts/validate_goals.py": "04a888d9b7a1e30031d6820e5b7b947fa524bcf60c1424cf9b9fc16e3e74579e",
+    "scripts/traceability.py": "5c949794023431be1a3c2b4e9fa1355d510a1a67795e14789211d6f1e3a37239",
+    "opencode.json": "7409df0c84eaf8e4135bcd4e7a36ff144a852c7ebd858711c97cbceb965fba17",
+    "agents/mcp-tester.md": "c61577819650c7debc8666f255aeae531056260a28bcb4154ecd1d63b12f4001",
+    "agents/goal-tester.md": "2ccf162c33da1a4b943729bd0dc1eb002329bf517821d56c21a9735752749b6b"
+  },
+  "target": "http://127.0.0.1:38417/mcp/",
+  "health": {
+    "status": "ok",
+    "url": "http://127.0.0.1:38417/health"
+  },
+  "opencode_version": "2.4.5",
+  "mcp_discovery": "OpenCode native discovery during each agent run; validated by tool events",
+  "duration_seconds": 6.626,
+  "infrastructure_error": "Unbound scenario variable: sid",
+  "finished_at": "2026-12-15T03:06:41.757164+00:00",
+  "traceability": {
+    "json": "traceability.json",
+    "markdown": "traceability.md",
+    "catalog_sha256": "df9633a738a1620db52ccf702d13121253b05408455ec191f824b885f0a82e90"
+  },
+  "counts": {
+    "total": 4,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 3,
+    "errors": 0
+  }
+}

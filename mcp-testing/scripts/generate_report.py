@@ -59,6 +59,21 @@ def write_reports(folder: Path, report: dict, redactor: Redactor) -> None:
     for case in cases:
         detail = case.get("error", "").replace("|", "\\|").replace("\n", " ")[:250]
         lines.append(f"| {case['id']} | {case['category']} | {case['required']} | {case['status']} | {detail} |")
+    failures = [{"id": c["id"], "error": c.get("error"), "error_category": c.get("error_category"),
+                 "duration_seconds": c.get("duration_seconds"), "model_steps": c.get("model_steps"),
+                 "failed_assertions": [a for a in c.get("assertions", []) if not a["passed"]],
+                 "tool_calls": [{"tool": t.get("tool"), "arguments": t.get("arguments")} for t in c.get("tool_calls", [])]}
+                for c in cases if c["status"] in {"FAIL", "ERROR"}]
+    (folder / "failure-details.json").write_text(json.dumps(failures, ensure_ascii=False, indent=2) + "\n")
+    if failures:
+        detail = json.dumps(failures, ensure_ascii=False, indent=2)
+        # Bound GitHub's summary size; keep full diagnostics in the artifact. Prevent
+        # embedded backticks in tool data from closing the diagnostic code block.
+        if len(detail) > 60000:
+            detail = detail[:60000] + "\n... truncated; see failure-details.json"
+        fence = "`" * max(3, 1 + max((len(s) for s in re.findall(r"`+", detail)), default=0))
+        lines.extend(["", "## Failure diagnostics", "", "[Full failure details](failure-details.json)",
+                      "", fence + "json", detail, fence])
     lines.extend(["", "Assertions compare actual OpenCode tool events against immutable scenarios.",
                   "Skipped optional cases are not coverage. Automated acceptance supports, and does not replace, UAT.",
                   "Details: [JSON](report.json), [JUnit](junit.xml), [requirement traceability](traceability.md)."])
