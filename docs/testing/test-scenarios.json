@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_on": "2026-12-10",
+  "updated_on": "2026-12-15",
   "scope": "backend-mcp-no-ui",
   "excluded": [
     "tests/test_admin_ui.py",
@@ -30,6 +30,11 @@
       "label": "OpenCode MCP testing",
       "suite": "agent",
       "description": "OpenCode native MCP, đối chiếu tool events độc lập; job thứ ba trên main sau Integration, cũng chạy thủ công; cần API key. Các kết quả Codex/relay cũ giữ làm mốc lịch sử."
+    },
+    "spec": {
+      "label": "Specification-based regression",
+      "suite": "spec",
+      "description": "Sau job agent trên main: chạy 7 ca từ pack đóng băng, rồi 3 backend mutants. Không sinh lại expected trong CI."
     }
   },
   "scenarios": [
@@ -992,6 +997,135 @@
       ],
       "required": false,
       "evidence": "mcp-testing/reports/<run>/report.json, junit.xml và native events; kết quả chạy được báo riêng"
+    },
+    {
+      "id": "AT-17",
+      "job": "autotest",
+      "title": "Oracle theo mục tiêu, traceability và điều kiện CI",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Môi trường test riêng, bộ yêu cầu và oracle được version hóa."
+      ],
+      "steps": [
+        "Chạy các biến thể plan hợp lệ và trace bị sai output/session/causal order.",
+        "Kiểm tra required test FAIL chặn gate, auth SKIPPED không thành coverage."
+      ],
+      "expected": [
+        "Chấp nhận edit hoặc rewrite và thao tác quan sát hợp lệ.",
+        "Phát hiện kết quả sai, file giả, thiếu stop/persistence và truy cập sai session."
+      ],
+      "test_refs": [
+        "tests/test_goal_acceptance.py::test_valid_business_plans_are_not_forced_to_one_tool_sequence",
+        "tests/test_goal_acceptance.py::test_goal_oracle_rejects_false_pass_claims_and_bad_outcomes",
+        "tests/test_goal_acceptance.py::test_program_goal_checks_real_commands_sync_and_persistence",
+        "tests/test_goal_acceptance.py::test_isolation_goal_accepts_independent_read_order_and_detects_crosstalk",
+        "tests/test_goal_acceptance.py::test_traceability_does_not_turn_skipped_auth_or_unselected_cases_green",
+        "tests/test_goal_acceptance.py::test_ci_runs_spec_after_agent_and_negative_proof_is_isolated"
+      ],
+      "runner_refs": [
+        "mcp-testing/scripts/validate_goals.py::validate_goal",
+        "mcp-testing/scripts/traceability.py::write_traceability"
+      ],
+      "required": true,
+      "evidence": "artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng"
+    },
+    {
+      "id": "AT-18",
+      "job": "autotest",
+      "title": "Bảo vệ pack độc lập và phân biệt mutant kill",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Môi trường test riêng, bộ yêu cầu và oracle được version hóa."
+      ],
+      "steps": [
+        "Xác minh schema, coverage, hash và recompile pack.",
+        "Thử thay expected rồi rehash; thử dùng lỗi agent/provider làm mutant kill."
+      ],
+      "expected": [
+        "Expected không được học từ SUT hoặc sửa sau chạy.",
+        "Lỗi agent/provider/cleanup không được tính là phát hiện lỗi backend."
+      ],
+      "test_refs": [
+        "tests/test_spec_based.py::test_frozen_expected_cannot_be_weakened_even_if_file_hash_is_updated",
+        "tests/test_spec_based.py::test_only_real_mcp_output_failures_count_as_backend_mutant_kills"
+      ],
+      "runner_refs": [
+        "mcp-testing/scripts/spec_suite.py::verify_pack"
+      ],
+      "required": true,
+      "evidence": "artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng"
+    },
+    {
+      "id": "AG-10",
+      "job": "agent",
+      "title": "Acceptance từ mục tiêu nghiệp vụ",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Môi trường test riêng, bộ yêu cầu và oracle được version hóa."
+      ],
+      "steps": [
+        "Agent nhận mục tiêu cập nhật JSON, chạy/sửa chương trình, và tách hai workspace.",
+        "Tự chọn tool trong allowlist, verifier kiểm tra outcome và các quan hệ trước/sau bắt buộc."
+      ],
+      "expected": [
+        "MCP_GOAL_001..003 đều required.",
+        "Cho phép các plan tương đương; chặn kết quả giả hoặc không có bằng chứng."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "mcp-testing/scripts/validate_goals.py::validate_goal",
+        "mcp-testing/scripts/run_tests.py::run_case"
+      ],
+      "required": false,
+      "evidence": "artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng"
+    },
+    {
+      "id": "AG-11",
+      "job": "spec",
+      "title": "Spec-based và kiểm chứng bằng backend mutants",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Môi trường test riêng, bộ yêu cầu và oracle được version hóa."
+      ],
+      "steps": [
+        "Xác minh frozen pack rồi chạy 7 ca native MCP.",
+        "Dùng lại ca PASS trên 3 gateway có lỗi lưu trữ thật."
+      ],
+      "expected": [
+        "7 ca required đạt; mutation campaign chỉ đạt khi 3 lỗi bị output assertions phát hiện.",
+        "Artifacts chứa requirement mapping, pack và log đã redact; cleanup đúng phạm vi."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "mcp-testing/scripts/spec_suite.py::verify_pack",
+        "mcp-testing/scripts/mutation_campaign.py::main"
+      ],
+      "required": false,
+      "evidence": "artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng"
+    },
+    {
+      "id": "AG-12",
+      "job": "agent",
+      "title": "Minh chứng quality gate âm trên nhánh riêng",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Môi trường test riêng, bộ yêu cầu và oracle được version hóa."
+      ],
+      "steps": [
+        "Push nhánh codex/gate-proof/**, dựng gateway mutant unicode_loss.",
+        "Chạy required case MCP_SPEC_002 với expected giữ nguyên."
+      ],
+      "expected": [
+        "Workflow chủ đích RED, runner exit 1 do output MCP sai.",
+        "Không continue-on-error; cleanup và upload artifact vẫn chạy; không áp dụng mutant trên main."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "mcp-testing/scripts/local_gateway.py::main",
+        "mcp-testing/scripts/run_tests.py::quality_gate"
+      ],
+      "required": false,
+      "evidence": "artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng"
     }
   ]
 }

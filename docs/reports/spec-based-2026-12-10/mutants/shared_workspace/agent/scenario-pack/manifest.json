@@ -1,0 +1,15 @@
+{
+  "compiler_sha256": "5bfcba8bd9db882c1a59f5b0793ea0ffb8921f06bf7c7fb1c9ca7e9fc5075c16",
+  "designer_prompt_sha256": "f1f31ab8df01d3b074bb9e7b20426bb02ca3a1980785bbaf7ab32f342d059e31",
+  "files": {
+    "acceptance.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "automation.json": "a0dffecaa07f78edb6b02df042b181c4928172ba8ddb489ffdad0680c17e3c9b",
+    "design.json": "de2cae0d24ba42dfab136ebc52cfd36cd54bce4748a1fc537a5e8cc6c06313ba",
+    "input-bundle.json": "9bcafe075dea0477c5e456c93f2b8a3d4b35eb309aee5e4b85cb9d6f3445ccad",
+    "integration.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "frozen_at": "2026-12-10T10:49:54.514817+00:00",
+  "review_status": "Engineering baseline; stakeholder acceptance is pending. This is not independent certification.",
+  "scope": "Frozen before SUT execution; integrity hash is not a human approval signature.",
+  "version": 1
+}

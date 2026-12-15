@@ -91,6 +91,20 @@ quan sát được; không tự retry bài test. Cleanup bù có budget 30 giây
 
 ## Scenario và assertions
 
+Pipeline hiện tại: [cách triển khai và quality gate](../docs/testing/pipeline-implementation.md).
+Bộ mặc định có **18 ca**: 15 ca regression bên dưới và 3 acceptance theo mục tiêu
+trong `scenarios/goals.json`. `--case MCP_GOAL_001` (hoặc 002/003) chạy riêng từng ca.
+Agent tự chọn tool; oracle kiểm tra outcome và các quan hệ trước/sau cần thiết,
+cho phép plan tương đương hợp lệ. Auth chưa bật vẫn ghi SKIPPED riêng.
+
+Đã bổ sung luồng [kiểm thử độc lập từ đặc tả](../docs/testing/spec-based-testing.md):
+OpenCode không có tool/MCP chỉ đề xuất dữ liệu; compiler tính expected từ yêu cầu,
+đóng băng bằng hash rồi mới chạy native MCP. Bộ đầu gồm **7 ca riêng** và kiểm tra
+khả năng phát hiện **3 lỗi backend cài sẵn**, không cộng vào 15 ca mặc định bên dưới.
+Chạy bằng `run_tests.py --scenario-pack mcp-testing/spec/frozen`; workflow manual
+`Specification-based MCP testing` xác minh pack và chạy thêm mutation checks.
+Job `Specification-based regression` cũng chạy sau job agent trong pipeline main.
+
 | Case | Nhóm | Kiểm chứng | Mặc định |
 | :--- | :--- | :--- | :--- |
 | MCP_INT_001 | Integration | Kết nối/initialize/discovery qua native client; create → status STANDBY | Required |
@@ -109,7 +123,8 @@ quan sát được; không tự retry bài test. Cleanup bù có budget 30 giây
 | MCP_AUTO_011 | Automation | Policy error chặn pull/command/stop; giữ dữ liệu; giải quyết conflict và stop không force | Required |
 | MCP_ACC_001 | Acceptance | Python chạy ra 55 → sửa → tự push → chạy ra 110 → pull/stop/đọc lại | Required |
 
-Bộ hiện hành có **15 ca**, gồm **14 ca bắt buộc** và một ca auth tùy điều kiện.
+Bảng regression trên có **15 ca**, gồm **14 ca bắt buộc** và một ca auth tùy điều kiện.
+Thêm 3 goal acceptance thì bộ mặc định là **18 ca, 17 required** khi auth chưa bật.
 Kịch bản hai workspace chỉ kiểm tra cô lập dữ liệu và giữ đúng ID, không phải bài
 kiểm thử đồng thời hoặc vượt ranh giới bảo mật của container.
 

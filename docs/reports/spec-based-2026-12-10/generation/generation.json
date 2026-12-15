@@ -1,0 +1,15 @@
+{
+  "input_files": [
+    "input-bundle.json"
+  ],
+  "input_sha256": "9bcafe075dea0477c5e456c93f2b8a3d4b35eb309aee5e4b85cb9d6f3445ccad",
+  "manifest_sha256": "cf7f34c4492476d6960bd667a2cf2748c65dadee25463c22045b25567b576ac9",
+  "mcp_configured": false,
+  "model": "zai-org/GLM-5.3-Flash",
+  "opencode_version": "2.4.5",
+  "scope": "No SUT execution or observed outputs used. Requirements baseline still needs stakeholder review.",
+  "seed": 20261210,
+  "status": "GENERATED_AND_FROZEN",
+  "tool_calls": 0,
+  "workspace": "temporary directory outside repository"
+}

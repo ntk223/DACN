@@ -77,7 +77,7 @@ def codex_config(directory: Path, base_url: str) -> dict[str, str]:
     return config
 
 
-def prepare(directory: Path, image: str, driver: str = "codex") -> int:
+def prepare(directory: Path, image: str, driver: str = "codex", *, gateway_command: list[str] | None = None) -> int:
     directory.mkdir(parents=True, exist_ok=False)
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:8]
     report = {"status": "RUNNING", "run_id": run_id, "driver": driver, "errors": [],
@@ -103,7 +103,7 @@ def prepare(directory: Path, image: str, driver: str = "codex") -> int:
                    SANDBOX_KIT_SANDBOX_IMAGE=image, SANDBOX_KIT_POLICY_MODE="enforce",
                    SANDBOX_KIT_POLICY_LAYER2_MODE="audit", SANDBOX_KIT_ORPHAN_CLEANUP_ENABLED="false")
         with (directory / "server.log").open("w") as log:
-            process = subprocess.Popen([sys.executable, "-m", "sandbox_kit_clone.main"], cwd=ROOT,
+            process = subprocess.Popen(gateway_command or [sys.executable, "-m", "sandbox_kit_clone.main"], cwd=ROOT,
                                        env=env, stdin=subprocess.DEVNULL, stdout=log,
                                        stderr=subprocess.STDOUT, start_new_session=True)
         state = {"pid": process.pid, "process_identity": process_identity(process.pid),

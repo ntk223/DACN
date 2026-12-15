@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "review_status": "Engineering baseline; stakeholder acceptance is pending. This is not independent certification.",
+  "scope": "Black-box MCP behavior. The designer receives only this baseline, the public contract and the design schema; never implementation, existing scenarios or observed results.",
+  "requirements": [
+    {"id": "REQ-VFS", "statement": "Writing a small UTF-8 text file and reading it back must preserve its exact content, including empty content, accents, whitespace and newlines.", "oracle": "read_content_equals_supplied_input", "references": ["README.md: MCP file tools", "docs/mcp-integration.md: 5.2 File tools"]},
+    {"id": "REQ-ISOLATION", "statement": "Two newly created workspaces are independent. Writing the same relative path in workspace B must not change the content previously written in workspace A.", "oracle": "each_read_equals_its_own_write", "references": ["docs/design/01-workspace-sync.md: 4. Data model", "docs/mcp-integration.md: 12.1 Workspace contract"]},
+    {"id": "REQ-PATH", "statement": "A file path escaping the workspace must be rejected with invalid_path. A rejected write must preserve previously stored valid files.", "oracle": "invalid_path_and_valid_file_unchanged", "references": ["README.md: VFS and file tools"], "clarification": "The explicit error code is part of this versioned MCP test contract, not inferred from a run."},
+    {"id": "REQ-SYNC", "statement": "A command uses the latest VFS source without a separate manual push. For a workload summing integers, changing only the multiplier from 1 to k must change the result from sum(inputs) to k times sum(inputs). The generated result remains readable from VFS after pull and stop.", "oracle": "mathematical_linearity_and_persistence", "references": ["docs/design/01-workspace-sync.md: 6.2 Push and 6.3 Pull", "docs/mcp-integration.md: 3.1 Persistence and 5.3 Command"]},
+    {"id": "REQ-EXIT", "statement": "A command exiting with a requested nonzero code must preserve that code and exact stderr. A following successful command in the same sandbox must still work.", "oracle": "requested_exit_code_and_stderr_then_recovery", "references": ["docs/mcp-integration.md: 3.9 gRPC execution and 5.3 Command"]},
+    {"id": "REQ-TIMEOUT", "statement": "A command exceeding its timeout is reported as timed_out and its child processes must not continue writing files. A later command must still run in the sandbox.", "oracle": "timeout_then_no_delayed_child_write_and_recovery", "references": ["README.md: command_run timeout"], "clarification": "Child-process termination is an explicit baseline requirement. It must be reviewed as a product requirement, not relaxed when a test fails."}
+  ]
+}

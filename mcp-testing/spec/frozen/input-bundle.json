@@ -1,0 +1,477 @@
+{
+  "contract": {
+    "execution_environment": "Disposable private Docker gateway; Python 3 and shell are available inside the sandbox. All command strings are emitted by the trusted compiler, never by the designer.",
+    "path_error_code": "invalid_path",
+    "permitted_path_probes": [
+      "../outside.txt",
+      "spec/../../outside.txt"
+    ],
+    "scope": "Minimal public MCP boundary required by this suite. This document describes names and fields, not implementation algorithms or existing test outputs.",
+    "tools": {
+      "command_run": {
+        "arguments": [
+          "session_id",
+          "command",
+          "timeout_seconds",
+          "cwd?",
+          "env?"
+        ],
+        "result": [
+          "exit_code",
+          "stdout",
+          "stderr",
+          "timed_out"
+        ]
+      },
+      "file_edit": {
+        "arguments": [
+          "session_id",
+          "path",
+          "old_text",
+          "new_text"
+        ],
+        "result": "success or error.code"
+      },
+      "file_read": {
+        "arguments": [
+          "session_id",
+          "path"
+        ],
+        "result": [
+          "content"
+        ]
+      },
+      "file_write": {
+        "arguments": [
+          "session_id",
+          "path",
+          "content"
+        ],
+        "result": "success or error.code"
+      },
+      "sandbox_start": {
+        "arguments": [
+          "session_id",
+          "ttl_seconds"
+        ],
+        "result": [
+          "state=RUNNING",
+          "sandbox_id"
+        ]
+      },
+      "sandbox_stop": {
+        "arguments": [
+          "session_id",
+          "force?=false"
+        ],
+        "result": [
+          "state=STANDBY"
+        ]
+      },
+      "sync_pull": {
+        "arguments": [
+          "session_id"
+        ],
+        "result": [
+          "pulled",
+          "failures"
+        ]
+      },
+      "workspace_create": {
+        "arguments": [
+          "name",
+          "conflict_policy?=sandbox_wins"
+        ],
+        "result": [
+          "session_id",
+          "workspace_id"
+        ]
+      }
+    },
+    "version": 1
+  },
+  "design_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "cases": {
+        "items": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "pattern": "^MCP_SPEC_[0-9]{3}$",
+                  "type": "string"
+                },
+                "inputs": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "content": {
+                      "maxLength": 500,
+                      "pattern": "^[^\\u0000]*$",
+                      "type": "string"
+                    },
+                    "path": {
+                      "pattern": "^spec/[a-z][a-z0-9_-]{0,30}\\.txt$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "content"
+                  ],
+                  "type": "object"
+                },
+                "property": {
+                  "const": "roundtrip"
+                },
+                "rationale": {
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "const": "REQ-VFS"
+                }
+              },
+              "required": [
+                "id",
+                "property",
+                "requirement_id",
+                "inputs",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "pattern": "^MCP_SPEC_[0-9]{3}$",
+                  "type": "string"
+                },
+                "inputs": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "first": {
+                      "maxLength": 500,
+                      "pattern": "^[^\\u0000]*$",
+                      "type": "string"
+                    },
+                    "path": {
+                      "pattern": "^spec/[a-z][a-z0-9_-]{0,30}\\.txt$",
+                      "type": "string"
+                    },
+                    "second": {
+                      "maxLength": 500,
+                      "pattern": "^[^\\u0000]*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "first",
+                    "second"
+                  ],
+                  "type": "object"
+                },
+                "property": {
+                  "const": "isolation"
+                },
+                "rationale": {
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "const": "REQ-ISOLATION"
+                }
+              },
+              "required": [
+                "id",
+                "property",
+                "requirement_id",
+                "inputs",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "pattern": "^MCP_SPEC_[0-9]{3}$",
+                  "type": "string"
+                },
+                "inputs": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "content": {
+                      "maxLength": 500,
+                      "pattern": "^[^\\u0000]*$",
+                      "type": "string"
+                    },
+                    "path": {
+                      "pattern": "^spec/[a-z][a-z0-9_-]{0,30}\\.txt$",
+                      "type": "string"
+                    },
+                    "probe": {
+                      "enum": [
+                        "../outside.txt",
+                        "spec/../../outside.txt"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "content",
+                    "probe"
+                  ],
+                  "type": "object"
+                },
+                "property": {
+                  "const": "rejected_write"
+                },
+                "rationale": {
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "const": "REQ-PATH"
+                }
+              },
+              "required": [
+                "id",
+                "property",
+                "requirement_id",
+                "inputs",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "pattern": "^MCP_SPEC_[0-9]{3}$",
+                  "type": "string"
+                },
+                "inputs": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "multiplier": {
+                      "maximum": 5,
+                      "minimum": -5,
+                      "not": {
+                        "enum": [
+                          0,
+                          1
+                        ]
+                      },
+                      "type": "integer"
+                    },
+                    "numbers": {
+                      "items": {
+                        "maximum": 50,
+                        "minimum": -50,
+                        "type": "integer"
+                      },
+                      "maxItems": 8,
+                      "minItems": 3,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "numbers",
+                    "multiplier"
+                  ],
+                  "type": "object"
+                },
+                "property": {
+                  "const": "linearity"
+                },
+                "rationale": {
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "const": "REQ-SYNC"
+                }
+              },
+              "required": [
+                "id",
+                "property",
+                "requirement_id",
+                "inputs",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "pattern": "^MCP_SPEC_[0-9]{3}$",
+                  "type": "string"
+                },
+                "inputs": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "maximum": 31,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "marker": {
+                      "pattern": "^[a-z][a-z0-9_-]{2,30}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "marker"
+                  ],
+                  "type": "object"
+                },
+                "property": {
+                  "const": "exit_status"
+                },
+                "rationale": {
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "const": "REQ-EXIT"
+                }
+              },
+              "required": [
+                "id",
+                "property",
+                "requirement_id",
+                "inputs",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "pattern": "^MCP_SPEC_[0-9]{3}$",
+                  "type": "string"
+                },
+                "inputs": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "marker": {
+                      "pattern": "^[a-z][a-z0-9_-]{2,30}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "marker"
+                  ],
+                  "type": "object"
+                },
+                "property": {
+                  "const": "timeout"
+                },
+                "rationale": {
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "const": "REQ-TIMEOUT"
+                }
+              },
+              "required": [
+                "id",
+                "property",
+                "requirement_id",
+                "inputs",
+                "rationale"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "maxItems": 7,
+        "minItems": 7,
+        "type": "array"
+      },
+      "version": {
+        "const": 1
+      }
+    },
+    "required": [
+      "version",
+      "cases"
+    ],
+    "type": "object"
+  },
+  "diversity_seed": 20261210,
+  "requirements": {
+    "requirements": [
+      {
+        "id": "REQ-VFS",
+        "oracle": "read_content_equals_supplied_input",
+        "references": [
+          "README.md: MCP file tools",
+          "docs/mcp-integration.md: 5.2 File tools"
+        ],
+        "statement": "Writing a small UTF-8 text file and reading it back must preserve its exact content, including empty content, accents, whitespace and newlines."
+      },
+      {
+        "id": "REQ-ISOLATION",
+        "oracle": "each_read_equals_its_own_write",
+        "references": [
+          "docs/design/01-workspace-sync.md: 4. Data model",
+          "docs/mcp-integration.md: 12.1 Workspace contract"
+        ],
+        "statement": "Two newly created workspaces are independent. Writing the same relative path in workspace B must not change the content previously written in workspace A."
+      },
+      {
+        "clarification": "The explicit error code is part of this versioned MCP test contract, not inferred from a run.",
+        "id": "REQ-PATH",
+        "oracle": "invalid_path_and_valid_file_unchanged",
+        "references": [
+          "README.md: VFS and file tools"
+        ],
+        "statement": "A file path escaping the workspace must be rejected with invalid_path. A rejected write must preserve previously stored valid files."
+      },
+      {
+        "id": "REQ-SYNC",
+        "oracle": "mathematical_linearity_and_persistence",
+        "references": [
+          "docs/design/01-workspace-sync.md: 6.2 Push and 6.3 Pull",
+          "docs/mcp-integration.md: 3.1 Persistence and 5.3 Command"
+        ],
+        "statement": "A command uses the latest VFS source without a separate manual push. For a workload summing integers, changing only the multiplier from 1 to k must change the result from sum(inputs) to k times sum(inputs). The generated result remains readable from VFS after pull and stop."
+      },
+      {
+        "id": "REQ-EXIT",
+        "oracle": "requested_exit_code_and_stderr_then_recovery",
+        "references": [
+          "docs/mcp-integration.md: 3.9 gRPC execution and 5.3 Command"
+        ],
+        "statement": "A command exiting with a requested nonzero code must preserve that code and exact stderr. A following successful command in the same sandbox must still work."
+      },
+      {
+        "clarification": "Child-process termination is an explicit baseline requirement. It must be reviewed as a product requirement, not relaxed when a test fails.",
+        "id": "REQ-TIMEOUT",
+        "oracle": "timeout_then_no_delayed_child_write_and_recovery",
+        "references": [
+          "README.md: command_run timeout"
+        ],
+        "statement": "A command exceeding its timeout is reported as timed_out and its child processes must not continue writing files. A later command must still run in the sandbox."
+      }
+    ],
+    "review_status": "Engineering baseline; stakeholder acceptance is pending. This is not independent certification.",
+    "scope": "Black-box MCP behavior. The designer receives only this baseline, the public contract and the design schema; never implementation, existing scenarios or observed results.",
+    "version": 1
+  }
+}

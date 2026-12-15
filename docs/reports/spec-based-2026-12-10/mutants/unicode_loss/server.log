@@ -1,0 +1,53 @@
+TEST-ONLY BACKEND MUTATION: unicode_loss
+Sandbox Kit Clone (W4) đang chạy:
+  - MCP endpoint : http://127.0.0.1:32929/mcp   (transport streamable-http)
+  - Upload       : http://127.0.0.1:32929/upload
+  - Health       : http://127.0.0.1:32929/health
+  - Quản trị     : http://127.0.0.1:32929/admin
+  - Provider     : docker (image sandbox-kit/sandbox:w2)
+  - Thư mục dữ liệu: /home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/spec-independent-mutants/unicode_loss/deployment/data
+INFO:     Started server process [522183]
+INFO:     Waiting for application startup.
+[12/10/26 17:55:36] INFO     sandbox recovery: {'adopted': [],   lifecycle.py:82
+                             'reset': [], 'interrupted': 0,                     
+                             'errors': []}                                      
+                    INFO     StreamableHTTP       streamable_http_manager.py:164
+                             session manager                                    
+                             started                                            
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:32929 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51880 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51888 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51902 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/10/26 17:55:38] INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:51902 - "POST /mcp/ HTTP/1.1" 202 Accepted
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:51902 - "GET /mcp/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51910 - "POST /mcp/ HTTP/1.1" 200 OK
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:51910 - "POST /mcp/ HTTP/1.1" 200 OK
+                    INFO     Processing request of type            server.py:733
+                             ListPromptsRequest                                 
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:51910 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/10/26 17:55:40] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:51910 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/10/26 17:55:41] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+INFO:     127.0.0.1:51910 - "POST /mcp/ HTTP/1.1" 200 OK
+[12/10/26 17:55:42] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session: None    streamable_http.py:831
+[12/10/26 17:55:51] INFO     Terminating session: None    streamable_http.py:831
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+                    INFO     StreamableHTTP       streamable_http_manager.py:168
+                             session manager                                    
+                             shutting down                                      
+INFO:     Application shutdown complete.
+INFO:     Finished server process [522183]

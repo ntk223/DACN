@@ -1,0 +1,222 @@
+{
+  "id": "MCP_SPEC_002",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "roundtrip: REQ-VFS: accents, whitespace and newlines in this UTF-8 payload must survive the write/read roundtrip byte-exact.",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_SPEC_002",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_SPEC_002",
+        "observations": [
+          "Step 1: workspace_create succeeded — workspace_id=e73672442f12, session_id=4bd4909c348c4e6a88f2f32ea6137eb5, name=spec-MCP_SPEC_002-20261210T105220Z-e120b02d, conflict_policy=sandbox_wins, created_at=2026-12-10T10:52:48.227235+00:00.",
+          "Step 2: file_write of spec/accents.txt succeeded — rev=1, size=59 bytes, sha256=5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1, storage_class=vfs. Content includes multibyte UTF-8 accented characters (é, à, ï, ç, ü, ß, ñ) and an em dash; 59 bytes matches the expected UTF-8 encoded size of the requested string.",
+          "Step 3: file_read of spec/accents.txt returned content exactly equal to what was written (\"Café déjà vu — naïve façade\\nGrüße, señor Piñata\\n\"), is_binary=0, size=59, sha256=5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1 — identical hash to the write response, confirming lossless UTF-8 round-trip (no mojibake)."
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_read"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "spec-MCP_SPEC_002-20261210T105220Z-e120b02d"
+      },
+      "actual": {
+        "name": "spec-MCP_SPEC_002-20261210T105220Z-e120b02d"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "e73672442f12",
+        "session_id": "4bd4909c348c4e6a88f2f32ea6137eb5",
+        "name": "spec-MCP_SPEC_002-20261210T105220Z-e120b02d",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T10:52:48.227235+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+        "path": "spec/accents.txt",
+        "session_id": "4bd4909c348c4e6a88f2f32ea6137eb5"
+      },
+      "actual": {
+        "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+        "path": "spec/accents.txt",
+        "session_id": "4bd4909c348c4e6a88f2f32ea6137eb5"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "spec/accents.txt",
+        "rev": 1,
+        "sha256": "5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1",
+        "size": 59,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read arguments",
+      "passed": true,
+      "expected": {
+        "path": "spec/accents.txt",
+        "session_id": "4bd4909c348c4e6a88f2f32ea6137eb5"
+      },
+      "actual": {
+        "path": "spec/accents.txt",
+        "session_id": "4bd4909c348c4e6a88f2f32ea6137eb5"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+        "size": 59,
+        "sha256": "5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n"
+      },
+      "actual": {
+        "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+        "size": 59,
+        "sha256": "5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-9ad52a6bda295082",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "spec-MCP_SPEC_002-20261210T105220Z-e120b02d"
+      },
+      "result": {
+        "workspace_id": "e73672442f12",
+        "session_id": "4bd4909c348c4e6a88f2f32ea6137eb5",
+        "name": "spec-MCP_SPEC_002-20261210T105220Z-e120b02d",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T10:52:48.227235+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796899968182,
+        "end": 1796899968231
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b450113d38bbe017",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+        "path": "spec/accents.txt",
+        "session_id": "4bd4909c348c4e6a88f2f32ea6137eb5"
+      },
+      "result": {
+        "path": "spec/accents.txt",
+        "rev": 1,
+        "sha256": "5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1",
+        "size": 59,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796899969089,
+        "end": 1796899969350
+      }
+    },
+    {
+      "id": "chatcmpl-tool-943d82ebdbdbefc5",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "spec/accents.txt",
+        "session_id": "4bd4909c348c4e6a88f2f32ea6137eb5"
+      },
+      "result": {
+        "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+        "size": 59,
+        "sha256": "5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796899972129,
+        "end": 1796899972316
+      }
+    }
+  ],
+  "evidence": "MCP_SPEC_002/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_SPEC_002",
+    "observations": [
+      "Step 1: workspace_create succeeded — workspace_id=e73672442f12, session_id=4bd4909c348c4e6a88f2f32ea6137eb5, name=spec-MCP_SPEC_002-20261210T105220Z-e120b02d, conflict_policy=sandbox_wins, created_at=2026-12-10T10:52:48.227235+00:00.",
+      "Step 2: file_write of spec/accents.txt succeeded — rev=1, size=59 bytes, sha256=5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1, storage_class=vfs. Content includes multibyte UTF-8 accented characters (é, à, ï, ç, ü, ß, ñ) and an em dash; 59 bytes matches the expected UTF-8 encoded size of the requested string.",
+      "Step 3: file_read of spec/accents.txt returned content exactly equal to what was written (\"Café déjà vu — naïve façade\\nGrüße, señor Piñata\\n\"), is_binary=0, size=59, sha256=5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1 — identical hash to the write response, confirming lossless UTF-8 round-trip (no mojibake)."
+    ],
+    "errors": []
+  },
+  "model_steps": 4,
+  "cleanup": [],
+  "duration_seconds": 15.898
+}

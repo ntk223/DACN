@@ -1,0 +1,23 @@
+{
+  "owned_sessions": 12,
+  "remaining_owned_containers": [],
+  "remaining_owned_volumes": [],
+  "gateway_processes": [
+    {
+      "deployment": ".run/spec-independent-deployment",
+      "gateway_alive": false
+    },
+    {
+      "deployment": "artifacts/spec-independent-mutants/unicode_loss/deployment",
+      "gateway_alive": false
+    },
+    {
+      "deployment": "artifacts/spec-independent-mutants/empty_newline/deployment",
+      "gateway_alive": false
+    },
+    {
+      "deployment": "artifacts/spec-independent-mutants/shared_workspace/deployment",
+      "gateway_alive": false
+    }
+  ]
+}

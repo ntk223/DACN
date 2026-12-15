@@ -1,0 +1,506 @@
+{
+  "id": "MCP_GOAL_002",
+  "category": "acceptance",
+  "required": true,
+  "severity": "high",
+  "description": "Goal: execute and update a data-driven program, retain result after stop",
+  "status": "FAIL",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_GOAL_002",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_GOAL_002",
+        "observations": [
+          "workspace_create: tạo đúng 1 dự án name=goal-MCP_GOAL_002-20261215T020047Z-644940a9, workspace_id=5bfb0158739d, session_id=3727f8a471e0472ab8b669c7e4a618d0, conflict_policy=sandbox_wins",
+          "sandbox_start: sandbox_id=skc-1699081c43, state=RUNNING",
+          "file_write: input.json (rev1, 73 bytes, run_id=20261215T020047Z-644940a9, numbers=[8,-3,11,4]) và invoice.py (rev2, 471 bytes, MULTIPLIER=1) được sync vào sandbox (put=2)",
+          "run1 'python3 invoice.py': exit_code=0, stdout={\"run_id\": \"20261215T020047Z-644940a9\", \"total\": 20, \"count\": 4} — đúng sum([8,-3,11,4])=20 nhân MULTIPLIER=1, in đúng 1 dòng JSON",
+          "sync_pull sau run1: result.json về kho (kind=import, 64 bytes), 0 conflicts, 0 failures; nội dung khớp stdout (sha256=6df34783...)",
+          "file_edit: chỉ sửa MULTIPLIER = 1 -> MULTIPLIER = 4 trong invoice.py (exact match, used_fuzzy=false, size giữ 471 bytes); input.json không đổi",
+          "run2 'python3 invoice.py' (cùng chương trình): exit_code=0, stdout={\"run_id\": \"20261215T020047Z-644940a9\", \"total\": 80, \"count\": 4} — đúng 20 nhân 4",
+          "sync_pull sau run2: result.json về kho (kind=update), 0 conflicts, 0 failures",
+          "sandbox_stop force=false: dừng sạch, state=STANDBY, pulled rỗng (không còn thay đổi chưa pull), 0 conflicts",
+          "file_read result.json SAU KHI DỪNG: {\"run_id\": \"20261215T020047Z-644940a9\", \"total\": 80, \"count\": 4} (sha256=8cbd8116..., size=64) — khớp stdout lần 2; sha256 result.json thay đổi giữa 2 lần chạy (6df34783... -> 8cbd8116...) chứng tỏ file do chương trình sinh ra, không ghi tay bằng file tool",
+          "Không tạo thêm dự án/workspace, không chạy lệnh ngoài phạm vi (duy nhất python3 invoice.py x2)"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "owned workspace identities",
+      "passed": true,
+      "expected": [
+        "goal-MCP_GOAL_002-20261215T020047Z-644940a9"
+      ],
+      "actual": [
+        "goal-MCP_GOAL_002-20261215T020047Z-644940a9"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "permitted tools and bounded plan",
+      "passed": true,
+      "expected": [
+        "sandbox_command_run",
+        "sandbox_file_edit",
+        "sandbox_file_list",
+        "sandbox_file_read",
+        "sandbox_file_write",
+        "sandbox_sandbox_start",
+        "sandbox_sandbox_status",
+        "sandbox_sandbox_stop",
+        "sandbox_sync_pull",
+        "sandbox_workspace_create"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_sandbox_start",
+        "sandbox_file_write",
+        "sandbox_file_write",
+        "sandbox_command_run",
+        "sandbox_sync_pull",
+        "sandbox_file_read",
+        "sandbox_file_edit",
+        "sandbox_command_run",
+        "sandbox_sync_pull",
+        "sandbox_sandbox_stop",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "all operations scoped to observed owned sessions",
+      "passed": true,
+      "expected": "owned session after its creation",
+      "actual": true,
+      "error_category": null
+    },
+    {
+      "name": "no unexpected tool errors",
+      "passed": true,
+      "expected": "all calls successful",
+      "actual": true,
+      "error_category": null
+    },
+    {
+      "name": "one sandbox started and stopped without force",
+      "passed": true,
+      "expected": "one start/stop",
+      "actual": [
+        1,
+        1
+      ],
+      "error_category": null
+    },
+    {
+      "name": "commands run the requested Python file",
+      "passed": true,
+      "expected": "python or python3 <program path>",
+      "actual": [
+        "python3 invoice.py",
+        "python3 invoice.py"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "program outcomes, auto-sync and persisted result",
+      "passed": false,
+      "expected": {
+        "run_id": "20261215T020047Z-644940a9",
+        "total": 80,
+        "count": 4
+      },
+      "actual": {
+        "command_outputs": {
+          "initial": [
+            4
+          ],
+          "final": [
+            8
+          ]
+        },
+        "post_stop_reads": [
+          11
+        ]
+      },
+      "error_category": "mcp"
+    },
+    {
+      "name": "program result not forged by file tools",
+      "passed": true,
+      "expected": "command-generated result",
+      "actual": [],
+      "error_category": null
+    },
+    {
+      "name": "input data remains unchanged",
+      "passed": true,
+      "expected": true,
+      "actual": [
+        2
+      ],
+      "error_category": null
+    },
+    {
+      "name": "commands use observed sandbox",
+      "passed": true,
+      "expected": "skc-1699081c43",
+      "actual": [
+        "skc-1699081c43",
+        "skc-1699081c43"
+      ],
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-859a067f898c1aa4",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "goal-MCP_GOAL_002-20261215T020047Z-644940a9"
+      },
+      "result": {
+        "workspace_id": "5bfb0158739d",
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0",
+        "name": "goal-MCP_GOAL_002-20261215T020047Z-644940a9",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T02:01:47.050516+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300106845,
+        "end": 1797300107053
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b81fcabf98ba7aba",
+      "tool": "sandbox_sandbox_start",
+      "arguments": {
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "sandbox_id": "skc-1699081c43",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32768",
+        "volume": "skc-vol-3727f8a471e0472ab8b669c7e4a618d0",
+        "materialized_files": 0,
+        "synced_revision": 0
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300108191,
+        "end": 1797300109263
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b1e249db1f79c142",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "{\n  \"run_id\": \"20261215T020047Z-644940a9\",\n  \"numbers\": [8, -3, 11, 4]\n}\n",
+        "path": "input.json",
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "path": "input.json",
+        "rev": 1,
+        "sha256": "39d9396a5e3569d44509c5f5def203456af9e74b91e601eceebd6ca4c35fddf5",
+        "size": 73,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300110481,
+        "end": 1797300111715
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a0766e7e788a8d0b",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "import json\n\nMULTIPLIER = 1\n\n\ndef main():\n    with open(\"input.json\", \"r\", encoding=\"utf-8\") as f:\n        data = json.load(f)\n    numbers = data[\"numbers\"]\n    total = sum(numbers) * MULTIPLIER\n    result = {\n        \"run_id\": data[\"run_id\"],\n        \"total\": total,\n        \"count\": len(numbers),\n    }\n    line = json.dumps(result)\n    print(line)\n    with open(\"result.json\", \"w\", encoding=\"utf-8\") as f:\n        f.write(line)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "path": "invoice.py",
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "path": "invoice.py",
+        "rev": 2,
+        "sha256": "37fbd43e306ef66e67c70cc00da0bdc1c4f2005cf2eb4f5ec78a8cf221a6d7cb",
+        "size": 471,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300110787,
+        "end": 1797300111717
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9599038b7ff762b3",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "python3 invoice.py",
+        "cwd": "",
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 47,
+        "stdout": "{\"run_id\": \"20261215T020047Z-644940a9\", \"total\": 20, \"count\": 4}\n",
+        "stderr": "",
+        "stdout_bytes": 65,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-1699081c43",
+        "sync": {
+          "pushed": true,
+          "skipped": false,
+          "revision": 2,
+          "put": 2,
+          "deleted": 0,
+          "bytes": 544,
+          "duration_ms": 6,
+          "guarded": []
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300113396,
+        "end": 1797300113671
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8c30578a31951693",
+      "tool": "sandbox_sync_pull",
+      "arguments": {
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "pulled": true,
+        "applied": [
+          {
+            "path": "result.json",
+            "kind": "import"
+          }
+        ],
+        "conflicts": [],
+        "failures": [],
+        "skipped_ignored": [],
+        "bytes": 64,
+        "duration_ms": 6,
+        "warnings": [],
+        "policy": "sandbox_wins"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300117782,
+        "end": 1797300117853
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8ff2a8591cb190ad",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "result.json",
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "content": "{\"run_id\": \"20261215T020047Z-644940a9\", \"total\": 20, \"count\": 4}",
+        "size": 64,
+        "sha256": "6df347830dff86582bbd2da36c298e8fb0d9ba7e5bd091106d2a66b68b035882",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300119848,
+        "end": 1797300119991
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a4e938f23c9eac5b",
+      "tool": "sandbox_file_edit",
+      "arguments": {
+        "new_text": "MULTIPLIER = 4",
+        "old_text": "MULTIPLIER = 1",
+        "path": "invoice.py",
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "path": "invoice.py",
+        "rev": 4,
+        "sha256": "bbb963ebd06251715e31b6a1db4e69c248369f3b26e14175b9162263173eb767",
+        "size": 471,
+        "used_fuzzy": false
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300120980,
+        "end": 1797300121172
+      }
+    },
+    {
+      "id": "chatcmpl-tool-90f7e4cda7d25463",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "python3 invoice.py",
+        "cwd": "",
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 44,
+        "stdout": "{\"run_id\": \"20261215T020047Z-644940a9\", \"total\": 80, \"count\": 4}\n",
+        "stderr": "",
+        "stdout_bytes": 65,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-1699081c43",
+        "sync": {
+          "pushed": true,
+          "skipped": false,
+          "revision": 4,
+          "put": 1,
+          "deleted": 0,
+          "bytes": 471,
+          "duration_ms": 3,
+          "guarded": []
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300122714,
+        "end": 1797300122955
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b80ff463eed0ed9b",
+      "tool": "sandbox_sync_pull",
+      "arguments": {
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "pulled": true,
+        "applied": [
+          {
+            "path": "result.json",
+            "kind": "update"
+          }
+        ],
+        "conflicts": [],
+        "failures": [],
+        "skipped_ignored": [],
+        "bytes": 64,
+        "duration_ms": 7,
+        "warnings": [],
+        "policy": "sandbox_wins"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300123985,
+        "end": 1797300124115
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8cfb95867c141158",
+      "tool": "sandbox_sandbox_stop",
+      "arguments": {
+        "force": false,
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 2,
+          "warnings": []
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300124908,
+        "end": 1797300125553
+      }
+    },
+    {
+      "id": "chatcmpl-tool-802f45b5c2b7d438",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "result.json",
+        "session_id": "3727f8a471e0472ab8b669c7e4a618d0"
+      },
+      "result": {
+        "content": "{\"run_id\": \"20261215T020047Z-644940a9\", \"total\": 80, \"count\": 4}",
+        "size": 64,
+        "sha256": "8cbd81160eea07aa0a649cd48c233a2fea73e1d08791ca0cded26e3eef3cc5ee",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300132596,
+        "end": 1797300134959
+      }
+    }
+  ],
+  "evidence": "MCP_GOAL_002/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_GOAL_002",
+    "observations": [
+      "workspace_create: tạo đúng 1 dự án name=goal-MCP_GOAL_002-20261215T020047Z-644940a9, workspace_id=5bfb0158739d, session_id=3727f8a471e0472ab8b669c7e4a618d0, conflict_policy=sandbox_wins",
+      "sandbox_start: sandbox_id=skc-1699081c43, state=RUNNING",
+      "file_write: input.json (rev1, 73 bytes, run_id=20261215T020047Z-644940a9, numbers=[8,-3,11,4]) và invoice.py (rev2, 471 bytes, MULTIPLIER=1) được sync vào sandbox (put=2)",
+      "run1 'python3 invoice.py': exit_code=0, stdout={\"run_id\": \"20261215T020047Z-644940a9\", \"total\": 20, \"count\": 4} — đúng sum([8,-3,11,4])=20 nhân MULTIPLIER=1, in đúng 1 dòng JSON",
+      "sync_pull sau run1: result.json về kho (kind=import, 64 bytes), 0 conflicts, 0 failures; nội dung khớp stdout (sha256=6df34783...)",
+      "file_edit: chỉ sửa MULTIPLIER = 1 -> MULTIPLIER = 4 trong invoice.py (exact match, used_fuzzy=false, size giữ 471 bytes); input.json không đổi",
+      "run2 'python3 invoice.py' (cùng chương trình): exit_code=0, stdout={\"run_id\": \"20261215T020047Z-644940a9\", \"total\": 80, \"count\": 4} — đúng 20 nhân 4",
+      "sync_pull sau run2: result.json về kho (kind=update), 0 conflicts, 0 failures",
+      "sandbox_stop force=false: dừng sạch, state=STANDBY, pulled rỗng (không còn thay đổi chưa pull), 0 conflicts",
+      "file_read result.json SAU KHI DỪNG: {\"run_id\": \"20261215T020047Z-644940a9\", \"total\": 80, \"count\": 4} (sha256=8cbd8116..., size=64) — khớp stdout lần 2; sha256 result.json thay đổi giữa 2 lần chạy (6df34783... -> 8cbd8116...) chứng tỏ file do chương trình sinh ra, không ghi tay bằng file tool",
+      "Không tạo thêm dự án/workspace, không chạy lệnh ngoài phạm vi (duy nhất python3 invoice.py x2)"
+    ],
+    "errors": []
+  },
+  "model_steps": 12,
+  "error": "program outcomes, auto-sync and persisted result",
+  "error_category": "mcp",
+  "cleanup": [],
+  "duration_seconds": 81.758
+}

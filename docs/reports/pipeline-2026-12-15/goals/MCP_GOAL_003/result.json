@@ -1,0 +1,320 @@
+{
+  "id": "MCP_GOAL_003",
+  "category": "acceptance",
+  "required": true,
+  "severity": "high",
+  "description": "Goal: update one project without changing another project at the same path",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_GOAL_003",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_GOAL_003",
+        "observations": [
+          "Created exactly two independent workspaces with distinct IDs: A={name: goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-A, workspace_id: e465f42661be, session_id: 92120515274545f38bd6c6649611739c}, B={name: goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-B, workspace_id: 3347ac67a2cc, session_id: af4c672ef83a423f8fceb156e86b7cd3}",
+          "Same path project.json written in both workspaces via their own sessions (no shared workspace / no second directory in one workspace): A initial content {\"owner\":\"alpha\",\"budget\":10} (rev1, sha256 29980a63…), B initial content {\"owner\":\"beta\",\"budget\":70} (rev1, sha256 988b797e…)",
+          "Read-back of initial data confirmed both files match the required initial values, with distinct sha256 per workspace",
+          "A's budget updated 10→25 using targeted sandbox_file_edit (old_text '\"budget\":10' → '\"budget\":25', used_fuzzy=false, rev1→rev2); B was not touched",
+          "Final read-back: A={\"owner\":\"alpha\",\"budget\":25} (rev2, sha256 23a60e79…, size 29) — budget changed as required, owner preserved; B={\"owner\":\"beta\",\"budget\":70} (rev still 1, sha256 988b797e… and size 28 identical to initial) — B retained its own data unchanged, proving workspace isolation",
+          "No additional projects or workspaces created; only the two required workspaces used"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "owned workspace identities",
+      "passed": true,
+      "expected": [
+        "goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-A",
+        "goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-B"
+      ],
+      "actual": [
+        "goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-A",
+        "goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-B"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "permitted tools and bounded plan",
+      "passed": true,
+      "expected": [
+        "sandbox_file_edit",
+        "sandbox_file_list",
+        "sandbox_file_read",
+        "sandbox_file_write",
+        "sandbox_sandbox_status",
+        "sandbox_workspace_create"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_write",
+        "sandbox_file_read",
+        "sandbox_file_read",
+        "sandbox_file_edit",
+        "sandbox_file_read",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "all operations scoped to observed owned sessions",
+      "passed": true,
+      "expected": "owned session after its creation",
+      "actual": true,
+      "error_category": null
+    },
+    {
+      "name": "no unexpected tool errors",
+      "passed": true,
+      "expected": "all calls successful",
+      "actual": true,
+      "error_category": null
+    },
+    {
+      "name": "both workspaces read correctly before and after updating A",
+      "passed": true,
+      "expected": {
+        "A": {
+          "owner": "alpha",
+          "budget": 25
+        },
+        "B": {
+          "owner": "beta",
+          "budget": 70
+        }
+      },
+      "actual": {
+        "A_initial": [
+          4
+        ],
+        "B_reads": [
+          5,
+          8
+        ],
+        "A_final": [
+          7
+        ]
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-9361a9ab637d4eca",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-A"
+      },
+      "result": {
+        "workspace_id": "e465f42661be",
+        "session_id": "92120515274545f38bd6c6649611739c",
+        "name": "goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-A",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T02:08:30.681808+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300510579,
+        "end": 1797300510704
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a5feefe0c5a32aa0",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-B"
+      },
+      "result": {
+        "workspace_id": "3347ac67a2cc",
+        "session_id": "af4c672ef83a423f8fceb156e86b7cd3",
+        "name": "goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-B",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T02:08:30.701831+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300510582,
+        "end": 1797300510707
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8d34688287d5af6b",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "{\"owner\":\"alpha\",\"budget\":10}",
+        "path": "project.json",
+        "session_id": "92120515274545f38bd6c6649611739c"
+      },
+      "result": {
+        "path": "project.json",
+        "rev": 1,
+        "sha256": "29980a63e121c5f03bc94b143ce7780e712c2ff0462eccd1be5abec7e65467f5",
+        "size": 29,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300511877,
+        "end": 1797300512333
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a9e91cdf285d9198",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "{\"owner\":\"beta\",\"budget\":70}",
+        "path": "project.json",
+        "session_id": "af4c672ef83a423f8fceb156e86b7cd3"
+      },
+      "result": {
+        "path": "project.json",
+        "rev": 1,
+        "sha256": "988b797e0f6655757fd0cdfff8a45a1327682d97cf9f345912c276faecb0e2ca",
+        "size": 28,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300512288,
+        "end": 1797300512335
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9ccfe909fda151a5",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "project.json",
+        "session_id": "92120515274545f38bd6c6649611739c"
+      },
+      "result": {
+        "content": "{\"owner\":\"alpha\",\"budget\":10}",
+        "size": 29,
+        "sha256": "29980a63e121c5f03bc94b143ce7780e712c2ff0462eccd1be5abec7e65467f5",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300513306,
+        "end": 1797300513434
+      }
+    },
+    {
+      "id": "chatcmpl-tool-aa89d47c5ee04770",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "project.json",
+        "session_id": "af4c672ef83a423f8fceb156e86b7cd3"
+      },
+      "result": {
+        "content": "{\"owner\":\"beta\",\"budget\":70}",
+        "size": 28,
+        "sha256": "988b797e0f6655757fd0cdfff8a45a1327682d97cf9f345912c276faecb0e2ca",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300513314,
+        "end": 1797300513436
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a7bb9f0ff1a4918a",
+      "tool": "sandbox_file_edit",
+      "arguments": {
+        "new_text": "\"budget\":25",
+        "old_text": "\"budget\":10",
+        "path": "project.json",
+        "session_id": "92120515274545f38bd6c6649611739c"
+      },
+      "result": {
+        "path": "project.json",
+        "rev": 2,
+        "sha256": "23a60e79ebceafc9871caacda424eed2ebff9d8b1d7c0abc7eb1315a7a8013b0",
+        "size": 29,
+        "used_fuzzy": false
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300514332,
+        "end": 1797300514375
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9f726e30f8a6b913",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "project.json",
+        "session_id": "92120515274545f38bd6c6649611739c"
+      },
+      "result": {
+        "content": "{\"owner\":\"alpha\",\"budget\":25}",
+        "size": 29,
+        "sha256": "23a60e79ebceafc9871caacda424eed2ebff9d8b1d7c0abc7eb1315a7a8013b0",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300515021,
+        "end": 1797300515216
+      }
+    },
+    {
+      "id": "chatcmpl-tool-aec5619f2c5849f9",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "project.json",
+        "session_id": "af4c672ef83a423f8fceb156e86b7cd3"
+      },
+      "result": {
+        "content": "{\"owner\":\"beta\",\"budget\":70}",
+        "size": 28,
+        "sha256": "988b797e0f6655757fd0cdfff8a45a1327682d97cf9f345912c276faecb0e2ca",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300515172,
+        "end": 1797300515218
+      }
+    }
+  ],
+  "evidence": "MCP_GOAL_003/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_GOAL_003",
+    "observations": [
+      "Created exactly two independent workspaces with distinct IDs: A={name: goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-A, workspace_id: e465f42661be, session_id: 92120515274545f38bd6c6649611739c}, B={name: goal-MCP_GOAL_003-20261215T020658Z-525f2c8b-B, workspace_id: 3347ac67a2cc, session_id: af4c672ef83a423f8fceb156e86b7cd3}",
+      "Same path project.json written in both workspaces via their own sessions (no shared workspace / no second directory in one workspace): A initial content {\"owner\":\"alpha\",\"budget\":10} (rev1, sha256 29980a63…), B initial content {\"owner\":\"beta\",\"budget\":70} (rev1, sha256 988b797e…)",
+      "Read-back of initial data confirmed both files match the required initial values, with distinct sha256 per workspace",
+      "A's budget updated 10→25 using targeted sandbox_file_edit (old_text '\"budget\":10' → '\"budget\":25', used_fuzzy=false, rev1→rev2); B was not touched",
+      "Final read-back: A={\"owner\":\"alpha\",\"budget\":25} (rev2, sha256 23a60e79…, size 29) — budget changed as required, owner preserved; B={\"owner\":\"beta\",\"budget\":70} (rev still 1, sha256 988b797e… and size 28 identical to initial) — B retained its own data unchanged, proving workspace isolation",
+      "No additional projects or workspaces created; only the two required workspaces used"
+    ],
+    "errors": []
+  },
+  "model_steps": 6,
+  "cleanup": [],
+  "duration_seconds": 14.257
+}

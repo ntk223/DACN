@@ -1,0 +1,6 @@
+Prepared private sandbox test gateway (opencode): /home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/spec-independent-mutants/empty_newline/deployment
+{"mcp_server_url": "http://127.0.0.1:58025/mcp/", "mcp_health_url": "http://127.0.0.1:58025/health"}
+RUN MCP_SPEC_001
+FAIL MCP_SPEC_001
+FAIL (exit 1): /home/ntkien/VDT-2026/sandbox-kit-clone/artifacts/spec-independent-mutants/empty_newline/agent/summary.md
+Gateway cleanup: PASS

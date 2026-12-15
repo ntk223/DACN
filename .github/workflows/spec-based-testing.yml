@@ -1,0 +1,18 @@
+name: Specification-based MCP testing
+
+# Frozen expectations are committed and verified, never regenerated from CI outcomes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  independent:
+    name: Frozen requirements and backend mutants
+    uses: ./.github/workflows/agent-e2e.yml
+    with:
+      scenario_pack: mcp-testing/spec/frozen
+      run_spec_mutations: true
+    secrets:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.VIETTEL_API_KEY }}

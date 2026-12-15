@@ -54,7 +54,7 @@ def render(catalog: dict) -> tuple[str, dict]:
     lines = ["# Kịch bản kiểm thử backend/MCP", "",
              f"Cập nhật: **{catalog['updated_on']}**. Nguồn chuẩn: [test-scenarios.json](test-scenarios.json).", "",
              "## Phạm vi và cách đọc", "",
-             "- Luồng CI trên main: **Autotest → Integration test → OpenCode MCP testing**; job agent cần API key trong GitHub Secrets.",
+             "- Luồng CI trên main: **Autotest → Integration test → OpenCode MCP testing → Specification-based regression**; hai job agent cần API key trong GitHub Secrets.",
              "- PR/nhánh khác chỉ chạy hai job xác định; workflow OpenCode MCP testing cũng hỗ trợ chạy thủ công trên main.",
              "- Chưa kiểm thử giao diện; không yêu cầu click, nhập liệu hoặc xác nhận trên browser.",
              "- MCP là kênh chức năng chính; upload/download lớn dùng HTTP. Verifier được đối chiếu DB/Docker/VFS.",

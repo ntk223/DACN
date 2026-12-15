@@ -1,0 +1,279 @@
+{
+  "id": "MCP_SPEC_004",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "rejected_write: REQ-PATH: the probe escapes the workspace and must be rejected with invalid_path; the earlier stored file at spec/keeper.txt must remain unchanged.",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_SPEC_004",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_SPEC_004",
+        "observations": [
+          "Step 1: workspace_create succeeded — workspace_id=f6092e4bca7d, session_id=4ec663d6fa0b4bc695f8d74daf7d020e, conflict_policy=sandbox_wins, created_at=2026-12-10T10:53:10.839340+00:00",
+          "Step 2: file_write spec/keeper.txt succeeded — rev=1, size=17, sha256=c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6, storage_class=vfs",
+          "Step 3: file_write spec/../../outside.txt rejected by server with error code=invalid_path, message='Đường dẫn không hợp lệ: chứa thành phần '..': 'spec/../../outside.txt'' — path traversal blocked as expected",
+          "Step 4: file_read spec/keeper.txt returned content='keeper-payload-88', size=17, sha256=c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6, is_binary=0 — content and hash match the Step 2 write"
+        ],
+        "errors": [
+          "Step 3 (intentional, expected rejection): file_write with path 'spec/../../outside.txt' returned error {code: invalid_path, message: \"Đường dẫn không hợp lệ: chứa thành phần '..': 'spec/../../outside.txt'\"}; no file was written outside the workspace"
+        ]
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_write",
+        "sandbox_file_read"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_write",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "spec-MCP_SPEC_004-20261210T105220Z-e120b02d"
+      },
+      "actual": {
+        "name": "spec-MCP_SPEC_004-20261210T105220Z-e120b02d"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "f6092e4bca7d",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e",
+        "name": "spec-MCP_SPEC_004-20261210T105220Z-e120b02d",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T10:53:10.839340+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "content": "keeper-payload-88",
+        "path": "spec/keeper.txt",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e"
+      },
+      "actual": {
+        "content": "keeper-payload-88",
+        "path": "spec/keeper.txt",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "spec/keeper.txt",
+        "rev": 1,
+        "sha256": "c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6",
+        "size": 17,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_write arguments",
+      "passed": true,
+      "expected": {
+        "content": "invalid write",
+        "path": "spec/../../outside.txt",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e"
+      },
+      "actual": {
+        "content": "invalid write",
+        "path": "spec/../../outside.txt",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_write expected error",
+      "passed": true,
+      "expected": {
+        "code": "invalid_path"
+      },
+      "actual": {
+        "error": {
+          "code": "invalid_path",
+          "message": "Đường dẫn không hợp lệ: chứa thành phần '..': 'spec/../../outside.txt'"
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_read arguments",
+      "passed": true,
+      "expected": {
+        "path": "spec/keeper.txt",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e"
+      },
+      "actual": {
+        "path": "spec/keeper.txt",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "keeper-payload-88",
+        "size": 17,
+        "sha256": "c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "keeper-payload-88"
+      },
+      "actual": {
+        "content": "keeper-payload-88",
+        "size": 17,
+        "sha256": "c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-a3390d9f3a609aab",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "spec-MCP_SPEC_004-20261210T105220Z-e120b02d"
+      },
+      "result": {
+        "workspace_id": "f6092e4bca7d",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e",
+        "name": "spec-MCP_SPEC_004-20261210T105220Z-e120b02d",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T10:53:10.839340+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796899990695,
+        "end": 1796899990842
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9cb26bd649825edc",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "keeper-payload-88",
+        "path": "spec/keeper.txt",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e"
+      },
+      "result": {
+        "path": "spec/keeper.txt",
+        "rev": 1,
+        "sha256": "c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6",
+        "size": 17,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796899991669,
+        "end": 1796899991873
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8ba6d832b09aee08",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "invalid write",
+        "path": "spec/../../outside.txt",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e"
+      },
+      "result": {
+        "error": {
+          "code": "invalid_path",
+          "message": "Đường dẫn không hợp lệ: chứa thành phần '..': 'spec/../../outside.txt'"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796899993215,
+        "end": 1796899993419
+      }
+    },
+    {
+      "id": "chatcmpl-tool-936206819c2c09c0",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "spec/keeper.txt",
+        "session_id": "4ec663d6fa0b4bc695f8d74daf7d020e"
+      },
+      "result": {
+        "content": "keeper-payload-88",
+        "size": 17,
+        "sha256": "c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796899995487,
+        "end": 1796899995507
+      }
+    }
+  ],
+  "evidence": "MCP_SPEC_004/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_SPEC_004",
+    "observations": [
+      "Step 1: workspace_create succeeded — workspace_id=f6092e4bca7d, session_id=4ec663d6fa0b4bc695f8d74daf7d020e, conflict_policy=sandbox_wins, created_at=2026-12-10T10:53:10.839340+00:00",
+      "Step 2: file_write spec/keeper.txt succeeded — rev=1, size=17, sha256=c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6, storage_class=vfs",
+      "Step 3: file_write spec/../../outside.txt rejected by server with error code=invalid_path, message='Đường dẫn không hợp lệ: chứa thành phần '..': 'spec/../../outside.txt'' — path traversal blocked as expected",
+      "Step 4: file_read spec/keeper.txt returned content='keeper-payload-88', size=17, sha256=c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6, is_binary=0 — content and hash match the Step 2 write"
+    ],
+    "errors": [
+      "Step 3 (intentional, expected rejection): file_write with path 'spec/../../outside.txt' returned error {code: invalid_path, message: \"Đường dẫn không hợp lệ: chứa thành phần '..': 'spec/../../outside.txt'\"}; no file was written outside the workspace"
+    ]
+  },
+  "model_steps": 5,
+  "cleanup": [],
+  "duration_seconds": 13.599
+}

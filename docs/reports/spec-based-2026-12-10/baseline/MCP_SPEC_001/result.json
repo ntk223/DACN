@@ -1,0 +1,224 @@
+{
+  "id": "MCP_SPEC_001",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "roundtrip: REQ-VFS: reading back a written file must preserve exact content; the empty-string case checks zero-byte fidelity.",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_SPEC_001",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_SPEC_001",
+        "observations": [
+          "workspace_create succeeded: workspace_id=2f9c1593ef05, session_id=6c3b53b68fc0489da13d6d40777b70f4, name=spec-MCP_SPEC_001-20261210T105220Z-e120b02d, conflict_policy=sandbox_wins, created_at=2026-12-10T10:52:33.192865+00:00",
+          "file_write of spec/empty-note.txt with empty content succeeded: path=spec/empty-note.txt, rev=1, size=0, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, storage_class=vfs",
+          "file_read of spec/empty-note.txt returned content='' (empty string), size=0, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, is_binary=0, storage_class=vfs; read-back matches the written empty file exactly"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_read"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "spec-MCP_SPEC_001-20261210T105220Z-e120b02d"
+      },
+      "actual": {
+        "conflict_policy": "sandbox_wins",
+        "name": "spec-MCP_SPEC_001-20261210T105220Z-e120b02d"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "2f9c1593ef05",
+        "session_id": "6c3b53b68fc0489da13d6d40777b70f4",
+        "name": "spec-MCP_SPEC_001-20261210T105220Z-e120b02d",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T10:52:33.192865+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "content": "",
+        "path": "spec/empty-note.txt",
+        "session_id": "6c3b53b68fc0489da13d6d40777b70f4"
+      },
+      "actual": {
+        "content": "",
+        "path": "spec/empty-note.txt",
+        "session_id": "6c3b53b68fc0489da13d6d40777b70f4"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "spec/empty-note.txt",
+        "rev": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read arguments",
+      "passed": true,
+      "expected": {
+        "path": "spec/empty-note.txt",
+        "session_id": "6c3b53b68fc0489da13d6d40777b70f4"
+      },
+      "actual": {
+        "path": "spec/empty-note.txt",
+        "session_id": "6c3b53b68fc0489da13d6d40777b70f4"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read output",
+      "passed": true,
+      "expected": {
+        "content": ""
+      },
+      "actual": {
+        "content": "",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-b63fe6ee5f8da9d9",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "conflict_policy": "sandbox_wins",
+        "name": "spec-MCP_SPEC_001-20261210T105220Z-e120b02d"
+      },
+      "result": {
+        "workspace_id": "2f9c1593ef05",
+        "session_id": "6c3b53b68fc0489da13d6d40777b70f4",
+        "name": "spec-MCP_SPEC_001-20261210T105220Z-e120b02d",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-10T10:52:33.192865+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796899953001,
+        "end": 1796899953198
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b9299ae3e65b6d5f",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "",
+        "path": "spec/empty-note.txt",
+        "session_id": "6c3b53b68fc0489da13d6d40777b70f4"
+      },
+      "result": {
+        "path": "spec/empty-note.txt",
+        "rev": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796899953962,
+        "end": 1796899954161
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8a3753d4a83d850d",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "spec/empty-note.txt",
+        "session_id": "6c3b53b68fc0489da13d6d40777b70f4"
+      },
+      "result": {
+        "content": "",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1796899954935,
+        "end": 1796899955116
+      }
+    }
+  ],
+  "evidence": "MCP_SPEC_001/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_SPEC_001",
+    "observations": [
+      "workspace_create succeeded: workspace_id=2f9c1593ef05, session_id=6c3b53b68fc0489da13d6d40777b70f4, name=spec-MCP_SPEC_001-20261210T105220Z-e120b02d, conflict_policy=sandbox_wins, created_at=2026-12-10T10:52:33.192865+00:00",
+      "file_write of spec/empty-note.txt with empty content succeeded: path=spec/empty-note.txt, rev=1, size=0, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, storage_class=vfs",
+      "file_read of spec/empty-note.txt returned content='' (empty string), size=0, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, is_binary=0, storage_class=vfs; read-back matches the written empty file exactly"
+    ],
+    "errors": []
+  },
+  "model_steps": 4,
+  "cleanup": [],
+  "duration_seconds": 17.976
+}

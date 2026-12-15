@@ -1,0 +1,78 @@
+{
+  "baseline_run_id": "20261210T105220Z-e120b02d",
+  "exit_code": 0,
+  "manifest_sha256": "cf7f34c4492476d6960bd667a2cf2748c65dadee25463c22045b25567b576ac9",
+  "mutants": [
+    {
+      "case_id": "MCP_SPEC_002",
+      "failed_assertions": [
+        {
+          "actual": {
+            "content": "Caf dj vu  nave faade\nGre, seor Piata\n",
+            "is_binary": 0,
+            "sha256": "70cd6c498e673336ad69c12c555ee45d832e397b15b30507ce8bf20c575dd3b0",
+            "size": 38,
+            "storage_class": "vfs"
+          },
+          "error_category": "mcp",
+          "expected": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n"
+          },
+          "name": "call 3 file_read output",
+          "passed": false
+        }
+      ],
+      "name": "unicode_loss",
+      "runner_exit_code": 1,
+      "status": "KILLED"
+    },
+    {
+      "case_id": "MCP_SPEC_001",
+      "failed_assertions": [
+        {
+          "actual": {
+            "content": "\n",
+            "is_binary": 0,
+            "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+            "size": 1,
+            "storage_class": "vfs"
+          },
+          "error_category": "mcp",
+          "expected": {
+            "content": ""
+          },
+          "name": "call 3 file_read output",
+          "passed": false
+        }
+      ],
+      "name": "empty_newline",
+      "runner_exit_code": 1,
+      "status": "KILLED"
+    },
+    {
+      "case_id": "MCP_SPEC_003",
+      "failed_assertions": [
+        {
+          "actual": {
+            "content": "beta-payload-427",
+            "is_binary": 0,
+            "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+            "size": 16,
+            "storage_class": "vfs"
+          },
+          "error_category": "mcp",
+          "expected": {
+            "content": "alpha-payload-113"
+          },
+          "name": "call 5 file_read output",
+          "passed": false
+        }
+      ],
+      "name": "shared_workspace",
+      "runner_exit_code": 1,
+      "status": "KILLED"
+    }
+  ],
+  "scope": "Three targeted backend mutants; native OpenCode/MCP execution",
+  "status": "PASS"
+}

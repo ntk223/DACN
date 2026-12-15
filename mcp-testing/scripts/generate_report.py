@@ -27,7 +27,9 @@ class Redactor:
 
 
 def write_reports(folder: Path, report: dict, redactor: Redactor) -> None:
+    from traceability import write_traceability
     report = redactor.clean(report)
+    report["traceability"] = write_traceability(folder, report)
     cases = report["cases"]
     counts = {"total": len(cases), "passed": sum(c["status"] == "PASS" for c in cases),
               "failed": sum(c["status"] == "FAIL" for c in cases),
@@ -59,7 +61,7 @@ def write_reports(folder: Path, report: dict, redactor: Redactor) -> None:
         lines.append(f"| {case['id']} | {case['category']} | {case['required']} | {case['status']} | {detail} |")
     lines.extend(["", "Assertions compare actual OpenCode tool events against immutable scenarios.",
                   "Skipped optional cases are not coverage. Automated acceptance supports, and does not replace, UAT.",
-                  "Details: [JSON](report.json), [JUnit](junit.xml)."])
+                  "Details: [JSON](report.json), [JUnit](junit.xml), [requirement traceability](traceability.md)."])
     if report.get("infrastructure_error"):
         lines.extend(["", report["infrastructure_error"]])
     (folder / "summary.md").write_text("\n".join(lines) + "\n")

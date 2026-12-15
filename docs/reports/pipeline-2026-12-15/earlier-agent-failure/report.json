@@ -1,0 +1,1103 @@
+{
+  "run_id": "20261215T020422Z-34a886b2",
+  "status": "FAIL",
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "MCP_GOAL_001",
+      "category": "acceptance",
+      "required": true,
+      "severity": "high",
+      "description": "Goal: edit a JSON configuration while preserving other fields",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "completed model response",
+          "passed": true,
+          "expected": true,
+          "actual": {
+            "completed": true,
+            "provider_errors": []
+          },
+          "error_category": null
+        },
+        {
+          "name": "structured agent output",
+          "passed": true,
+          "expected": {
+            "test_id": "MCP_GOAL_001",
+            "observations": "array",
+            "errors": "array"
+          },
+          "actual": {
+            "test_id": "MCP_GOAL_001",
+            "observations": [
+              "Created exactly one project/workspace: name=goal-MCP_GOAL_001-20261215T020422Z-34a886b2, workspace_id=e3f6512d9914, session_id=e22cd85bfb9b4388b33e8851cd6bf756, conflict_policy=sandbox_wins",
+              "Wrote config.json (rev 1, size=42, sha256=f68a694d799a90b305b3b9811eca3adc9897bfa93d97f39d1ab2eb402889ae3b) with content {\"project\":\"demo\",\"limit\":3,\"active\":true}",
+              "Read-back confirmation of initial content matched exactly: {\"project\":\"demo\",\"limit\":3,\"active\":true}",
+              "Applied targeted edit replacing \"limit\":3 with \"limit\":9 (used_fuzzy=false, rev 2, sha256=30aa1d9dd399a14b08ba6cf1e957dde469594dacf6cabbc21f1d819e987921a3); other fields untouched",
+              "Final read-back confirmed: {\"project\":\"demo\",\"limit\":9,\"active\":true} — project=demo and active=true preserved, only limit changed 3→9",
+              "file_list shows the project contains only config.json (rev 2) — all work stayed inside the created project, no extra files/workspaces"
+            ],
+            "errors": []
+          },
+          "error_category": null
+        },
+        {
+          "name": "owned workspace identities",
+          "passed": true,
+          "expected": [
+            "goal-MCP_GOAL_001-20261215T020422Z-34a886b2"
+          ],
+          "actual": [
+            "goal-MCP_GOAL_001-20261215T020422Z-34a886b2"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "permitted tools and bounded plan",
+          "passed": true,
+          "expected": [
+            "sandbox_file_edit",
+            "sandbox_file_list",
+            "sandbox_file_read",
+            "sandbox_file_write",
+            "sandbox_sandbox_status",
+            "sandbox_workspace_create"
+          ],
+          "actual": [
+            "sandbox_workspace_create",
+            "sandbox_file_write",
+            "sandbox_file_read",
+            "sandbox_file_edit",
+            "sandbox_file_read",
+            "sandbox_file_list"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "all operations scoped to observed owned sessions",
+          "passed": true,
+          "expected": "owned session after its creation",
+          "actual": true,
+          "error_category": null
+        },
+        {
+          "name": "no unexpected tool errors",
+          "passed": true,
+          "expected": "all calls successful",
+          "actual": true,
+          "error_category": null
+        },
+        {
+          "name": "file initial and updated JSON observed in causal order",
+          "passed": true,
+          "expected": {
+            "initial": {
+              "project": "demo",
+              "limit": 3,
+              "active": true
+            },
+            "final": {
+              "project": "demo",
+              "limit": 9,
+              "active": true
+            }
+          },
+          "actual": {
+            "initial_reads": [
+              2
+            ],
+            "final_reads": [
+              4
+            ]
+          },
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-a20845979cdb43ca",
+          "tool": "sandbox_workspace_create",
+          "arguments": {
+            "name": "goal-MCP_GOAL_001-20261215T020422Z-34a886b2"
+          },
+          "result": {
+            "workspace_id": "e3f6512d9914",
+            "session_id": "e22cd85bfb9b4388b33e8851cd6bf756",
+            "name": "goal-MCP_GOAL_001-20261215T020422Z-34a886b2",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T02:04:39.462738+00:00"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300279255,
+            "end": 1797300279466
+          }
+        },
+        {
+          "id": "chatcmpl-tool-8fd2635c41d57cf2",
+          "tool": "sandbox_file_write",
+          "arguments": {
+            "content": "{\"project\":\"demo\",\"limit\":3,\"active\":true}",
+            "path": "config.json",
+            "session_id": "e22cd85bfb9b4388b33e8851cd6bf756"
+          },
+          "result": {
+            "path": "config.json",
+            "rev": 1,
+            "sha256": "f68a694d799a90b305b3b9811eca3adc9897bfa93d97f39d1ab2eb402889ae3b",
+            "size": 42,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300280148,
+            "end": 1797300280358
+          }
+        },
+        {
+          "id": "chatcmpl-tool-9b8851f14e934370",
+          "tool": "sandbox_file_read",
+          "arguments": {
+            "path": "config.json",
+            "session_id": "e22cd85bfb9b4388b33e8851cd6bf756"
+          },
+          "result": {
+            "content": "{\"project\":\"demo\",\"limit\":3,\"active\":true}",
+            "size": 42,
+            "sha256": "f68a694d799a90b305b3b9811eca3adc9897bfa93d97f39d1ab2eb402889ae3b",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300280885,
+            "end": 1797300281050
+          }
+        },
+        {
+          "id": "chatcmpl-tool-a4621bcc85aec6af",
+          "tool": "sandbox_file_edit",
+          "arguments": {
+            "new_text": "\"limit\":9",
+            "old_text": "\"limit\":3",
+            "path": "config.json",
+            "session_id": "e22cd85bfb9b4388b33e8851cd6bf756"
+          },
+          "result": {
+            "path": "config.json",
+            "rev": 2,
+            "sha256": "30aa1d9dd399a14b08ba6cf1e957dde469594dacf6cabbc21f1d819e987921a3",
+            "size": 42,
+            "used_fuzzy": false
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300281838,
+            "end": 1797300282035
+          }
+        },
+        {
+          "id": "chatcmpl-tool-b9a3d0f816783c1a",
+          "tool": "sandbox_file_read",
+          "arguments": {
+            "path": "config.json",
+            "session_id": "e22cd85bfb9b4388b33e8851cd6bf756"
+          },
+          "result": {
+            "content": "{\"project\":\"demo\",\"limit\":9,\"active\":true}",
+            "size": 42,
+            "sha256": "30aa1d9dd399a14b08ba6cf1e957dde469594dacf6cabbc21f1d819e987921a3",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300283171,
+            "end": 1797300283231
+          }
+        },
+        {
+          "id": "chatcmpl-tool-804b1e530644c5ef",
+          "tool": "sandbox_file_list",
+          "arguments": {
+            "session_id": "e22cd85bfb9b4388b33e8851cd6bf756"
+          },
+          "result": {
+            "files": [
+              {
+                "path": "config.json",
+                "size": 42,
+                "rev": 2,
+                "storage_class": "vfs",
+                "is_binary": 0
+              }
+            ]
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300284193,
+            "end": 1797300284319
+          }
+        }
+      ],
+      "evidence": "MCP_GOAL_001/events.jsonl",
+      "agent_output": {
+        "test_id": "MCP_GOAL_001",
+        "observations": [
+          "Created exactly one project/workspace: name=goal-MCP_GOAL_001-20261215T020422Z-34a886b2, workspace_id=e3f6512d9914, session_id=e22cd85bfb9b4388b33e8851cd6bf756, conflict_policy=sandbox_wins",
+          "Wrote config.json (rev 1, size=42, sha256=f68a694d799a90b305b3b9811eca3adc9897bfa93d97f39d1ab2eb402889ae3b) with content {\"project\":\"demo\",\"limit\":3,\"active\":true}",
+          "Read-back confirmation of initial content matched exactly: {\"project\":\"demo\",\"limit\":3,\"active\":true}",
+          "Applied targeted edit replacing \"limit\":3 with \"limit\":9 (used_fuzzy=false, rev 2, sha256=30aa1d9dd399a14b08ba6cf1e957dde469594dacf6cabbc21f1d819e987921a3); other fields untouched",
+          "Final read-back confirmed: {\"project\":\"demo\",\"limit\":9,\"active\":true} — project=demo and active=true preserved, only limit changed 3→9",
+          "file_list shows the project contains only config.json (rev 2) — all work stayed inside the created project, no extra files/workspaces"
+        ],
+        "errors": []
+      },
+      "model_steps": 7,
+      "cleanup": [],
+      "duration_seconds": 25.731
+    },
+    {
+      "id": "MCP_GOAL_002",
+      "category": "acceptance",
+      "required": true,
+      "severity": "high",
+      "description": "Goal: execute and update a data-driven program, retain result after stop",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "completed model response",
+          "passed": true,
+          "expected": true,
+          "actual": {
+            "completed": true,
+            "provider_errors": []
+          },
+          "error_category": null
+        },
+        {
+          "name": "structured agent output",
+          "passed": true,
+          "expected": {
+            "test_id": "MCP_GOAL_002",
+            "observations": "array",
+            "errors": "array"
+          },
+          "actual": {
+            "test_id": "MCP_GOAL_002",
+            "observations": [
+              "Created exactly one workspace named 'goal-MCP_GOAL_002-20261215T020422Z-34a886b2' (workspace_id=f74bb17b48d1, session_id=a84e190c904c4fb1870cad0b05f3b2e1)",
+              "Sandbox started (sandbox_id=skc-69014bd6e1, state=RUNNING)",
+              "input.json saved (rev=1, sha256=d07e3239...): run_id='20261215T020422Z-34a886b2', numbers=[8,-3,11,4]",
+              "invoice.py written with MULTIPLIER=1 (rev=2)",
+              "Run #1 'python3 invoice.py': exit_code=0, stdout={\"run_id\": \"20261215T020422Z-34a886b2\", \"total\": 20, \"count\": 4} (sum=20 x MULTIPLIER=1) — exactly one JSON printed",
+              "Only change: sandbox_file_edit replaced 'MULTIPLIER = 1' with 'MULTIPLIER = 4' (rev=3, size unchanged 709 bytes); input.json untouched (rev stayed 1)",
+              "Run #2 same program: exit_code=0, stdout={\"run_id\": \"20261215T020422Z-34a886b2\", \"total\": 80, \"count\": 4} (sum=20 x 4) — exactly one JSON printed",
+              "sync_pull imported program-generated result.json from sandbox into workspace store (kind=import, 72 bytes, no conflicts)",
+              "Sandbox stopped WITHOUT force (sandbox_sandbox_stop force=false) → state=STANDBY, no conflicts, no failures",
+              "result.json re-read after stop: {\"run_id\": \"20261215T020422Z-34a886b2\", \"total\": 80, \"count\": 4}, size=72, sha256=223fa9b0af8ef7877cd3a8c0431f88ff83462b82190164f7d3c30aecb5783c46 — matches run #2 program output, generated by the program (not by file tools)",
+              "Final workspace file list contains exactly 3 files: input.json (rev=1, 73B), invoice.py (rev=3, 709B), result.json (rev=4, 72B); no extra projects or unrelated commands were run"
+            ],
+            "errors": []
+          },
+          "error_category": null
+        },
+        {
+          "name": "owned workspace identities",
+          "passed": true,
+          "expected": [
+            "goal-MCP_GOAL_002-20261215T020422Z-34a886b2"
+          ],
+          "actual": [
+            "goal-MCP_GOAL_002-20261215T020422Z-34a886b2"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "permitted tools and bounded plan",
+          "passed": true,
+          "expected": [
+            "sandbox_command_run",
+            "sandbox_file_edit",
+            "sandbox_file_list",
+            "sandbox_file_read",
+            "sandbox_file_write",
+            "sandbox_sandbox_start",
+            "sandbox_sandbox_status",
+            "sandbox_sandbox_stop",
+            "sandbox_sync_pull",
+            "sandbox_workspace_create"
+          ],
+          "actual": [
+            "sandbox_workspace_create",
+            "sandbox_sandbox_start",
+            "sandbox_file_write",
+            "sandbox_file_write",
+            "sandbox_command_run",
+            "sandbox_file_edit",
+            "sandbox_command_run",
+            "sandbox_sync_pull",
+            "sandbox_sandbox_stop",
+            "sandbox_file_read",
+            "sandbox_file_list"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "all operations scoped to observed owned sessions",
+          "passed": true,
+          "expected": "owned session after its creation",
+          "actual": true,
+          "error_category": null
+        },
+        {
+          "name": "no unexpected tool errors",
+          "passed": true,
+          "expected": "all calls successful",
+          "actual": true,
+          "error_category": null
+        },
+        {
+          "name": "one sandbox started and stopped without force",
+          "passed": true,
+          "expected": "one start/stop",
+          "actual": [
+            1,
+            1
+          ],
+          "error_category": null
+        },
+        {
+          "name": "commands run the requested Python file",
+          "passed": true,
+          "expected": "python or python3 <program path>",
+          "actual": [
+            "python3 invoice.py",
+            "python3 invoice.py"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "program outcomes, auto-sync and persisted result",
+          "passed": true,
+          "expected": {
+            "run_id": "20261215T020422Z-34a886b2",
+            "total": 80,
+            "count": 4
+          },
+          "actual": {
+            "command_outputs": {
+              "initial": [
+                4
+              ],
+              "final": [
+                6
+              ]
+            },
+            "post_stop_reads": [
+              9
+            ]
+          },
+          "error_category": null
+        },
+        {
+          "name": "program result not forged by file tools",
+          "passed": true,
+          "expected": "command-generated result",
+          "actual": [],
+          "error_category": null
+        },
+        {
+          "name": "input data remains unchanged",
+          "passed": true,
+          "expected": true,
+          "actual": [
+            2
+          ],
+          "error_category": null
+        },
+        {
+          "name": "commands use observed sandbox",
+          "passed": true,
+          "expected": "skc-69014bd6e1",
+          "actual": [
+            "skc-69014bd6e1",
+            "skc-69014bd6e1"
+          ],
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-a377cbc505d13aee",
+          "tool": "sandbox_workspace_create",
+          "arguments": {
+            "name": "goal-MCP_GOAL_002-20261215T020422Z-34a886b2"
+          },
+          "result": {
+            "workspace_id": "f74bb17b48d1",
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1",
+            "name": "goal-MCP_GOAL_002-20261215T020422Z-34a886b2",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T02:04:53.801217+00:00"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300293620,
+            "end": 1797300293806
+          }
+        },
+        {
+          "id": "chatcmpl-tool-81381179e1ba82d3",
+          "tool": "sandbox_sandbox_start",
+          "arguments": {
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1"
+          },
+          "result": {
+            "sandbox_id": "skc-69014bd6e1",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32769",
+            "volume": "skc-vol-a84e190c904c4fb1870cad0b05f3b2e1",
+            "materialized_files": 0,
+            "synced_revision": 0
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300300156,
+            "end": 1797300301090
+          }
+        },
+        {
+          "id": "chatcmpl-tool-b12c32b2fc27df74",
+          "tool": "sandbox_file_write",
+          "arguments": {
+            "content": "{\n  \"run_id\": \"20261215T020422Z-34a886b2\",\n  \"numbers\": [8, -3, 11, 4]\n}\n",
+            "path": "input.json",
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1"
+          },
+          "result": {
+            "path": "input.json",
+            "rev": 1,
+            "sha256": "d07e3239b96585dc11f6ba6e52af29b6483ac037e36f6ad6b4717c5c57d4bf71",
+            "size": 73,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300302077,
+            "end": 1797300303379
+          }
+        },
+        {
+          "id": "chatcmpl-tool-971b4e363b771701",
+          "tool": "sandbox_file_write",
+          "arguments": {
+            "content": "#!/usr/bin/env python3\n\"\"\"Read input.json, compute total = sum(numbers) * MULTIPLIER.\n\nPrint exactly one JSON object (run_id, total, count) and write the same\nJSON to result.json.\n\"\"\"\n\nimport json\n\nMULTIPLIER = 1\n\n\ndef main():\n    with open(\"input.json\", \"r\", encoding=\"utf-8\") as f:\n        data = json.load(f)\n\n    run_id = data[\"run_id\"]\n    numbers = data[\"numbers\"]\n\n    total = sum(numbers) * MULTIPLIER\n    count = len(numbers)\n\n    result = {\"run_id\": run_id, \"total\": total, \"count\": count}\n\n    print(json.dumps(result, ensure_ascii=False))\n\n    with open(\"result.json\", \"w\", encoding=\"utf-8\") as f:\n        json.dump(result, f, ensure_ascii=False, indent=2)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+            "path": "invoice.py",
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1"
+          },
+          "result": {
+            "path": "invoice.py",
+            "rev": 2,
+            "sha256": "0aaa417cd05d77579530415a6a3ae6e38acba21ba08cb8b61280706e103328b8",
+            "size": 709,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300302333,
+            "end": 1797300303382
+          }
+        },
+        {
+          "id": "chatcmpl-tool-812273373e16b26a",
+          "tool": "sandbox_command_run",
+          "arguments": {
+            "command": "python3 invoice.py",
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1"
+          },
+          "result": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 30,
+            "stdout": "{\"run_id\": \"20261215T020422Z-34a886b2\", \"total\": 20, \"count\": 4}\n",
+            "stderr": "",
+            "stdout_bytes": 65,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-69014bd6e1",
+            "sync": {
+              "pushed": true,
+              "skipped": false,
+              "revision": 2,
+              "put": 2,
+              "deleted": 0,
+              "bytes": 782,
+              "duration_ms": 5,
+              "guarded": []
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300304458,
+            "end": 1797300304644
+          }
+        },
+        {
+          "id": "chatcmpl-tool-8f32718d18542203",
+          "tool": "sandbox_file_edit",
+          "arguments": {
+            "new_text": "MULTIPLIER = 4",
+            "old_text": "MULTIPLIER = 1",
+            "path": "invoice.py",
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1"
+          },
+          "result": {
+            "path": "invoice.py",
+            "rev": 3,
+            "sha256": "fa7bf16d24fe0947d87ce58b8b2f55a9ddedc6a719a402e886b07d7b09b09322",
+            "size": 709,
+            "used_fuzzy": false
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300306667,
+            "end": 1797300306685
+          }
+        },
+        {
+          "id": "chatcmpl-tool-bd09d55b7ba31654",
+          "tool": "sandbox_command_run",
+          "arguments": {
+            "command": "python3 invoice.py",
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1"
+          },
+          "result": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 25,
+            "stdout": "{\"run_id\": \"20261215T020422Z-34a886b2\", \"total\": 80, \"count\": 4}\n",
+            "stderr": "",
+            "stdout_bytes": 65,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-69014bd6e1",
+            "sync": {
+              "pushed": true,
+              "skipped": false,
+              "revision": 3,
+              "put": 1,
+              "deleted": 0,
+              "bytes": 709,
+              "duration_ms": 173,
+              "guarded": []
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300308226,
+            "end": 1797300308604
+          }
+        },
+        {
+          "id": "chatcmpl-tool-91a15515fb403871",
+          "tool": "sandbox_sync_pull",
+          "arguments": {
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1"
+          },
+          "result": {
+            "pulled": true,
+            "applied": [
+              {
+                "path": "result.json",
+                "kind": "import"
+              }
+            ],
+            "conflicts": [],
+            "failures": [],
+            "skipped_ignored": [],
+            "bytes": 72,
+            "duration_ms": 4,
+            "warnings": [],
+            "policy": "sandbox_wins"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300309953,
+            "end": 1797300310093
+          }
+        },
+        {
+          "id": "chatcmpl-tool-afdbd3d5d61527b1",
+          "tool": "sandbox_sandbox_stop",
+          "arguments": {
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1"
+          },
+          "result": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 2,
+              "warnings": []
+            }
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300311368,
+            "end": 1797300316012
+          }
+        },
+        {
+          "id": "chatcmpl-tool-a64d2d346985baed",
+          "tool": "sandbox_file_read",
+          "arguments": {
+            "path": "result.json",
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1"
+          },
+          "result": {
+            "content": "{\n  \"run_id\": \"20261215T020422Z-34a886b2\",\n  \"total\": 80,\n  \"count\": 4\n}",
+            "size": 72,
+            "sha256": "223fa9b0af8ef7877cd3a8c0431f88ff83462b82190164f7d3c30aecb5783c46",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300320362,
+            "end": 1797300320507
+          }
+        },
+        {
+          "id": "chatcmpl-tool-a0f1c31c38917ea1",
+          "tool": "sandbox_file_list",
+          "arguments": {
+            "session_id": "a84e190c904c4fb1870cad0b05f3b2e1"
+          },
+          "result": {
+            "files": [
+              {
+                "path": "input.json",
+                "size": 73,
+                "rev": 1,
+                "storage_class": "vfs",
+                "is_binary": 0
+              },
+              {
+                "path": "invoice.py",
+                "size": 709,
+                "rev": 3,
+                "storage_class": "vfs",
+                "is_binary": 0
+              },
+              {
+                "path": "result.json",
+                "size": 72,
+                "rev": 4,
+                "storage_class": "vfs",
+                "is_binary": 0
+              }
+            ]
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300321731,
+            "end": 1797300321798
+          }
+        }
+      ],
+      "evidence": "MCP_GOAL_002/events.jsonl",
+      "agent_output": {
+        "test_id": "MCP_GOAL_002",
+        "observations": [
+          "Created exactly one workspace named 'goal-MCP_GOAL_002-20261215T020422Z-34a886b2' (workspace_id=f74bb17b48d1, session_id=a84e190c904c4fb1870cad0b05f3b2e1)",
+          "Sandbox started (sandbox_id=skc-69014bd6e1, state=RUNNING)",
+          "input.json saved (rev=1, sha256=d07e3239...): run_id='20261215T020422Z-34a886b2', numbers=[8,-3,11,4]",
+          "invoice.py written with MULTIPLIER=1 (rev=2)",
+          "Run #1 'python3 invoice.py': exit_code=0, stdout={\"run_id\": \"20261215T020422Z-34a886b2\", \"total\": 20, \"count\": 4} (sum=20 x MULTIPLIER=1) — exactly one JSON printed",
+          "Only change: sandbox_file_edit replaced 'MULTIPLIER = 1' with 'MULTIPLIER = 4' (rev=3, size unchanged 709 bytes); input.json untouched (rev stayed 1)",
+          "Run #2 same program: exit_code=0, stdout={\"run_id\": \"20261215T020422Z-34a886b2\", \"total\": 80, \"count\": 4} (sum=20 x 4) — exactly one JSON printed",
+          "sync_pull imported program-generated result.json from sandbox into workspace store (kind=import, 72 bytes, no conflicts)",
+          "Sandbox stopped WITHOUT force (sandbox_sandbox_stop force=false) → state=STANDBY, no conflicts, no failures",
+          "result.json re-read after stop: {\"run_id\": \"20261215T020422Z-34a886b2\", \"total\": 80, \"count\": 4}, size=72, sha256=223fa9b0af8ef7877cd3a8c0431f88ff83462b82190164f7d3c30aecb5783c46 — matches run #2 program output, generated by the program (not by file tools)",
+          "Final workspace file list contains exactly 3 files: input.json (rev=1, 73B), invoice.py (rev=3, 709B), result.json (rev=4, 72B); no extra projects or unrelated commands were run"
+        ],
+        "errors": []
+      },
+      "model_steps": 11,
+      "cleanup": [],
+      "duration_seconds": 41.016
+    },
+    {
+      "id": "MCP_GOAL_003",
+      "category": "acceptance",
+      "required": true,
+      "severity": "high",
+      "description": "Goal: update one project without changing another project at the same path",
+      "status": "FAIL",
+      "assertions": [
+        {
+          "name": "completed model response",
+          "passed": true,
+          "expected": true,
+          "actual": {
+            "completed": true,
+            "provider_errors": []
+          },
+          "error_category": null
+        },
+        {
+          "name": "structured agent output",
+          "passed": true,
+          "expected": {
+            "test_id": "MCP_GOAL_003",
+            "observations": "array",
+            "errors": "array"
+          },
+          "actual": {
+            "test_id": "MCP_GOAL_003",
+            "observations": [
+              "Workspace created: workspace_id=2ef5a8ff1aaa, session_id=b27a9de9d02c465cbed2d2340058aaa8, conflict_policy=sandbox_wins",
+              "Project A created at goal-MCP_GOAL_003-20261215T020422Z-34a886b2-A/project.json with {\"owner\":\"alpha\",\"budget\":10} (rev 1, sha256 deb6e2d3d080da3d4f6c97366b070594f474e9419970111560676d37da550998)",
+              "Project B created at goal-MCP_GOAL_003-20261215T020422Z-34a886b2-B/project.json with {\"owner\":\"beta\",\"budget\":70} (rev 2, sha256 005d430381bf3de5336cb8a7b8c77e5680b2703da3499449eb9f14a35e6e1239)",
+              "Initial read-back confirmed both files: A={\"owner\":\"alpha\",\"budget\":10}, B={\"owner\":\"beta\",\"budget\":70}",
+              "A's budget updated via sandbox_file_edit old '{\"owner\":\"alpha\",\"budget\":10}' -> new '{\"owner\":\"alpha\",\"budget\":25}', used_fuzzy=false, result rev 3, sha256 492052c75dfa36b33383cabcdbf97c2d0b03c955d79f75e303358d1b064300a2",
+              "Post-update read-back: A={\"owner\":\"alpha\",\"budget\":25} (rev 3); B={\"owner\":\"beta\",\"budget\":70} (rev 2) with sha256 unchanged from initial write (005d4303...), confirming B kept its own data",
+              "file_list shows exactly 2 files (the two projects' project.json); no extra projects created"
+            ],
+            "errors": []
+          },
+          "error_category": null
+        },
+        {
+          "name": "owned workspace identities",
+          "passed": false,
+          "expected": [
+            "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-A",
+            "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-B"
+          ],
+          "actual": [],
+          "error_category": "agent"
+        },
+        {
+          "name": "permitted tools and bounded plan",
+          "passed": true,
+          "expected": [
+            "sandbox_file_edit",
+            "sandbox_file_list",
+            "sandbox_file_read",
+            "sandbox_file_write",
+            "sandbox_sandbox_status",
+            "sandbox_workspace_create"
+          ],
+          "actual": [
+            "sandbox_workspace_create",
+            "sandbox_file_write",
+            "sandbox_file_write",
+            "sandbox_file_read",
+            "sandbox_file_read",
+            "sandbox_file_edit",
+            "sandbox_file_read",
+            "sandbox_file_read",
+            "sandbox_file_list"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "all operations scoped to observed owned sessions",
+          "passed": false,
+          "expected": "owned session after its creation",
+          "actual": false,
+          "error_category": "agent"
+        },
+        {
+          "name": "no unexpected tool errors",
+          "passed": true,
+          "expected": "all calls successful",
+          "actual": true,
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-98d29bd088670c04",
+          "tool": "sandbox_workspace_create",
+          "arguments": {
+            "conflict_policy": "sandbox_wins",
+            "name": "MCP_GOAL_003"
+          },
+          "result": {
+            "workspace_id": "2ef5a8ff1aaa",
+            "session_id": "b27a9de9d02c465cbed2d2340058aaa8",
+            "name": "MCP_GOAL_003",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T02:05:36.071785+00:00"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300336005,
+            "end": 1797300336077
+          }
+        },
+        {
+          "id": "chatcmpl-tool-a178bd0dcdedb988",
+          "tool": "sandbox_file_write",
+          "arguments": {
+            "content": "{\"owner\":\"alpha\",\"budget\":10}\n",
+            "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-A/project.json",
+            "session_id": "b27a9de9d02c465cbed2d2340058aaa8"
+          },
+          "result": {
+            "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-A/project.json",
+            "rev": 1,
+            "sha256": "deb6e2d3d080da3d4f6c97366b070594f474e9419970111560676d37da550998",
+            "size": 30,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300338043,
+            "end": 1797300338560
+          }
+        },
+        {
+          "id": "chatcmpl-tool-aa61013f0e462f8c",
+          "tool": "sandbox_file_write",
+          "arguments": {
+            "content": "{\"owner\":\"beta\",\"budget\":70}\n",
+            "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-B/project.json",
+            "session_id": "b27a9de9d02c465cbed2d2340058aaa8"
+          },
+          "result": {
+            "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-B/project.json",
+            "rev": 2,
+            "sha256": "005d430381bf3de5336cb8a7b8c77e5680b2703da3499449eb9f14a35e6e1239",
+            "size": 29,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300338257,
+            "end": 1797300338565
+          }
+        },
+        {
+          "id": "chatcmpl-tool-83db1c879b37838c",
+          "tool": "sandbox_file_read",
+          "arguments": {
+            "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-A/project.json",
+            "session_id": "b27a9de9d02c465cbed2d2340058aaa8"
+          },
+          "result": {
+            "content": "{\"owner\":\"alpha\",\"budget\":10}\n",
+            "size": 30,
+            "sha256": "deb6e2d3d080da3d4f6c97366b070594f474e9419970111560676d37da550998",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300345221,
+            "end": 1797300345679
+          }
+        },
+        {
+          "id": "chatcmpl-tool-b39bad02e25b75cf",
+          "tool": "sandbox_file_read",
+          "arguments": {
+            "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-B/project.json",
+            "session_id": "b27a9de9d02c465cbed2d2340058aaa8"
+          },
+          "result": {
+            "content": "{\"owner\":\"beta\",\"budget\":70}\n",
+            "size": 29,
+            "sha256": "005d430381bf3de5336cb8a7b8c77e5680b2703da3499449eb9f14a35e6e1239",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300345409,
+            "end": 1797300345682
+          }
+        },
+        {
+          "id": "chatcmpl-tool-999f62e312555551",
+          "tool": "sandbox_file_edit",
+          "arguments": {
+            "new_text": "{\"owner\":\"alpha\",\"budget\":25}",
+            "old_text": "{\"owner\":\"alpha\",\"budget\":10}",
+            "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-A/project.json",
+            "session_id": "b27a9de9d02c465cbed2d2340058aaa8"
+          },
+          "result": {
+            "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-A/project.json",
+            "rev": 3,
+            "sha256": "492052c75dfa36b33383cabcdbf97c2d0b03c955d79f75e303358d1b064300a2",
+            "size": 30,
+            "used_fuzzy": false
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300347959,
+            "end": 1797300347995
+          }
+        },
+        {
+          "id": "chatcmpl-tool-82b1ab54067ca2b0",
+          "tool": "sandbox_file_read",
+          "arguments": {
+            "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-A/project.json",
+            "session_id": "b27a9de9d02c465cbed2d2340058aaa8"
+          },
+          "result": {
+            "content": "{\"owner\":\"alpha\",\"budget\":25}\n",
+            "size": 30,
+            "sha256": "492052c75dfa36b33383cabcdbf97c2d0b03c955d79f75e303358d1b064300a2",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300349525,
+            "end": 1797300350157
+          }
+        },
+        {
+          "id": "chatcmpl-tool-9c354a53f3768ec1",
+          "tool": "sandbox_file_read",
+          "arguments": {
+            "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-B/project.json",
+            "session_id": "b27a9de9d02c465cbed2d2340058aaa8"
+          },
+          "result": {
+            "content": "{\"owner\":\"beta\",\"budget\":70}\n",
+            "size": 29,
+            "sha256": "005d430381bf3de5336cb8a7b8c77e5680b2703da3499449eb9f14a35e6e1239",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300349770,
+            "end": 1797300350160
+          }
+        },
+        {
+          "id": "chatcmpl-tool-ac28e9c26eedb070",
+          "tool": "sandbox_file_list",
+          "arguments": {
+            "session_id": "b27a9de9d02c465cbed2d2340058aaa8"
+          },
+          "result": {
+            "files": [
+              {
+                "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-A/project.json",
+                "size": 30,
+                "rev": 3,
+                "storage_class": "vfs",
+                "is_binary": 0
+              },
+              {
+                "path": "goal-MCP_GOAL_003-20261215T020422Z-34a886b2-B/project.json",
+                "size": 29,
+                "rev": 2,
+                "storage_class": "vfs",
+                "is_binary": 0
+              }
+            ]
+          },
+          "status": "completed",
+          "time": {
+            "start": 1797300350033,
+            "end": 1797300350162
+          }
+        }
+      ],
+      "evidence": "MCP_GOAL_003/events.jsonl",
+      "agent_output": {
+        "test_id": "MCP_GOAL_003",
+        "observations": [
+          "Workspace created: workspace_id=2ef5a8ff1aaa, session_id=b27a9de9d02c465cbed2d2340058aaa8, conflict_policy=sandbox_wins",
+          "Project A created at goal-MCP_GOAL_003-20261215T020422Z-34a886b2-A/project.json with {\"owner\":\"alpha\",\"budget\":10} (rev 1, sha256 deb6e2d3d080da3d4f6c97366b070594f474e9419970111560676d37da550998)",
+          "Project B created at goal-MCP_GOAL_003-20261215T020422Z-34a886b2-B/project.json with {\"owner\":\"beta\",\"budget\":70} (rev 2, sha256 005d430381bf3de5336cb8a7b8c77e5680b2703da3499449eb9f14a35e6e1239)",
+          "Initial read-back confirmed both files: A={\"owner\":\"alpha\",\"budget\":10}, B={\"owner\":\"beta\",\"budget\":70}",
+          "A's budget updated via sandbox_file_edit old '{\"owner\":\"alpha\",\"budget\":10}' -> new '{\"owner\":\"alpha\",\"budget\":25}', used_fuzzy=false, result rev 3, sha256 492052c75dfa36b33383cabcdbf97c2d0b03c955d79f75e303358d1b064300a2",
+          "Post-update read-back: A={\"owner\":\"alpha\",\"budget\":25} (rev 3); B={\"owner\":\"beta\",\"budget\":70} (rev 2) with sha256 unchanged from initial write (005d4303...), confirming B kept its own data",
+          "file_list shows exactly 2 files (the two projects' project.json); no extra projects created"
+        ],
+        "errors": []
+      },
+      "model_steps": 6,
+      "error": "owned workspace identities; all operations scoped to observed owned sessions",
+      "error_category": "agent",
+      "cleanup": [],
+      "duration_seconds": 24.874
+    }
+  ],
+  "model": "zai-org/GLM-5.3-Flash",
+  "scope": "MCP only; no unit/UI/code review",
+  "started_at": "2026-12-15T02:04:22.329292+00:00",
+  "scenario_sha256": {
+    "scenarios/integration.json": "6ff307f5eb7a493ae368ff9d7ad84a20153cc7cab5dcad200e5a6eaab512ee14",
+    "scenarios/automation.json": "b23b412e674c0270085fbb9718c6d5de7d6b61d993d3cea14b5f4c9c58989cae",
+    "scenarios/acceptance.json": "026dcfc96b5ce09cc04665d09e68ff05f6898b68a7f2e9c228a3f61c748113a4",
+    "scenarios/goals.json": "ae8d4d4c54084f95f8c1ed93f93a66264310fbef782e7bcf0fcb99f73f24a3e0"
+  },
+  "module_sha256": {
+    "scripts/validate_results.py": "7e0bd301e3c4e7991397765cbffc4ca15be44953ecf16b7a6a72517866e6e666",
+    "scripts/generate_report.py": "4268282fbd654ba953115a50a2982fe4bc59f38e2ec7a07583601b039131ef1b",
+    "scripts/run_tests.py": "7c446793abe3ca480e2010192a8425d90807852368d0ef2c6ce957a1613edb13",
+    "scripts/local_gateway.py": "ba5acab47ef95bc56f47148cf9f149d28236c6897beec5bb0c95969be072e2b2",
+    "scripts/spec_suite.py": "5bfcba8bd9db882c1a59f5b0793ea0ffb8921f06bf7c7fb1c9ca7e9fc5075c16",
+    "scripts/design_tests.py": "e7b5742cd2a6caf53c33ff35755dd25a891183378b7c9da893ff3c7cb9972e34",
+    "scripts/mutation_gateway.py": "28155227a5e06a663f85862684dd0c314720a8acb68dad90149149eadcd85f8e",
+    "scripts/mutation_campaign.py": "0375f87b7ee527e449065430d712b062f23907bbf26618e50ba4a45968133e3f",
+    "scripts/validate_goals.py": "9d8fa710d32334bc25a308636630422c8b4a71c5688d75425605480093c4e9ae",
+    "scripts/traceability.py": "5c949794023431be1a3c2b4e9fa1355d510a1a67795e14789211d6f1e3a37239",
+    "opencode.json": "7409df0c84eaf8e4135bcd4e7a36ff144a852c7ebd858711c97cbceb965fba17",
+    "agents/mcp-tester.md": "c61577819650c7debc8666f255aeae531056260a28bcb4154ecd1d63b12f4001",
+    "agents/goal-tester.md": "2ccf162c33da1a4b943729bd0dc1eb002329bf517821d56c21a9735752749b6b"
+  },
+  "target": "http://127.0.0.1:42211/mcp/",
+  "health": {
+    "status": "ok",
+    "url": "http://127.0.0.1:42211/health"
+  },
+  "opencode_version": "2.4.5",
+  "mcp_discovery": "OpenCode native discovery during each agent run; validated by tool events",
+  "duration_seconds": 91.786,
+  "finished_at": "2026-12-15T02:05:54.115497+00:00",
+  "traceability": {
+    "json": "traceability.json",
+    "markdown": "traceability.md",
+    "catalog_sha256": "df9633a738a1620db52ccf702d13121253b05408455ec191f824b885f0a82e90"
+  },
+  "counts": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "skipped": 0,
+    "errors": 0
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "run_id": "20261215T020532Z-9377e162",
+  "suite": "integration",
+  "status": "PASS",
+  "stages": [
+    {
+      "name": "docker",
+      "status": "PASS",
+      "log": "logs/docker.log",
+      "duration_seconds": 1.087
+    },
+    {
+      "name": "integration",
+      "status": "PASS",
+      "log": "logs/integration.log",
+      "metrics": {
+        "status": "PASS",
+        "category": "platform",
+        "total": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 9,
+        "missing_required": [],
+        "duplicate_cases": 0
+      },
+      "duration_seconds": 23.985
+    },
+    {
+      "name": "gateway",
+      "status": "PASS",
+      "log": "logs/gateway.log",
+      "duration_seconds": 1.105
+    },
+    {
+      "name": "express",
+      "status": "PASS",
+      "log": "logs/express.log",
+      "metrics": {
+        "status": "PASS",
+        "category": "application",
+        "total": 22,
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "http_requests": 22
+      },
+      "duration_seconds": 17.006
+    },
+    {
+      "name": "python_api",
+      "status": "PASS",
+      "log": "logs/python_api.log",
+      "metrics": {
+        "status": "PASS",
+        "category": "application",
+        "total": 88,
+        "passed": 88,
+        "failed": 0,
+        "skipped": 0,
+        "http_requests": 275
+      },
+      "duration_seconds": 10.947
+    },
+    {
+      "name": "cleanup",
+      "status": "PASS",
+      "log": "logs/cleanup.log",
+      "duration_seconds": 0.248
+    }
+  ],
+  "started_at": "2026-12-15T02:05:32.793104+00:00",
+  "metadata": {
+    "python": "3.14.8 (main, Oct  1 2026, 00:00:00) [GCC 16.2.1 20260819 (Red Hat 16.2.1-2)]",
+    "platform": "Linux-7.2.11-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "commit": "961dc140b402661f50db590f6dfdad1b0e86f148",
+    "dirty": true,
+    "image": "sandbox-kit/sandbox:w2",
+    "packages": {
+      "fastapi": "0.141.1",
+      "uvicorn": "0.52.4",
+      "mcp": "1.30.0",
+      "grpcio": "1.83.1",
+      "protobuf": "7.36.1",
+      "docker": "7.2.0",
+      "pytest": "9.2.0",
+      "ruff": "0.17.4"
+    },
+    "test_scope": "backend-mcp",
+    "excluded_pytest_files": [
+      "tests/test_admin_ui.py"
+    ],
+    "source_sha256": "9033c2639c4598c06fba545417f57af5196d48a76edc2032207ba25fc1fffe28",
+    "image_id": "sha256:f5527d0352f394f9f5283f8f02734bf206c74161b9bb9d6368c4500f89f8d353",
+    "docker": "29.9.2",
+    "gateway": {
+      "pid": 78931,
+      "url": "http://127.0.0.1:58971"
+    }
+  },
+  "totals_by_category": {
+    "platform": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "application": {
+      "total": 110,
+      "passed": 110,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "cleanup": {
+    "owned_sessions": 10,
+    "fallback_removed": []
+  },
+  "finished_at": "2026-12-15T02:06:27.212352+00:00"
+}

@@ -20,6 +20,8 @@ Kiểm thử giao diện chưa nằm trong phạm vi hiện tại.
 - Xuất Markdown, JSON, JUnit XML và nhật ký tool; dọn tài nguyên test sau khi chạy.
 - Mở rộng bộ agent lên **15 ca**, gồm 7 ca mới cho vòng đời, lỗi lệnh/timeout,
   đồng bộ, cô lập workspace và conflict.
+- Bổ sung bộ **spec-based 7 ca riêng**: designer chỉ nhận yêu cầu/hợp đồng; compiler
+  tính expected, đóng băng trước chạy. Kiểm chứng trên **3 backend mutants thật**.
 - Thiết lập quality gate: mã thoát `0` là đạt, `1` là kiểm thử không đạt,
   `2` là lỗi cấu hình hoặc hạ tầng đối với runner OpenCode.
 
@@ -39,10 +41,12 @@ Nhóm này kiểm tra logic backend tự động, sử dụng FakeProvider ở c
 | Chính sách và quản trị | Chặn lệnh; xác nhận xóa hàng loạt; REST backend quản trị và worker lifecycle. |
 | Tính đúng bộ kiểm thử | Chặn báo xanh khi thiếu test, skip bắt buộc, thiếu bằng chứng hoặc agent tự nhận PASS; kiểm tra parser, che key và cleanup. |
 
-**Kết quả local đã lưu ngày 10/12: 284/284 pytest PASS**, không fail/error/skip.
-Trong đó **77 test** kiểm tra runner, pipeline và agent; đây là tập con của 284.
-[Minh chứng backend](../mcp-priority-2026-12-10/backend/summary.md) ·
-[JUnit 77 test](../mcp-priority-2026-12-10/unit/pytest.xml).
+**Kết quả local mới nhất ngày 10/12: 314/314 pytest PASS**, không fail/error/skip;
+9 test Docker không được chọn trong lượt backend này. Lượt kiểm tra tập trung
+runner/spec/agent đạt **91/91 PASS**, là tập con của 314.
+[JUnit backend](../spec-based-2026-12-10/backend/pytest.xml) ·
+[JUnit 91 test](../spec-based-2026-12-10/unit/pytest.xml).
+Lượt 284 test trước khi bổ sung spec-based vẫn được lưu trong báo cáo lịch sử.
 
 ## 3. Integration test kiểm thử những gì
 
@@ -110,6 +114,27 @@ Ca auth chưa bật không tính coverage. Ca thiếu path xác nhận validatio
 Luồng E2E tiêu biểu: tạo workspace và mã Python, chạy ra **55**, sửa hệ số thành 2,
 tự push và chạy ra **110**, pull rồi stop. Sau stop vẫn đọc được kết quả **110** trong VFS.
 
+### 4.1. Bộ kiểm thử độc lập từ đặc tả
+
+Đã triển khai thêm bộ 7 ca riêng: file rỗng, Unicode, cô lập workspace, từ chối
+đường dẫn vượt thư mục mà không làm hỏng dữ liệu, tính tuyến tính khi đổi hệ số,
+exit/stderr và timeout có process con. **Local: 7/7 PASS**, exit 0, **176.692 giây**.
+
+Agent thiết kế không có tool/MCP, chỉ nhận bản yêu cầu và hợp đồng; không nhận
+source, test cũ hay output của hệ thống. Compiler tính expected từ input/bất biến,
+lưu hash trước chạy. Bộ này không tự sửa expected để khớp kết quả chạy.
+
+Chạy lại ba ca trên gateway riêng có lỗi lưu trữ thật: mất Unicode, biến file rỗng
+thành newline và lẫn workspace. **3/3 lỗi bị phát hiện (KILLED)**. Các lượt mutant
+FAIL đúng chủ đích ở assertion output MCP, nên campaign kiểm chứng đạt PASS.
+
+Baseline yêu cầu vẫn cần người nghiệm thu rà soát; agent hiện sinh input/biến thể
+trong sáu nhóm tính chất đã định nghĩa. Đây chưa phải chứng nhận độc lập toàn hệ thống.
+Workflow manual mới đã có, **chưa chạy trên GitHub**.
+
+[Báo cáo spec-based và bằng chứng](../spec-based-2026-12-10/report.md) ·
+[Cách chạy](../../testing/spec-based-testing.md).
+
 ## 5. Kết quả GitHub Actions mới nhất
 
 [Run 48504878556](https://github.com/ntk223/DACN/actions/runs/48504878556),
@@ -139,6 +164,9 @@ metadata artifact từ GitHub API. Chưa tải ZIP artifact CI nên chưa công 
 PASS/SKIP hay số tool events của riêng lượt CI; số đếm chi tiết ở các mục trước
 vẫn dẫn về những lượt local tương ứng. Kết quả CI cũ cho bộ 8 ca được giữ tại
 [github-ci-48470086606.json](github-ci-48470086606.json) để truy vết.
+
+Run CI này có trước phần spec-based; không dùng nó để khẳng định workflow mới
+hoặc bộ 7 ca/3 mutants đã chạy trên GitHub.
 
 ## 6. Phạm vi còn cần bổ sung
 

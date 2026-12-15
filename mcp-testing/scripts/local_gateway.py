@@ -20,10 +20,15 @@ def main():
     parser.add_argument("mode", choices=["start", "stop"])
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--image", default="sandbox-kit/sandbox:w2")
+    parser.add_argument("--mutation", choices=["unicode_loss", "empty_newline", "shared_workspace"],
+                        help="Test-only backend mutation in a private deployment; never a production flag")
     args = parser.parse_args()
     folder = args.output_dir.resolve()
     if args.mode == "start":
-        code = prepare(folder, args.image, "opencode")
+        gateway_command = None
+        if args.mutation:
+            gateway_command = [sys.executable, str(Path(__file__).with_name("mutation_gateway.py")), args.mutation]
+        code = prepare(folder, args.image, "opencode", gateway_command=gateway_command)
         if code == 0:
             state = json.loads((folder / "state.json").read_text())
             values = {"mcp_server_url": state["base_url"] + "/mcp/", "mcp_health_url": state["base_url"] + "/health"}

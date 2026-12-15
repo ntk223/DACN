@@ -1,5 +1,10 @@
 # Pipeline kiểm thử hệ thống
 
+Triển khai cập nhật 15/12: [pipeline-implementation.md](pipeline-implementation.md).
+`main`: Autotest → Integration → OpenCode (18 ca, gồm 3 goal acceptance) → Spec-based
+(7 ca và 3 backend mutants). Workflow `gate-proof.yml` minh chứng required failure
+trên nhánh riêng; xem báo cáo run thực tế trước khi kết luận CI đạt.
+
 Pipeline v1 có cùng lệnh local/CI, môi trường khóa bằng `uv.lock`, integration Docker
 thật, hai workload mẫu và báo cáo phân loại. Agent E2E là job thứ ba trên `main`; UAT dùng checklist
 để người nghiệm thu xác nhận. Đây chưa phải công cụ nghiệm thu tự động toàn bộ A1–A7.
@@ -66,6 +71,11 @@ Workload Python cài từ `requirements.lock` với `--require-hashes`; Express 
 `core` gồm unit, FakeProvider và một số integration nội bộ/HTTP không cần Docker;
 không gọi toàn bộ nhóm này là unit test. `integration` là nhóm có marker `docker`.
 Test HTTP MCP SDK đã nằm trong nhóm integration, không chạy thêm bản trùng để cộng số.
+
+Luồng bổ sung: [kiểm thử độc lập từ đặc tả](spec-based-testing.md). Agent thiết kế
+chỉ nhận yêu cầu/hợp đồng, compiler tính expected trước khi chạy; có frozen pack 7
+ca và 3 backend mutants để kiểm tra khả năng phát hiện lỗi. Luồng này có workflow
+manual riêng; không thay số lượng 15 ca trong pipeline push hiện tại.
 
 Nếu bước bắt buộc lỗi, bước sau ghi `NOT_RUN`, cleanup vẫn chạy. Thiếu Docker/image
 ghi `BLOCKED`, pipeline trả mã khác 0. `--strict-infrastructure` và bộ đọc JUnit đều

@@ -1,0 +1,276 @@
+{
+  "run_id": "20261210T105536Z-efd244ae",
+  "status": "FAIL",
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "MCP_SPEC_002",
+      "category": "automation",
+      "required": true,
+      "severity": "high",
+      "description": "roundtrip: REQ-VFS: accents, whitespace and newlines in this UTF-8 payload must survive the write/read roundtrip byte-exact.",
+      "status": "FAIL",
+      "assertions": [
+        {
+          "name": "completed model response",
+          "passed": true,
+          "expected": true,
+          "actual": {
+            "completed": true,
+            "provider_errors": []
+          },
+          "error_category": null
+        },
+        {
+          "name": "structured agent output",
+          "passed": true,
+          "expected": {
+            "test_id": "MCP_SPEC_002",
+            "observations": "array",
+            "errors": "array"
+          },
+          "actual": {
+            "test_id": "MCP_SPEC_002",
+            "observations": [
+              "Step 1 workspace_create succeeded: workspace_id=ddbca322b05f, session_id=318e1f3f40574be1b1129f04051bc288, name=spec-MCP_SPEC_002-20261210T105536Z-efd244ae, conflict_policy=sandbox_wins, created_at=2026-12-10T10:55:40.211286+00:00.",
+              "Step 2 file_write succeeded: path=spec/accents.txt, rev=1, size=38, sha256=70cd6c498e673336ad69c12c555ee45d832e397b15b30507ce8bf20c575dd3b0, storage_class=vfs.",
+              "Step 3 file_read succeeded: sha256 and size (38) match the write response, but the returned content is 'Caf dj vu  nave faade\\nGre, seor Piata\\n' — all non-ASCII characters (é, à, —, ï, ç, ü, ß, ñ) were stripped from the stored content during the write round-trip; the original accented UTF-8 text was not preserved.",
+              "No tool errors occurred; all three steps executed sequentially with the same session_id."
+            ],
+            "errors": []
+          },
+          "error_category": null
+        },
+        {
+          "name": "exact tool order and count",
+          "passed": true,
+          "expected": [
+            "sandbox_workspace_create",
+            "sandbox_file_write",
+            "sandbox_file_read"
+          ],
+          "actual": [
+            "sandbox_workspace_create",
+            "sandbox_file_write",
+            "sandbox_file_read"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create arguments",
+          "passed": true,
+          "expected": {
+            "name": "spec-MCP_SPEC_002-20261210T105536Z-efd244ae"
+          },
+          "actual": {
+            "name": "spec-MCP_SPEC_002-20261210T105536Z-efd244ae"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "workspace_id": "ddbca322b05f",
+            "session_id": "318e1f3f40574be1b1129f04051bc288",
+            "name": "spec-MCP_SPEC_002-20261210T105536Z-efd244ae",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-10T10:55:40.211286+00:00"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 file_write arguments",
+          "passed": true,
+          "expected": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+            "path": "spec/accents.txt",
+            "session_id": "318e1f3f40574be1b1129f04051bc288"
+          },
+          "actual": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+            "path": "spec/accents.txt",
+            "session_id": "318e1f3f40574be1b1129f04051bc288"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 file_write execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "path": "spec/accents.txt",
+            "rev": 1,
+            "sha256": "70cd6c498e673336ad69c12c555ee45d832e397b15b30507ce8bf20c575dd3b0",
+            "size": 38,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_read arguments",
+          "passed": true,
+          "expected": {
+            "path": "spec/accents.txt",
+            "session_id": "318e1f3f40574be1b1129f04051bc288"
+          },
+          "actual": {
+            "path": "spec/accents.txt",
+            "session_id": "318e1f3f40574be1b1129f04051bc288"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_read execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "content": "Caf dj vu  nave faade\nGre, seor Piata\n",
+            "size": 38,
+            "sha256": "70cd6c498e673336ad69c12c555ee45d832e397b15b30507ce8bf20c575dd3b0",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_read output",
+          "passed": false,
+          "expected": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n"
+          },
+          "actual": {
+            "content": "Caf dj vu  nave faade\nGre, seor Piata\n",
+            "size": 38,
+            "sha256": "70cd6c498e673336ad69c12c555ee45d832e397b15b30507ce8bf20c575dd3b0",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": "mcp"
+        }
+      ],
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-9c0b92d5ece3de06",
+          "tool": "sandbox_workspace_create",
+          "arguments": {
+            "name": "spec-MCP_SPEC_002-20261210T105536Z-efd244ae"
+          },
+          "result": {
+            "workspace_id": "ddbca322b05f",
+            "session_id": "318e1f3f40574be1b1129f04051bc288",
+            "name": "spec-MCP_SPEC_002-20261210T105536Z-efd244ae",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-10T10:55:40.211286+00:00"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1796900139076,
+            "end": 1796900140215
+          }
+        },
+        {
+          "id": "chatcmpl-tool-ad40a0873dc11081",
+          "tool": "sandbox_file_write",
+          "arguments": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+            "path": "spec/accents.txt",
+            "session_id": "318e1f3f40574be1b1129f04051bc288"
+          },
+          "result": {
+            "path": "spec/accents.txt",
+            "rev": 1,
+            "sha256": "70cd6c498e673336ad69c12c555ee45d832e397b15b30507ce8bf20c575dd3b0",
+            "size": 38,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1796900140891,
+            "end": 1796900141067
+          }
+        },
+        {
+          "id": "chatcmpl-tool-881b3bc3eef31935",
+          "tool": "sandbox_file_read",
+          "arguments": {
+            "path": "spec/accents.txt",
+            "session_id": "318e1f3f40574be1b1129f04051bc288"
+          },
+          "result": {
+            "content": "Caf dj vu  nave faade\nGre, seor Piata\n",
+            "size": 38,
+            "sha256": "70cd6c498e673336ad69c12c555ee45d832e397b15b30507ce8bf20c575dd3b0",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "time": {
+            "start": 1796900141927,
+            "end": 1796900142251
+          }
+        }
+      ],
+      "evidence": "MCP_SPEC_002/events.jsonl",
+      "agent_output": {
+        "test_id": "MCP_SPEC_002",
+        "observations": [
+          "Step 1 workspace_create succeeded: workspace_id=ddbca322b05f, session_id=318e1f3f40574be1b1129f04051bc288, name=spec-MCP_SPEC_002-20261210T105536Z-efd244ae, conflict_policy=sandbox_wins, created_at=2026-12-10T10:55:40.211286+00:00.",
+          "Step 2 file_write succeeded: path=spec/accents.txt, rev=1, size=38, sha256=70cd6c498e673336ad69c12c555ee45d832e397b15b30507ce8bf20c575dd3b0, storage_class=vfs.",
+          "Step 3 file_read succeeded: sha256 and size (38) match the write response, but the returned content is 'Caf dj vu  nave faade\\nGre, seor Piata\\n' — all non-ASCII characters (é, à, —, ï, ç, ü, ß, ñ) were stripped from the stored content during the write round-trip; the original accented UTF-8 text was not preserved.",
+          "No tool errors occurred; all three steps executed sequentially with the same session_id."
+        ],
+        "errors": []
+      },
+      "model_steps": 4,
+      "error": "call 3 file_read output",
+      "error_category": "mcp",
+      "cleanup": [],
+      "duration_seconds": 14.02
+    }
+  ],
+  "model": "zai-org/GLM-5.3-Flash",
+  "scope": "MCP only; no unit/UI/code review",
+  "started_at": "2026-12-10T10:55:36.873316+00:00",
+  "scenario_sha256": {
+    "frozen_manifest": "cf7f34c4492476d6960bd667a2cf2748c65dadee25463c22045b25567b576ac9",
+    "integration.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "automation.json": "a0dffecaa07f78edb6b02df042b181c4928172ba8ddb489ffdad0680c17e3c9b",
+    "acceptance.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "test_design": {
+    "mode": "specification-based",
+    "pack": "/home/ntkien/VDT-2026/sandbox-kit-clone/mcp-testing/spec/frozen",
+    "manifest_sha256": "cf7f34c4492476d6960bd667a2cf2748c65dadee25463c22045b25567b576ac9",
+    "scope": "Expectations compiled from frozen requirements and inputs before execution"
+  },
+  "module_sha256": {
+    "scripts/validate_results.py": "9f29db4e69768ddfc876d689b87254cddae9275f52193e4d25aa73f373e68626",
+    "scripts/generate_report.py": "c77ab76ba844feaa9f7ce7c05fee5b1b47208b116323ed4628c525a6f100ec1d",
+    "scripts/run_tests.py": "6019499d8facabca1048e2e617a0eb4c0599b6edaeaf18352324b9a5c06ca63f",
+    "scripts/local_gateway.py": "ba5acab47ef95bc56f47148cf9f149d28236c6897beec5bb0c95969be072e2b2",
+    "scripts/spec_suite.py": "5bfcba8bd9db882c1a59f5b0793ea0ffb8921f06bf7c7fb1c9ca7e9fc5075c16",
+    "scripts/design_tests.py": "e7b5742cd2a6caf53c33ff35755dd25a891183378b7c9da893ff3c7cb9972e34",
+    "scripts/mutation_gateway.py": "28155227a5e06a663f85862684dd0c314720a8acb68dad90149149eadcd85f8e",
+    "scripts/mutation_campaign.py": "0375f87b7ee527e449065430d712b062f23907bbf26618e50ba4a45968133e3f",
+    "opencode.json": "7409df0c84eaf8e4135bcd4e7a36ff144a852c7ebd858711c97cbceb965fba17",
+    "agents/mcp-tester.md": "c61577819650c7debc8666f255aeae531056260a28bcb4154ecd1d63b12f4001"
+  },
+  "target": "http://127.0.0.1:32929/mcp/",
+  "health": {
+    "status": "ok",
+    "url": "http://127.0.0.1:32929/health"
+  },
+  "opencode_version": "2.4.5",
+  "mcp_discovery": "OpenCode native discovery during each agent run; validated by tool events",
+  "duration_seconds": 14.269,
+  "finished_at": "2026-12-10T10:55:51.141920+00:00",
+  "counts": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "errors": 0
+  }
+}

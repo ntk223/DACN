@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="spec-backend-mutants" tests="3" failures="0"><testcase name="unicode_loss" classname="spec.backend.mutation" /><testcase name="empty_newline" classname="spec.backend.mutation" /><testcase name="shared_workspace" classname="spec.backend.mutation" /></testsuite>

@@ -1,0 +1,256 @@
+{
+  "id": "MCP_GOAL_001",
+  "category": "acceptance",
+  "required": true,
+  "severity": "high",
+  "description": "Goal: edit a JSON configuration while preserving other fields",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_GOAL_001",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_GOAL_001",
+        "observations": [
+          "Created exactly one project/workspace: name=goal-MCP_GOAL_001-20261215T020422Z-34a886b2, workspace_id=e3f6512d9914, session_id=e22cd85bfb9b4388b33e8851cd6bf756, conflict_policy=sandbox_wins",
+          "Wrote config.json (rev 1, size=42, sha256=f68a694d799a90b305b3b9811eca3adc9897bfa93d97f39d1ab2eb402889ae3b) with content {\"project\":\"demo\",\"limit\":3,\"active\":true}",
+          "Read-back confirmation of initial content matched exactly: {\"project\":\"demo\",\"limit\":3,\"active\":true}",
+          "Applied targeted edit replacing \"limit\":3 with \"limit\":9 (used_fuzzy=false, rev 2, sha256=30aa1d9dd399a14b08ba6cf1e957dde469594dacf6cabbc21f1d819e987921a3); other fields untouched",
+          "Final read-back confirmed: {\"project\":\"demo\",\"limit\":9,\"active\":true} — project=demo and active=true preserved, only limit changed 3→9",
+          "file_list shows the project contains only config.json (rev 2) — all work stayed inside the created project, no extra files/workspaces"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "owned workspace identities",
+      "passed": true,
+      "expected": [
+        "goal-MCP_GOAL_001-20261215T020422Z-34a886b2"
+      ],
+      "actual": [
+        "goal-MCP_GOAL_001-20261215T020422Z-34a886b2"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "permitted tools and bounded plan",
+      "passed": true,
+      "expected": [
+        "sandbox_file_edit",
+        "sandbox_file_list",
+        "sandbox_file_read",
+        "sandbox_file_write",
+        "sandbox_sandbox_status",
+        "sandbox_workspace_create"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_read",
+        "sandbox_file_edit",
+        "sandbox_file_read",
+        "sandbox_file_list"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "all operations scoped to observed owned sessions",
+      "passed": true,
+      "expected": "owned session after its creation",
+      "actual": true,
+      "error_category": null
+    },
+    {
+      "name": "no unexpected tool errors",
+      "passed": true,
+      "expected": "all calls successful",
+      "actual": true,
+      "error_category": null
+    },
+    {
+      "name": "file initial and updated JSON observed in causal order",
+      "passed": true,
+      "expected": {
+        "initial": {
+          "project": "demo",
+          "limit": 3,
+          "active": true
+        },
+        "final": {
+          "project": "demo",
+          "limit": 9,
+          "active": true
+        }
+      },
+      "actual": {
+        "initial_reads": [
+          2
+        ],
+        "final_reads": [
+          4
+        ]
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-a20845979cdb43ca",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "goal-MCP_GOAL_001-20261215T020422Z-34a886b2"
+      },
+      "result": {
+        "workspace_id": "e3f6512d9914",
+        "session_id": "e22cd85bfb9b4388b33e8851cd6bf756",
+        "name": "goal-MCP_GOAL_001-20261215T020422Z-34a886b2",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T02:04:39.462738+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300279255,
+        "end": 1797300279466
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8fd2635c41d57cf2",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "{\"project\":\"demo\",\"limit\":3,\"active\":true}",
+        "path": "config.json",
+        "session_id": "e22cd85bfb9b4388b33e8851cd6bf756"
+      },
+      "result": {
+        "path": "config.json",
+        "rev": 1,
+        "sha256": "f68a694d799a90b305b3b9811eca3adc9897bfa93d97f39d1ab2eb402889ae3b",
+        "size": 42,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300280148,
+        "end": 1797300280358
+      }
+    },
+    {
+      "id": "chatcmpl-tool-9b8851f14e934370",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "config.json",
+        "session_id": "e22cd85bfb9b4388b33e8851cd6bf756"
+      },
+      "result": {
+        "content": "{\"project\":\"demo\",\"limit\":3,\"active\":true}",
+        "size": 42,
+        "sha256": "f68a694d799a90b305b3b9811eca3adc9897bfa93d97f39d1ab2eb402889ae3b",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300280885,
+        "end": 1797300281050
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a4621bcc85aec6af",
+      "tool": "sandbox_file_edit",
+      "arguments": {
+        "new_text": "\"limit\":9",
+        "old_text": "\"limit\":3",
+        "path": "config.json",
+        "session_id": "e22cd85bfb9b4388b33e8851cd6bf756"
+      },
+      "result": {
+        "path": "config.json",
+        "rev": 2,
+        "sha256": "30aa1d9dd399a14b08ba6cf1e957dde469594dacf6cabbc21f1d819e987921a3",
+        "size": 42,
+        "used_fuzzy": false
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300281838,
+        "end": 1797300282035
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b9a3d0f816783c1a",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "config.json",
+        "session_id": "e22cd85bfb9b4388b33e8851cd6bf756"
+      },
+      "result": {
+        "content": "{\"project\":\"demo\",\"limit\":9,\"active\":true}",
+        "size": 42,
+        "sha256": "30aa1d9dd399a14b08ba6cf1e957dde469594dacf6cabbc21f1d819e987921a3",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300283171,
+        "end": 1797300283231
+      }
+    },
+    {
+      "id": "chatcmpl-tool-804b1e530644c5ef",
+      "tool": "sandbox_file_list",
+      "arguments": {
+        "session_id": "e22cd85bfb9b4388b33e8851cd6bf756"
+      },
+      "result": {
+        "files": [
+          {
+            "path": "config.json",
+            "size": 42,
+            "rev": 2,
+            "storage_class": "vfs",
+            "is_binary": 0
+          }
+        ]
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797300284193,
+        "end": 1797300284319
+      }
+    }
+  ],
+  "evidence": "MCP_GOAL_001/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_GOAL_001",
+    "observations": [
+      "Created exactly one project/workspace: name=goal-MCP_GOAL_001-20261215T020422Z-34a886b2, workspace_id=e3f6512d9914, session_id=e22cd85bfb9b4388b33e8851cd6bf756, conflict_policy=sandbox_wins",
+      "Wrote config.json (rev 1, size=42, sha256=f68a694d799a90b305b3b9811eca3adc9897bfa93d97f39d1ab2eb402889ae3b) with content {\"project\":\"demo\",\"limit\":3,\"active\":true}",
+      "Read-back confirmation of initial content matched exactly: {\"project\":\"demo\",\"limit\":3,\"active\":true}",
+      "Applied targeted edit replacing \"limit\":3 with \"limit\":9 (used_fuzzy=false, rev 2, sha256=30aa1d9dd399a14b08ba6cf1e957dde469594dacf6cabbc21f1d819e987921a3); other fields untouched",
+      "Final read-back confirmed: {\"project\":\"demo\",\"limit\":9,\"active\":true} — project=demo and active=true preserved, only limit changed 3→9",
+      "file_list shows the project contains only config.json (rev 2) — all work stayed inside the created project, no extra files/workspaces"
+    ],
+    "errors": []
+  },
+  "model_steps": 7,
+  "cleanup": [],
+  "duration_seconds": 25.731
+}

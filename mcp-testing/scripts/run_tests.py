@@ -49,11 +49,21 @@ def target(env: dict) -> tuple[str, str]:
     return url, health
 
 
-def load_cases(suite: str, only: list[str]) -> tuple[list[dict], dict]:
-    files = [MODULE / "scenarios" / (name + ".json") for name in ["integration", "automation", "acceptance"]]
+def load_cases(suite: str, only: list[str], scenario_pack: Path | None = None) -> tuple[list[dict], dict]:
+    base = MODULE / "scenarios"
+    frozen = None
+    if scenario_pack is not None:
+        from spec_suite import verify_pack
+        base = scenario_pack.resolve()
+        frozen = verify_pack(base)
+    files = [base / (name + ".json") for name in ["integration", "automation", "acceptance"]]
+    if scenario_pack is None:
+        files.append(base / "goals.json")
     cases, manifest = [], {}
+    if frozen is not None:
+        manifest["frozen_manifest"] = hashlib.sha256((base / "manifest.json").read_bytes()).hexdigest()
     for file in files:
-        manifest[str(file.relative_to(MODULE))] = hashlib.sha256(file.read_bytes()).hexdigest()
+        manifest[str(file.relative_to(MODULE)) if scenario_pack is None else file.name] = hashlib.sha256(file.read_bytes()).hexdigest()
         data = json.loads(file.read_text())
         if not isinstance(data, list):
             raise InfrastructureError("Scenario files must contain arrays")
@@ -70,7 +80,10 @@ def load_cases(suite: str, only: list[str]) -> tuple[list[dict], dict]:
         seen.add(case["id"])
         if case["category"] not in {"integration", "automation", "acceptance"} or not isinstance(case["required"], bool):
             raise InfrastructureError("Invalid scenario category/required value")
-        if not isinstance(case["expected_tool_calls"], list) or (not case["expected_tool_calls"] and case.get("kind") != "auth_rejection"):
+        if case.get("kind") == "goal_acceptance":
+            from validate_goals import check_definition
+            check_definition(case)
+        if not isinstance(case["expected_tool_calls"], list) or (not case["expected_tool_calls"] and case.get("kind") not in {"auth_rejection", "goal_acceptance"}):
             raise InfrastructureError("An agent case must expect at least one actual MCP tool call")
         if type(case["timeout_seconds"]) is not int or type(case.get("max_llm_steps", 8)) is not int or not 1 <= case["timeout_seconds"] <= 600 or not 1 <= case.get("max_llm_steps", 8) <= 30:
             raise InfrastructureError("Invalid scenario timeout/model-step budget")
@@ -160,13 +173,14 @@ def command(argv: list[str], cwd: Path, env: dict, folder: Path, redactor: Redac
 def config_for(case: dict, bindings: dict, env: dict) -> dict:
     config = json.loads((MODULE / "opencode.json").read_text())
     policy = [{"action": "*", "resource": "*", "effect": "deny"}]
-    policy.extend({"action": "sandbox_" + name, "resource": "*", "effect": "allow"}
-                  for name in sorted({call["name"] for call in case["expected_tool_calls"]}))
+    names = case["allowed_tools"] if case.get("kind") == "goal_acceptance" else {call["name"] for call in case["expected_tool_calls"]}
+    policy.extend({"action": "sandbox_" + name, "resource": "*", "effect": "allow"} for name in sorted(names))
     config["permissions"] = policy
     agent = config["agents"]["mcp-tester"]
     agent["permissions"] = policy
     agent["steps"] = min(case.get("max_llm_steps", 8), int(env.get("MAX_LLM_STEPS", "20")))
-    agent["system"] = (MODULE / "agents/mcp-tester.md").read_text()
+    prompt_file = "goal-tester.md" if case.get("kind") == "goal_acceptance" else "mcp-tester.md"
+    agent["system"] = (MODULE / "agents" / prompt_file).read_text()
     if env.get("MCP_ACCESS_TOKEN"):
         config["mcp"]["servers"]["sandbox"]["headers"] = {"Authorization": "Bearer {env:MCP_ACCESS_TOKEN}"}
     return config
@@ -340,6 +354,7 @@ def main(argv=None) -> int:
     parser.add_argument("--suite", choices=["all", "integration", "automation", "acceptance"], default="all")
     parser.add_argument("--case", action="append", default=[])
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--scenario-pack", type=Path, help="Verified frozen input-only specification pack")
     args = parser.parse_args(argv)
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:8]
     folder = (args.output_dir or MODULE / "reports" / run_id).resolve()
@@ -356,9 +371,15 @@ def main(argv=None) -> int:
               "model": env.get("LLM_MODEL"), "scope": "MCP only; no unit/UI/code review", "started_at": datetime.now(UTC).isoformat()}
     started, cases = time.monotonic(), []
     try:
-        cases, manifest = load_cases(args.suite, args.case)
+        cases, manifest = load_cases(args.suite, args.case, args.scenario_pack)
         report["scenario_sha256"] = manifest
-        source_files = [*MODULE.glob("scripts/*.py"), MODULE / "opencode.json", MODULE / "agents/mcp-tester.md"]
+        (folder / "selected-scenarios.json").write_text(json.dumps(cases, ensure_ascii=False, indent=2) + "\n")
+        if args.scenario_pack is not None:
+            report["test_design"] = {"mode": "specification-based", "pack": str(args.scenario_pack),
+                                     "manifest_sha256": manifest["frozen_manifest"],
+                                     "scope": "Expectations compiled from frozen requirements and inputs before execution"}
+            shutil.copytree(args.scenario_pack, folder / "scenario-pack")
+        source_files = [*MODULE.glob("scripts/*.py"), MODULE / "opencode.json", *MODULE.glob("agents/*.md")]
         report["module_sha256"] = {str(file.relative_to(MODULE)): hashlib.sha256(file.read_bytes()).hexdigest() for file in source_files}
         url, health = target(env)
         for name in ["LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"]:
@@ -413,7 +434,7 @@ def main(argv=None) -> int:
                     raise InfrastructureError(result["error"])
                 report.update(exit_code=1, status="RUNNING", duration_seconds=round(time.monotonic() - started, 3))
                 write_reports(folder, report, redactor)
-        _, after = load_cases(args.suite, args.case)
+        _, after = load_cases(args.suite, args.case, args.scenario_pack)
         if after != manifest:
             raise InfrastructureError("Scenario files changed during execution")
         report["exit_code"] = quality_gate(report["cases"])

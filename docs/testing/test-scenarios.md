@@ -1,10 +1,10 @@
 # Kịch bản kiểm thử backend/MCP
 
-Cập nhật: **2026-12-10**. Nguồn chuẩn: [test-scenarios.json](test-scenarios.json).
+Cập nhật: **2026-12-15**. Nguồn chuẩn: [test-scenarios.json](test-scenarios.json).
 
 ## Phạm vi và cách đọc
 
-- Luồng CI trên main: **Autotest → Integration test → OpenCode MCP testing**; job agent cần API key trong GitHub Secrets.
+- Luồng CI trên main: **Autotest → Integration test → OpenCode MCP testing → Specification-based regression**; hai job agent cần API key trong GitHub Secrets.
 - PR/nhánh khác chỉ chạy hai job xác định; workflow OpenCode MCP testing cũng hỗ trợ chạy thủ công trên main.
 - Chưa kiểm thử giao diện; không yêu cầu click, nhập liệu hoặc xác nhận trên browser.
 - MCP là kênh chức năng chính; upload/download lớn dùng HTTP. Verifier được đối chiếu DB/Docker/VFS.
@@ -70,6 +70,11 @@ Cập nhật: **2026-12-10**. Nguồn chuẩn: [test-scenarios.json](test-scenar
 | AG-07 | OpenCode MCP testing | Agent kiểm tra cô lập hai workspace | Đã có |
 | AG-08 | OpenCode MCP testing | Agent kiểm tra command lỗi và timeout | Đã có |
 | AG-09 | OpenCode MCP testing | Agent kiểm tra hai policy xung đột | Đã có |
+| AT-17 | Autotest | Oracle theo mục tiêu, traceability và điều kiện CI | Đã có |
+| AT-18 | Autotest | Bảo vệ pack độc lập và phân biệt mutant kill | Đã có |
+| AG-10 | OpenCode MCP testing | Acceptance từ mục tiêu nghiệp vụ | Đã có |
+| AG-11 | Specification-based regression | Spec-based và kiểm chứng bằng backend mutants | Đã có |
+| AG-12 | OpenCode MCP testing | Minh chứng quality gate âm trên nhánh riêng | Đã có |
 
 ## Autotest
 
@@ -551,6 +556,59 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 
 **Minh chứng khi chạy:** `core/pytest.xml`.
 
+### AT-17 — Oracle theo mục tiêu, traceability và điều kiện CI
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** Môi trường test riêng, bộ yêu cầu và oracle được version hóa.
+
+**Bước chạy:**
+
+1. Chạy các biến thể plan hợp lệ và trace bị sai output/session/causal order.
+2. Kiểm tra required test FAIL chặn gate, auth SKIPPED không thành coverage.
+
+**Kỳ vọng:**
+
+- Chấp nhận edit hoặc rewrite và thao tác quan sát hợp lệ.
+- Phát hiện kết quả sai, file giả, thiếu stop/persistence và truy cập sai session.
+
+**Ánh xạ mã:**
+
+- [tests/test_goal_acceptance.py](../../tests/test_goal_acceptance.py) — `test_valid_business_plans_are_not_forced_to_one_tool_sequence`.
+- [tests/test_goal_acceptance.py](../../tests/test_goal_acceptance.py) — `test_goal_oracle_rejects_false_pass_claims_and_bad_outcomes`.
+- [tests/test_goal_acceptance.py](../../tests/test_goal_acceptance.py) — `test_program_goal_checks_real_commands_sync_and_persistence`.
+- [tests/test_goal_acceptance.py](../../tests/test_goal_acceptance.py) — `test_isolation_goal_accepts_independent_read_order_and_detects_crosstalk`.
+- [tests/test_goal_acceptance.py](../../tests/test_goal_acceptance.py) — `test_traceability_does_not_turn_skipped_auth_or_unselected_cases_green`.
+- [tests/test_goal_acceptance.py](../../tests/test_goal_acceptance.py) — `test_ci_runs_spec_after_agent_and_negative_proof_is_isolated`.
+- [mcp-testing/scripts/validate_goals.py](../../mcp-testing/scripts/validate_goals.py) — `validate_goal`.
+- [mcp-testing/scripts/traceability.py](../../mcp-testing/scripts/traceability.py) — `write_traceability`.
+
+**Minh chứng khi chạy:** `artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng`.
+
+### AT-18 — Bảo vệ pack độc lập và phân biệt mutant kill
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** Môi trường test riêng, bộ yêu cầu và oracle được version hóa.
+
+**Bước chạy:**
+
+1. Xác minh schema, coverage, hash và recompile pack.
+2. Thử thay expected rồi rehash; thử dùng lỗi agent/provider làm mutant kill.
+
+**Kỳ vọng:**
+
+- Expected không được học từ SUT hoặc sửa sau chạy.
+- Lỗi agent/provider/cleanup không được tính là phát hiện lỗi backend.
+
+**Ánh xạ mã:**
+
+- [tests/test_spec_based.py](../../tests/test_spec_based.py) — `test_frozen_expected_cannot_be_weakened_even_if_file_hash_is_updated`.
+- [tests/test_spec_based.py](../../tests/test_spec_based.py) — `test_only_real_mcp_output_failures_count_as_backend_mutant_kills`.
+- [mcp-testing/scripts/spec_suite.py](../../mcp-testing/scripts/spec_suite.py) — `verify_pack`.
+
+**Minh chứng khi chạy:** `artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng`.
+
 
 ## Integration test
 
@@ -1004,6 +1062,80 @@ OpenCode native MCP, đối chiếu tool events độc lập; job thứ ba trên
 - [mcp-testing/scripts/validate_results.py](../../mcp-testing/scripts/validate_results.py) — `validate`.
 
 **Minh chứng khi chạy:** `mcp-testing/reports/<run>/report.json, junit.xml và native events; kết quả chạy được báo riêng`.
+
+### AG-10 — Acceptance từ mục tiêu nghiệp vụ
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** Môi trường test riêng, bộ yêu cầu và oracle được version hóa.
+
+**Bước chạy:**
+
+1. Agent nhận mục tiêu cập nhật JSON, chạy/sửa chương trình, và tách hai workspace.
+2. Tự chọn tool trong allowlist, verifier kiểm tra outcome và các quan hệ trước/sau bắt buộc.
+
+**Kỳ vọng:**
+
+- MCP_GOAL_001..003 đều required.
+- Cho phép các plan tương đương; chặn kết quả giả hoặc không có bằng chứng.
+
+**Ánh xạ mã:**
+
+- [mcp-testing/scripts/validate_goals.py](../../mcp-testing/scripts/validate_goals.py) — `validate_goal`.
+- [mcp-testing/scripts/run_tests.py](../../mcp-testing/scripts/run_tests.py) — `run_case`.
+
+**Minh chứng khi chạy:** `artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng`.
+
+### AG-12 — Minh chứng quality gate âm trên nhánh riêng
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** Môi trường test riêng, bộ yêu cầu và oracle được version hóa.
+
+**Bước chạy:**
+
+1. Push nhánh codex/gate-proof/**, dựng gateway mutant unicode_loss.
+2. Chạy required case MCP_SPEC_002 với expected giữ nguyên.
+
+**Kỳ vọng:**
+
+- Workflow chủ đích RED, runner exit 1 do output MCP sai.
+- Không continue-on-error; cleanup và upload artifact vẫn chạy; không áp dụng mutant trên main.
+
+**Ánh xạ mã:**
+
+- [mcp-testing/scripts/local_gateway.py](../../mcp-testing/scripts/local_gateway.py) — `main`.
+- [mcp-testing/scripts/run_tests.py](../../mcp-testing/scripts/run_tests.py) — `quality_gate`.
+
+**Minh chứng khi chạy:** `artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng`.
+
+
+## Specification-based regression
+
+Sau job agent trên main: chạy 7 ca từ pack đóng băng, rồi 3 backend mutants. Không sinh lại expected trong CI.
+
+### AG-11 — Spec-based và kiểm chứng bằng backend mutants
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** Môi trường test riêng, bộ yêu cầu và oracle được version hóa.
+
+**Bước chạy:**
+
+1. Xác minh frozen pack rồi chạy 7 ca native MCP.
+2. Dùng lại ca PASS trên 3 gateway có lỗi lưu trữ thật.
+
+**Kỳ vọng:**
+
+- 7 ca required đạt; mutation campaign chỉ đạt khi 3 lỗi bị output assertions phát hiện.
+- Artifacts chứa requirement mapping, pack và log đã redact; cleanup đúng phạm vi.
+
+**Ánh xạ mã:**
+
+- [mcp-testing/scripts/spec_suite.py](../../mcp-testing/scripts/spec_suite.py) — `verify_pack`.
+- [mcp-testing/scripts/mutation_campaign.py](../../mcp-testing/scripts/mutation_campaign.py) — `main`.
+
+**Minh chứng khi chạy:** `artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng`.
 
 ## Chưa nằm trong kết luận đạt
 

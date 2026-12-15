@@ -2,7 +2,7 @@ name: System verification
 
 on:
   push:
-    branches: [main, 'codex/**']
+    branches: [main, 'codex/**', '!codex/gate-proof/**']
   pull_request:
   workflow_dispatch:
 
@@ -106,3 +106,14 @@ jobs:
     secrets:
       LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.VIETTEL_API_KEY }}
       MCP_ACCESS_TOKEN: ${{ secrets.MCP_ACCESS_TOKEN }}
+
+  spec:
+    name: Specification-based regression
+    needs: agent
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    uses: ./.github/workflows/agent-e2e.yml
+    with:
+      scenario_pack: mcp-testing/spec/frozen
+      run_spec_mutations: true
+    secrets:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.VIETTEL_API_KEY }}

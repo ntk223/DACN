@@ -1,0 +1,159 @@
+[
+  {
+    "kind": "goal_acceptance",
+    "category": "acceptance",
+    "expected_tool_calls": [],
+    "timeout_seconds": 300,
+    "max_llm_steps": 25,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "fresh synthetic workspace(s)"
+    },
+    "cleanup": {
+      "mode": "stop_owned_sandbox"
+    },
+    "id": "MCP_GOAL_001",
+    "description": "Goal: edit a JSON configuration while preserving other fields",
+    "goal": "file_update",
+    "requirement_ids": [
+      "REQ-VFS"
+    ],
+    "allowed_tools": [
+      "workspace_create",
+      "file_write",
+      "file_read",
+      "file_edit",
+      "file_list",
+      "sandbox_status"
+    ],
+    "prompt": "Tạo đúng một dự án mới tên goal-{{test_id}}-{{run_id}}. Lưu config.json với dữ liệu {\"project\":\"demo\",\"limit\":3,\"active\":true}; đọc lại để xác nhận. Sau đó chỉ đổi limit thành 9, giữ nguyên các trường còn lại và đọc lại bản cuối. Tự chọn công cụ và cách thực hiện phù hợp. Chỉ làm việc trong dự án vừa tạo.",
+    "oracle": {
+      "name": "goal-{{test_id}}-{{run_id}}",
+      "path": "config.json",
+      "initial": {
+        "project": "demo",
+        "limit": 3,
+        "active": true
+      },
+      "final": {
+        "project": "demo",
+        "limit": 9,
+        "active": true
+      }
+    }
+  },
+  {
+    "kind": "goal_acceptance",
+    "category": "acceptance",
+    "expected_tool_calls": [],
+    "timeout_seconds": 300,
+    "max_llm_steps": 25,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "fresh synthetic workspace(s)"
+    },
+    "cleanup": {
+      "mode": "stop_owned_sandbox"
+    },
+    "id": "MCP_GOAL_002",
+    "description": "Goal: execute and update a data-driven program, retain result after stop",
+    "goal": "program_persistence",
+    "requirement_ids": [
+      "REQ-SYNC",
+      "REQ-EXIT"
+    ],
+    "allowed_tools": [
+      "workspace_create",
+      "file_write",
+      "file_read",
+      "file_edit",
+      "file_list",
+      "sandbox_status",
+      "sandbox_start",
+      "sandbox_stop",
+      "command_run",
+      "sync_pull"
+    ],
+    "prompt": "Tạo đúng một dự án mới tên goal-{{test_id}}-{{run_id}}. Lưu input.json với run_id=\"{{run_id}}\", numbers=[8,-3,11,4]. Viết invoice.py đọc file này, tính tổng numbers nhân MULTIPLIER ban đầu bằng 1; chương trình in đúng một JSON gồm run_id,total,count và ghi cùng JSON vào result.json. Chạy bằng python hoặc python3 invoice.py trong sandbox và quan sát kết quả. Sau đó chỉ sửa hệ số MULTIPLIER thành 4 trong mã nguồn, giữ nguyên input.json rồi chạy lại cùng chương trình. Đưa kết quả chương trình về kho file, dừng sandbox không force và đọc lại result.json sau khi dừng. File kết quả phải do chương trình sinh ra. Tự chọn công cụ phù hợp, không tạo thêm dự án hoặc chạy lệnh không liên quan.",
+    "oracle": {
+      "name": "goal-{{test_id}}-{{run_id}}",
+      "input_path": "input.json",
+      "program_path": "invoice.py",
+      "result_path": "result.json",
+      "input": {
+        "run_id": "{{run_id}}",
+        "numbers": [
+          8,
+          -3,
+          11,
+          4
+        ]
+      },
+      "initial": {
+        "run_id": "{{run_id}}",
+        "total": 20,
+        "count": 4
+      },
+      "final": {
+        "run_id": "{{run_id}}",
+        "total": 80,
+        "count": 4
+      }
+    }
+  },
+  {
+    "kind": "goal_acceptance",
+    "category": "acceptance",
+    "expected_tool_calls": [],
+    "timeout_seconds": 300,
+    "max_llm_steps": 25,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "fresh synthetic workspace(s)"
+    },
+    "cleanup": {
+      "mode": "stop_owned_sandbox"
+    },
+    "id": "MCP_GOAL_003",
+    "description": "Goal: update one project without changing another project at the same path",
+    "goal": "workspace_isolation",
+    "requirement_ids": [
+      "REQ-ISOLATION",
+      "REQ-VFS"
+    ],
+    "allowed_tools": [
+      "workspace_create",
+      "file_write",
+      "file_read",
+      "file_edit",
+      "file_list",
+      "sandbox_status"
+    ],
+    "prompt": "Tạo đúng hai workspace độc lập, mỗi workspace có session_id và workspace_id riêng, tên goal-{{test_id}}-{{run_id}}-A và goal-{{test_id}}-{{run_id}}-B. Không dùng hai thư mục trong cùng một workspace. Trong cả hai workspace, dùng cùng đường dẫn project.json: A lưu {\"owner\":\"alpha\",\"budget\":10}, B lưu {\"owner\":\"beta\",\"budget\":70}. Đọc lại cả hai để xác nhận dữ liệu ban đầu. Sau đó chỉ cập nhật budget của A thành 25. Đọc lại cả hai và xác nhận A đã đổi, B vẫn giữ dữ liệu riêng như cũ. Tự chọn công cụ và cách cập nhật phù hợp; không tạo thêm dự án.",
+    "oracle": {
+      "names": [
+        "goal-{{test_id}}-{{run_id}}-A",
+        "goal-{{test_id}}-{{run_id}}-B"
+      ],
+      "path": "project.json",
+      "first": {
+        "owner": "alpha",
+        "budget": 10
+      },
+      "second": {
+        "owner": "beta",
+        "budget": 70
+      },
+      "updated": {
+        "owner": "alpha",
+        "budget": 25
+      }
+    }
+  }
+]

@@ -1,0 +1,20 @@
+name: Intentional negative quality gate proof
+
+# A separate trusted demonstration branch; an expected RED run, never a main deployment.
+on:
+  push:
+    branches: ['codex/gate-proof/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  required_failure:
+    name: Demonstrate required test blocks the pipeline
+    uses: ./.github/workflows/agent-e2e.yml
+    with:
+      gate_proof: true
+      scenario_pack: mcp-testing/spec/frozen
+    secrets:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.VIETTEL_API_KEY }}

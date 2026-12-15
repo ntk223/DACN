@@ -1,0 +1,102 @@
+# Pipeline kiểm thử hệ thống — triển khai 15/12/2026
+
+Luồng trên `main`:
+
+```text
+Push → Autotest → Integration → OpenCode MCP → Spec-based regression
+         │             │             │                 │
+         └─────────────┴─────────────┴─────────────────┘
+                      Báo cáo + artifact + cleanup
+```
+
+Job sau yêu cầu job trước đạt. Pull Request và nhánh `codex/**` thông thường chỉ
+chạy Autotest/Integration; hai job LLM chạy trên `main`, không cấp secret cho PR.
+
+| Job | Triển khai | Điều kiện đạt |
+| :--- | :--- | :--- |
+| Autotest | Ruff, build frontend, pytest backend; gate kiểm tra đủ test đại diện | Không failure/error/skip, không thiếu required test |
+| Integration | Build image, Docker/MCP thật, gateway/DB riêng, workload Express và Python | Các integration và workload đều đạt |
+| OpenCode MCP | 15 ca regression cũ + 3 acceptance theo mục tiêu; native tool events | 17 ca required PASS; ca auth mặc định conditional SKIPPED |
+| Spec-based regression | Verify frozen pack, chạy 7 ca rồi 3 backend mutants riêng | 7 ca PASS và 3 lỗi được phát hiện đúng bằng output assertions |
+
+Số 17 required áp dụng khi auth chưa bật. Nếu bật trên target thật có auth, ca auth
+trở thành required. Chưa triển khai/xác nhận RBAC; không coi ca SKIPPED là coverage.
+Không cộng các nhóm pytest, workload và agent thành một tổng test.
+
+## Acceptance theo mục tiêu
+
+[goals.json](../../mcp-testing/scenarios/goals.json) chỉ đưa mục tiêu, dữ liệu và
+điều kiện nghiệp vụ cho agent. Không cho sẵn danh sách tool phải gọi theo từng bước.
+
+- `MCP_GOAL_001`: cập nhật cấu hình JSON, giữ các trường không liên quan.
+- `MCP_GOAL_002`: agent tự viết chương trình, chạy **20 → 80**, pull/stop và đọc lại kết quả.
+- `MCP_GOAL_003`: hai **workspace độc lập có ID riêng**, cập nhật A không ảnh hưởng B.
+
+[validate_goals.py](../../mcp-testing/scripts/validate_goals.py) đối chiếu native events:
+các ID phải được quan sát từ kết quả tạo workspace, thao tác nằm trong session được
+sở hữu, output đúng và có các quan hệ trước/sau cần thiết. Chấp nhận edit hoặc
+rewrite, quan sát trạng thái thêm, các định dạng JSON tương đương và việc bật
+sandbox trước hoặc sau khi ghi source, miễn file đúng đã tồn tại trước khi chạy.
+
+Ca chương trình yêu cầu chạy đúng file Python, không cho ghi giả `result.json` bằng
+file tool. Đây là kiểm chứng luồng sử dụng sandbox, không phải chứng minh hình thức
+rằng chương trình do agent viết đúng cho mọi input có thể có.
+
+## Traceability và bằng chứng
+
+[requirements-map.json](../../mcp-testing/requirements-map.json) nối yêu cầu với
+các mã testcase. Mỗi lượt chạy xuất:
+
+- `selected-scenarios.json`: nhiệm vụ và oracle đã chọn trước khi chạy.
+- `report.json`, `junit.xml`, `summary.md`: kết quả và chi tiết lỗi.
+- `traceability.json`, `traceability.md`: yêu cầu → case → kết quả trong đúng run → log.
+- `<case>/events.jsonl`, `result.json`: native tool history và expected/actual.
+
+`NOT_SELECTED`/`NOT_EXECUTED` và auth `SKIPPED` không chuyển thành PASS. `PASS_SELECTED`
+chỉ nói các ca đã chọn trong run này đạt, không khẳng định toàn bộ yêu cầu đã được
+nghiệm thu. Artifacts có tên riêng cho regression/spec/gate-proof, lưu 14 ngày và
+không kèm DB test. API key chỉ cấp qua environment/CI Secrets và được redact.
+
+## Minh chứng quality gate âm
+
+Workflow [gate-proof.yml](../../.github/workflows/gate-proof.yml) chỉ tự chạy khi
+push nhánh `codex/gate-proof/**`; nhánh này được loại khỏi workflow chính. Workflow
+cũng có thể dispatch thủ công. Nó dựng gateway test riêng với mutant `unicode_loss`,
+chạy required case `MCP_SPEC_002` và **giữ nguyên expected**.
+
+Kết quả mong đợi là workflow **FAIL/đỏ**, runner **exit 1** do assertion output MCP
+sai. Không dùng `continue-on-error`, không đổi FAIL thành PASS. Cleanup, summary và
+upload artifact vẫn chạy. Không bật mutant trong pipeline `main` thông thường.
+
+Run đỏ chỉ được công nhận là bằng chứng gate khi lỗi đúng assertion bắt buộc; lỗi
+cấu hình, provider, timeout hoặc thiếu artifact không phải minh chứng tương đương.
+Mutation campaign ở job spec là bài khác: các ca mutant FAIL đúng chủ đích, campaign
+PASS khi đã phát hiện đủ ba lỗi.
+
+## Chạy local
+
+```bash
+python scripts/verify.py --suite autotest --output-dir artifacts/new-autotest
+python scripts/verify.py --suite integration --output-dir artifacts/new-integration
+python mcp-testing/scripts/local_gateway.py start --output-dir .run/new-agent-gateway
+```
+
+Sau khi export endpoint từ `endpoints.json` và LLM environment theo
+[mcp-testing/README.md](../../mcp-testing/README.md):
+
+```bash
+python mcp-testing/scripts/run_tests.py --output-dir artifacts/new-agent
+python mcp-testing/scripts/run_tests.py --scenario-pack mcp-testing/spec/frozen --output-dir artifacts/new-spec
+python mcp-testing/scripts/mutation_campaign.py run --pack mcp-testing/spec/frozen --baseline-report artifacts/new-spec/report.json --output-dir artifacts/new-mutants
+python mcp-testing/scripts/local_gateway.py stop --output-dir .run/new-agent-gateway
+```
+
+Luôn cleanup khi lỗi. Mỗi output directory phải mới. Sinh input bằng LLM là bước
+chuẩn bị riêng; CI chỉ chạy pack đã version hóa, không sửa expected theo SUT.
+
+## Phạm vi
+
+Không kiểm thử UI hoặc tự nghiệm thu UAT. Baseline spec cần người nghiệm thu rà soát.
+Gateway test riêng trong CI đáp ứng kiểm thử tự động; nếu cần kiểm tra một staging
+deployment cụ thể, gọi reusable workflow với URL/health/allowlist của staging sau
+job deploy. Không truy cập production.

@@ -1,0 +1,6841 @@
+{
+  "status": "PASS",
+  "run_id": "ffa1d6848522",
+  "total": 88,
+  "passed": 88,
+  "failed": 0,
+  "skipped": 0,
+  "planned": 88,
+  "http_requests": 275,
+  "duration_ms": 2576.103,
+  "runtime": {
+    "python": "3.12.16 (main, Nov  5 2026, 07:58:20) [GCC 14.2.0]",
+    "fastapi": "0.141.1",
+    "uvicorn": "0.52.4",
+    "hostname": "8ffcbc083746",
+    "docker": true,
+    "cwd": "/workspace"
+  },
+  "server": {
+    "pid": 68,
+    "url": "http://127.0.0.1:8080",
+    "running": false
+  },
+  "fatal_error": null,
+  "cases": [
+    {
+      "group": "Service",
+      "name": "Health checks server and SQLite",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 2.161
+    },
+    {
+      "group": "Service",
+      "name": "Initial inventory and orders are empty",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 2,
+      "duration_ms": 4.996
+    },
+    {
+      "group": "Service",
+      "name": "OpenAPI lists product and order contracts",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 11.402
+    },
+    {
+      "group": "Service",
+      "name": "Swagger documentation is served",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.093
+    },
+    {
+      "group": "Service",
+      "name": "Unknown route returns 404",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.148
+    },
+    {
+      "group": "Service",
+      "name": "Unsupported method returns 405",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.201
+    },
+    {
+      "group": "Validation",
+      "name": "Malformed JSON is rejected",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.563
+    },
+    {
+      "group": "Validation",
+      "name": "Array instead of object is rejected",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.313
+    },
+    {
+      "group": "Product CRUD",
+      "name": "Create returns 201, trimmed name and Location",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 2,
+      "duration_ms": 15.326
+    },
+    {
+      "group": "Product CRUD",
+      "name": "Minimum price and zero stock are accepted",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 2,
+      "duration_ms": 16.71
+    },
+    {
+      "group": "Product CRUD",
+      "name": "Maximum allowed field values are accepted",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 2,
+      "duration_ms": 14.102
+    },
+    {
+      "group": "Product CRUD",
+      "name": "Duplicate SKU returns 409 without replacing data",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 16.404
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: empty name; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.522
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: whitespace name; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.553
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: name longer than 100; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.764
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: numeric name; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.535
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: null name; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 6.105
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: lowercase SKU; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.349
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: SKU with slash; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.5
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: SKU longer than 40; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.251
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: empty SKU; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.333
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: null SKU; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.355
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: zero price; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 6.199
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: negative price; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.186
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: float price; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.479
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: string price; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 6.381
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: boolean price; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.592
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: price above maximum; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.253
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: negative stock; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.481
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: float stock; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.71
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: string stock; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.786
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: boolean stock; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 6.203
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: stock above maximum; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 6.263
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product: extra field; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 5.793
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product missing sku",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.346
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product missing name",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.322
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product missing price",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.337
+    },
+    {
+      "group": "Validation",
+      "name": "Reject product missing stock",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.46
+    },
+    {
+      "group": "Validation",
+      "name": "Reject invalid product ID: abc",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.288
+    },
+    {
+      "group": "Validation",
+      "name": "Reject invalid product ID: 0",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.163
+    },
+    {
+      "group": "Validation",
+      "name": "Reject invalid product ID: -1",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.309
+    },
+    {
+      "group": "Validation",
+      "name": "Reject invalid product ID: 1.5",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.101
+    },
+    {
+      "group": "Product CRUD",
+      "name": "Unknown product ID returns 404",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 2.037
+    },
+    {
+      "group": "Product CRUD",
+      "name": "Patch updates only requested fields",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 40.129
+    },
+    {
+      "group": "Product CRUD",
+      "name": "Patch updates price and stock together",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 2,
+      "duration_ms": 26.689
+    },
+    {
+      "group": "Validation",
+      "name": "Reject empty patch; product unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 17.129
+    },
+    {
+      "group": "Validation",
+      "name": "Reject explicit null; product unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 17.417
+    },
+    {
+      "group": "Validation",
+      "name": "Reject negative stock; product unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 18.514
+    },
+    {
+      "group": "Validation",
+      "name": "Reject boolean stock; product unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 18.912
+    },
+    {
+      "group": "Validation",
+      "name": "Reject zero price; product unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 16.3
+    },
+    {
+      "group": "Validation",
+      "name": "Reject blank name; product unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 16.083
+    },
+    {
+      "group": "Validation",
+      "name": "Reject attempt to change immutable SKU; product unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 15.834
+    },
+    {
+      "group": "Validation",
+      "name": "Reject valid and unknown field together; product unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 19.036
+    },
+    {
+      "group": "Product CRUD",
+      "name": "Patch unknown product returns 404",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 2.434
+    },
+    {
+      "group": "Search/pagination",
+      "name": "Search is case-insensitive for ASCII names",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 2,
+      "duration_ms": 16.868
+    },
+    {
+      "group": "Search/pagination",
+      "name": "Percent wildcard is treated as literal text",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 2,
+      "duration_ms": 19.089
+    },
+    {
+      "group": "Search/pagination",
+      "name": "SQL-looking search cannot change query or data",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 3,
+      "duration_ms": 8.042
+    },
+    {
+      "group": "Search/pagination",
+      "name": "Two pages are ordered, complete and non-overlapping",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 7,
+      "duration_ms": 68.353
+    },
+    {
+      "group": "Search/pagination",
+      "name": "Offset beyond results returns an empty page",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 2.288
+    },
+    {
+      "group": "Validation",
+      "name": "Reject query limit=0",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.337
+    },
+    {
+      "group": "Validation",
+      "name": "Reject query limit=101",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.263
+    },
+    {
+      "group": "Validation",
+      "name": "Reject query limit=text",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.311
+    },
+    {
+      "group": "Validation",
+      "name": "Reject query offset=-1",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.435
+    },
+    {
+      "group": "Validation",
+      "name": "Reject query offset=1.5",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 1.254
+    },
+    {
+      "group": "Orders",
+      "name": "Order calculates total, reduces stock and returns Location",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 6,
+      "duration_ms": 36.034
+    },
+    {
+      "group": "Orders",
+      "name": "Insufficient stock returns 409 with no order or stock change",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 22.2
+    },
+    {
+      "group": "Orders",
+      "name": "Retry same request key returns same order without decrementing twice",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 4,
+      "duration_ms": 29.876
+    },
+    {
+      "group": "Orders",
+      "name": "Reusing request key with a different quantity returns 409",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 4,
+      "duration_ms": 30.12
+    },
+    {
+      "group": "Orders",
+      "name": "Order retains original price after product price changes",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 4,
+      "duration_ms": 40.577
+    },
+    {
+      "group": "Orders",
+      "name": "Delete a product referenced by orders returns 409",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 4,
+      "duration_ms": 31.697
+    },
+    {
+      "group": "Orders",
+      "name": "Unknown product in order returns 404",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 2.763
+    },
+    {
+      "group": "Orders",
+      "name": "Unknown order returns 404",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 1,
+      "duration_ms": 2.714
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order zero quantity; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 22.325
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order negative quantity; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 25.038
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order float quantity; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 23.178
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order string quantity; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 23.392
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order boolean quantity; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 20.844
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order quantity over 1000; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 22.847
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order zero product ID; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 22.547
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order boolean product ID; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 20.249
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order short request key; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 25.101
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order long request key; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 23.138
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order invalid request key; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 24.083
+    },
+    {
+      "group": "Validation",
+      "name": "Reject order unknown order field; database unchanged",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 5,
+      "duration_ms": 24.213
+    },
+    {
+      "group": "Concurrency",
+      "name": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 19,
+      "duration_ms": 96.338
+    },
+    {
+      "group": "Concurrency",
+      "name": "10 concurrent retries with one key create only one order",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 14,
+      "duration_ms": 95.992
+    },
+    {
+      "group": "Product CRUD",
+      "name": "Delete returns 204; subsequent read and delete return 404",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 4,
+      "duration_ms": 34.707
+    },
+    {
+      "group": "Persistence",
+      "name": "Restart Python server preserves product, order and inventory totals",
+      "status": "PASS",
+      "error": null,
+      "http_requests": 6,
+      "duration_ms": 727.209
+    }
+  ],
+  "requests": [
+    {
+      "case": "Health checks server and SQLite",
+      "started_at": "2026-12-15T02:06:23.839393+00:00",
+      "method": "GET",
+      "path": "/health",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "status": "ok",
+        "service": "sandbox-inventory-api"
+      },
+      "duration_ms": 2.076
+    },
+    {
+      "case": "Initial inventory and orders are empty",
+      "started_at": "2026-12-15T02:06:23.841577+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 0,
+        "stock": 0,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.321
+    },
+    {
+      "case": "Initial inventory and orders are empty",
+      "started_at": "2026-12-15T02:06:23.843962+00:00",
+      "method": "GET",
+      "path": "/api/products",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "items": [],
+        "total": 0,
+        "limit": 20,
+        "offset": 0
+      },
+      "duration_ms": 2.546
+    },
+    {
+      "case": "OpenAPI lists product and order contracts",
+      "started_at": "2026-12-15T02:06:23.846586+00:00",
+      "method": "GET",
+      "path": "/openapi.json",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "Sandbox Inventory API",
+          "version": "1.0.0"
+        },
+        "paths": {
+          "/health": {
+            "get": {
+              "summary": "Health",
+              "operationId": "health_health_get",
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/products": {
+            "post": {
+              "summary": "Create Product",
+              "operationId": "create_product_api_products_post",
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ProductCreate"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "201": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "get": {
+              "summary": "List Products",
+              "operationId": "list_products_api_products_get",
+              "parameters": [
+                {
+                  "name": "q",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "default": "",
+                    "title": "Q"
+                  }
+                },
+                {
+                  "name": "limit",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "maximum": 100,
+                    "minimum": 1,
+                    "default": 20,
+                    "title": "Limit"
+                  }
+                },
+                {
+                  "name": "offset",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0,
+                    "title": "Offset"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/products/{product_id}": {
+            "get": {
+              "summary": "Get Product",
+              "operationId": "get_product_api_products__product_id__get",
+              "parameters": [
+                {
+                  "name": "product_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "title": "Product Id"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "patch": {
+              "summary": "Patch Product",
+              "operationId": "patch_product_api_products__product_id__patch",
+              "parameters": [
+                {
+                  "name": "product_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "title": "Product Id"
+                  }
+                }
+              ],
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ProductPatch"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "delete": {
+              "summary": "Delete Product",
+              "operationId": "delete_product_api_products__product_id__delete",
+              "parameters": [
+                {
+                  "name": "product_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "title": "Product Id"
+                  }
+                }
+              ],
+              "responses": {
+                "204": {
+                  "description": "Successful Response"
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/orders": {
+            "post": {
+              "summary": "Create Order",
+              "operationId": "create_order_api_orders_post",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/OrderCreate"
+                    }
+                  }
+                },
+                "required": true
+              },
+              "responses": {
+                "201": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/orders/{order_id}": {
+            "get": {
+              "summary": "Get Order",
+              "operationId": "get_order_api_orders__order_id__get",
+              "parameters": [
+                {
+                  "name": "order_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "title": "Order Id"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/stats": {
+            "get": {
+              "summary": "Stats",
+              "operationId": "stats_api_stats_get",
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "schemas": {
+            "HTTPValidationError": {
+              "properties": {
+                "detail": {
+                  "items": {
+                    "$ref": "#/components/schemas/ValidationError"
+                  },
+                  "type": "array",
+                  "title": "Detail"
+                }
+              },
+              "type": "object",
+              "title": "HTTPValidationError"
+            },
+            "OrderCreate": {
+              "properties": {
+                "product_id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0.0,
+                  "title": "Product Id"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "maximum": 1000.0,
+                  "exclusiveMinimum": 0.0,
+                  "title": "Quantity"
+                },
+                "request_key": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 8,
+                  "pattern": "^[a-zA-Z0-9-]+$",
+                  "title": "Request Key"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "product_id",
+                "quantity",
+                "request_key"
+              ],
+              "title": "OrderCreate"
+            },
+            "ProductCreate": {
+              "properties": {
+                "sku": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "pattern": "^[A-Z0-9-]+$",
+                  "title": "Sku"
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "title": "Name"
+                },
+                "price": {
+                  "type": "integer",
+                  "maximum": 100000000.0,
+                  "exclusiveMinimum": 0.0,
+                  "title": "Price"
+                },
+                "stock": {
+                  "type": "integer",
+                  "maximum": 1000000.0,
+                  "minimum": 0.0,
+                  "title": "Stock"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "sku",
+                "name",
+                "price",
+                "stock"
+              ],
+              "title": "ProductCreate"
+            },
+            "ProductPatch": {
+              "properties": {
+                "name": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100,
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Name"
+                },
+                "price": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "maximum": 100000000.0,
+                      "exclusiveMinimum": 0.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Price"
+                },
+                "stock": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "maximum": 1000000.0,
+                      "minimum": 0.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Stock"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "title": "ProductPatch"
+            },
+            "ValidationError": {
+              "properties": {
+                "loc": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "title": "Location"
+                },
+                "msg": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Error Type"
+                },
+                "input": {
+                  "title": "Input"
+                },
+                "ctx": {
+                  "type": "object",
+                  "title": "Context"
+                }
+              },
+              "type": "object",
+              "required": [
+                "loc",
+                "msg",
+                "type"
+              ],
+              "title": "ValidationError"
+            }
+          }
+        }
+      },
+      "duration_ms": 11.34
+    },
+    {
+      "case": "Swagger documentation is served",
+      "started_at": "2026-12-15T02:06:23.858006+00:00",
+      "method": "GET",
+      "path": "/docs",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"https://fastapi.tiangolo.com/img/favicon.png\">\n    <title>Sandbox Inventory API - Swagger UI</title>\n    </head>\n    <body>\n    <div id=\"swagger-ui\">\n    </div>\n    <script src=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js\"></script>\n    <!-- `SwaggerUIBundle` is now available on the page -->\n    <script>\n    const ui = SwaggerUIBundle({\n        url: '/openapi.json',\n    \"dom_id\": \"#swagger-ui\",\n\"layout\": \"BaseLayout\",\n\"deepLinking\": true,\n\"showExtensions\": true,\n\"showCommonExtensions\": true,\noauth2RedirectUrl: window.location.origin + '/docs/oauth2-redirect',\n    presets: [\n        SwaggerUIBundle.presets.apis,\n        SwaggerUIBundle.SwaggerUIStandalonePreset\n        ],\n    })\n    </script>\n    </body>\n    </html>\n    ",
+      "duration_ms": 1.031
+    },
+    {
+      "case": "Unknown route returns 404",
+      "started_at": "2026-12-15T02:06:23.859114+00:00",
+      "method": "GET",
+      "path": "/not-found",
+      "request_body": null,
+      "expected_status": 404,
+      "status": 404,
+      "response": {
+        "detail": "Not Found"
+      },
+      "duration_ms": 1.086
+    },
+    {
+      "case": "Unsupported method returns 405",
+      "started_at": "2026-12-15T02:06:23.860281+00:00",
+      "method": "PUT",
+      "path": "/api/products",
+      "request_body": {},
+      "expected_status": 405,
+      "status": 405,
+      "response": {
+        "detail": "Method Not Allowed"
+      },
+      "duration_ms": 1.136
+    },
+    {
+      "case": "Malformed JSON is rejected",
+      "started_at": "2026-12-15T02:06:23.861487+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": "{\"broken\":",
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "json_invalid",
+            "loc": [
+              "body",
+              10
+            ],
+            "msg": "JSON decode error",
+            "input": {},
+            "ctx": {
+              "error": "Expecting value"
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.511
+    },
+    {
+      "case": "Array instead of object is rejected",
+      "started_at": "2026-12-15T02:06:23.863074+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": [],
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "model_attributes_type",
+            "loc": [
+              "body"
+            ],
+            "msg": "Input should be a valid dictionary or object to extract fields from",
+            "input": []
+          }
+        ]
+      },
+      "duration_ms": 1.249
+    },
+    {
+      "case": "Create returns 201, trimmed name and Location",
+      "started_at": "2026-12-15T02:06:23.864421+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-6381EB43B1A0",
+        "name": "  Bàn phím cơ  ",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 1,
+        "sku": "P-6381EB43B1A0",
+        "name": "Bàn phím cơ",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.385
+    },
+    {
+      "case": "Create returns 201, trimmed name and Location",
+      "started_at": "2026-12-15T02:06:23.876871+00:00",
+      "method": "GET",
+      "path": "/api/products/1",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 1,
+        "sku": "P-6381EB43B1A0",
+        "name": "Bàn phím cơ",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.792
+    },
+    {
+      "case": "Minimum price and zero stock are accepted",
+      "started_at": "2026-12-15T02:06:23.879763+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-FA148FAA9D35",
+        "name": "Sandbox product",
+        "price": 1,
+        "stock": 0
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 2,
+        "sku": "P-FA148FAA9D35",
+        "name": "Sandbox product",
+        "price": 1,
+        "stock": 0
+      },
+      "duration_ms": 14.484
+    },
+    {
+      "case": "Minimum price and zero stock are accepted",
+      "started_at": "2026-12-15T02:06:23.894340+00:00",
+      "method": "GET",
+      "path": "/api/products/2",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 2,
+        "sku": "P-FA148FAA9D35",
+        "name": "Sandbox product",
+        "price": 1,
+        "stock": 0
+      },
+      "duration_ms": 2.045
+    },
+    {
+      "case": "Maximum allowed field values are accepted",
+      "started_at": "2026-12-15T02:06:23.896488+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "price": 100000000,
+        "stock": 1000000
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 3,
+        "sku": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "price": 100000000,
+        "stock": 1000000
+      },
+      "duration_ms": 11.748
+    },
+    {
+      "case": "Maximum allowed field values are accepted",
+      "started_at": "2026-12-15T02:06:23.908324+00:00",
+      "method": "GET",
+      "path": "/api/products/3",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 3,
+        "sku": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "price": 100000000,
+        "stock": 1000000
+      },
+      "duration_ms": 2.18
+    },
+    {
+      "case": "Duplicate SKU returns 409 without replacing data",
+      "started_at": "2026-12-15T02:06:23.910610+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-0EADC1FFE7FB",
+        "name": "Original",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 4,
+        "sku": "P-0EADC1FFE7FB",
+        "name": "Original",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.012
+    },
+    {
+      "case": "Duplicate SKU returns 409 without replacing data",
+      "started_at": "2026-12-15T02:06:23.922743+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-0EADC1FFE7FB",
+        "name": "Replacement",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 409,
+      "status": 409,
+      "response": {
+        "detail": "sku_exists"
+      },
+      "duration_ms": 2.12
+    },
+    {
+      "case": "Duplicate SKU returns 409 without replacing data",
+      "started_at": "2026-12-15T02:06:23.924927+00:00",
+      "method": "GET",
+      "path": "/api/products/4",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 4,
+        "sku": "P-0EADC1FFE7FB",
+        "name": "Original",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.0
+    },
+    {
+      "case": "Reject product: empty name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.926995+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.07
+    },
+    {
+      "case": "Reject product: empty name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.929144+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-F7294F66841F",
+        "name": "",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "name"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.242
+    },
+    {
+      "case": "Reject product: empty name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.930452+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.009
+    },
+    {
+      "case": "Reject product: whitespace name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.932533+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.102
+    },
+    {
+      "case": "Reject product: whitespace name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.934714+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-B6D195561FDB",
+        "name": "   ",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "name"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "   ",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.101
+    },
+    {
+      "case": "Reject product: whitespace name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.935862+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.172
+    },
+    {
+      "case": "Reject product: name longer than 100; database unchanged",
+      "started_at": "2026-12-15T02:06:23.938101+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.186
+    },
+    {
+      "case": "Reject product: name longer than 100; database unchanged",
+      "started_at": "2026-12-15T02:06:23.940414+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-66AA7E535A91",
+        "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_long",
+            "loc": [
+              "body",
+              "name"
+            ],
+            "msg": "String should have at most 100 characters",
+            "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "ctx": {
+              "max_length": 100
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.322
+    },
+    {
+      "case": "Reject product: name longer than 100; database unchanged",
+      "started_at": "2026-12-15T02:06:23.941806+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 1.998
+    },
+    {
+      "case": "Reject product: numeric name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.943881+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.126
+    },
+    {
+      "case": "Reject product: numeric name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.946131+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-3DD0F3AE7F8D",
+        "name": 123,
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_type",
+            "loc": [
+              "body",
+              "name"
+            ],
+            "msg": "Input should be a valid string",
+            "input": 123
+          }
+        ]
+      },
+      "duration_ms": 1.311
+    },
+    {
+      "case": "Reject product: numeric name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.947494+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 1.871
+    },
+    {
+      "case": "Reject product: null name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.949429+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.042
+    },
+    {
+      "case": "Reject product: null name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.951549+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-954681B185CE",
+        "name": null,
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_type",
+            "loc": [
+              "body",
+              "name"
+            ],
+            "msg": "Input should be a valid string",
+            "input": null
+          }
+        ]
+      },
+      "duration_ms": 1.245
+    },
+    {
+      "case": "Reject product: null name; database unchanged",
+      "started_at": "2026-12-15T02:06:23.952852+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.632
+    },
+    {
+      "case": "Reject product: lowercase SKU; database unchanged",
+      "started_at": "2026-12-15T02:06:23.955551+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.011
+    },
+    {
+      "case": "Reject product: lowercase SKU; database unchanged",
+      "started_at": "2026-12-15T02:06:23.957652+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "lowercase",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "body",
+              "sku"
+            ],
+            "msg": "String should match pattern '^[A-Z0-9-]+$'",
+            "input": "lowercase",
+            "ctx": {
+              "pattern": "^[A-Z0-9-]+$"
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.119
+    },
+    {
+      "case": "Reject product: lowercase SKU; database unchanged",
+      "started_at": "2026-12-15T02:06:23.958818+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.024
+    },
+    {
+      "case": "Reject product: SKU with slash; database unchanged",
+      "started_at": "2026-12-15T02:06:23.960931+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.077
+    },
+    {
+      "case": "Reject product: SKU with slash; database unchanged",
+      "started_at": "2026-12-15T02:06:23.963086+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "BAD/SKU",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "body",
+              "sku"
+            ],
+            "msg": "String should match pattern '^[A-Z0-9-]+$'",
+            "input": "BAD/SKU",
+            "ctx": {
+              "pattern": "^[A-Z0-9-]+$"
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.222
+    },
+    {
+      "case": "Reject product: SKU with slash; database unchanged",
+      "started_at": "2026-12-15T02:06:23.964373+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 1.994
+    },
+    {
+      "case": "Reject product: SKU longer than 40; database unchanged",
+      "started_at": "2026-12-15T02:06:23.966437+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.022
+    },
+    {
+      "case": "Reject product: SKU longer than 40; database unchanged",
+      "started_at": "2026-12-15T02:06:23.968537+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_long",
+            "loc": [
+              "body",
+              "sku"
+            ],
+            "msg": "String should have at most 40 characters",
+            "input": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+            "ctx": {
+              "max_length": 40
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.125
+    },
+    {
+      "case": "Reject product: SKU longer than 40; database unchanged",
+      "started_at": "2026-12-15T02:06:23.969710+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 1.925
+    },
+    {
+      "case": "Reject product: empty SKU; database unchanged",
+      "started_at": "2026-12-15T02:06:23.971705+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.022
+    },
+    {
+      "case": "Reject product: empty SKU; database unchanged",
+      "started_at": "2026-12-15T02:06:23.973807+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "sku"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.11
+    },
+    {
+      "case": "Reject product: empty SKU; database unchanged",
+      "started_at": "2026-12-15T02:06:23.974974+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.008
+    },
+    {
+      "case": "Reject product: null SKU; database unchanged",
+      "started_at": "2026-12-15T02:06:23.977051+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.113
+    },
+    {
+      "case": "Reject product: null SKU; database unchanged",
+      "started_at": "2026-12-15T02:06:23.979243+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": null,
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_type",
+            "loc": [
+              "body",
+              "sku"
+            ],
+            "msg": "Input should be a valid string",
+            "input": null
+          }
+        ]
+      },
+      "duration_ms": 1.114
+    },
+    {
+      "case": "Reject product: null SKU; database unchanged",
+      "started_at": "2026-12-15T02:06:23.980405+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 1.947
+    },
+    {
+      "case": "Reject product: zero price; database unchanged",
+      "started_at": "2026-12-15T02:06:23.982428+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.414
+    },
+    {
+      "case": "Reject product: zero price; database unchanged",
+      "started_at": "2026-12-15T02:06:23.984954+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-3E0583A49475",
+        "name": "Sandbox product",
+        "price": 0,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than",
+            "loc": [
+              "body",
+              "price"
+            ],
+            "msg": "Input should be greater than 0",
+            "input": 0,
+            "ctx": {
+              "gt": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.519
+    },
+    {
+      "case": "Reject product: zero price; database unchanged",
+      "started_at": "2026-12-15T02:06:23.986541+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.027
+    },
+    {
+      "case": "Reject product: negative price; database unchanged",
+      "started_at": "2026-12-15T02:06:23.988650+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.001
+    },
+    {
+      "case": "Reject product: negative price; database unchanged",
+      "started_at": "2026-12-15T02:06:23.990732+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-2C7B99197575",
+        "name": "Sandbox product",
+        "price": -1,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than",
+            "loc": [
+              "body",
+              "price"
+            ],
+            "msg": "Input should be greater than 0",
+            "input": -1,
+            "ctx": {
+              "gt": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.117
+    },
+    {
+      "case": "Reject product: negative price; database unchanged",
+      "started_at": "2026-12-15T02:06:23.991897+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 1.887
+    },
+    {
+      "case": "Reject product: float price; database unchanged",
+      "started_at": "2026-12-15T02:06:23.993851+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.113
+    },
+    {
+      "case": "Reject product: float price; database unchanged",
+      "started_at": "2026-12-15T02:06:23.996078+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-4434B5C4E84D",
+        "name": "Sandbox product",
+        "price": 2.5,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "price"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": 2.5
+          }
+        ]
+      },
+      "duration_ms": 1.198
+    },
+    {
+      "case": "Reject product: float price; database unchanged",
+      "started_at": "2026-12-15T02:06:23.997325+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 1.954
+    },
+    {
+      "case": "Reject product: string price; database unchanged",
+      "started_at": "2026-12-15T02:06:23.999347+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.317
+    },
+    {
+      "case": "Reject product: string price; database unchanged",
+      "started_at": "2026-12-15T02:06:24.001749+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-DCD5849AA53C",
+        "name": "Sandbox product",
+        "price": "500",
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "price"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": "500"
+          }
+        ]
+      },
+      "duration_ms": 1.491
+    },
+    {
+      "case": "Reject product: string price; database unchanged",
+      "started_at": "2026-12-15T02:06:24.003291+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.375
+    },
+    {
+      "case": "Reject product: boolean price; database unchanged",
+      "started_at": "2026-12-15T02:06:24.005763+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.172
+    },
+    {
+      "case": "Reject product: boolean price; database unchanged",
+      "started_at": "2026-12-15T02:06:24.008048+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-B26D479FE04C",
+        "name": "Sandbox product",
+        "price": true,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "price"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": true
+          }
+        ]
+      },
+      "duration_ms": 1.132
+    },
+    {
+      "case": "Reject product: boolean price; database unchanged",
+      "started_at": "2026-12-15T02:06:24.009246+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.039
+    },
+    {
+      "case": "Reject product: price above maximum; database unchanged",
+      "started_at": "2026-12-15T02:06:24.011355+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.005
+    },
+    {
+      "case": "Reject product: price above maximum; database unchanged",
+      "started_at": "2026-12-15T02:06:24.013439+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-4FE85AFA5679",
+        "name": "Sandbox product",
+        "price": 100000001,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "less_than_equal",
+            "loc": [
+              "body",
+              "price"
+            ],
+            "msg": "Input should be less than or equal to 100000000",
+            "input": 100000001,
+            "ctx": {
+              "le": 100000000
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.119
+    },
+    {
+      "case": "Reject product: price above maximum; database unchanged",
+      "started_at": "2026-12-15T02:06:24.014612+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 1.944
+    },
+    {
+      "case": "Reject product: negative stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.016635+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.025
+    },
+    {
+      "case": "Reject product: negative stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.018741+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-BDC1DD746F6E",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": -1
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "body",
+              "stock"
+            ],
+            "msg": "Input should be greater than or equal to 0",
+            "input": -1,
+            "ctx": {
+              "ge": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.221
+    },
+    {
+      "case": "Reject product: negative stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.020025+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.024
+    },
+    {
+      "case": "Reject product: float stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.022118+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.025
+    },
+    {
+      "case": "Reject product: float stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.024223+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-F9F8856E7559",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 1.5
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "stock"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": 1.5
+          }
+        ]
+      },
+      "duration_ms": 1.111
+    },
+    {
+      "case": "Reject product: float stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.025380+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.398
+    },
+    {
+      "case": "Reject product: string stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.027857+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.247
+    },
+    {
+      "case": "Reject product: string stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.030186+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-62C6D853753C",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": "10"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "stock"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": "10"
+          }
+        ]
+      },
+      "duration_ms": 1.184
+    },
+    {
+      "case": "Reject product: string stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.031420+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.159
+    },
+    {
+      "case": "Reject product: boolean stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.033658+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.095
+    },
+    {
+      "case": "Reject product: boolean stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.035830+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-F0D2ECE9AB65",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": false
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "stock"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": false
+          }
+        ]
+      },
+      "duration_ms": 1.244
+    },
+    {
+      "case": "Reject product: boolean stock; database unchanged",
+      "started_at": "2026-12-15T02:06:24.037126+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.68
+    },
+    {
+      "case": "Reject product: stock above maximum; database unchanged",
+      "started_at": "2026-12-15T02:06:24.039886+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.439
+    },
+    {
+      "case": "Reject product: stock above maximum; database unchanged",
+      "started_at": "2026-12-15T02:06:24.042441+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-47406042468F",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 1000001
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "less_than_equal",
+            "loc": [
+              "body",
+              "stock"
+            ],
+            "msg": "Input should be less than or equal to 1000000",
+            "input": 1000001,
+            "ctx": {
+              "le": 1000000
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.283
+    },
+    {
+      "case": "Reject product: stock above maximum; database unchanged",
+      "started_at": "2026-12-15T02:06:24.043771+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.321
+    },
+    {
+      "case": "Reject product: extra field; database unchanged",
+      "started_at": "2026-12-15T02:06:24.046166+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.023
+    },
+    {
+      "case": "Reject product: extra field; database unchanged",
+      "started_at": "2026-12-15T02:06:24.048269+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-186E2DF32050",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10,
+        "unexpected": "x"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "unexpected"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": "x"
+          }
+        ]
+      },
+      "duration_ms": 1.096
+    },
+    {
+      "case": "Reject product: extra field; database unchanged",
+      "started_at": "2026-12-15T02:06:24.049411+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 4,
+        "stock": 1000020,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.491
+    },
+    {
+      "case": "Reject product missing sku",
+      "started_at": "2026-12-15T02:06:24.052005+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "sku"
+            ],
+            "msg": "Field required",
+            "input": {
+              "name": "Sandbox product",
+              "price": 25000,
+              "stock": 10
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.26
+    },
+    {
+      "case": "Reject product missing name",
+      "started_at": "2026-12-15T02:06:24.053365+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-42F54667D83F",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "name"
+            ],
+            "msg": "Field required",
+            "input": {
+              "sku": "P-42F54667D83F",
+              "price": 25000,
+              "stock": 10
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.223
+    },
+    {
+      "case": "Reject product missing price",
+      "started_at": "2026-12-15T02:06:24.054706+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-83A79C64C3FC",
+        "name": "Sandbox product",
+        "stock": 10
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "price"
+            ],
+            "msg": "Field required",
+            "input": {
+              "sku": "P-83A79C64C3FC",
+              "name": "Sandbox product",
+              "stock": 10
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.253
+    },
+    {
+      "case": "Reject product missing stock",
+      "started_at": "2026-12-15T02:06:24.056059+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-43859FBBAE33",
+        "name": "Sandbox product",
+        "price": 25000
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "stock"
+            ],
+            "msg": "Field required",
+            "input": {
+              "sku": "P-43859FBBAE33",
+              "name": "Sandbox product",
+              "price": 25000
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.366
+    },
+    {
+      "case": "Reject invalid product ID: abc",
+      "started_at": "2026-12-15T02:06:24.057539+00:00",
+      "method": "GET",
+      "path": "/api/products/abc",
+      "request_body": null,
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_parsing",
+            "loc": [
+              "path",
+              "product_id"
+            ],
+            "msg": "Input should be a valid integer, unable to parse string as an integer",
+            "input": "abc"
+          }
+        ]
+      },
+      "duration_ms": 1.212
+    },
+    {
+      "case": "Reject invalid product ID: 0",
+      "started_at": "2026-12-15T02:06:24.058835+00:00",
+      "method": "GET",
+      "path": "/api/products/0",
+      "request_body": null,
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than",
+            "loc": [
+              "path",
+              "product_id"
+            ],
+            "msg": "Input should be greater than 0",
+            "input": "0",
+            "ctx": {
+              "gt": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.098
+    },
+    {
+      "case": "Reject invalid product ID: -1",
+      "started_at": "2026-12-15T02:06:24.060154+00:00",
+      "method": "GET",
+      "path": "/api/products/-1",
+      "request_body": null,
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than",
+            "loc": [
+              "path",
+              "product_id"
+            ],
+            "msg": "Input should be greater than 0",
+            "input": "-1",
+            "ctx": {
+              "gt": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.103
+    },
+    {
+      "case": "Reject invalid product ID: 1.5",
+      "started_at": "2026-12-15T02:06:24.061335+00:00",
+      "method": "GET",
+      "path": "/api/products/1.5",
+      "request_body": null,
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_parsing",
+            "loc": [
+              "path",
+              "product_id"
+            ],
+            "msg": "Input should be a valid integer, unable to parse string as an integer",
+            "input": "1.5"
+          }
+        ]
+      },
+      "duration_ms": 1.042
+    },
+    {
+      "case": "Unknown product ID returns 404",
+      "started_at": "2026-12-15T02:06:24.062451+00:00",
+      "method": "GET",
+      "path": "/api/products/999999999",
+      "request_body": null,
+      "expected_status": 404,
+      "status": 404,
+      "response": {
+        "detail": "product_not_found"
+      },
+      "duration_ms": 1.974
+    },
+    {
+      "case": "Patch updates only requested fields",
+      "started_at": "2026-12-15T02:06:24.064524+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-EEC64A2E04EE",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 5,
+        "sku": "P-EEC64A2E04EE",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 22.529
+    },
+    {
+      "case": "Patch updates only requested fields",
+      "started_at": "2026-12-15T02:06:24.087127+00:00",
+      "method": "PATCH",
+      "path": "/api/products/5",
+      "request_body": {
+        "name": "Updated"
+      },
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 5,
+        "sku": "P-EEC64A2E04EE",
+        "name": "Updated",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 15.008
+    },
+    {
+      "case": "Patch updates only requested fields",
+      "started_at": "2026-12-15T02:06:24.102206+00:00",
+      "method": "GET",
+      "path": "/api/products/5",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 5,
+        "sku": "P-EEC64A2E04EE",
+        "name": "Updated",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.36
+    },
+    {
+      "case": "Patch updates price and stock together",
+      "started_at": "2026-12-15T02:06:24.104682+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-E41E2DA20A3E",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 6,
+        "sku": "P-E41E2DA20A3E",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 14.459
+    },
+    {
+      "case": "Patch updates price and stock together",
+      "started_at": "2026-12-15T02:06:24.119218+00:00",
+      "method": "PATCH",
+      "path": "/api/products/6",
+      "request_body": {
+        "price": 99000,
+        "stock": 0
+      },
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 6,
+        "sku": "P-E41E2DA20A3E",
+        "name": "Sandbox product",
+        "price": 99000,
+        "stock": 0
+      },
+      "duration_ms": 12.066
+    },
+    {
+      "case": "Reject empty patch; product unchanged",
+      "started_at": "2026-12-15T02:06:24.131412+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-8D38D52EDD30",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 7,
+        "sku": "P-8D38D52EDD30",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.874
+    },
+    {
+      "case": "Reject empty patch; product unchanged",
+      "started_at": "2026-12-15T02:06:24.144401+00:00",
+      "method": "PATCH",
+      "path": "/api/products/7",
+      "request_body": {},
+      "expected_status": 400,
+      "status": 400,
+      "response": {
+        "detail": "empty_update"
+      },
+      "duration_ms": 1.61
+    },
+    {
+      "case": "Reject empty patch; product unchanged",
+      "started_at": "2026-12-15T02:06:24.146068+00:00",
+      "method": "GET",
+      "path": "/api/products/7",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 7,
+        "sku": "P-8D38D52EDD30",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.353
+    },
+    {
+      "case": "Reject explicit null; product unchanged",
+      "started_at": "2026-12-15T02:06:24.148569+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-2058792FE408",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 8,
+        "sku": "P-2058792FE408",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.351
+    },
+    {
+      "case": "Reject explicit null; product unchanged",
+      "started_at": "2026-12-15T02:06:24.161030+00:00",
+      "method": "PATCH",
+      "path": "/api/products/8",
+      "request_body": {
+        "name": null
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": "null_not_allowed"
+      },
+      "duration_ms": 1.911
+    },
+    {
+      "case": "Reject explicit null; product unchanged",
+      "started_at": "2026-12-15T02:06:24.163018+00:00",
+      "method": "GET",
+      "path": "/api/products/8",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 8,
+        "sku": "P-2058792FE408",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.861
+    },
+    {
+      "case": "Reject negative stock; product unchanged",
+      "started_at": "2026-12-15T02:06:24.165993+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-795C57A22F6C",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 9,
+        "sku": "P-795C57A22F6C",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 14.744
+    },
+    {
+      "case": "Reject negative stock; product unchanged",
+      "started_at": "2026-12-15T02:06:24.180851+00:00",
+      "method": "PATCH",
+      "path": "/api/products/9",
+      "request_body": {
+        "stock": -1
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "body",
+              "stock"
+            ],
+            "msg": "Input should be greater than or equal to 0",
+            "input": -1,
+            "ctx": {
+              "ge": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.473
+    },
+    {
+      "case": "Reject negative stock; product unchanged",
+      "started_at": "2026-12-15T02:06:24.182381+00:00",
+      "method": "GET",
+      "path": "/api/products/9",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 9,
+        "sku": "P-795C57A22F6C",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.033
+    },
+    {
+      "case": "Reject boolean stock; product unchanged",
+      "started_at": "2026-12-15T02:06:24.184519+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-7C26FD6B9044",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 10,
+        "sku": "P-7C26FD6B9044",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 14.609
+    },
+    {
+      "case": "Reject boolean stock; product unchanged",
+      "started_at": "2026-12-15T02:06:24.199237+00:00",
+      "method": "PATCH",
+      "path": "/api/products/10",
+      "request_body": {
+        "stock": true
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "stock"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": true
+          }
+        ]
+      },
+      "duration_ms": 1.6
+    },
+    {
+      "case": "Reject boolean stock; product unchanged",
+      "started_at": "2026-12-15T02:06:24.200891+00:00",
+      "method": "GET",
+      "path": "/api/products/10",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 10,
+        "sku": "P-7C26FD6B9044",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.453
+    },
+    {
+      "case": "Reject zero price; product unchanged",
+      "started_at": "2026-12-15T02:06:24.203448+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-2EAE90FA557A",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 11,
+        "sku": "P-2EAE90FA557A",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.212
+    },
+    {
+      "case": "Reject zero price; product unchanged",
+      "started_at": "2026-12-15T02:06:24.215769+00:00",
+      "method": "PATCH",
+      "path": "/api/products/11",
+      "request_body": {
+        "price": 0
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than",
+            "loc": [
+              "body",
+              "price"
+            ],
+            "msg": "Input should be greater than 0",
+            "input": 0,
+            "ctx": {
+              "gt": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.405
+    },
+    {
+      "case": "Reject zero price; product unchanged",
+      "started_at": "2026-12-15T02:06:24.217226+00:00",
+      "method": "GET",
+      "path": "/api/products/11",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 11,
+        "sku": "P-2EAE90FA557A",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.435
+    },
+    {
+      "case": "Reject blank name; product unchanged",
+      "started_at": "2026-12-15T02:06:24.219764+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-9AF43B581DC0",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 12,
+        "sku": "P-9AF43B581DC0",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.036
+    },
+    {
+      "case": "Reject blank name; product unchanged",
+      "started_at": "2026-12-15T02:06:24.231906+00:00",
+      "method": "PATCH",
+      "path": "/api/products/12",
+      "request_body": {
+        "name": " "
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "name"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": " ",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.381
+    },
+    {
+      "case": "Reject blank name; product unchanged",
+      "started_at": "2026-12-15T02:06:24.233338+00:00",
+      "method": "GET",
+      "path": "/api/products/12",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 12,
+        "sku": "P-9AF43B581DC0",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.421
+    },
+    {
+      "case": "Reject attempt to change immutable SKU; product unchanged",
+      "started_at": "2026-12-15T02:06:24.235864+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-6977614652A4",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 13,
+        "sku": "P-6977614652A4",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 11.959
+    },
+    {
+      "case": "Reject attempt to change immutable SKU; product unchanged",
+      "started_at": "2026-12-15T02:06:24.247935+00:00",
+      "method": "PATCH",
+      "path": "/api/products/13",
+      "request_body": {
+        "sku": "RENAME"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "sku"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": "RENAME"
+          }
+        ]
+      },
+      "duration_ms": 1.547
+    },
+    {
+      "case": "Reject attempt to change immutable SKU; product unchanged",
+      "started_at": "2026-12-15T02:06:24.249542+00:00",
+      "method": "GET",
+      "path": "/api/products/13",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 13,
+        "sku": "P-6977614652A4",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.066
+    },
+    {
+      "case": "Reject valid and unknown field together; product unchanged",
+      "started_at": "2026-12-15T02:06:24.251719+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-283FD35D5BA3",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 14,
+        "sku": "P-283FD35D5BA3",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 14.977
+    },
+    {
+      "case": "Reject valid and unknown field together; product unchanged",
+      "started_at": "2026-12-15T02:06:24.266802+00:00",
+      "method": "PATCH",
+      "path": "/api/products/14",
+      "request_body": {
+        "price": 123,
+        "extra": 1
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "extra"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": 1
+          }
+        ]
+      },
+      "duration_ms": 1.387
+    },
+    {
+      "case": "Reject valid and unknown field together; product unchanged",
+      "started_at": "2026-12-15T02:06:24.268249+00:00",
+      "method": "GET",
+      "path": "/api/products/14",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 14,
+        "sku": "P-283FD35D5BA3",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.417
+    },
+    {
+      "case": "Patch unknown product returns 404",
+      "started_at": "2026-12-15T02:06:24.270754+00:00",
+      "method": "PATCH",
+      "path": "/api/products/999999999",
+      "request_body": {
+        "stock": 1
+      },
+      "expected_status": 404,
+      "status": 404,
+      "response": {
+        "detail": "product_not_found"
+      },
+      "duration_ms": 2.363
+    },
+    {
+      "case": "Search is case-insensitive for ASCII names",
+      "started_at": "2026-12-15T02:06:24.273227+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-E4F7BF886BED",
+        "name": "Unique-7f86dc77d5444ad6890fe580108d2544-Laptop",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 15,
+        "sku": "P-E4F7BF886BED",
+        "name": "Unique-7f86dc77d5444ad6890fe580108d2544-Laptop",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 14.227
+    },
+    {
+      "case": "Search is case-insensitive for ASCII names",
+      "started_at": "2026-12-15T02:06:24.287567+00:00",
+      "method": "GET",
+      "path": "/api/products?q=unique-7f86dc77d5444ad6890fe580108d2544-laptop",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "items": [
+          {
+            "id": 15,
+            "sku": "P-E4F7BF886BED",
+            "name": "Unique-7f86dc77d5444ad6890fe580108d2544-Laptop",
+            "price": 25000,
+            "stock": 10
+          }
+        ],
+        "total": 1,
+        "limit": 20,
+        "offset": 0
+      },
+      "duration_ms": 2.429
+    },
+    {
+      "case": "Percent wildcard is treated as literal text",
+      "started_at": "2026-12-15T02:06:24.290106+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-17C0325BEDB3",
+        "name": "Discount 50%",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 16,
+        "sku": "P-17C0325BEDB3",
+        "name": "Discount 50%",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 15.819
+    },
+    {
+      "case": "Percent wildcard is treated as literal text",
+      "started_at": "2026-12-15T02:06:24.306051+00:00",
+      "method": "GET",
+      "path": "/api/products?q=%25",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "items": [
+          {
+            "id": 16,
+            "sku": "P-17C0325BEDB3",
+            "name": "Discount 50%",
+            "price": 25000,
+            "stock": 10
+          }
+        ],
+        "total": 1,
+        "limit": 20,
+        "offset": 0
+      },
+      "duration_ms": 3.045
+    },
+    {
+      "case": "SQL-looking search cannot change query or data",
+      "started_at": "2026-12-15T02:06:24.309185+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 16,
+        "stock": 1000130,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 3.295
+    },
+    {
+      "case": "SQL-looking search cannot change query or data",
+      "started_at": "2026-12-15T02:06:24.312572+00:00",
+      "method": "GET",
+      "path": "/api/products?q=%27+OR+1%3D1+--",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "items": [],
+        "total": 0,
+        "limit": 20,
+        "offset": 0
+      },
+      "duration_ms": 2.394
+    },
+    {
+      "case": "SQL-looking search cannot change query or data",
+      "started_at": "2026-12-15T02:06:24.315027+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 16,
+        "stock": 1000130,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 2.142
+    },
+    {
+      "case": "Two pages are ordered, complete and non-overlapping",
+      "started_at": "2026-12-15T02:06:24.317274+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-1618AB85C900",
+        "name": "Page-a96d8b68624d4041a00295b0f311b804-0",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 17,
+        "sku": "P-1618AB85C900",
+        "name": "Page-a96d8b68624d4041a00295b0f311b804-0",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.265
+    },
+    {
+      "case": "Two pages are ordered, complete and non-overlapping",
+      "started_at": "2026-12-15T02:06:24.329673+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-560CC8DAED81",
+        "name": "Page-a96d8b68624d4041a00295b0f311b804-1",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 18,
+        "sku": "P-560CC8DAED81",
+        "name": "Page-a96d8b68624d4041a00295b0f311b804-1",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 15.055
+    },
+    {
+      "case": "Two pages are ordered, complete and non-overlapping",
+      "started_at": "2026-12-15T02:06:24.344813+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-4D1178449729",
+        "name": "Page-a96d8b68624d4041a00295b0f311b804-2",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 19,
+        "sku": "P-4D1178449729",
+        "name": "Page-a96d8b68624d4041a00295b0f311b804-2",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 11.137
+    },
+    {
+      "case": "Two pages are ordered, complete and non-overlapping",
+      "started_at": "2026-12-15T02:06:24.356030+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-8F3F4397232C",
+        "name": "Page-a96d8b68624d4041a00295b0f311b804-3",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 20,
+        "sku": "P-8F3F4397232C",
+        "name": "Page-a96d8b68624d4041a00295b0f311b804-3",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 13.34
+    },
+    {
+      "case": "Two pages are ordered, complete and non-overlapping",
+      "started_at": "2026-12-15T02:06:24.369459+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-97939E82F8FB",
+        "name": "Page-a96d8b68624d4041a00295b0f311b804-4",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 21,
+        "sku": "P-97939E82F8FB",
+        "name": "Page-a96d8b68624d4041a00295b0f311b804-4",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 11.058
+    },
+    {
+      "case": "Two pages are ordered, complete and non-overlapping",
+      "started_at": "2026-12-15T02:06:24.380610+00:00",
+      "method": "GET",
+      "path": "/api/products?q=Page-a96d8b68624d4041a00295b0f311b804&limit=2&offset=0",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "items": [
+          {
+            "id": 17,
+            "sku": "P-1618AB85C900",
+            "name": "Page-a96d8b68624d4041a00295b0f311b804-0",
+            "price": 25000,
+            "stock": 10
+          },
+          {
+            "id": 18,
+            "sku": "P-560CC8DAED81",
+            "name": "Page-a96d8b68624d4041a00295b0f311b804-1",
+            "price": 25000,
+            "stock": 10
+          }
+        ],
+        "total": 5,
+        "limit": 2,
+        "offset": 0
+      },
+      "duration_ms": 2.562
+    },
+    {
+      "case": "Two pages are ordered, complete and non-overlapping",
+      "started_at": "2026-12-15T02:06:24.383257+00:00",
+      "method": "GET",
+      "path": "/api/products?q=Page-a96d8b68624d4041a00295b0f311b804&limit=3&offset=2",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "items": [
+          {
+            "id": 19,
+            "sku": "P-4D1178449729",
+            "name": "Page-a96d8b68624d4041a00295b0f311b804-2",
+            "price": 25000,
+            "stock": 10
+          },
+          {
+            "id": 20,
+            "sku": "P-8F3F4397232C",
+            "name": "Page-a96d8b68624d4041a00295b0f311b804-3",
+            "price": 25000,
+            "stock": 10
+          },
+          {
+            "id": 21,
+            "sku": "P-97939E82F8FB",
+            "name": "Page-a96d8b68624d4041a00295b0f311b804-4",
+            "price": 25000,
+            "stock": 10
+          }
+        ],
+        "total": 5,
+        "limit": 3,
+        "offset": 2
+      },
+      "duration_ms": 2.276
+    },
+    {
+      "case": "Offset beyond results returns an empty page",
+      "started_at": "2026-12-15T02:06:24.385634+00:00",
+      "method": "GET",
+      "path": "/api/products?offset=999999",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "items": [],
+        "total": 21,
+        "limit": 20,
+        "offset": 999999
+      },
+      "duration_ms": 2.207
+    },
+    {
+      "case": "Reject query limit=0",
+      "started_at": "2026-12-15T02:06:24.387918+00:00",
+      "method": "GET",
+      "path": "/api/products?limit=0",
+      "request_body": null,
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "query",
+              "limit"
+            ],
+            "msg": "Input should be greater than or equal to 1",
+            "input": "0",
+            "ctx": {
+              "ge": 1
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.275
+    },
+    {
+      "case": "Reject query limit=101",
+      "started_at": "2026-12-15T02:06:24.389275+00:00",
+      "method": "GET",
+      "path": "/api/products?limit=101",
+      "request_body": null,
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "less_than_equal",
+            "loc": [
+              "query",
+              "limit"
+            ],
+            "msg": "Input should be less than or equal to 100",
+            "input": "101",
+            "ctx": {
+              "le": 100
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.199
+    },
+    {
+      "case": "Reject query limit=text",
+      "started_at": "2026-12-15T02:06:24.390545+00:00",
+      "method": "GET",
+      "path": "/api/products?limit=text",
+      "request_body": null,
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_parsing",
+            "loc": [
+              "query",
+              "limit"
+            ],
+            "msg": "Input should be a valid integer, unable to parse string as an integer",
+            "input": "text"
+          }
+        ]
+      },
+      "duration_ms": 1.248
+    },
+    {
+      "case": "Reject query offset=-1",
+      "started_at": "2026-12-15T02:06:24.391873+00:00",
+      "method": "GET",
+      "path": "/api/products?offset=-1",
+      "request_body": null,
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "query",
+              "offset"
+            ],
+            "msg": "Input should be greater than or equal to 0",
+            "input": "-1",
+            "ctx": {
+              "ge": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.376
+    },
+    {
+      "case": "Reject query offset=1.5",
+      "started_at": "2026-12-15T02:06:24.393320+00:00",
+      "method": "GET",
+      "path": "/api/products?offset=1.5",
+      "request_body": null,
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_parsing",
+            "loc": [
+              "query",
+              "offset"
+            ],
+            "msg": "Input should be a valid integer, unable to parse string as an integer",
+            "input": "1.5"
+          }
+        ]
+      },
+      "duration_ms": 1.198
+    },
+    {
+      "case": "Order calculates total, reduces stock and returns Location",
+      "started_at": "2026-12-15T02:06:24.394621+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-D5446045796B",
+        "name": "Sandbox product",
+        "price": 35000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 22,
+        "sku": "P-D5446045796B",
+        "name": "Sandbox product",
+        "price": 35000,
+        "stock": 10
+      },
+      "duration_ms": 12.175
+    },
+    {
+      "case": "Order calculates total, reduces stock and returns Location",
+      "started_at": "2026-12-15T02:06:24.406880+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 22,
+        "stock": 1000190,
+        "orders": 0,
+        "revenue": 0
+      },
+      "duration_ms": 3.205
+    },
+    {
+      "case": "Order calculates total, reduces stock and returns Location",
+      "started_at": "2026-12-15T02:06:24.410198+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 22,
+        "quantity": 3,
+        "request_key": "8f43ef6b-bbc0-407e-9944-7055464ab1bb"
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 1,
+        "product_id": 22,
+        "quantity": 3,
+        "unit_price": 35000,
+        "total": 105000,
+        "request_key": "8f43ef6b-bbc0-407e-9944-7055464ab1bb"
+      },
+      "duration_ms": 12.927
+    },
+    {
+      "case": "Order calculates total, reduces stock and returns Location",
+      "started_at": "2026-12-15T02:06:24.423190+00:00",
+      "method": "GET",
+      "path": "/api/products/22",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 22,
+        "sku": "P-D5446045796B",
+        "name": "Sandbox product",
+        "price": 35000,
+        "stock": 7
+      },
+      "duration_ms": 2.361
+    },
+    {
+      "case": "Order calculates total, reduces stock and returns Location",
+      "started_at": "2026-12-15T02:06:24.425621+00:00",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 1,
+        "product_id": 22,
+        "quantity": 3,
+        "unit_price": 35000,
+        "total": 105000,
+        "request_key": "8f43ef6b-bbc0-407e-9944-7055464ab1bb"
+      },
+      "duration_ms": 2.568
+    },
+    {
+      "case": "Order calculates total, reduces stock and returns Location",
+      "started_at": "2026-12-15T02:06:24.428240+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 22,
+        "stock": 1000187,
+        "orders": 1,
+        "revenue": 105000
+      },
+      "duration_ms": 2.322
+    },
+    {
+      "case": "Insufficient stock returns 409 with no order or stock change",
+      "started_at": "2026-12-15T02:06:24.430678+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-8D7139FCE0F3",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 2
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 23,
+        "sku": "P-8D7139FCE0F3",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 2
+      },
+      "duration_ms": 12.073
+    },
+    {
+      "case": "Insufficient stock returns 409 with no order or stock change",
+      "started_at": "2026-12-15T02:06:24.442809+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 23,
+        "stock": 1000189,
+        "orders": 1,
+        "revenue": 105000
+      },
+      "duration_ms": 2.554
+    },
+    {
+      "case": "Insufficient stock returns 409 with no order or stock change",
+      "started_at": "2026-12-15T02:06:24.445457+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 23,
+        "quantity": 3,
+        "request_key": "dca4e2e7-4720-453c-b99c-4776a1c17f84"
+      },
+      "expected_status": 409,
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 2.588
+    },
+    {
+      "case": "Insufficient stock returns 409 with no order or stock change",
+      "started_at": "2026-12-15T02:06:24.448113+00:00",
+      "method": "GET",
+      "path": "/api/products/23",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 23,
+        "sku": "P-8D7139FCE0F3",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 2
+      },
+      "duration_ms": 2.349
+    },
+    {
+      "case": "Insufficient stock returns 409 with no order or stock change",
+      "started_at": "2026-12-15T02:06:24.450520+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 23,
+        "stock": 1000189,
+        "orders": 1,
+        "revenue": 105000
+      },
+      "duration_ms": 2.268
+    },
+    {
+      "case": "Retry same request key returns same order without decrementing twice",
+      "started_at": "2026-12-15T02:06:24.452908+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-0ECF85C15B76",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 24,
+        "sku": "P-0ECF85C15B76",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.157
+    },
+    {
+      "case": "Retry same request key returns same order without decrementing twice",
+      "started_at": "2026-12-15T02:06:24.465167+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 24,
+        "quantity": 2,
+        "request_key": "7da072c7-01a9-490d-8a3e-762709f31f61"
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 2,
+        "product_id": 24,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7da072c7-01a9-490d-8a3e-762709f31f61"
+      },
+      "duration_ms": 12.345
+    },
+    {
+      "case": "Retry same request key returns same order without decrementing twice",
+      "started_at": "2026-12-15T02:06:24.477585+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 24,
+        "quantity": 2,
+        "request_key": "7da072c7-01a9-490d-8a3e-762709f31f61"
+      },
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 2,
+        "product_id": 24,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7da072c7-01a9-490d-8a3e-762709f31f61"
+      },
+      "duration_ms": 2.618
+    },
+    {
+      "case": "Retry same request key returns same order without decrementing twice",
+      "started_at": "2026-12-15T02:06:24.480274+00:00",
+      "method": "GET",
+      "path": "/api/products/24",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 24,
+        "sku": "P-0ECF85C15B76",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 8
+      },
+      "duration_ms": 2.407
+    },
+    {
+      "case": "Reusing request key with a different quantity returns 409",
+      "started_at": "2026-12-15T02:06:24.482801+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-B38535505C85",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 25,
+        "sku": "P-B38535505C85",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.126
+    },
+    {
+      "case": "Reusing request key with a different quantity returns 409",
+      "started_at": "2026-12-15T02:06:24.495030+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 25,
+        "quantity": 2,
+        "request_key": "da78b6a8-4c43-447f-aeaf-5570676c05e7"
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 3,
+        "product_id": 25,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "da78b6a8-4c43-447f-aeaf-5570676c05e7"
+      },
+      "duration_ms": 12.295
+    },
+    {
+      "case": "Reusing request key with a different quantity returns 409",
+      "started_at": "2026-12-15T02:06:24.507396+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 25,
+        "quantity": 3,
+        "request_key": "da78b6a8-4c43-447f-aeaf-5570676c05e7"
+      },
+      "expected_status": 409,
+      "status": 409,
+      "response": {
+        "detail": "request_key_conflict"
+      },
+      "duration_ms": 2.479
+    },
+    {
+      "case": "Reusing request key with a different quantity returns 409",
+      "started_at": "2026-12-15T02:06:24.509939+00:00",
+      "method": "GET",
+      "path": "/api/products/25",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 25,
+        "sku": "P-B38535505C85",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 8
+      },
+      "duration_ms": 2.872
+    },
+    {
+      "case": "Order retains original price after product price changes",
+      "started_at": "2026-12-15T02:06:24.512962+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-F99B410C31A0",
+        "name": "Sandbox product",
+        "price": 1000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 26,
+        "sku": "P-F99B410C31A0",
+        "name": "Sandbox product",
+        "price": 1000,
+        "stock": 10
+      },
+      "duration_ms": 12.453
+    },
+    {
+      "case": "Order retains original price after product price changes",
+      "started_at": "2026-12-15T02:06:24.525518+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 26,
+        "quantity": 2,
+        "request_key": "d08629da-3a50-49aa-905e-fdcfecc9e8af"
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 4,
+        "product_id": 26,
+        "quantity": 2,
+        "unit_price": 1000,
+        "total": 2000,
+        "request_key": "d08629da-3a50-49aa-905e-fdcfecc9e8af"
+      },
+      "duration_ms": 12.546
+    },
+    {
+      "case": "Order retains original price after product price changes",
+      "started_at": "2026-12-15T02:06:24.538196+00:00",
+      "method": "PATCH",
+      "path": "/api/products/26",
+      "request_body": {
+        "price": 9999
+      },
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 26,
+        "sku": "P-F99B410C31A0",
+        "name": "Sandbox product",
+        "price": 9999,
+        "stock": 8
+      },
+      "duration_ms": 12.533
+    },
+    {
+      "case": "Order retains original price after product price changes",
+      "started_at": "2026-12-15T02:06:24.550820+00:00",
+      "method": "GET",
+      "path": "/api/orders/4",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 4,
+        "product_id": 26,
+        "quantity": 2,
+        "unit_price": 1000,
+        "total": 2000,
+        "request_key": "d08629da-3a50-49aa-905e-fdcfecc9e8af"
+      },
+      "duration_ms": 2.6
+    },
+    {
+      "case": "Delete a product referenced by orders returns 409",
+      "started_at": "2026-12-15T02:06:24.553532+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-77EBCE6E86BF",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 27,
+        "sku": "P-77EBCE6E86BF",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.688
+    },
+    {
+      "case": "Delete a product referenced by orders returns 409",
+      "started_at": "2026-12-15T02:06:24.566346+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 27,
+        "quantity": 1,
+        "request_key": "f8f1ee51-fd6b-4f9a-9d6d-1e7011fbc7d9"
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 5,
+        "product_id": 27,
+        "quantity": 1,
+        "unit_price": 25000,
+        "total": 25000,
+        "request_key": "f8f1ee51-fd6b-4f9a-9d6d-1e7011fbc7d9"
+      },
+      "duration_ms": 13.176
+    },
+    {
+      "case": "Delete a product referenced by orders returns 409",
+      "started_at": "2026-12-15T02:06:24.579615+00:00",
+      "method": "DELETE",
+      "path": "/api/products/27",
+      "request_body": null,
+      "expected_status": 409,
+      "status": 409,
+      "response": {
+        "detail": "product_has_orders"
+      },
+      "duration_ms": 3.031
+    },
+    {
+      "case": "Delete a product referenced by orders returns 409",
+      "started_at": "2026-12-15T02:06:24.582708+00:00",
+      "method": "GET",
+      "path": "/api/products/27",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 27,
+        "sku": "P-77EBCE6E86BF",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 9
+      },
+      "duration_ms": 2.422
+    },
+    {
+      "case": "Unknown product in order returns 404",
+      "started_at": "2026-12-15T02:06:24.585303+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 999999999,
+        "quantity": 1,
+        "request_key": "901faff7-0998-4f4b-8682-406b0fd32f52"
+      },
+      "expected_status": 404,
+      "status": 404,
+      "response": {
+        "detail": "product_not_found"
+      },
+      "duration_ms": 2.611
+    },
+    {
+      "case": "Unknown order returns 404",
+      "started_at": "2026-12-15T02:06:24.588035+00:00",
+      "method": "GET",
+      "path": "/api/orders/999999999",
+      "request_body": null,
+      "expected_status": 404,
+      "status": 404,
+      "response": {
+        "detail": "order_not_found"
+      },
+      "duration_ms": 2.629
+    },
+    {
+      "case": "Reject order zero quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.590790+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-0869EB3FD5B4",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 28,
+        "sku": "P-0869EB3FD5B4",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.657
+    },
+    {
+      "case": "Reject order zero quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.603508+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 28,
+        "stock": 1000232,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.603
+    },
+    {
+      "case": "Reject order zero quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.606196+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 28,
+        "quantity": 0,
+        "request_key": "dabecf72-bef9-47c5-88ee-5bcea5036adc"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than",
+            "loc": [
+              "body",
+              "quantity"
+            ],
+            "msg": "Input should be greater than 0",
+            "input": 0,
+            "ctx": {
+              "gt": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.59
+    },
+    {
+      "case": "Reject order zero quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.607854+00:00",
+      "method": "GET",
+      "path": "/api/products/28",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 28,
+        "sku": "P-0869EB3FD5B4",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.553
+    },
+    {
+      "case": "Reject order zero quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.610466+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 28,
+        "stock": 1000232,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.543
+    },
+    {
+      "case": "Reject order negative quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.613145+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-E547C14BCF89",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 29,
+        "sku": "P-E547C14BCF89",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 13.391
+    },
+    {
+      "case": "Reject order negative quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.626700+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 29,
+        "stock": 1000242,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 3.261
+    },
+    {
+      "case": "Reject order negative quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.630070+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 29,
+        "quantity": -1,
+        "request_key": "c351de6a-ea46-4bb1-8fd8-21f242cf0033"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than",
+            "loc": [
+              "body",
+              "quantity"
+            ],
+            "msg": "Input should be greater than 0",
+            "input": -1,
+            "ctx": {
+              "gt": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.809
+    },
+    {
+      "case": "Reject order negative quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.631967+00:00",
+      "method": "GET",
+      "path": "/api/products/29",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 29,
+        "sku": "P-E547C14BCF89",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 3.245
+    },
+    {
+      "case": "Reject order negative quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.635289+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 29,
+        "stock": 1000242,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.779
+    },
+    {
+      "case": "Reject order float quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.638201+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-C6CA5A09BE4F",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 30,
+        "sku": "P-C6CA5A09BE4F",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.988
+    },
+    {
+      "case": "Reject order float quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.651281+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 30,
+        "stock": 1000252,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 3.09
+    },
+    {
+      "case": "Reject order float quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.654474+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 30,
+        "quantity": 1.5,
+        "request_key": "f1917224-5ad0-400a-8e37-afb73bf03568"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "quantity"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": 1.5
+          }
+        ]
+      },
+      "duration_ms": 1.677
+    },
+    {
+      "case": "Reject order float quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.656217+00:00",
+      "method": "GET",
+      "path": "/api/products/30",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 30,
+        "sku": "P-C6CA5A09BE4F",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.601
+    },
+    {
+      "case": "Reject order float quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.658874+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 30,
+        "stock": 1000252,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.4
+    },
+    {
+      "case": "Reject order string quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.661396+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-4A8BB61D3B1E",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 31,
+        "sku": "P-4A8BB61D3B1E",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 14.735
+    },
+    {
+      "case": "Reject order string quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.676187+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 31,
+        "stock": 1000262,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.53
+    },
+    {
+      "case": "Reject order string quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.678805+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 31,
+        "quantity": "1",
+        "request_key": "89b5f4c8-3f54-4e6c-834e-e2e111239966"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "quantity"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": "1"
+          }
+        ]
+      },
+      "duration_ms": 1.268
+    },
+    {
+      "case": "Reject order string quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.680135+00:00",
+      "method": "GET",
+      "path": "/api/products/31",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 31,
+        "sku": "P-4A8BB61D3B1E",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.042
+    },
+    {
+      "case": "Reject order string quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.682228+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 31,
+        "stock": 1000262,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.455
+    },
+    {
+      "case": "Reject order boolean quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.684827+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-671219CC4633",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 32,
+        "sku": "P-671219CC4633",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.696
+    },
+    {
+      "case": "Reject order boolean quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.697581+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 32,
+        "stock": 1000272,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.227
+    },
+    {
+      "case": "Reject order boolean quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.699898+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 32,
+        "quantity": true,
+        "request_key": "4cb62a7a-8527-40b8-ac14-078d71d2490e"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "quantity"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": true
+          }
+        ]
+      },
+      "duration_ms": 1.287
+    },
+    {
+      "case": "Reject order boolean quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.701248+00:00",
+      "method": "GET",
+      "path": "/api/products/32",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 32,
+        "sku": "P-671219CC4633",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.13
+    },
+    {
+      "case": "Reject order boolean quantity; database unchanged",
+      "started_at": "2026-12-15T02:06:24.703432+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 32,
+        "stock": 1000272,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.129
+    },
+    {
+      "case": "Reject order quantity over 1000; database unchanged",
+      "started_at": "2026-12-15T02:06:24.705685+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-F07F7D3458BF",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 33,
+        "sku": "P-F07F7D3458BF",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 14.387
+    },
+    {
+      "case": "Reject order quantity over 1000; database unchanged",
+      "started_at": "2026-12-15T02:06:24.720149+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 33,
+        "stock": 1000282,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.324
+    },
+    {
+      "case": "Reject order quantity over 1000; database unchanged",
+      "started_at": "2026-12-15T02:06:24.722580+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 33,
+        "quantity": 1001,
+        "request_key": "15853763-c0ad-4e3c-a56b-01adc325ee67"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "less_than_equal",
+            "loc": [
+              "body",
+              "quantity"
+            ],
+            "msg": "Input should be less than or equal to 1000",
+            "input": 1001,
+            "ctx": {
+              "le": 1000
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.424
+    },
+    {
+      "case": "Reject order quantity over 1000; database unchanged",
+      "started_at": "2026-12-15T02:06:24.724079+00:00",
+      "method": "GET",
+      "path": "/api/products/33",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 33,
+        "sku": "P-F07F7D3458BF",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.312
+    },
+    {
+      "case": "Reject order quantity over 1000; database unchanged",
+      "started_at": "2026-12-15T02:06:24.726447+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 33,
+        "stock": 1000282,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 1.99
+    },
+    {
+      "case": "Reject order zero product ID; database unchanged",
+      "started_at": "2026-12-15T02:06:24.728541+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-A20C938DFB73",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 34,
+        "sku": "P-A20C938DFB73",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.79
+    },
+    {
+      "case": "Reject order zero product ID; database unchanged",
+      "started_at": "2026-12-15T02:06:24.741413+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 34,
+        "stock": 1000292,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.532
+    },
+    {
+      "case": "Reject order zero product ID; database unchanged",
+      "started_at": "2026-12-15T02:06:24.744030+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 0,
+        "quantity": 1,
+        "request_key": "55928f6f-f6e0-4c27-9e1b-0191ec864bd1"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than",
+            "loc": [
+              "body",
+              "product_id"
+            ],
+            "msg": "Input should be greater than 0",
+            "input": 0,
+            "ctx": {
+              "gt": 0
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.274
+    },
+    {
+      "case": "Reject order zero product ID; database unchanged",
+      "started_at": "2026-12-15T02:06:24.745366+00:00",
+      "method": "GET",
+      "path": "/api/products/34",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 34,
+        "sku": "P-A20C938DFB73",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.824
+    },
+    {
+      "case": "Reject order zero product ID; database unchanged",
+      "started_at": "2026-12-15T02:06:24.748247+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 34,
+        "stock": 1000292,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.75
+    },
+    {
+      "case": "Reject order boolean product ID; database unchanged",
+      "started_at": "2026-12-15T02:06:24.751113+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-831342271BB7",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 35,
+        "sku": "P-831342271BB7",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.226
+    },
+    {
+      "case": "Reject order boolean product ID; database unchanged",
+      "started_at": "2026-12-15T02:06:24.763396+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 35,
+        "stock": 1000302,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.074
+    },
+    {
+      "case": "Reject order boolean product ID; database unchanged",
+      "started_at": "2026-12-15T02:06:24.765551+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": true,
+        "quantity": 1,
+        "request_key": "4d38b6ac-2bd9-4155-b070-1288dd5c80b2"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "int_type",
+            "loc": [
+              "body",
+              "product_id"
+            ],
+            "msg": "Input should be a valid integer",
+            "input": true
+          }
+        ]
+      },
+      "duration_ms": 1.23
+    },
+    {
+      "case": "Reject order boolean product ID; database unchanged",
+      "started_at": "2026-12-15T02:06:24.766843+00:00",
+      "method": "GET",
+      "path": "/api/products/35",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 35,
+        "sku": "P-831342271BB7",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.168
+    },
+    {
+      "case": "Reject order boolean product ID; database unchanged",
+      "started_at": "2026-12-15T02:06:24.769067+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 35,
+        "stock": 1000302,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.197
+    },
+    {
+      "case": "Reject order short request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.771371+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-565D8252128B",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 36,
+        "sku": "P-565D8252128B",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 12.892
+    },
+    {
+      "case": "Reject order short request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.784335+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 36,
+        "stock": 1000312,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 3.377
+    },
+    {
+      "case": "Reject order short request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.787834+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 36,
+        "quantity": 1,
+        "request_key": "short"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "request_key"
+            ],
+            "msg": "String should have at least 8 characters",
+            "input": "short",
+            "ctx": {
+              "min_length": 8
+            }
+          }
+        ]
+      },
+      "duration_ms": 2.073
+    },
+    {
+      "case": "Reject order short request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.790435+00:00",
+      "method": "GET",
+      "path": "/api/products/36",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 36,
+        "sku": "P-565D8252128B",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 3.332
+    },
+    {
+      "case": "Reject order short request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.793844+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 36,
+        "stock": 1000312,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.538
+    },
+    {
+      "case": "Reject order long request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.796516+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-183429B499F4",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 37,
+        "sku": "P-183429B499F4",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 13.215
+    },
+    {
+      "case": "Reject order long request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.809795+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 37,
+        "stock": 1000322,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.688
+    },
+    {
+      "case": "Reject order long request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.812598+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 37,
+        "quantity": 1,
+        "request_key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_long",
+            "loc": [
+              "body",
+              "request_key"
+            ],
+            "msg": "String should have at most 64 characters",
+            "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "ctx": {
+              "max_length": 64
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.548
+    },
+    {
+      "case": "Reject order long request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.814260+00:00",
+      "method": "GET",
+      "path": "/api/products/37",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 37,
+        "sku": "P-183429B499F4",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.423
+    },
+    {
+      "case": "Reject order long request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.816748+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 37,
+        "stock": 1000322,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.797
+    },
+    {
+      "case": "Reject order invalid request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.819715+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-0A800AD8191E",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 38,
+        "sku": "P-0A800AD8191E",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 13.212
+    },
+    {
+      "case": "Reject order invalid request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.833000+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 38,
+        "stock": 1000332,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.733
+    },
+    {
+      "case": "Reject order invalid request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.835852+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 38,
+        "quantity": 1,
+        "request_key": "bad key!"
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "body",
+              "request_key"
+            ],
+            "msg": "String should match pattern '^[a-zA-Z0-9-]+$'",
+            "input": "bad key!",
+            "ctx": {
+              "pattern": "^[a-zA-Z0-9-]+$"
+            }
+          }
+        ]
+      },
+      "duration_ms": 1.642
+    },
+    {
+      "case": "Reject order invalid request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.837591+00:00",
+      "method": "GET",
+      "path": "/api/products/38",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 38,
+        "sku": "P-0A800AD8191E",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.941
+    },
+    {
+      "case": "Reject order invalid request key; database unchanged",
+      "started_at": "2026-12-15T02:06:24.840705+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 38,
+        "stock": 1000332,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.97
+    },
+    {
+      "case": "Reject order unknown order field; database unchanged",
+      "started_at": "2026-12-15T02:06:24.843822+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-91EAE4B2FEA5",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 39,
+        "sku": "P-91EAE4B2FEA5",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 13.844
+    },
+    {
+      "case": "Reject order unknown order field; database unchanged",
+      "started_at": "2026-12-15T02:06:24.857763+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 39,
+        "stock": 1000342,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.887
+    },
+    {
+      "case": "Reject order unknown order field; database unchanged",
+      "started_at": "2026-12-15T02:06:24.860775+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 39,
+        "quantity": 1,
+        "request_key": "78646639-c52c-46b7-b88c-25d738fd8bba",
+        "extra": true
+      },
+      "expected_status": 422,
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "extra"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": true
+          }
+        ]
+      },
+      "duration_ms": 1.609
+    },
+    {
+      "case": "Reject order unknown order field; database unchanged",
+      "started_at": "2026-12-15T02:06:24.862460+00:00",
+      "method": "GET",
+      "path": "/api/products/39",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 39,
+        "sku": "P-91EAE4B2FEA5",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 2.556
+    },
+    {
+      "case": "Reject order unknown order field; database unchanged",
+      "started_at": "2026-12-15T02:06:24.865090+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 39,
+        "stock": 1000342,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 2.825
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.868058+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-6066DBC4661B",
+        "name": "Sandbox product",
+        "price": 1234,
+        "stock": 5
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 40,
+        "sku": "P-6066DBC4661B",
+        "name": "Sandbox product",
+        "price": 1234,
+        "stock": 5
+      },
+      "duration_ms": 13.906
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.882042+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 40,
+        "stock": 1000347,
+        "orders": 5,
+        "revenue": 232000
+      },
+      "duration_ms": 3.318
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.885827+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-0-38ae2122-a540-443b-b98b-89fbed509a11"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 201,
+      "response": {
+        "id": 6,
+        "product_id": 40,
+        "quantity": 1,
+        "unit_price": 1234,
+        "total": 1234,
+        "request_key": "concurrent-0-38ae2122-a540-443b-b98b-89fbed509a11"
+      },
+      "duration_ms": 16.538
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.889227+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-7-c0084f3e-2908-4f82-a82c-3e32e2dcc056"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 201,
+      "response": {
+        "id": 7,
+        "product_id": 40,
+        "quantity": 1,
+        "unit_price": 1234,
+        "total": 1234,
+        "request_key": "concurrent-7-c0084f3e-2908-4f82-a82c-3e32e2dcc056"
+      },
+      "duration_ms": 16.532
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.902551+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-10-fee73079-e53f-476a-9f42-757fbf906b74"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 201,
+      "response": {
+        "id": 8,
+        "product_id": 40,
+        "quantity": 1,
+        "unit_price": 1234,
+        "total": 1234,
+        "request_key": "concurrent-10-fee73079-e53f-476a-9f42-757fbf906b74"
+      },
+      "duration_ms": 6.669
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.886189+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-1-4260c202-a281-4669-b66f-5080d1ca82e5"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 201,
+      "response": {
+        "id": 9,
+        "product_id": 40,
+        "quantity": 1,
+        "unit_price": 1234,
+        "total": 1234,
+        "request_key": "concurrent-1-4260c202-a281-4669-b66f-5080d1ca82e5"
+      },
+      "duration_ms": 26.732
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.887161+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-3-39bc5421-56f8-416f-8685-221dcf88193d"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 201,
+      "response": {
+        "id": 10,
+        "product_id": 40,
+        "quantity": 1,
+        "unit_price": 1234,
+        "total": 1234,
+        "request_key": "concurrent-3-39bc5421-56f8-416f-8685-221dcf88193d"
+      },
+      "duration_ms": 30.966
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.913028+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-13-6d2ede88-8c1e-4e43-bc8d-ce2b12ef1831"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 5.892
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.909300+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-12-f25bb8f8-dd79-45fa-9014-dddcdf9b065d"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 11.77
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.918242+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-14-448ffaf1-22a4-4c92-8b37-d07e7a59c38b"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 3.616
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.905850+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-11-cc171e96-f4ae-4459-901b-b3964716e52d"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 20.84
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.886554+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-2-775fb6e1-c1cf-4f87-b468-6514ce28dda7"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 40.795
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.887445+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-4-397d5d3e-a238-4f9a-8234-e36091b40b01"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 42.792
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.888611+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-6-b7491ffa-c820-49c7-8883-c61ce9d61c58"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 43.225
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.890559+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-9-33dd55a9-24a3-4acd-9860-0b1712280caa"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 41.844
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.888256+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-5-7e77b1d9-3a13-4eac-b73a-9c63200a7572"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 64.23
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.890339+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 40,
+        "quantity": 1,
+        "request_key": "concurrent-8-ade1a1f8-4f71-4cdb-92b1-58922bde49cb"
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "status": 409,
+      "response": {
+        "detail": "insufficient_stock"
+      },
+      "duration_ms": 68.702
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.960016+00:00",
+      "method": "GET",
+      "path": "/api/products/40",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 40,
+        "sku": "P-6066DBC4661B",
+        "name": "Sandbox product",
+        "price": 1234,
+        "stock": 0
+      },
+      "duration_ms": 2.124
+    },
+    {
+      "case": "15 simultaneous purchases for stock 5: exactly 5 orders, no overselling",
+      "started_at": "2026-12-15T02:06:24.962194+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 40,
+        "stock": 1000342,
+        "orders": 10,
+        "revenue": 238170
+      },
+      "duration_ms": 2.089
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.964402+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-62D984798ECF",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 41,
+        "sku": "P-62D984798ECF",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 13.449
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.977925+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 41,
+        "stock": 1000352,
+        "orders": 10,
+        "revenue": 238170
+      },
+      "duration_ms": 2.449
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.981298+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 41,
+        "quantity": 2,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "status": 201,
+      "response": {
+        "id": 11,
+        "product_id": 41,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "duration_ms": 13.602
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.983209+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 41,
+        "quantity": 2,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "status": 200,
+      "response": {
+        "id": 11,
+        "product_id": 41,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "duration_ms": 12.963
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.982050+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 41,
+        "quantity": 2,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "status": 200,
+      "response": {
+        "id": 11,
+        "product_id": 41,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "duration_ms": 16.314
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.984936+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 41,
+        "quantity": 2,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "status": 200,
+      "response": {
+        "id": 11,
+        "product_id": 41,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "duration_ms": 15.297
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.980982+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 41,
+        "quantity": 2,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "status": 200,
+      "response": {
+        "id": 11,
+        "product_id": 41,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "duration_ms": 23.465
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.980708+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 41,
+        "quantity": 2,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "status": 200,
+      "response": {
+        "id": 11,
+        "product_id": 41,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "duration_ms": 24.762
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.982435+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 41,
+        "quantity": 2,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "status": 200,
+      "response": {
+        "id": 11,
+        "product_id": 41,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "duration_ms": 26.546
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.985698+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 41,
+        "quantity": 2,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "status": 200,
+      "response": {
+        "id": 11,
+        "product_id": 41,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "duration_ms": 24.545
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.983997+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 41,
+        "quantity": 2,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "status": 200,
+      "response": {
+        "id": 11,
+        "product_id": 41,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "duration_ms": 41.419
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:24.983659+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 41,
+        "quantity": 2,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "status": 200,
+      "response": {
+        "id": 11,
+        "product_id": 41,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7bb71b7c-dc76-4dff-9558-7e231b289a41"
+      },
+      "duration_ms": 67.975
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:25.053174+00:00",
+      "method": "GET",
+      "path": "/api/products/41",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 41,
+        "sku": "P-62D984798ECF",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 8
+      },
+      "duration_ms": 3.256
+    },
+    {
+      "case": "10 concurrent retries with one key create only one order",
+      "started_at": "2026-12-15T02:06:25.056505+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 41,
+        "stock": 1000350,
+        "orders": 11,
+        "revenue": 288170
+      },
+      "duration_ms": 3.751
+    },
+    {
+      "case": "Delete returns 204; subsequent read and delete return 404",
+      "started_at": "2026-12-15T02:06:25.060420+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-D9540ED10402",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 42,
+        "sku": "P-D9540ED10402",
+        "name": "Sandbox product",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 15.021
+    },
+    {
+      "case": "Delete returns 204; subsequent read and delete return 404",
+      "started_at": "2026-12-15T02:06:25.075570+00:00",
+      "method": "DELETE",
+      "path": "/api/products/42",
+      "request_body": null,
+      "expected_status": 204,
+      "status": 204,
+      "response": null,
+      "duration_ms": 13.946
+    },
+    {
+      "case": "Delete returns 204; subsequent read and delete return 404",
+      "started_at": "2026-12-15T02:06:25.089580+00:00",
+      "method": "GET",
+      "path": "/api/products/42",
+      "request_body": null,
+      "expected_status": 404,
+      "status": 404,
+      "response": {
+        "detail": "product_not_found"
+      },
+      "duration_ms": 2.69
+    },
+    {
+      "case": "Delete returns 204; subsequent read and delete return 404",
+      "started_at": "2026-12-15T02:06:25.092346+00:00",
+      "method": "DELETE",
+      "path": "/api/products/42",
+      "request_body": null,
+      "expected_status": 404,
+      "status": 404,
+      "response": {
+        "detail": "product_not_found"
+      },
+      "duration_ms": 2.671
+    },
+    {
+      "case": "Restart Python server preserves product, order and inventory totals",
+      "started_at": "2026-12-15T02:06:25.095142+00:00",
+      "method": "POST",
+      "path": "/api/products",
+      "request_body": {
+        "sku": "P-95792CA7BEB2",
+        "name": "Survive restart",
+        "price": 25000,
+        "stock": 10
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 43,
+        "sku": "P-95792CA7BEB2",
+        "name": "Survive restart",
+        "price": 25000,
+        "stock": 10
+      },
+      "duration_ms": 14.939
+    },
+    {
+      "case": "Restart Python server preserves product, order and inventory totals",
+      "started_at": "2026-12-15T02:06:25.110181+00:00",
+      "method": "POST",
+      "path": "/api/orders",
+      "request_body": {
+        "product_id": 43,
+        "quantity": 2,
+        "request_key": "7dc3412d-e564-4ee2-bf07-59f2bb61a8ed"
+      },
+      "expected_status": 201,
+      "status": 201,
+      "response": {
+        "id": 12,
+        "product_id": 43,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7dc3412d-e564-4ee2-bf07-59f2bb61a8ed"
+      },
+      "duration_ms": 12.557
+    },
+    {
+      "case": "Restart Python server preserves product, order and inventory totals",
+      "started_at": "2026-12-15T02:06:25.122801+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 42,
+        "stock": 1000358,
+        "orders": 12,
+        "revenue": 338170
+      },
+      "duration_ms": 2.592
+    },
+    {
+      "case": "Restart Python server preserves product, order and inventory totals",
+      "started_at": "2026-12-15T02:06:25.813865+00:00",
+      "method": "GET",
+      "path": "/api/stats",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "products": 42,
+        "stock": 1000358,
+        "orders": 12,
+        "revenue": 338170
+      },
+      "duration_ms": 3.312
+    },
+    {
+      "case": "Restart Python server preserves product, order and inventory totals",
+      "started_at": "2026-12-15T02:06:25.817244+00:00",
+      "method": "GET",
+      "path": "/api/products/43",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 43,
+        "sku": "P-95792CA7BEB2",
+        "name": "Survive restart",
+        "price": 25000,
+        "stock": 8
+      },
+      "duration_ms": 2.416
+    },
+    {
+      "case": "Restart Python server preserves product, order and inventory totals",
+      "started_at": "2026-12-15T02:06:25.819726+00:00",
+      "method": "GET",
+      "path": "/api/orders/12",
+      "request_body": null,
+      "expected_status": 200,
+      "status": 200,
+      "response": {
+        "id": 12,
+        "product_id": 43,
+        "quantity": 2,
+        "unit_price": 25000,
+        "total": 50000,
+        "request_key": "7dc3412d-e564-4ee2-bf07-59f2bb61a8ed"
+      },
+      "duration_ms": 2.516
+    }
+  ]
+}

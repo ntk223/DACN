@@ -3,6 +3,14 @@ name: OpenCode MCP testing
 on:
   workflow_dispatch:
     inputs:
+      scenario_pack:
+        description: 'Frozen spec pack path; empty runs the existing 15 scenarios'
+        type: string
+        default: ''
+      run_spec_mutations:
+        description: 'Run three backend mutants after a passing frozen spec baseline'
+        type: boolean
+        default: false
       mcp_server_url:
         description: 'Optional staging MCP URL; empty deploys a private CI gateway'
         type: string
@@ -25,6 +33,16 @@ on:
         default: false
   workflow_call:
     inputs:
+      gate_proof:
+        description: 'Intentional required-case failure on a disposable mutant; isolated demonstration only'
+        type: boolean
+        default: false
+      scenario_pack:
+        type: string
+        default: ''
+      run_spec_mutations:
+        type: boolean
+        default: false
       mcp_server_url:
         type: string
         default: ''
@@ -58,9 +76,9 @@ concurrency:
 jobs:
   agent:
     name: OpenCode MCP testing
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || (inputs.gate_proof && startsWith(github.ref, 'refs/heads/codex/gate-proof/')))
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7
         with:
@@ -76,13 +94,26 @@ jobs:
           python -m pip install uv==0.12.5
           uv sync --frozen --extra test --extra docker
           npm install --global @opencode/cli@2.4.5
+      - name: Verify frozen specification pack
+        if: inputs.scenario_pack != '' || inputs.run_spec_mutations
+        env:
+          SCENARIO_PACK: ${{ inputs.scenario_pack }}
+        run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/spec_suite.py check --pack "$SCENARIO_PACK"
       - name: Build Sandbox test image
         if: inputs.mcp_server_url == ''
         run: docker build -t sandbox-kit/sandbox:w2 -f sandbox-image/Dockerfile .
       - name: Deploy private Sandbox gateway
         id: deploy
         if: inputs.mcp_server_url == ''
-        run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/local_gateway.py start --output-dir .run/mcp-testing-deployment
+        env:
+          GATE_PROOF: ${{ inputs.gate_proof && 'true' || 'false' }}
+        shell: bash
+        run: |
+          args=()
+          if [ "$GATE_PROOF" = true ]; then
+            args+=(--mutation unicode_loss)
+          fi
+          uv run --frozen --extra test --extra docker python mcp-testing/scripts/local_gateway.py start --output-dir .run/mcp-testing-deployment "${args[@]}"
       - name: Health check and OpenCode MCP scenarios
         timeout-minutes: 30
         env:
@@ -97,7 +128,32 @@ jobs:
           MCP_AUTH_REQUIRED: ${{ inputs.mcp_auth_required && 'true' || 'false' }}
           TEST_TIMEOUT_SECONDS: '300'
           MAX_LLM_STEPS: '30'
-        run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/run_tests.py --output-dir artifacts/mcp-agent
+          SCENARIO_PACK: ${{ inputs.scenario_pack }}
+          GATE_PROOF: ${{ inputs.gate_proof && 'true' || 'false' }}
+        shell: bash
+        run: |
+          args=()
+          if [ -n "$SCENARIO_PACK" ]; then
+            args+=(--scenario-pack "$SCENARIO_PACK")
+          fi
+          if [ "$GATE_PROOF" = true ]; then
+            args+=(--case MCP_SPEC_002)
+          fi
+          uv run --frozen --extra test --extra docker python mcp-testing/scripts/run_tests.py --output-dir artifacts/mcp-agent "${args[@]}"
+      - name: Verify detection of real backend mutations
+        if: inputs.run_spec_mutations && inputs.scenario_pack != ''
+        timeout-minutes: 8
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.VIETTEL_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://netmind.viettel.vn/gateway/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'zai-org/GLM-5.3-Flash' }}
+          SCENARIO_PACK: ${{ inputs.scenario_pack }}
+          MAX_LLM_STEPS: '30'
+          TEST_TIMEOUT_SECONDS: '300'
+        run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/mutation_campaign.py run --pack "$SCENARIO_PACK" --baseline-report artifacts/mcp-agent/report.json --output-dir artifacts/spec-mutations
+      - name: Clean owned mutation deployments
+        if: always() && inputs.run_spec_mutations
+        run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/mutation_campaign.py cleanup --output-dir artifacts/spec-mutations
       - name: Clean owned deployment even after failure
         if: always() && inputs.mcp_server_url == ''
         run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/local_gateway.py stop --output-dir .run/mcp-testing-deployment
@@ -112,16 +168,22 @@ jobs:
           if [ -f .run/mcp-testing-deployment/cleanup.json ]; then
             cat .run/mcp-testing-deployment/cleanup.json >> "$GITHUB_STEP_SUMMARY"
           fi
+          if [ -f artifacts/spec-mutations/summary.md ]; then
+            cat artifacts/spec-mutations/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Upload MCP testing evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: opencode-mcp-${{ github.run_id }}-${{ github.run_attempt }}
+          name: opencode-mcp-${{ inputs.gate_proof && 'gate-proof' || (inputs.scenario_pack != '' && 'spec' || 'regression') }}-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 14
           if-no-files-found: warn
           path: |
             artifacts/mcp-agent/**
+            artifacts/spec-mutations/**
             .run/mcp-testing-deployment/server.log
             .run/mcp-testing-deployment/cleanup.json
             !artifacts/mcp-agent/**/data/**
             !artifacts/mcp-agent/**/*.sqlite*
+            !artifacts/spec-mutations/**/data/**
+            !artifacts/spec-mutations/**/*.sqlite*

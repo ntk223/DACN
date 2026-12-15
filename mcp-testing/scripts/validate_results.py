@@ -156,6 +156,9 @@ def validate(case: dict, evidence: dict, initial: dict) -> list[dict]:
     check("structured agent output", isinstance(output, dict) and output.get("test_id") == case["id"]
           and isinstance(output.get("observations"), list) and isinstance(output.get("errors"), list),
           {"test_id": case["id"], "observations": "array", "errors": "array"}, output)
+    if case.get("kind") == "goal_acceptance":
+        from validate_goals import validate_goal
+        return assertions + validate_goal(case, evidence, initial)
     check("exact tool order and count", [c["tool"] for c in calls] ==
           ["sandbox_" + c["name"] for c in expected_calls],
           ["sandbox_" + c["name"] for c in expected_calls], [c["tool"] for c in calls])

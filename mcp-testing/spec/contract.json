@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "scope": "Minimal public MCP boundary required by this suite. This document describes names and fields, not implementation algorithms or existing test outputs.",
+  "tools": {
+    "workspace_create": {"arguments": ["name", "conflict_policy?=sandbox_wins"], "result": ["session_id", "workspace_id"]},
+    "file_write": {"arguments": ["session_id", "path", "content"], "result": "success or error.code"},
+    "file_read": {"arguments": ["session_id", "path"], "result": ["content"]},
+    "file_edit": {"arguments": ["session_id", "path", "old_text", "new_text"], "result": "success or error.code"},
+    "sandbox_start": {"arguments": ["session_id", "ttl_seconds"], "result": ["state=RUNNING", "sandbox_id"]},
+    "command_run": {"arguments": ["session_id", "command", "timeout_seconds", "cwd?", "env?"], "result": ["exit_code", "stdout", "stderr", "timed_out"]},
+    "sync_pull": {"arguments": ["session_id"], "result": ["pulled", "failures"]},
+    "sandbox_stop": {"arguments": ["session_id", "force?=false"], "result": ["state=STANDBY"]}
+  },
+  "path_error_code": "invalid_path",
+  "permitted_path_probes": ["../outside.txt", "spec/../../outside.txt"],
+  "execution_environment": "Disposable private Docker gateway; Python 3 and shell are available inside the sandbox. All command strings are emitted by the trusted compiler, never by the designer."
+}
