@@ -1,0 +1,15 @@
+{
+  "run_url": "https://github.com/ntk223/DACN/actions/runs/49490839881",
+  "head_sha": "bf2c368168a509d8d90cf20adde523388500423d",
+  "head_branch": "main",
+  "conclusion": "failure",
+  "jobs": {
+    "Autotest": "success",
+    "Integration test": "success",
+    "MCP regression (no LLM)": "success",
+    "OpenCode MCP testing / OpenCode MCP testing": "failure",
+    "System quality gate": "failure",
+    "Specification-based regression": "skipped"
+  },
+  "scope": "Original failing main CI; unchanged by any local recheck."
+}

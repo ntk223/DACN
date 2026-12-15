@@ -1,0 +1,13 @@
+{
+  "source_run": 49490839881,
+  "changed_case_fields": {
+    "MCP_AUTO_009": [
+      "prompt"
+    ]
+  },
+  "expected_tool_calls_unchanged": true,
+  "required_flags_unchanged": true,
+  "timeout_and_step_budgets_unchanged": true,
+  "frozen_pack_unchanged": true,
+  "new_fixed_task_footer": "Derived call count and terminal tool only; no response oracle; goals/auth unchanged"
+}

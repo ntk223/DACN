@@ -263,6 +263,13 @@ def render_task(case: dict, bindings: dict) -> str:
                  "Copy the raw text inside each block into command_run.command exactly. The blocks are already\n"
                  "decoded text, not JSON string literals: do not add backslashes, quotes or shell escaping.\n"
                  "Do not include the code fences. Keep the original order, session IDs and timeouts.\n" + "\n".join(commands) + "\n")
+    steps = case["expected_tool_calls"]
+    if case.get("kind") != "goal_acceptance" and steps:
+        task += (f"\nExecution boundary: exactly {len(steps)} listed MCP tool calls, one call per step.\n"
+                 f"Step {len(steps)} ({steps[-1]['name']}) is the terminal tool call.\n"
+                 "After its result, STOP tool use and return only the requested JSON object.\n"
+                 "Reporting is text, not a tool call. Do not run an extra command (including true),\n"
+                 "probe, restart, retry or self-check after the terminal step.\n")
     return task
 
 

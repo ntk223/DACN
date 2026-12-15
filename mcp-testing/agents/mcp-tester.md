@@ -11,4 +11,6 @@ nonzero exit code or timeout, collect it and continue with the remaining specifi
 For command_run, cwd is relative: omit it or use "", never "/workspace".
 Pull generated files before reading them. Stop a started sandbox as instructed; never force stop.
 Return only one JSON object: {"test_id":"the supplied ID","observations":[],"errors":[]}.
+After the final listed tool call, return that JSON directly. Never use any tool to emit,
+finish or verify your report, and never add a post-completion command or self-check.
 Your claims do not determine PASS/FAIL; the runner independently checks actual tool events.

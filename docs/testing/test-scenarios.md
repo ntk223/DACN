@@ -609,11 +609,13 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 
 1. Chạy các biến thể plan hợp lệ và trace bị sai output/session/causal order.
 2. Kiểm tra required test FAIL chặn gate, auth SKIPPED không thành coverage.
+3. Kiểm tra task fixed có số lời gọi và bước kết thúc; replay AUTO_009 gốc có command thừa vẫn FAIL.
 
 **Kỳ vọng:**
 
 - Chấp nhận edit hoặc rewrite và thao tác quan sát hợp lệ.
 - Phát hiện kết quả sai, file giả, thiếu stop/persistence và truy cập sai session.
+- Chỉ làm rõ cách giao nhiệm vụ; oracle vẫn chặn tool thừa và không đưa scripted plan vào goal acceptance.
 
 **Ánh xạ mã:**
 
@@ -623,6 +625,8 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 - [tests/test_goal_acceptance.py](../../tests/test_goal_acceptance.py) — `test_isolation_goal_accepts_independent_read_order_and_detects_crosstalk`.
 - [tests/test_goal_acceptance.py](../../tests/test_goal_acceptance.py) — `test_traceability_does_not_turn_skipped_auth_or_unselected_cases_green`.
 - [tests/test_goal_acceptance.py](../../tests/test_goal_acceptance.py) — `test_ci_runs_spec_after_agent_and_negative_proof_is_isolated`.
+- [tests/test_mcp_testing.py](../../tests/test_mcp_testing.py) — `test_fixed_tasks_have_terminal_boundary_without_response_oracles`.
+- [tests/test_mcp_testing.py](../../tests/test_mcp_testing.py) — `test_auto009_ci_extra_command_still_fails_without_weakening_oracle`.
 - [mcp-testing/scripts/validate_goals.py](../../mcp-testing/scripts/validate_goals.py) — `validate_goal`.
 - [mcp-testing/scripts/traceability.py](../../mcp-testing/scripts/traceability.py) — `write_traceability`.
 

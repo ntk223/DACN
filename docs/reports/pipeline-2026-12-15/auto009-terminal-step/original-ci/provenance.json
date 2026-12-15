@@ -1,0 +1,11 @@
+{
+  "run_id": 49490839881,
+  "run_url": "https://github.com/ntk223/DACN/actions/runs/49490839881",
+  "head_sha": "bf2c368168a509d8d90cf20adde523388500423d",
+  "source": "User-downloaded artifact opencode-mcp-regression-49490839881-1",
+  "sha256": {
+    "result.json": "3cfa6d32bfe9370bd63c191eef22e9695f0c9311a261b99d318f9940b9a41508",
+    "task.txt": "d2664131527933714a56d81bf7bdaf0837f490b18dfcd19937c4d244aa297467",
+    "events.jsonl": "00c895f8aff6e8dc957489d5c9988d853b693f868892b5d3d91d10dcdff4ab80"
+  }
+}
