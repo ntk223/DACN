@@ -1,0 +1,15 @@
+{
+  "run_url": "https://github.com/ntk223/DACN/actions/runs/49457314143",
+  "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4",
+  "branch": "codex/opensandbox-testing-pipeline",
+  "conclusion": "success",
+  "jobs": {
+    "Autotest": "success",
+    "Integration test": "success",
+    "MCP regression (no LLM)": "success",
+    "System quality gate": "success",
+    "OpenCode MCP testing": "skipped",
+    "Specification-based regression": "skipped"
+  },
+  "scope": "4 required jobs passed on codex branch; 2 LLM jobs intentionally skipped. This is not main/agent acceptance coverage."
+}

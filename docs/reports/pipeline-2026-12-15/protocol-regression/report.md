@@ -49,8 +49,26 @@ FAIL với annotation `MCP_SPEC_007 [agent]`. [Metadata gốc](previous-ci/jobs.
 [annotation](previous-ci/annotations.json). Chưa có expected/actual của lỗi này nên
 chưa kết luận nguyên nhân; kết quả protocol local không thay thế CI FAIL.
 
-Workflow sáu job mới đã được bổ sung trong source; cần đọc kết quả đúng commit/run
-sau khi push trước khi khẳng định toàn bộ CI đạt. Chưa bao phủ auth/RBAC/UI/UAT.
-Tầng protocol không có rate limit LLM; phần OpenCode vẫn phụ thuộc provider.
+[CI nhánh bổ sung 49457314143](https://github.com/ntk223/DACN/actions/runs/49457314143)
+trên commit **1e6d6e4**, nhánh `codex/opensandbox-testing-pipeline`: **SUCCESS**.
+
+| Job | Kết quả CI |
+| :--- | :--- |
+| Autotest | SUCCESS |
+| Integration test | SUCCESS |
+| MCP regression (no LLM) | SUCCESS |
+| System quality gate | SUCCESS |
+| OpenCode MCP testing | SKIPPED đúng điều kiện nhánh |
+| Specification-based regression | SKIPPED đúng điều kiện nhánh |
+
+[Run/jobs/artifact metadata](ci-branch/status.json). Artifacts: `autotest-49457314143-1`,
+`integration-test-49457314143-1`, `mcp-protocol-49457314143-1`,
+`quality-gate-49457314143-1`. Số đếm 14/7/371 trong bảng local ở trên lấy từ các
+report thực tế tại local; không suy ra nội dung artifact CI chưa tải từ metadata.
+
+Nhánh chưa merge main. CI này chứng minh ba tầng không LLM và gate; hai job skipped
+không được tính thành agent coverage và không thay thế CI main đang lỗi SPEC_007.
+Chưa bao phủ auth/RBAC/UI/UAT. Tầng protocol không có rate limit LLM; phần OpenCode
+vẫn phụ thuộc provider. Commit tài liệu sau đó dùng `[skip ci]`, không đổi source test.
 
 [Hướng dẫn triển khai và chạy lại](../../../testing/pipeline-implementation.md).

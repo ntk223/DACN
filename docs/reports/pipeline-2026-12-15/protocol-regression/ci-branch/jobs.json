@@ -1,0 +1,527 @@
+{
+  "total_count": 6,
+  "jobs": [
+    {
+      "id": 152245466067,
+      "run_id": 49457314143,
+      "workflow_name": "System verification",
+      "head_branch": "codex/opensandbox-testing-pipeline",
+      "run_url": "https://api.github.com/repos/ntk223/DACN/actions/runs/49457314143",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVrmPys8AAAAjcolz0w",
+      "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4",
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/jobs/152245466067",
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/49457314143/job/152245466067",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T03:43:43Z",
+      "started_at": "2026-12-15T03:43:46Z",
+      "completed_at": "2026-12-15T03:44:28Z",
+      "name": "Autotest",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T03:43:47Z",
+          "completed_at": "2026-12-15T03:43:49Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T03:43:49Z",
+          "completed_at": "2026-12-15T03:43:53Z"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T03:43:53Z",
+          "completed_at": "2026-12-15T03:43:53Z"
+        },
+        {
+          "name": "Run actions/setup-node@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T03:43:53Z",
+          "completed_at": "2026-12-15T03:43:57Z"
+        },
+        {
+          "name": "Install locked Python environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T03:43:57Z",
+          "completed_at": "2026-12-15T03:44:03Z"
+        },
+        {
+          "name": "Run quality checks and backend autotests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T03:44:03Z",
+          "completed_at": "2026-12-15T03:44:25Z"
+        },
+        {
+          "name": "Publish autotest summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T03:44:25Z",
+          "completed_at": "2026-12-15T03:44:25Z"
+        },
+        {
+          "name": "Upload autotest evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T03:44:25Z",
+          "completed_at": "2026-12-15T03:44:26Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T03:44:27Z",
+          "completed_at": "2026-12-15T03:44:27Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T03:44:27Z",
+          "completed_at": "2026-12-15T03:44:27Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T03:44:27Z",
+          "completed_at": "2026-12-15T03:44:27Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T03:44:27Z",
+          "completed_at": "2026-12-15T03:44:27Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/ntk223/DACN/check-runs/152245466067",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000270,
+      "runner_name": "GitHub Actions 1000000270",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 152245794752,
+      "run_id": 49457314143,
+      "workflow_name": "System verification",
+      "head_branch": "codex/opensandbox-testing-pipeline",
+      "run_url": "https://api.github.com/repos/ntk223/DACN/actions/runs/49457314143",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVrmPys8AAAAjco53wA",
+      "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4",
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/jobs/152245794752",
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/49457314143/job/152245794752",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T03:44:28Z",
+      "started_at": "2026-12-15T03:44:31Z",
+      "completed_at": "2026-12-15T03:45:29Z",
+      "name": "Integration test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T03:44:32Z",
+          "completed_at": "2026-12-15T03:44:34Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T03:44:34Z",
+          "completed_at": "2026-12-15T03:44:38Z"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T03:44:38Z",
+          "completed_at": "2026-12-15T03:44:39Z"
+        },
+        {
+          "name": "Install locked Python environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T03:44:39Z",
+          "completed_at": "2026-12-15T03:44:47Z"
+        },
+        {
+          "name": "Run Docker MCP integration and application workloads",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T03:44:47Z",
+          "completed_at": "2026-12-15T03:45:27Z"
+        },
+        {
+          "name": "Publish integration summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T03:45:27Z",
+          "completed_at": "2026-12-15T03:45:27Z"
+        },
+        {
+          "name": "Upload integration evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T03:45:27Z",
+          "completed_at": "2026-12-15T03:45:28Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T03:45:28Z",
+          "completed_at": "2026-12-15T03:45:28Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T03:45:28Z",
+          "completed_at": "2026-12-15T03:45:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T03:45:28Z",
+          "completed_at": "2026-12-15T03:45:28Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/ntk223/DACN/check-runs/152245794752",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000271,
+      "runner_name": "GitHub Actions 1000000271",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 152246264095,
+      "run_id": 49457314143,
+      "workflow_name": "System verification",
+      "head_branch": "codex/opensandbox-testing-pipeline",
+      "run_url": "https://api.github.com/repos/ntk223/DACN/actions/runs/49457314143",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVrmPys8AAAAjcpWhHw",
+      "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4",
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/jobs/152246264095",
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/49457314143/job/152246264095",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T03:45:30Z",
+      "started_at": "2026-12-15T03:45:33Z",
+      "completed_at": "2026-12-15T03:46:38Z",
+      "name": "MCP regression (no LLM)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T03:45:34Z",
+          "completed_at": "2026-12-15T03:45:36Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T03:45:36Z",
+          "completed_at": "2026-12-15T03:45:39Z"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T03:45:39Z",
+          "completed_at": "2026-12-15T03:45:39Z"
+        },
+        {
+          "name": "Install locked environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T03:45:39Z",
+          "completed_at": "2026-12-15T03:45:45Z"
+        },
+        {
+          "name": "Build Sandbox test image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T03:45:45Z",
+          "completed_at": "2026-12-15T03:45:59Z"
+        },
+        {
+          "name": "Deploy private MCP regression gateway",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T03:45:59Z",
+          "completed_at": "2026-12-15T03:46:01Z"
+        },
+        {
+          "name": "Run fixed MCP regression over the real protocol",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T03:46:01Z",
+          "completed_at": "2026-12-15T03:46:21Z"
+        },
+        {
+          "name": "Run frozen specification pack over the real protocol",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T03:46:21Z",
+          "completed_at": "2026-12-15T03:46:32Z"
+        },
+        {
+          "name": "Clean owned MCP regression deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T03:46:32Z",
+          "completed_at": "2026-12-15T03:46:33Z"
+        },
+        {
+          "name": "Publish protocol regression summaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-15T03:46:33Z",
+          "completed_at": "2026-12-15T03:46:33Z"
+        },
+        {
+          "name": "Upload protocol regression evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-15T03:46:33Z",
+          "completed_at": "2026-12-15T03:46:35Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-15T03:46:35Z",
+          "completed_at": "2026-12-15T03:46:35Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-15T03:46:35Z",
+          "completed_at": "2026-12-15T03:46:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-15T03:46:35Z",
+          "completed_at": "2026-12-15T03:46:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/ntk223/DACN/check-runs/152246264095",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000272,
+      "runner_name": "GitHub Actions 1000000272",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 152246788050,
+      "run_id": 49457314143,
+      "workflow_name": "System verification",
+      "head_branch": "codex/opensandbox-testing-pipeline",
+      "run_url": "https://api.github.com/repos/ntk223/DACN/actions/runs/49457314143",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVrmPys8AAAAjcp2f0g",
+      "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4",
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/jobs/152246788050",
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/49457314143/job/152246788050",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T03:46:39Z",
+      "started_at": "2026-12-15T03:46:41Z",
+      "completed_at": "2026-12-15T03:46:48Z",
+      "name": "System quality gate",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T03:46:42Z",
+          "completed_at": "2026-12-15T03:46:43Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T03:46:43Z",
+          "completed_at": "2026-12-15T03:46:45Z"
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T03:46:45Z",
+          "completed_at": "2026-12-15T03:46:45Z"
+        },
+        {
+          "name": "Verify all required job outcomes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T03:46:45Z",
+          "completed_at": "2026-12-15T03:46:45Z"
+        },
+        {
+          "name": "Publish quality gate summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T03:46:45Z",
+          "completed_at": "2026-12-15T03:46:45Z"
+        },
+        {
+          "name": "Upload quality gate evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T03:46:45Z",
+          "completed_at": "2026-12-15T03:46:46Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-15T03:46:46Z",
+          "completed_at": "2026-12-15T03:46:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-15T03:46:46Z",
+          "completed_at": "2026-12-15T03:46:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T03:46:46Z",
+          "completed_at": "2026-12-15T03:46:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/ntk223/DACN/check-runs/152246788050",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000273,
+      "runner_name": "GitHub Actions 1000000273",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 152246788960,
+      "run_id": 49457314143,
+      "workflow_name": "System verification",
+      "head_branch": "codex/opensandbox-testing-pipeline",
+      "run_url": "https://api.github.com/repos/ntk223/DACN/actions/runs/49457314143",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVrmPys8AAAAjcp2jYA",
+      "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4",
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/jobs/152246788960",
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/49457314143/job/152246788960",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T03:46:39Z",
+      "started_at": "2026-12-15T03:46:39Z",
+      "completed_at": "2026-12-15T03:46:38Z",
+      "name": "OpenCode MCP testing",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/ntk223/DACN/check-runs/152246788960",
+      "labels": [],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 152246789233,
+      "run_id": 49457314143,
+      "workflow_name": "System verification",
+      "head_branch": "codex/opensandbox-testing-pipeline",
+      "run_url": "https://api.github.com/repos/ntk223/DACN/actions/runs/49457314143",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVrmPys8AAAAjcp2kcQ",
+      "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4",
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/jobs/152246789233",
+      "html_url": "https://github.com/ntk223/DACN/actions/runs/49457314143/job/152246789233",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T03:46:39Z",
+      "started_at": "2026-12-15T03:46:39Z",
+      "completed_at": "2026-12-15T03:46:39Z",
+      "name": "Specification-based regression",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/ntk223/DACN/check-runs/152246789233",
+      "labels": [],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "total_count": 4,
+  "artifacts": [
+    {
+      "id": 16841521175,
+      "node_id": "MDg6QXJ0aWZhY3QxNjg0MTUyMTE3NQ==",
+      "name": "integration-test-49457314143-1",
+      "size_in_bytes": 205262,
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16841521175",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16841521175/zip",
+      "expired": false,
+      "digest": "sha256:959db937645a146f61690d90d876ed513b2f03c001842bd8bcdfa57cb1aa5c2f",
+      "created_at": "2026-12-15T03:45:28Z",
+      "updated_at": "2026-12-15T03:45:28Z",
+      "expires_at": "2026-12-29T03:45:27Z",
+      "workflow_run": {
+        "id": 49457314143,
+        "repository_id": 1455001546,
+        "head_repository_id": 1455001546,
+        "head_branch": "codex/opensandbox-testing-pipeline",
+        "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4"
+      }
+    },
+    {
+      "id": 16841521015,
+      "node_id": "MDg6QXJ0aWZhY3QxNjg0MTUyMTAxNQ==",
+      "name": "autotest-49457314143-1",
+      "size_in_bytes": 20080,
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16841521015",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16841521015/zip",
+      "expired": false,
+      "digest": "sha256:3967f2603ce37d8d937d5d96d1d54e5f256ac4e5e5c0d73474e1d640ed13f24d",
+      "created_at": "2026-12-15T03:44:26Z",
+      "updated_at": "2026-12-15T03:44:26Z",
+      "expires_at": "2026-12-29T03:44:26Z",
+      "workflow_run": {
+        "id": 49457314143,
+        "repository_id": 1455001546,
+        "head_repository_id": 1455001546,
+        "head_branch": "codex/opensandbox-testing-pipeline",
+        "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4"
+      }
+    },
+    {
+      "id": 16840661598,
+      "node_id": "MDg6QXJ0aWZhY3QxNjg0MDY2MTU5OA==",
+      "name": "mcp-protocol-49457314143-1",
+      "size_in_bytes": 145398,
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16840661598",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16840661598/zip",
+      "expired": false,
+      "digest": "sha256:70be5c6bda0be3070359b9afa0865f99d4be6d2d20a38004822d5faace82597f",
+      "created_at": "2026-12-15T03:46:35Z",
+      "updated_at": "2026-12-15T03:46:35Z",
+      "expires_at": "2026-12-29T03:46:33Z",
+      "workflow_run": {
+        "id": 49457314143,
+        "repository_id": 1455001546,
+        "head_repository_id": 1455001546,
+        "head_branch": "codex/opensandbox-testing-pipeline",
+        "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4"
+      }
+    },
+    {
+      "id": 16840334175,
+      "node_id": "MDg6QXJ0aWZhY3QxNjg0MDMzNDE3NQ==",
+      "name": "quality-gate-49457314143-1",
+      "size_in_bytes": 596,
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16840334175",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16840334175/zip",
+      "expired": false,
+      "digest": "sha256:e7d0fb178067b5d835580d28306b0b78052221fa30b76edd1fd5571a0bbb18b5",
+      "created_at": "2026-12-15T03:46:46Z",
+      "updated_at": "2026-12-15T03:46:46Z",
+      "expires_at": "2026-12-29T03:46:45Z",
+      "workflow_run": {
+        "id": 49457314143,
+        "repository_id": 1455001546,
+        "head_repository_id": 1455001546,
+        "head_branch": "codex/opensandbox-testing-pipeline",
+        "head_sha": "1e6d6e478fff6ea18ef234faca353d1d3033e0d4"
+      }
+    }
+  ]
+}
