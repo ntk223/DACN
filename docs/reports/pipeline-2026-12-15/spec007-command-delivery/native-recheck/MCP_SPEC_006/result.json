@@ -1,0 +1,504 @@
+{
+  "id": "MCP_SPEC_006",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "exit_status: REQ-EXIT: the command must preserve the requested nonzero exit code and exact stderr, and a following command in the same sandbox must still work.",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_SPEC_006",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_SPEC_006",
+        "observations": [
+          "Step 1: workspace_create returned workspace_id=ad7fea2357ac, session_id=c87dc1f87510471cb644de448f503684, name=spec-MCP_SPEC_006-20261215T035804Z-d614a0a8, conflict_policy=sandbox_wins",
+          "Step 2: sandbox_start returned sandbox_id=skc-72ed11c87d, state=RUNNING, dial_target=127.0.0.1:32809, ttl_seconds=600",
+          "Step 3: command_run (exit probe) completed with intentional nonzero exit_code=23, stderr='exit-probe-alpha\\n', stdout empty, timed_out=false, duration_ms=17",
+          "Step 4: command_run (still-running probe) completed with exit_code=0, stdout='still-running\\n', timed_out=false, duration_ms=15 — sandbox remained fully operational after the nonzero exit",
+          "Step 5: sandbox_stop succeeded; final state=STANDBY, sync pull applied=[] with no conflicts or failures",
+          "No command_blocker policy warnings occurred in any command_run (layer1=enforce, layer2=audit); no files were created, so no sync pull of generated files was needed"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_sandbox_start",
+        "sandbox_command_run",
+        "sandbox_command_run",
+        "sandbox_sandbox_stop"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_sandbox_start",
+        "sandbox_command_run",
+        "sandbox_command_run",
+        "sandbox_sandbox_stop"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "spec-MCP_SPEC_006-20261215T035804Z-d614a0a8"
+      },
+      "actual": {
+        "name": "spec-MCP_SPEC_006-20261215T035804Z-d614a0a8"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "ad7fea2357ac",
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "name": "spec-MCP_SPEC_006-20261215T035804Z-d614a0a8",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:59:13.796258+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_start arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "ttl_seconds": 600
+      },
+      "actual": {
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "ttl_seconds": 600
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_start execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "sandbox_id": "skc-72ed11c87d",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32809",
+        "volume": "skc-vol-c87dc1f87510471cb644de448f503684",
+        "materialized_files": 0,
+        "synced_revision": 0
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_start output",
+      "passed": true,
+      "expected": {
+        "state": "RUNNING"
+      },
+      "actual": {
+        "sandbox_id": "skc-72ed11c87d",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32809",
+        "volume": "skc-vol-c87dc1f87510471cb644de448f503684",
+        "materialized_files": 0,
+        "synced_revision": 0
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 command_run arguments",
+      "passed": true,
+      "expected": {
+        "command": "python -c 'import sys; sys.stderr.write('\"'\"'exit-probe-alpha\\n'\"'\"'); sys.exit(23)'",
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "timeout_seconds": 30
+      },
+      "actual": {
+        "command": "python -c 'import sys; sys.stderr.write('\"'\"'exit-probe-alpha\\n'\"'\"'); sys.exit(23)'",
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "timeout_seconds": 30
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 command_run execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "exit_code": 23,
+        "timed_out": false,
+        "duration_ms": 17,
+        "stdout": "",
+        "stderr": "exit-probe-alpha\n",
+        "stdout_bytes": 0,
+        "stderr_bytes": 17,
+        "truncated": false,
+        "sandbox_id": "skc-72ed11c87d",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 command_run output",
+      "passed": true,
+      "expected": {
+        "exit_code": 23,
+        "stderr": "exit-probe-alpha\n",
+        "stdout": "",
+        "timed_out": false
+      },
+      "actual": {
+        "exit_code": 23,
+        "timed_out": false,
+        "duration_ms": 17,
+        "stdout": "",
+        "stderr": "exit-probe-alpha\n",
+        "stdout_bytes": 0,
+        "stderr_bytes": 17,
+        "truncated": false,
+        "sandbox_id": "skc-72ed11c87d",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run arguments",
+      "passed": true,
+      "expected": {
+        "command": "python -c 'print('\"'\"'still-running'\"'\"')'",
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "timeout_seconds": 30
+      },
+      "actual": {
+        "command": "python -c 'print('\"'\"'still-running'\"'\"')'",
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "timeout_seconds": 30
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 15,
+        "stdout": "still-running\n",
+        "stderr": "",
+        "stdout_bytes": 14,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-72ed11c87d",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run output",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "still-running\n",
+        "timed_out": false
+      },
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 15,
+        "stdout": "still-running\n",
+        "stderr": "",
+        "stdout_bytes": 14,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-72ed11c87d",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_stop arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "c87dc1f87510471cb644de448f503684"
+      },
+      "actual": {
+        "session_id": "c87dc1f87510471cb644de448f503684"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_stop execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_stop output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY"
+      },
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-82a9dab101fccda3",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "spec-MCP_SPEC_006-20261215T035804Z-d614a0a8"
+      },
+      "result": {
+        "workspace_id": "ad7fea2357ac",
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "name": "spec-MCP_SPEC_006-20261215T035804Z-d614a0a8",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:59:13.796258+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307153654,
+        "end": 1797307153798
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8d4a342bce26a183",
+      "tool": "sandbox_sandbox_start",
+      "arguments": {
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "ttl_seconds": 600
+      },
+      "result": {
+        "sandbox_id": "skc-72ed11c87d",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32809",
+        "volume": "skc-vol-c87dc1f87510471cb644de448f503684",
+        "materialized_files": 0,
+        "synced_revision": 0
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307154350,
+        "end": 1797307155136
+      }
+    },
+    {
+      "id": "chatcmpl-tool-98b320f084a86da6",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "python -c 'import sys; sys.stderr.write('\"'\"'exit-probe-alpha\\n'\"'\"'); sys.exit(23)'",
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "timeout_seconds": 30
+      },
+      "result": {
+        "exit_code": 23,
+        "timed_out": false,
+        "duration_ms": 17,
+        "stdout": "",
+        "stderr": "exit-probe-alpha\n",
+        "stdout_bytes": 0,
+        "stderr_bytes": 17,
+        "truncated": false,
+        "sandbox_id": "skc-72ed11c87d",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307156053,
+        "end": 1797307156254
+      }
+    },
+    {
+      "id": "chatcmpl-tool-bf83a82fce09eb27",
+      "tool": "sandbox_command_run",
+      "arguments": {
+        "command": "python -c 'print('\"'\"'still-running'\"'\"')'",
+        "session_id": "c87dc1f87510471cb644de448f503684",
+        "timeout_seconds": 30
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 15,
+        "stdout": "still-running\n",
+        "stderr": "",
+        "stdout_bytes": 14,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-72ed11c87d",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307156892,
+        "end": 1797307157067
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8877a4a898cebb25",
+      "tool": "sandbox_sandbox_stop",
+      "arguments": {
+        "session_id": "c87dc1f87510471cb644de448f503684"
+      },
+      "result": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307157538,
+        "end": 1797307157971
+      }
+    }
+  ],
+  "evidence": "MCP_SPEC_006/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_SPEC_006",
+    "observations": [
+      "Step 1: workspace_create returned workspace_id=ad7fea2357ac, session_id=c87dc1f87510471cb644de448f503684, name=spec-MCP_SPEC_006-20261215T035804Z-d614a0a8, conflict_policy=sandbox_wins",
+      "Step 2: sandbox_start returned sandbox_id=skc-72ed11c87d, state=RUNNING, dial_target=127.0.0.1:32809, ttl_seconds=600",
+      "Step 3: command_run (exit probe) completed with intentional nonzero exit_code=23, stderr='exit-probe-alpha\\n', stdout empty, timed_out=false, duration_ms=17",
+      "Step 4: command_run (still-running probe) completed with exit_code=0, stdout='still-running\\n', timed_out=false, duration_ms=15 — sandbox remained fully operational after the nonzero exit",
+      "Step 5: sandbox_stop succeeded; final state=STANDBY, sync pull applied=[] with no conflicts or failures",
+      "No command_blocker policy warnings occurred in any command_run (layer1=enforce, layer2=audit); no files were created, so no sync pull of generated files was needed"
+    ],
+    "errors": []
+  },
+  "model_steps": 6,
+  "cleanup": [],
+  "duration_seconds": 10.588
+}

@@ -1,0 +1,104 @@
+{
+  "id": "MCP_INT_002",
+  "category": "integration",
+  "required": true,
+  "severity": "high",
+  "description": "Unknown-session error contract",
+  "status": "PASS",
+  "driver": "mcp-python",
+  "assertions": [
+    {
+      "name": "MCP initialize and tool discovery",
+      "passed": true,
+      "expected": [
+        "sandbox_status"
+      ],
+      "actual": [
+        "command_run",
+        "file_delete",
+        "file_edit",
+        "file_list",
+        "file_read",
+        "file_write",
+        "sandbox_pause",
+        "sandbox_renew",
+        "sandbox_resume",
+        "sandbox_start",
+        "sandbox_status",
+        "sandbox_stop",
+        "sync_pull",
+        "sync_status",
+        "workspace_create"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_status"
+      ],
+      "actual": [
+        "sandbox_status"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "missing-20261215T033520Z-d6eb4f63"
+      },
+      "actual": {
+        "session_id": "missing-20261215T033520Z-d6eb4f63"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 sandbox_status expected error",
+      "passed": true,
+      "expected": {
+        "code": "session_not_found"
+      },
+      "actual": {
+        "error": {
+          "code": "session_not_found",
+          "message": "Session không tồn tại: 'missing-20261215T033520Z-d6eb4f63'"
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "sandbox_status",
+      "arguments": {
+        "session_id": "missing-20261215T033520Z-d6eb4f63"
+      },
+      "result": {
+        "error": {
+          "code": "session_not_found",
+          "message": "Session không tồn tại: 'missing-20261215T033520Z-d6eb4f63'"
+        }
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"error\": {\n    \"code\": \"session_not_found\",\n    \"message\": \"Session không tồn tại: 'missing-20261215T033520Z-d6eb4f63'\"\n  }\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.006
+    }
+  ],
+  "cleanup": [],
+  "evidence": "MCP_INT_002/protocol.jsonl",
+  "duration_seconds": 0.027
+}

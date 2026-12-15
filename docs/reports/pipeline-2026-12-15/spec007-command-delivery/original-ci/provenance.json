@@ -1,0 +1,39 @@
+{
+  "run_url": "https://github.com/ntk223/DACN/actions/runs/49453054971",
+  "source": "User-downloaded artifact opencode-mcp-spec-49453054971-1, read from supplied Downloads directory",
+  "scope": "Full report and only failed case 007 raw event/result files; historical verdict retained",
+  "files": [
+    {
+      "path": "report.json",
+      "source_sha256": "479a7083149cf748d41515a569d3a79b8dd0c2d086beb34a01125a701670a2a6"
+    },
+    {
+      "path": "summary.md",
+      "source_sha256": "4c83cea77cbcc9cd9f7120f671ff0a06835a5a15151fce6720d9d58f2f316c0a"
+    },
+    {
+      "path": "junit.xml",
+      "source_sha256": "d0e10ba5187317668a4bb4db9c6574e5c43e06ec0d2076e4f9a7953d2eb5e5c7"
+    },
+    {
+      "path": "selected-scenarios.json",
+      "source_sha256": "a0dffecaa07f78edb6b02df042b181c4928172ba8ddb489ffdad0680c17e3c9b"
+    },
+    {
+      "path": "scenario-pack/manifest.json",
+      "source_sha256": "cf7f34c4492476d6960bd667a2cf2748c65dadee25463c22045b25567b576ac9"
+    },
+    {
+      "path": "MCP_SPEC_007/events.jsonl",
+      "source_sha256": "6cad8f71a60016a4f155bb068924219e9b947a19d483cdb3c7dbca830a4f3cd2"
+    },
+    {
+      "path": "MCP_SPEC_007/result.json",
+      "source_sha256": "8d23905d3bde1cbedd354ec69301d4ce51815c9c104d354b246bef52fcd18f05"
+    },
+    {
+      "path": "MCP_SPEC_007/stderr.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

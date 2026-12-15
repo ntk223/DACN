@@ -4,6 +4,12 @@ Module độc lập kiểm thử Sandbox MCP Server sau deploy, dùng **OpenCode
 runtime duy nhất. Không xây MCP client, MCP proxy/server, framework hoặc agent con.
 Agent không chạy unit/UI test, code review hay sửa source của hệ thống.
 
+Bộ regression gọi trực tiếp giao thức bằng thư viện MCP Python nằm **ngoài module
+native OpenCode** tại [scripts/mcp_regression.py](../scripts/mcp_regression.py).
+Nó không dùng LLM, không xây SDK/proxy riêng và không tạo giả native agent events.
+CI chạy 14 regression + 7 frozen spec ở tầng này trước tầng OpenCode; cùng case
+được chạy qua hai driver phải đọc thành hai kết quả riêng, không cộng coverage.
+
 ```text
 Deploy Sandbox → HTTP health → OpenCode mcp-tester → Sandbox MCP
               → native tool events → deterministic assertions → JSON/JUnit/summary → quality gate
@@ -159,6 +165,9 @@ Runner không tự retry CLI/case hoặc replay các thao tác có side effects.
 - `junit.xml`: testcase theo category; failures/errors/skips và thời lượng cho CI.
 - `summary.md`: bảng kết quả dễ đọc.
 - `<case>/events.jsonl`, `stderr.log`, `result.json`: native CLI evidence đã redact key.
+- `<case>/task.txt`: nhiệm vụ thực tế gửi model; các command input scripted được
+  bổ sung dưới dạng khối nguyên văn để tránh model sửa nháy/escape. Không chứa
+  response oracle hoặc kế hoạch bắt buộc của goal acceptance; frozen pack không đổi.
   Không upload state/config cache của OpenCode; state tạm bị xóa khi kết thúc runner.
 
 | Exit | Ý nghĩa |
@@ -174,7 +183,7 @@ test demo cũ vào số case của module.
 
 ## GitHub Actions
 
-Workflow [agent-e2e.yml](../.github/workflows/agent-e2e.yml) chạy sau Integration test
+Workflow [agent-e2e.yml](../.github/workflows/agent-e2e.yml) chạy sau MCP regression không LLM
 trên `main`: cài OpenCode đã pin → build/deploy gateway test → health/scenarios →
 cleanup luôn chạy → summary/artifact `opencode-mcp-<run>-<attempt>` giữ 14 ngày.
 Hai job Autotest/Integration hiện có được giữ nguyên. PR không nhận LLM credentials.

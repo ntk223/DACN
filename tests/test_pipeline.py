@@ -98,7 +98,7 @@ def test_workflows_upload_logs_even_on_failure():
             uploads = [step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact@")]
             assert uploads and all(step.get("if") == "always()" for step in uploads)
     system = yaml.safe_load((ROOT / ".github/workflows/test.yml").read_text())
-    assert set(system["jobs"]) == {"autotest", "integration", "agent", "spec"}
+    assert set(system["jobs"]) == {"autotest", "integration", "mcp_regression", "agent", "spec", "quality_gate"}
     assert system["jobs"]["spec"]["needs"] == "agent"
     autotest, integration = system["jobs"]["autotest"], system["jobs"]["integration"]
     assert integration["needs"] == "autotest"
@@ -108,7 +108,7 @@ def test_workflows_upload_logs_even_on_failure():
              if step.get("uses", "").startswith("actions/upload-artifact@")]
     assert len(names) == len(set(names)) == 2
     agent = yaml.safe_load((ROOT / ".github/workflows/agent-e2e.yml").read_text())
-    assert system["jobs"]["agent"]["needs"] == "integration"
+    assert system["jobs"]["agent"]["needs"] == "mcp_regression"
     assert system["jobs"]["agent"]["uses"] == "./.github/workflows/agent-e2e.yml"
     assert "refs/heads/main" in system["jobs"]["agent"]["if"]
     assert "pull_request" in system["jobs"]["agent"]["if"]

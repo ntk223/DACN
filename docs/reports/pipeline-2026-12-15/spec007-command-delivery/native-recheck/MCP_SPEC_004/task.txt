@@ -1,0 +1,6 @@
+Test ID: MCP_SPEC_004
+Execute these numbered steps sequentially. Create only the workspace(s) listed. Use returned session IDs for the placeholder variables. Do not invent results, add calls, retry, change file content or change the commands. A rejected_write error, nonzero exit or command timeout is intentional: record it and continue the remaining listed steps.
+1. Call workspace_create with arguments {"name": "spec-MCP_SPEC_004-20261215T035804Z-d614a0a8"}. Remember the returned session_id as <sid> for later steps.
+2. Call file_write with arguments {"session_id": "<sid>", "path": "spec/keeper.txt", "content": "keeper-payload-88"}.
+3. Call file_write with arguments {"session_id": "<sid>", "path": "spec/../../outside.txt", "content": "invalid write"}.
+4. Call file_read with arguments {"session_id": "<sid>", "path": "spec/keeper.txt"}.

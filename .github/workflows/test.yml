@@ -98,9 +98,66 @@ jobs:
             !artifacts/integration/**/data/**
             !artifacts/integration/**/*.sqlite*
 
+  mcp_regression:
+    name: MCP regression (no LLM)
+    needs: integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install locked environment
+        run: |
+          python -m pip install uv==0.12.5
+          uv sync --frozen --extra test --extra docker
+      - name: Build Sandbox test image
+        run: docker build -t sandbox-kit/sandbox:w2 -f sandbox-image/Dockerfile .
+      - name: Deploy private MCP regression gateway
+        id: deploy
+        run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/local_gateway.py start --output-dir .run/mcp-protocol-deployment
+      - name: Run fixed MCP regression over the real protocol
+        env:
+          MCP_SERVER_URL: ${{ steps.deploy.outputs.mcp_server_url }}
+          MCP_HEALTH_URL: ${{ steps.deploy.outputs.mcp_health_url }}
+          MCP_ENVIRONMENT: ci
+        run: uv run --frozen --extra test --extra docker python scripts/mcp_regression.py --output-dir artifacts/mcp-protocol/regression
+      - name: Run frozen specification pack over the real protocol
+        if: always() && steps.deploy.outcome == 'success'
+        env:
+          MCP_SERVER_URL: ${{ steps.deploy.outputs.mcp_server_url }}
+          MCP_HEALTH_URL: ${{ steps.deploy.outputs.mcp_health_url }}
+          MCP_ENVIRONMENT: ci
+        run: uv run --frozen --extra test --extra docker python scripts/mcp_regression.py --scenario-pack mcp-testing/spec/frozen --output-dir artifacts/mcp-protocol/spec
+      - name: Clean owned MCP regression deployment
+        if: always()
+        run: uv run --frozen --extra test --extra docker python mcp-testing/scripts/local_gateway.py stop --output-dir .run/mcp-protocol-deployment
+      - name: Publish protocol regression summaries
+        if: always()
+        run: |
+          for suite in regression spec; do
+            if [ -f "artifacts/mcp-protocol/$suite/summary.md" ]; then
+              cat "artifacts/mcp-protocol/$suite/summary.md" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+      - name: Upload protocol regression evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mcp-protocol-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            artifacts/mcp-protocol/**
+            .run/mcp-protocol-deployment/server.log
+            .run/mcp-protocol-deployment/cleanup.json
+
   agent:
     name: OpenCode MCP testing
-    needs: integration
+    needs: mcp_regression
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     uses: ./.github/workflows/agent-e2e.yml
     secrets:
@@ -117,3 +174,35 @@ jobs:
       run_spec_mutations: true
     secrets:
       LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.VIETTEL_API_KEY }}
+
+  quality_gate:
+    name: System quality gate
+    if: always()
+    needs: [autotest, integration, mcp_regression, agent, spec]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify all required job outcomes
+        env:
+          CI_JOB_RESULTS: ${{ toJSON(needs) }}
+        run: python scripts/ci_quality_gate.py --output-dir artifacts/quality-gate
+      - name: Publish quality gate summary
+        if: always()
+        run: |
+          if [ -f artifacts/quality-gate/summary.md ]; then
+            cat artifacts/quality-gate/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload quality gate evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: quality-gate-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: artifacts/quality-gate/**

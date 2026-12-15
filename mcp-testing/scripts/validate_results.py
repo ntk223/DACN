@@ -142,14 +142,13 @@ def parse_events(text: str) -> dict:
 
 
 def validate(case: dict, evidence: dict, initial: dict) -> list[dict]:
-    assertions, bindings = [], dict(initial)
+    assertions = []
 
     def check(name, passed, expected, actual, category="agent"):
         assertions.append({"name": name, "passed": bool(passed), "expected": expected,
                            "actual": actual, "error_category": None if passed else category})
 
     calls = evidence["calls"]
-    expected_calls = case["expected_tool_calls"]
     check("completed model response", evidence["completed"] and not evidence["provider_errors"], True,
           {"completed": evidence["completed"], "provider_errors": evidence["provider_errors"]})
     output = evidence["agent_output"]
@@ -159,14 +158,29 @@ def validate(case: dict, evidence: dict, initial: dict) -> list[dict]:
     if case.get("kind") == "goal_acceptance":
         from validate_goals import validate_goal
         return assertions + validate_goal(case, evidence, initial)
+    return assertions + validate_tool_calls(case, calls, initial)
+
+
+def validate_tool_calls(case: dict, calls: list[dict], initial: dict, *, tool_prefix="sandbox_") -> list[dict]:
+    """Shared contract oracle over real calls; protocol clients supply their wire tool names.
+
+    This does not create CLI events or claim that an LLM completed a task.
+    """
+    assertions, bindings = [], dict(initial)
+    expected_calls = case["expected_tool_calls"]
+
+    def check(name, passed, expected, actual, category="agent"):
+        assertions.append({"name": name, "passed": bool(passed), "expected": expected,
+                           "actual": actual, "error_category": None if passed else category})
+
     check("exact tool order and count", [c["tool"] for c in calls] ==
-          ["sandbox_" + c["name"] for c in expected_calls],
-          ["sandbox_" + c["name"] for c in expected_calls], [c["tool"] for c in calls])
+          [tool_prefix + c["name"] for c in expected_calls],
+          [tool_prefix + c["name"] for c in expected_calls], [c["tool"] for c in calls])
     for index, (actual, template) in enumerate(zip(calls, expected_calls)):
         prefix = f"call {index + 1} {template['name']}"
-        if actual["tool"] != "sandbox_" + template["name"]:
+        if actual["tool"] != tool_prefix + template["name"]:
             # A shifted tool call is an agent plan error, not evidence of a bad MCP output.
-            check(prefix + " tool identity", False, "sandbox_" + template["name"], actual["tool"])
+            check(prefix + " tool identity", False, tool_prefix + template["name"], actual["tool"])
             continue
         try:
             expected = resolve(template, bindings)

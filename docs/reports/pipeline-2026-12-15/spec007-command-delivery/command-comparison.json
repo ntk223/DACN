@@ -1,0 +1,20 @@
+{
+  "expected_command_from_original_ci": "python -c 'import subprocess,sys,time; subprocess.Popen([sys.executable,'\"'\"'-c'\"'\"',\"import time; from pathlib import Path; time.sleep(4); Path('\"'\"'late.txt'\"'\"').write_text('\"'\"'leaked'\"'\"')\"]); time.sleep(10)'",
+  "original_agent_command": "python -c 'import subprocess,sys,time; subprocess.Popen([sys.executable,'\"'\"'-c'\"'\"',\"import time; from pathlib import Path; time.sleep(4); Path('\\\"'\\\"'late.txt'\\\"'\\\"').write_text('\\\"'\\\"'leaked'\\\"'\\\"')\"]); time.sleep(10)'",
+  "recheck_agent_command": "python -c 'import subprocess,sys,time; subprocess.Popen([sys.executable,'\"'\"'-c'\"'\"',\"import time; from pathlib import Path; time.sleep(4); Path('\"'\"'late.txt'\"'\"').write_text('\"'\"'leaked'\"'\"')\"]); time.sleep(10)'",
+  "original_matches_expected": false,
+  "recheck_matches_original_expected": true,
+  "expected_command_sha256": "b21fd35abf560a35f6d13e6d3e09c51d0b9eb6baccee098f4a8935f90210cda7",
+  "recheck_command_sha256": "b21fd35abf560a35f6d13e6d3e09c51d0b9eb6baccee098f4a8935f90210cda7",
+  "recheck_timeout": {
+    "exit_code": -15,
+    "timed_out": true,
+    "duration_ms": 1003
+  },
+  "recheck_recovery": {
+    "exit_code": 0,
+    "timed_out": false,
+    "stdout": "timeout-probe-delta\n"
+  },
+  "note": "Comparison of real native tool observations; no command rewriting or changed expected value"
+}

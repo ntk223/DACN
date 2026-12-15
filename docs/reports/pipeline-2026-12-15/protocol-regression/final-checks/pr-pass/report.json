@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "ref": "refs/pull/1/merge",
+  "event": "pull_request",
+  "agent_required": false,
+  "unexpected_jobs": [],
+  "jobs": [
+    {
+      "job": "agent",
+      "expected": "skipped",
+      "actual": "skipped"
+    },
+    {
+      "job": "autotest",
+      "expected": "success",
+      "actual": "success"
+    },
+    {
+      "job": "integration",
+      "expected": "success",
+      "actual": "success"
+    },
+    {
+      "job": "mcp_regression",
+      "expected": "success",
+      "actual": "success"
+    },
+    {
+      "job": "spec",
+      "expected": "skipped",
+      "actual": "skipped"
+    }
+  ]
+}

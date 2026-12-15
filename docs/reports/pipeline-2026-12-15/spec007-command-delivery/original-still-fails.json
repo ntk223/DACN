@@ -1,0 +1,54 @@
+{
+  "mode": "offline revalidation, not a new agent run",
+  "status": "FAIL",
+  "failed_assertions": [
+    {
+      "name": "call 3 command_run arguments",
+      "passed": false,
+      "expected": {
+        "command": "python -c 'import subprocess,sys,time; subprocess.Popen([sys.executable,'\"'\"'-c'\"'\"',\"import time; from pathlib import Path; time.sleep(4); Path('\"'\"'late.txt'\"'\"').write_text('\"'\"'leaked'\"'\"')\"]); time.sleep(10)'",
+        "session_id": "e0dbc8d5d94b4a1cbd7be0a5ee1f45f9",
+        "timeout_seconds": 1
+      },
+      "actual": {
+        "command": "python -c 'import subprocess,sys,time; subprocess.Popen([sys.executable,'\"'\"'-c'\"'\"',\"import time; from pathlib import Path; time.sleep(4); Path('\\\"'\\\"'late.txt'\\\"'\\\"').write_text('\\\"'\\\"'leaked'\\\"'\\\"')\"]); time.sleep(10)'",
+        "session_id": "e0dbc8d5d94b4a1cbd7be0a5ee1f45f9",
+        "timeout_seconds": 1
+      },
+      "error_category": "agent"
+    },
+    {
+      "name": "call 3 command_run output",
+      "passed": false,
+      "expected": {
+        "timed_out": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_ms": 13,
+        "stdout": "",
+        "stderr": "  File \"<string>\", line 1\n    import subprocess,sys,time; subprocess.Popen([sys.executable,'-c',\"import time; from pathlib import Path; time.sleep(4); Path(\"\\\"late.txt\\\"\").write_text(\"\\\"leaked\\\"\")\"]); time.sleep(10)\n                                                                                                                                    ^\nSyntaxError: unexpected character after line continuation character\n",
+        "stdout_bytes": 0,
+        "stderr_bytes": 418,
+        "truncated": false,
+        "sandbox_id": "skc-ed689d7721",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": "mcp"
+    }
+  ]
+}

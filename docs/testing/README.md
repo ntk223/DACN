@@ -1,12 +1,13 @@
 # Pipeline kiểm thử hệ thống
 
 Triển khai cập nhật 15/12: [pipeline-implementation.md](pipeline-implementation.md).
-`main`: Autotest → Integration → OpenCode (18 ca, gồm 3 goal acceptance) → Spec-based
-(7 ca và 3 backend mutants). Workflow `gate-proof.yml` minh chứng required failure
+`main`: Autotest → Integration → MCP regression không LLM (14 + 7 ca) → OpenCode
+(18 ca, gồm 3 goal acceptance) → Spec-based agent (7 ca và 3 backend mutants)
+→ System quality gate. PR chạy ba tầng đầu và gate. Workflow `gate-proof.yml` minh chứng required failure
 trên nhánh riêng; xem báo cáo run thực tế trước khi kết luận CI đạt.
 
 Pipeline v1 có cùng lệnh local/CI, môi trường khóa bằng `uv.lock`, integration Docker
-thật, hai workload mẫu và báo cáo phân loại. Agent E2E là job thứ ba trên `main`; UAT dùng checklist
+thật, hai workload mẫu và báo cáo phân loại. Agent E2E chạy sau tầng MCP không LLM trên `main`; UAT dùng checklist
 để người nghiệm thu xác nhận. Đây chưa phải công cụ nghiệm thu tự động toàn bộ A1–A7.
 
 **Phạm vi hiện tại: backend/MCP, chưa kiểm thử giao diện.** Pipeline và `make test`

@@ -245,6 +245,27 @@ def auth_rejected(evidence: dict, stderr: str) -> bool:
     return bool(re.search(r"(?im)^.*(?:MCP (?:server|connection)|Mcp(?:Connection|Transport|Authentication)Error)[^\n]*(?:401|403|unauthori[sz]ed)", stderr))
 
 
+def render_task(case: dict, bindings: dict) -> str:
+    """Deliver command inputs verbatim; never attach response oracles or a goal's plan."""
+    task = f"Test ID: {case['id']}\n{resolve(case['prompt'], bindings)}\n"
+    commands = []
+    if case.get("kind") != "goal_acceptance":
+        for index, step in enumerate(case["expected_tool_calls"], 1):
+            if step["name"] != "command_run":
+                continue
+            command_input = resolve(step["arguments"]["command"], bindings)
+            if not isinstance(command_input, str):
+                raise InfrastructureError("Command input must be literal text")
+            fence = "`" * max(3, 1 + max((len(s) for s in re.findall(r"`+", command_input)), default=0))
+            commands.extend([f"Step {index}: command_run.command, verbatim:", fence + "bash", command_input, fence])
+    if commands:
+        task += ("\nVerbatim command inputs for the existing numbered steps (no extra tool calls).\n"
+                 "Copy the raw text inside each block into command_run.command exactly. The blocks are already\n"
+                 "decoded text, not JSON string literals: do not add backslashes, quotes or shell escaping.\n"
+                 "Do not include the code fences. Keep the original order, session IDs and timeouts.\n" + "\n".join(commands) + "\n")
+    return task
+
+
 def run_case(case: dict, executable: str, runtime: Path, env: dict, folder: Path, redactor: Redactor, run_id: str) -> dict:
     started = time.monotonic()
     result = {"id": case["id"], "category": case["category"], "required": case["required"],
@@ -264,9 +285,10 @@ def run_case(case: dict, executable: str, runtime: Path, env: dict, folder: Path
     bindings = {"run_id": run_id, "test_id": case["id"]}
     config = config_for(case, bindings, env)
     (work / "opencode.json").write_text(json.dumps(config, indent=2))
-    prompt = resolve(case["prompt"], bindings)
+    task = render_task(case, bindings)
     # Only the task is attached. Expected assertions remain outside the agent's work directory.
-    (work / "scenario.txt").write_text(f"Test ID: {case['id']}\n{prompt}\n")
+    (work / "scenario.txt").write_text(task)
+    (folder / "task.txt").write_text(redactor.text(task))
     budget = min(case.get("max_llm_steps", 8), int(env.get("MAX_LLM_STEPS", "20")))
     timeout = min(case["timeout_seconds"], int(env.get("TEST_TIMEOUT_SECONDS", "120")))
     child_env = dict(env)

@@ -1,5 +1,15 @@
 # Báo cáo triển khai pipeline kiểm thử — 15/12/2026
 
+Cập nhật bổ sung: [tầng MCP protocol không LLM và quality gate theo cách tổ chức
+của OpenSandbox](protocol-regression/report.md). Kết quả local: 14/14 regression,
+7/7 frozen spec, phát hiện 3/3 backend mutants; Autotest 371/371. Đây là lượt chạy
+mới riêng, không thay thế các kết quả CI/local lịch sử trong báo cáo bên dưới.
+
+Lỗi spec-agent `MCP_SPEC_007` của CI tiếp theo đã được chẩn đoán là agent escape
+sai câu lệnh; bản sửa phần truyền nhiệm vụ giữ nguyên frozen pack và đã chạy native
+local **7/7 PASS**, Autotest **373/373 PASS**.
+[Chi tiết](spec007-command-delivery/report.md).
+
 ## Kết quả local đã xác nhận
 
 | Nhóm | Kết quả | Minh chứng |

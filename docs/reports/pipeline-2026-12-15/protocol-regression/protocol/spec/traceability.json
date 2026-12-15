@@ -1,0 +1,276 @@
+{
+  "run_id": "20261215T033555Z-96b1e924",
+  "scope": "Traceability for MCP suites; a passing selected case is not proof of complete requirement coverage. Auth remains conditional until enabled on a real auth target.",
+  "catalog_sha256": "df9633a738a1620db52ccf702d13121253b05408455ec191f824b885f0a82e90",
+  "requirements": [
+    {
+      "id": "REQ-CONNECTION",
+      "description": "MCP connection, owned workspace and session state",
+      "source": "Original OpenCode task 3.3 Integration Testing",
+      "cases": [
+        "MCP_INT_001",
+        "MCP_INT_002"
+      ],
+      "status": "NOT_EXECUTED",
+      "observations": [
+        {
+          "id": "MCP_INT_001",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_INT_002",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "REQ-VFS",
+      "description": "Preserve and update workspace files",
+      "source": "spec/requirements.json REQ-VFS",
+      "cases": [
+        "MCP_AUTO_001",
+        "MCP_SPEC_001",
+        "MCP_SPEC_002",
+        "MCP_GOAL_001"
+      ],
+      "status": "PASS_SELECTED",
+      "observations": [
+        {
+          "id": "MCP_AUTO_001",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_SPEC_001",
+          "status": "PASS",
+          "required": true,
+          "evidence": "MCP_SPEC_001/protocol.jsonl"
+        },
+        {
+          "id": "MCP_SPEC_002",
+          "status": "PASS",
+          "required": true,
+          "evidence": "MCP_SPEC_002/protocol.jsonl"
+        },
+        {
+          "id": "MCP_GOAL_001",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "REQ-LIFECYCLE",
+      "description": "Pause/resume, expiry and safe stop",
+      "source": "docs/mcp-integration.md lifecycle",
+      "cases": [
+        "MCP_AUTO_005",
+        "MCP_ACC_001",
+        "MCP_GOAL_002"
+      ],
+      "status": "NOT_EXECUTED",
+      "observations": [
+        {
+          "id": "MCP_AUTO_005",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_ACC_001",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_GOAL_002",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "REQ-SYNC",
+      "description": "Latest VFS source reaches commands; results survive stop",
+      "source": "spec/requirements.json REQ-SYNC",
+      "cases": [
+        "MCP_AUTO_008",
+        "MCP_ACC_001",
+        "MCP_SPEC_005",
+        "MCP_GOAL_002"
+      ],
+      "status": "PASS_SELECTED",
+      "observations": [
+        {
+          "id": "MCP_AUTO_008",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_ACC_001",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_SPEC_005",
+          "status": "PASS",
+          "required": true,
+          "evidence": "MCP_SPEC_005/protocol.jsonl"
+        },
+        {
+          "id": "MCP_GOAL_002",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "REQ-ISOLATION",
+      "description": "Workspace contents do not cross sessions",
+      "source": "spec/requirements.json REQ-ISOLATION",
+      "cases": [
+        "MCP_AUTO_009",
+        "MCP_SPEC_003",
+        "MCP_GOAL_003"
+      ],
+      "status": "PASS_SELECTED",
+      "observations": [
+        {
+          "id": "MCP_AUTO_009",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_SPEC_003",
+          "status": "PASS",
+          "required": true,
+          "evidence": "MCP_SPEC_003/protocol.jsonl"
+        },
+        {
+          "id": "MCP_GOAL_003",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "REQ-PATH",
+      "description": "Reject invalid arguments/paths and preserve valid data",
+      "source": "spec/requirements.json REQ-PATH",
+      "cases": [
+        "MCP_AUTO_002",
+        "MCP_AUTO_003",
+        "MCP_AUTO_004",
+        "MCP_SPEC_004"
+      ],
+      "status": "PASS_SELECTED",
+      "observations": [
+        {
+          "id": "MCP_AUTO_002",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_AUTO_003",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_AUTO_004",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_SPEC_004",
+          "status": "PASS",
+          "required": true,
+          "evidence": "MCP_SPEC_004/protocol.jsonl"
+        }
+      ]
+    },
+    {
+      "id": "REQ-EXIT",
+      "description": "Preserve command results and recover after command error",
+      "source": "spec/requirements.json REQ-EXIT",
+      "cases": [
+        "MCP_AUTO_006",
+        "MCP_SPEC_006"
+      ],
+      "status": "PASS_SELECTED",
+      "observations": [
+        {
+          "id": "MCP_AUTO_006",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_SPEC_006",
+          "status": "PASS",
+          "required": true,
+          "evidence": "MCP_SPEC_006/protocol.jsonl"
+        }
+      ]
+    },
+    {
+      "id": "REQ-TIMEOUT",
+      "description": "Timeout stops child writes and permits recovery",
+      "source": "spec/requirements.json REQ-TIMEOUT",
+      "cases": [
+        "MCP_AUTO_007",
+        "MCP_SPEC_007"
+      ],
+      "status": "PASS_SELECTED",
+      "observations": [
+        {
+          "id": "MCP_AUTO_007",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_SPEC_007",
+          "status": "PASS",
+          "required": true,
+          "evidence": "MCP_SPEC_007/protocol.jsonl"
+        }
+      ]
+    },
+    {
+      "id": "REQ-CONFLICT",
+      "description": "Conflict policies preserve or explicitly reject changes",
+      "source": "docs/design/01-workspace-sync.md conflict policies",
+      "cases": [
+        "MCP_AUTO_010",
+        "MCP_AUTO_011"
+      ],
+      "status": "NOT_EXECUTED",
+      "observations": [
+        {
+          "id": "MCP_AUTO_010",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        },
+        {
+          "id": "MCP_AUTO_011",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "REQ-AUTH",
+      "description": "Reject unauthenticated MCP access on an auth-enabled target",
+      "source": "Original OpenCode task 3.3 Authentication and authorization; RBAC not implemented",
+      "cases": [
+        "MCP_INT_003"
+      ],
+      "status": "NOT_EXECUTED",
+      "observations": [
+        {
+          "id": "MCP_INT_003",
+          "status": "NOT_SELECTED",
+          "evidence": null
+        }
+      ]
+    }
+  ]
+}

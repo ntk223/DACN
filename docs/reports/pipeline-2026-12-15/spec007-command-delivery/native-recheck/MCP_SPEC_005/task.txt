@@ -1,0 +1,24 @@
+Test ID: MCP_SPEC_005
+Execute these numbered steps sequentially. Create only the workspace(s) listed. Use returned session IDs for the placeholder variables. Do not invent results, add calls, retry, change file content or change the commands. A rejected_write error, nonzero exit or command timeout is intentional: record it and continue the remaining listed steps.
+1. Call workspace_create with arguments {"name": "spec-MCP_SPEC_005-20261215T035804Z-d614a0a8"}. Remember the returned session_id as <sid> for later steps.
+2. Call file_write with arguments {"session_id": "<sid>", "path": "spec/main.py", "content": "VALUES = [12, -7, 5, 30]\nMULTIPLIER = 1\ntotal = 0\nfor value in VALUES:\n    total += value\nfrom pathlib import Path\nanswer = total * MULTIPLIER\nPath('spec/result.txt').write_text(str(answer) + '\\n')\nprint(answer)\n"}.
+3. Call sandbox_start with arguments {"session_id": "<sid>", "ttl_seconds": 600}.
+4. Call command_run with arguments {"session_id": "<sid>", "command": "python spec/main.py", "timeout_seconds": 30}.
+5. Call file_edit with arguments {"session_id": "<sid>", "path": "spec/main.py", "old_text": "MULTIPLIER = 1", "new_text": "MULTIPLIER = 3"}.
+6. Call command_run with arguments {"session_id": "<sid>", "command": "python spec/main.py", "timeout_seconds": 30}.
+7. Call sync_pull with arguments {"session_id": "<sid>"}.
+8. Call sandbox_stop with arguments {"session_id": "<sid>"}.
+9. Call file_read with arguments {"session_id": "<sid>", "path": "spec/result.txt"}.
+
+Verbatim command inputs for the existing numbered steps (no extra tool calls).
+Copy the raw text inside each block into command_run.command exactly. The blocks are already
+decoded text, not JSON string literals: do not add backslashes, quotes or shell escaping.
+Do not include the code fences. Keep the original order, session IDs and timeouts.
+Step 4: command_run.command, verbatim:
+```bash
+python spec/main.py
+```
+Step 6: command_run.command, verbatim:
+```bash
+python spec/main.py
+```

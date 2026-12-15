@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "id": "MCP_SPEC_001",
+      "inputs": {
+        "content": "",
+        "path": "spec/empty-note.txt"
+      },
+      "property": "roundtrip",
+      "rationale": "REQ-VFS: reading back a written file must preserve exact content; the empty-string case checks zero-byte fidelity.",
+      "requirement_id": "REQ-VFS"
+    },
+    {
+      "id": "MCP_SPEC_002",
+      "inputs": {
+        "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+        "path": "spec/accents.txt"
+      },
+      "property": "roundtrip",
+      "rationale": "REQ-VFS: accents, whitespace and newlines in this UTF-8 payload must survive the write/read roundtrip byte-exact.",
+      "requirement_id": "REQ-VFS"
+    },
+    {
+      "id": "MCP_SPEC_003",
+      "inputs": {
+        "first": "alpha-payload-113",
+        "path": "spec/shared-name.txt",
+        "second": "beta-payload-427"
+      },
+      "property": "isolation",
+      "rationale": "REQ-ISOLATION: two newly created workspaces are independent; writing the same relative path in B must not change what was previously written in A.",
+      "requirement_id": "REQ-ISOLATION"
+    },
+    {
+      "id": "MCP_SPEC_004",
+      "inputs": {
+        "content": "keeper-payload-88",
+        "path": "spec/keeper.txt",
+        "probe": "spec/../../outside.txt"
+      },
+      "property": "rejected_write",
+      "rationale": "REQ-PATH: the probe escapes the workspace and must be rejected with invalid_path; the earlier stored file at spec/keeper.txt must remain unchanged.",
+      "requirement_id": "REQ-PATH"
+    },
+    {
+      "id": "MCP_SPEC_005",
+      "inputs": {
+        "multiplier": 3,
+        "numbers": [
+          12,
+          -7,
+          5,
+          30
+        ]
+      },
+      "property": "linearity",
+      "rationale": "REQ-SYNC: inputs mix positive and negative with nonzero sum; changing only the multiplier from 1 to 3 must scale the result from sum(inputs) to 3 times sum(inputs), still readable after pull and stop.",
+      "requirement_id": "REQ-SYNC"
+    },
+    {
+      "id": "MCP_SPEC_006",
+      "inputs": {
+        "code": 23,
+        "marker": "exit-probe-alpha"
+      },
+      "property": "exit_status",
+      "rationale": "REQ-EXIT: the command must preserve the requested nonzero exit code and exact stderr, and a following command in the same sandbox must still work.",
+      "requirement_id": "REQ-EXIT"
+    },
+    {
+      "id": "MCP_SPEC_007",
+      "inputs": {
+        "marker": "timeout-probe-delta"
+      },
+      "property": "timeout",
+      "rationale": "REQ-TIMEOUT: the over-timeout command must be reported as timed_out, its child processes must not continue writing files, and a later command must still run in the sandbox.",
+      "requirement_id": "REQ-TIMEOUT"
+    }
+  ],
+  "version": 1
+}

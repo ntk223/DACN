@@ -31,13 +31,15 @@ def write_reports(folder: Path, report: dict, redactor: Redactor) -> None:
     report = redactor.clean(report)
     report["traceability"] = write_traceability(folder, report)
     cases = report["cases"]
+    protocol = report.get("driver") == "mcp-python"
+    title = "MCP protocol regression (Python client)" if protocol else "OpenCode MCP testing"
     counts = {"total": len(cases), "passed": sum(c["status"] == "PASS" for c in cases),
               "failed": sum(c["status"] == "FAIL" for c in cases),
               "skipped": sum(c["status"] == "SKIPPED" for c in cases),
               "errors": sum(c["status"] == "ERROR" for c in cases)}
     report["counts"] = counts
     (folder / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    suite = Element("testsuite", name="OpenCode MCP testing", tests=str(len(cases)),
+    suite = Element("testsuite", name=title, tests=str(len(cases)),
                     failures=str(counts["failed"]), errors=str(counts["errors"]),
                     skipped=str(counts["skipped"]), time=str(report.get("duration_seconds", 0)))
     for case in cases:
@@ -52,9 +54,10 @@ def write_reports(folder: Path, report: dict, redactor: Redactor) -> None:
         SubElement(test, "system-out").text = json.dumps({"required": case["required"],
             "tool_calls": case.get("tool_calls", []), "evidence": case.get("evidence")}, ensure_ascii=False)
     (folder / "junit.xml").write_text(tostring(suite, encoding="unicode") + "\n")
-    lines = ["# OpenCode MCP testing", "", f"- Status: **{report['status']}**; exit code: **{report['exit_code']}**",
+    execution = "MCP Python client; no LLM" if protocol else f"model: `{report.get('model', 'not configured')}`"
+    lines = ["# " + title, "", f"- Status: **{report['status']}**; exit code: **{report['exit_code']}**",
              f"- Cases: {counts['total']}; PASS {counts['passed']}; FAIL {counts['failed']}; ERROR {counts['errors']}; SKIPPED {counts['skipped']}",
-             f"- Duration: {report.get('duration_seconds', 0)}s; model: `{report.get('model', 'not configured')}`",
+             f"- Duration: {report.get('duration_seconds', 0)}s; {execution}",
              "", "| Case | Category | Required | Result | Detail |", "| :--- | :--- | :--- | :--- | :--- |"]
     for case in cases:
         detail = case.get("error", "").replace("|", "\\|").replace("\n", " ")[:250]
@@ -74,7 +77,8 @@ def write_reports(folder: Path, report: dict, redactor: Redactor) -> None:
         fence = "`" * max(3, 1 + max((len(s) for s in re.findall(r"`+", detail)), default=0))
         lines.extend(["", "## Failure diagnostics", "", "[Full failure details](failure-details.json)",
                       "", fence + "json", detail, fence])
-    lines.extend(["", "Assertions compare actual OpenCode tool events against immutable scenarios.",
+    observation = "MCP protocol responses" if protocol else "OpenCode tool events"
+    lines.extend(["", f"Assertions compare actual {observation} against immutable scenarios.",
                   "Skipped optional cases are not coverage. Automated acceptance supports, and does not replace, UAT.",
                   "Details: [JSON](report.json), [JUnit](junit.xml), [requirement traceability](traceability.md)."])
     if report.get("infrastructure_error"):

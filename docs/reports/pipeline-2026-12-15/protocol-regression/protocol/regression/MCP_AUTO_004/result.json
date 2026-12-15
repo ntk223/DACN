@@ -1,0 +1,188 @@
+{
+  "id": "MCP_AUTO_004",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Missing required parameter at native tool boundary",
+  "status": "PASS",
+  "driver": "mcp-python",
+  "assertions": [
+    {
+      "name": "MCP initialize and tool discovery",
+      "passed": true,
+      "expected": [
+        "file_read",
+        "workspace_create"
+      ],
+      "actual": [
+        "command_run",
+        "file_delete",
+        "file_edit",
+        "file_list",
+        "file_read",
+        "file_write",
+        "sandbox_pause",
+        "sandbox_renew",
+        "sandbox_resume",
+        "sandbox_start",
+        "sandbox_status",
+        "sandbox_stop",
+        "sync_pull",
+        "sync_status",
+        "workspace_create"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "workspace_create",
+        "file_read"
+      ],
+      "actual": [
+        "workspace_create",
+        "file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_004-20261215T033520Z-d6eb4f63"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_004-20261215T033520Z-d6eb4f63"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "fe0754f5ab8e",
+        "session_id": "fae7be3e7df44b16a9e92ea80bc99373",
+        "name": "mcp-MCP_AUTO_004-20261215T033520Z-d6eb4f63",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:35:21.072111+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "fe0754f5ab8e",
+        "session_id": "fae7be3e7df44b16a9e92ea80bc99373",
+        "name": "mcp-MCP_AUTO_004-20261215T033520Z-d6eb4f63",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:35:21.072111+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "fae7be3e7df44b16a9e92ea80bc99373"
+      },
+      "actual": {
+        "session_id": "fae7be3e7df44b16a9e92ea80bc99373"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_read expected error",
+      "passed": true,
+      "expected": {
+        "message": {
+          "$regex": "(?i)required|path|validation"
+        }
+      },
+      "actual": {
+        "error": {
+          "message": "Error executing tool file_read: 1 validation error for file_readArguments\npath\n  Field required [type=missing, input_value={'session_id': 'fae7be3e7df44b16a9e92ea80bc99373'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_004-20261215T033520Z-d6eb4f63"
+      },
+      "result": {
+        "workspace_id": "fe0754f5ab8e",
+        "session_id": "fae7be3e7df44b16a9e92ea80bc99373",
+        "name": "mcp-MCP_AUTO_004-20261215T033520Z-d6eb4f63",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:35:21.072111+00:00"
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"workspace_id\": \"fe0754f5ab8e\",\n  \"session_id\": \"fae7be3e7df44b16a9e92ea80bc99373\",\n  \"name\": \"mcp-MCP_AUTO_004-20261215T033520Z-d6eb4f63\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:35:21.072111+00:00\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.021
+    },
+    {
+      "tool": "file_read",
+      "arguments": {
+        "session_id": "fae7be3e7df44b16a9e92ea80bc99373"
+      },
+      "result": {
+        "error": {
+          "message": "Error executing tool file_read: 1 validation error for file_readArguments\npath\n  Field required [type=missing, input_value={'session_id': 'fae7be3e7df44b16a9e92ea80bc99373'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing"
+        }
+      },
+      "status": "error",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Error executing tool file_read: 1 validation error for file_readArguments\npath\n  Field required [type=missing, input_value={'session_id': 'fae7be3e7df44b16a9e92ea80bc99373'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      },
+      "duration_seconds": 0.006
+    }
+  ],
+  "cleanup": [],
+  "evidence": "MCP_AUTO_004/protocol.jsonl",
+  "duration_seconds": 0.048
+}

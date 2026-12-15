@@ -1,0 +1,403 @@
+{
+  "id": "MCP_AUTO_001",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "VFS multi-tool regression and output validation",
+  "status": "PASS",
+  "driver": "mcp-python",
+  "assertions": [
+    {
+      "name": "MCP initialize and tool discovery",
+      "passed": true,
+      "expected": [
+        "file_edit",
+        "file_read",
+        "file_write",
+        "workspace_create"
+      ],
+      "actual": [
+        "command_run",
+        "file_delete",
+        "file_edit",
+        "file_list",
+        "file_read",
+        "file_write",
+        "sandbox_pause",
+        "sandbox_renew",
+        "sandbox_resume",
+        "sandbox_start",
+        "sandbox_status",
+        "sandbox_stop",
+        "sync_pull",
+        "sync_status",
+        "workspace_create"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "workspace_create",
+        "file_write",
+        "file_read",
+        "file_edit",
+        "file_read"
+      ],
+      "actual": [
+        "workspace_create",
+        "file_write",
+        "file_read",
+        "file_edit",
+        "file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_001-20261215T033252Z-de7961ff"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_001-20261215T033252Z-de7961ff"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "7c579974507e",
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "name": "mcp-MCP_AUTO_001-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:32:53.168927+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "7c579974507e",
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "name": "mcp-MCP_AUTO_001-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:32:53.168927+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt",
+        "content": "hello 20261215T033252Z-de7961ff"
+      },
+      "actual": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt",
+        "content": "hello 20261215T033252Z-de7961ff"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "note.txt",
+        "rev": 1,
+        "sha256": "42f89430232ad5ec7ff24fc177c73fbbbb2cf35bc8221f83d22da00a5982b43e",
+        "size": 31,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt"
+      },
+      "actual": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "hello 20261215T033252Z-de7961ff",
+        "size": 31,
+        "sha256": "42f89430232ad5ec7ff24fc177c73fbbbb2cf35bc8221f83d22da00a5982b43e",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "hello 20261215T033252Z-de7961ff"
+      },
+      "actual": {
+        "content": "hello 20261215T033252Z-de7961ff",
+        "size": 31,
+        "sha256": "42f89430232ad5ec7ff24fc177c73fbbbb2cf35bc8221f83d22da00a5982b43e",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_edit arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt",
+        "old_text": "hello",
+        "new_text": "verified"
+      },
+      "actual": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt",
+        "old_text": "hello",
+        "new_text": "verified"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_edit execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "note.txt",
+        "rev": 2,
+        "sha256": "c993c4b808c156ce1db398601b8d1dc977567360cd3a55fea14609a74930dff3",
+        "size": 34,
+        "used_fuzzy": false
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt"
+      },
+      "actual": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "verified 20261215T033252Z-de7961ff",
+        "size": 34,
+        "sha256": "c993c4b808c156ce1db398601b8d1dc977567360cd3a55fea14609a74930dff3",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "verified 20261215T033252Z-de7961ff"
+      },
+      "actual": {
+        "content": "verified 20261215T033252Z-de7961ff",
+        "size": 34,
+        "sha256": "c993c4b808c156ce1db398601b8d1dc977567360cd3a55fea14609a74930dff3",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_001-20261215T033252Z-de7961ff"
+      },
+      "result": {
+        "workspace_id": "7c579974507e",
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "name": "mcp-MCP_AUTO_001-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:32:53.168927+00:00"
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"workspace_id\": \"7c579974507e\",\n  \"session_id\": \"1f464286f00b45269652c5274389dfbb\",\n  \"name\": \"mcp-MCP_AUTO_001-20261215T033252Z-de7961ff\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:32:53.168927+00:00\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.02
+    },
+    {
+      "tool": "file_write",
+      "arguments": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt",
+        "content": "hello 20261215T033252Z-de7961ff"
+      },
+      "result": {
+        "path": "note.txt",
+        "rev": 1,
+        "sha256": "42f89430232ad5ec7ff24fc177c73fbbbb2cf35bc8221f83d22da00a5982b43e",
+        "size": 31,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"path\": \"note.txt\",\n  \"rev\": 1,\n  \"sha256\": \"42f89430232ad5ec7ff24fc177c73fbbbb2cf35bc8221f83d22da00a5982b43e\",\n  \"size\": 31,\n  \"storage_class\": \"vfs\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.01
+    },
+    {
+      "tool": "file_read",
+      "arguments": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt"
+      },
+      "result": {
+        "content": "hello 20261215T033252Z-de7961ff",
+        "size": 31,
+        "sha256": "42f89430232ad5ec7ff24fc177c73fbbbb2cf35bc8221f83d22da00a5982b43e",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"content\": \"hello 20261215T033252Z-de7961ff\",\n  \"size\": 31,\n  \"sha256\": \"42f89430232ad5ec7ff24fc177c73fbbbb2cf35bc8221f83d22da00a5982b43e\",\n  \"is_binary\": 0,\n  \"storage_class\": \"vfs\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.007
+    },
+    {
+      "tool": "file_edit",
+      "arguments": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt",
+        "old_text": "hello",
+        "new_text": "verified"
+      },
+      "result": {
+        "path": "note.txt",
+        "rev": 2,
+        "sha256": "c993c4b808c156ce1db398601b8d1dc977567360cd3a55fea14609a74930dff3",
+        "size": 34,
+        "used_fuzzy": false
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"path\": \"note.txt\",\n  \"rev\": 2,\n  \"sha256\": \"c993c4b808c156ce1db398601b8d1dc977567360cd3a55fea14609a74930dff3\",\n  \"size\": 34,\n  \"used_fuzzy\": false\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.007
+    },
+    {
+      "tool": "file_read",
+      "arguments": {
+        "session_id": "1f464286f00b45269652c5274389dfbb",
+        "path": "note.txt"
+      },
+      "result": {
+        "content": "verified 20261215T033252Z-de7961ff",
+        "size": 34,
+        "sha256": "c993c4b808c156ce1db398601b8d1dc977567360cd3a55fea14609a74930dff3",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"content\": \"verified 20261215T033252Z-de7961ff\",\n  \"size\": 34,\n  \"sha256\": \"c993c4b808c156ce1db398601b8d1dc977567360cd3a55fea14609a74930dff3\",\n  \"is_binary\": 0,\n  \"storage_class\": \"vfs\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.007
+    }
+  ],
+  "cleanup": [],
+  "evidence": "MCP_AUTO_001/protocol.jsonl",
+  "duration_seconds": 0.081
+}

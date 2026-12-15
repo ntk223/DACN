@@ -1,0 +1,86 @@
+[
+  {
+    "category": "automation",
+    "cleanup": {
+      "mode": "stop_owned_sandbox"
+    },
+    "description": "isolation: REQ-ISOLATION: two newly created workspaces are independent; writing the same relative path in B must not change what was previously written in A.",
+    "expected_tool_calls": [
+      {
+        "arguments": {
+          "name": "spec-{{test_id}}-{{run_id}}"
+        },
+        "capture": {
+          "sid": "session_id"
+        },
+        "name": "workspace_create",
+        "optional_arguments": {
+          "conflict_policy": "sandbox_wins"
+        }
+      },
+      {
+        "arguments": {
+          "name": "spec-{{test_id}}-{{run_id}}-b"
+        },
+        "capture": {
+          "sid_b": "session_id"
+        },
+        "name": "workspace_create",
+        "optional_arguments": {
+          "conflict_policy": "sandbox_wins"
+        }
+      },
+      {
+        "arguments": {
+          "content": "alpha-payload-113",
+          "path": "spec/shared-name.txt",
+          "session_id": "{{sid}}"
+        },
+        "name": "file_write"
+      },
+      {
+        "arguments": {
+          "content": "beta-payload-427",
+          "path": "spec/shared-name.txt",
+          "session_id": "{{sid_b}}"
+        },
+        "name": "file_write"
+      },
+      {
+        "arguments": {
+          "path": "spec/shared-name.txt",
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "content": "alpha-payload-113"
+        },
+        "name": "file_read"
+      },
+      {
+        "arguments": {
+          "path": "spec/shared-name.txt",
+          "session_id": "{{sid_b}}"
+        },
+        "expected_output": {
+          "content": "beta-payload-427"
+        },
+        "name": "file_read"
+      }
+    ],
+    "id": "MCP_SPEC_003",
+    "max_llm_steps": 11,
+    "prompt": "Execute these numbered steps sequentially. Create only the workspace(s) listed. Use returned session IDs for the placeholder variables. Do not invent results, add calls, retry, change file content or change the commands. A rejected_write error, nonzero exit or command timeout is intentional: record it and continue the remaining listed steps.\n1. Call workspace_create with arguments {\"name\": \"spec-{{test_id}}-{{run_id}}\"}. Remember the returned session_id as <sid> for later steps.\n2. Call workspace_create with arguments {\"name\": \"spec-{{test_id}}-{{run_id}}-b\"}. Remember the returned session_id as <sid_b> for later steps.\n3. Call file_write with arguments {\"session_id\": \"<sid>\", \"path\": \"spec/shared-name.txt\", \"content\": \"alpha-payload-113\"}.\n4. Call file_write with arguments {\"session_id\": \"<sid_b>\", \"path\": \"spec/shared-name.txt\", \"content\": \"beta-payload-427\"}.\n5. Call file_read with arguments {\"session_id\": \"<sid>\", \"path\": \"spec/shared-name.txt\"}.\n6. Call file_read with arguments {\"session_id\": \"<sid_b>\", \"path\": \"spec/shared-name.txt\"}.",
+    "provenance": {
+      "oracle": "specification compiler; no observed outputs",
+      "property": "isolation",
+      "requirement_id": "REQ-ISOLATION"
+    },
+    "required": true,
+    "setup": {
+      "data": "synthetic private workspace(s)",
+      "mode": "agent"
+    },
+    "severity": "high",
+    "timeout_seconds": 300
+  }
+]

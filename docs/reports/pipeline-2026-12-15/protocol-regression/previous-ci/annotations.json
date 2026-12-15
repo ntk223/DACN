@@ -1,0 +1,26 @@
+[
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/ntk223/DACN/blob/5f35b8464dfc3935b40590abe3af221ae1c579b6/.github",
+    "start_line": 48,
+    "start_column": null,
+    "end_line": 48,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "Process completed with exit code 1.",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/ntk223/DACN/blob/5f35b8464dfc3935b40590abe3af221ae1c579b6/.github",
+    "start_line": 47,
+    "start_column": null,
+    "end_line": 47,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "OpenCode MCP testing",
+    "message": "Required MCP tests failed: MCP_SPEC_007 [agent]",
+    "raw_details": ""
+  }
+]

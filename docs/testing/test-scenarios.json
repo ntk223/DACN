@@ -26,15 +26,25 @@
       "suite": "integration",
       "description": "Docker/MCP thật + workload Express/Python; chạy sau Autotest."
     },
+    "mcp_regression": {
+      "label": "MCP regression (no LLM)",
+      "suite": "mcp-protocol",
+      "description": "14 ca scripted và 7 frozen spec qua thư viện MCP Python trên gateway/Docker thật. Không dùng LLM key, không tạo SDK riêng hoặc giả agent events."
+    },
     "agent": {
       "label": "OpenCode MCP testing",
       "suite": "agent",
-      "description": "OpenCode native MCP, đối chiếu tool events độc lập; job thứ ba trên main sau Integration, cũng chạy thủ công; cần API key. Các kết quả Codex/relay cũ giữ làm mốc lịch sử."
+      "description": "OpenCode native MCP sau tầng protocol không LLM: 15 regression/compliance và 3 goal acceptance; cần API key, chỉ tự chạy trên main. Không dùng SDK trace thay agent events."
     },
     "spec": {
       "label": "Specification-based regression",
       "suite": "spec",
       "description": "Sau job agent trên main: chạy 7 ca từ pack đóng băng, rồi 3 backend mutants. Không sinh lại expected trong CI."
+    },
+    "quality_gate": {
+      "label": "System quality gate",
+      "suite": "quality-gate",
+      "description": "Luôn tổng hợp năm job; chỉ chấp nhận skipped của hai job LLM đúng với PR/nhánh không phải main. Missing/failure/cancelled đều làm gate đỏ."
     }
   },
   "scenarios": [
@@ -1047,7 +1057,9 @@
       ],
       "test_refs": [
         "tests/test_spec_based.py::test_frozen_expected_cannot_be_weakened_even_if_file_hash_is_updated",
-        "tests/test_spec_based.py::test_only_real_mcp_output_failures_count_as_backend_mutant_kills"
+        "tests/test_spec_based.py::test_only_real_mcp_output_failures_count_as_backend_mutant_kills",
+        "tests/test_spec_based.py::test_timeout_command_delivery_preserves_nested_quotes_without_exposing_expected_outputs",
+        "tests/test_spec_based.py::test_command_delivery_does_not_add_a_scripted_plan_to_agent_goals"
       ],
       "runner_refs": [
         "mcp-testing/scripts/spec_suite.py::verify_pack"
@@ -1126,6 +1138,83 @@
       ],
       "required": false,
       "evidence": "artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng"
+    },
+    {
+      "id": "AT-19",
+      "job": "autotest",
+      "title": "Oracle protocol và quality gate không báo xanh giả",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Fixture tổng hợp, không cần LLM/Docker."
+      ],
+      "steps": [
+        "Đối chiếu decoder lỗi native, fixture input và chọn đúng 14 ca scripted.",
+        "Thiếu target phải ERROR/exit 2; kiểm tra main/PR/branch và trạng thái job thiếu, skip, cancel, fail."
+      ],
+      "expected": [
+        "Không tạo giả agent events; không đổi expected khi chuyển input thành fixture.",
+        "Chỉ cho qua đúng tập job đã chọn; protocol job không nhận LLM secret."
+      ],
+      "test_refs": [
+        "tests/test_mcp_protocol_regression.py::test_protocol_selection_reuses_frozen_expected_values_without_agent_goals",
+        "tests/test_mcp_protocol_regression.py::test_protocol_payload_keeps_native_validation_errors_and_structured_business_errors",
+        "tests/test_mcp_protocol_regression.py::test_input_matchers_become_concrete_fixtures_without_changing_the_oracle",
+        "tests/test_mcp_protocol_regression.py::test_protocol_missing_target_produces_error_evidence_without_requiring_an_llm",
+        "tests/test_mcp_protocol_regression.py::test_system_gate_requires_selected_jobs_and_only_allows_intended_agent_skips",
+        "tests/test_mcp_protocol_regression.py::test_protocol_job_has_no_llm_secrets_and_always_cleans_up"
+      ],
+      "runner_refs": [
+        "scripts/ci_quality_gate.py::evaluate"
+      ],
+      "evidence": "artifacts/autotest/core/pytest.xml",
+      "required": true
+    },
+    {
+      "id": "MCP-01",
+      "job": "mcp_regression",
+      "title": "Regression qua MCP thật không phụ thuộc LLM",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Gateway/DB/cổng riêng; Docker image thật; thư viện mcp từ lockfile."
+      ],
+      "steps": [
+        "Initialize/discover rồi chạy 14 scripted regression bằng concrete inputs.",
+        "Verify frozen pack trước/sau, chạy 7 spec; ghi native protocol responses và cleanup."
+      ],
+      "expected": [
+        "Cùng expected đã version hóa, không tính kết quả này thành agent PASS.",
+        "Cả hai suite PASS; sai contract fail/exit 1, lỗi transport/config ERROR/exit 2."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "scripts/mcp_regression.py::execute",
+        "scripts/mcp_regression.py::run"
+      ],
+      "evidence": "artifacts/mcp-protocol/{regression,spec}/{report.json,junit.xml,summary.md,*/protocol.jsonl}",
+      "required": true
+    },
+    {
+      "id": "GATE-01",
+      "job": "quality_gate",
+      "title": "Tổng hợp job bắt buộc theo event/ref",
+      "automation_status": "implemented",
+      "preconditions": [
+        "Kết quả năm job từ GitHub needs."
+      ],
+      "steps": [
+        "Quality gate luôn chạy kể cả khi job trước fail hoặc skip.",
+        "Đối chiếu main cần cả 5 SUCCESS; PR/branch cần 3 SUCCESS và 2 LLM jobs SKIPPED."
+      ],
+      "expected": [
+        "Không chấp nhận job thiếu/cancelled/skip ngoài điều kiện.",
+        "Xuất bảng expected/actual và exit 1 khi một job bắt buộc chưa đạt."
+      ],
+      "test_refs": [],
+      "runner_refs": [
+        "scripts/ci_quality_gate.py::main"
+      ],
+      "evidence": "artifacts/quality-gate/{report.json,summary.md}",
+      "required": true
     }
   ]
 }

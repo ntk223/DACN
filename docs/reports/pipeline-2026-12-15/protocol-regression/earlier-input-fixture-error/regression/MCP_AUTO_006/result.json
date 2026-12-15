@@ -1,0 +1,638 @@
+{
+  "id": "MCP_AUTO_006",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Nonzero command preserves stderr and sandbox remains usable",
+  "status": "PASS",
+  "driver": "mcp-python",
+  "assertions": [
+    {
+      "name": "MCP initialize and tool discovery",
+      "passed": true,
+      "expected": [
+        "command_run",
+        "sandbox_start",
+        "sandbox_status",
+        "sandbox_stop",
+        "workspace_create"
+      ],
+      "actual": [
+        "command_run",
+        "file_delete",
+        "file_edit",
+        "file_list",
+        "file_read",
+        "file_write",
+        "sandbox_pause",
+        "sandbox_renew",
+        "sandbox_resume",
+        "sandbox_start",
+        "sandbox_status",
+        "sandbox_stop",
+        "sync_pull",
+        "sync_status",
+        "workspace_create"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "workspace_create",
+        "sandbox_start",
+        "command_run",
+        "command_run",
+        "sandbox_stop",
+        "sandbox_status"
+      ],
+      "actual": [
+        "workspace_create",
+        "sandbox_start",
+        "command_run",
+        "command_run",
+        "sandbox_stop",
+        "sandbox_status"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_006-20261215T033252Z-de7961ff"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_006-20261215T033252Z-de7961ff"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "b5b3d9dcbd96",
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "name": "mcp-MCP_AUTO_006-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:32:56.193274+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "b5b3d9dcbd96",
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "name": "mcp-MCP_AUTO_006-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:32:56.193274+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_start arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "ttl_seconds": 600
+      },
+      "actual": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "ttl_seconds": 600
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_start execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "sandbox_id": "skc-38fa832070",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32786",
+        "volume": "skc-vol-082ce2554f3c454abb692190d9cbe6a7",
+        "materialized_files": 0,
+        "synced_revision": 0
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 sandbox_start output",
+      "passed": true,
+      "expected": {
+        "state": "RUNNING"
+      },
+      "actual": {
+        "sandbox_id": "skc-38fa832070",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32786",
+        "volume": "skc-vol-082ce2554f3c454abb692190d9cbe6a7",
+        "materialized_files": 0,
+        "synced_revision": 0
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 command_run arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "command": "printf 'expected failure 20261215T033252Z-de7961ff\\n' >&2; exit 7",
+        "timeout_seconds": 30
+      },
+      "actual": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "command": "printf 'expected failure 20261215T033252Z-de7961ff\\n' >&2; exit 7",
+        "timeout_seconds": 30
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 command_run execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "exit_code": 7,
+        "timed_out": false,
+        "duration_ms": 7,
+        "stdout": "",
+        "stderr": "expected failure 20261215T033252Z-de7961ff\n",
+        "stdout_bytes": 0,
+        "stderr_bytes": 43,
+        "truncated": false,
+        "sandbox_id": "skc-38fa832070",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 command_run output",
+      "passed": true,
+      "expected": {
+        "exit_code": 7,
+        "timed_out": false,
+        "stdout": "",
+        "stderr": "expected failure 20261215T033252Z-de7961ff\n",
+        "sandbox_id": "skc-38fa832070"
+      },
+      "actual": {
+        "exit_code": 7,
+        "timed_out": false,
+        "duration_ms": 7,
+        "stdout": "",
+        "stderr": "expected failure 20261215T033252Z-de7961ff\n",
+        "stdout_bytes": 0,
+        "stderr_bytes": 43,
+        "truncated": false,
+        "sandbox_id": "skc-38fa832070",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "command": "printf 'recovered 20261215T033252Z-de7961ff\\n'",
+        "timeout_seconds": 30
+      },
+      "actual": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "command": "printf 'recovered 20261215T033252Z-de7961ff\\n'",
+        "timeout_seconds": 30
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 5,
+        "stdout": "recovered 20261215T033252Z-de7961ff\n",
+        "stderr": "",
+        "stdout_bytes": 36,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-38fa832070",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 command_run output",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout": "recovered 20261215T033252Z-de7961ff\n",
+        "stderr": "",
+        "sandbox_id": "skc-38fa832070"
+      },
+      "actual": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 5,
+        "stdout": "recovered 20261215T033252Z-de7961ff\n",
+        "stderr": "",
+        "stdout_bytes": 36,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-38fa832070",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_stop arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7"
+      },
+      "actual": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_stop execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 sandbox_stop output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY"
+      },
+      "actual": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sandbox_status arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7"
+      },
+      "actual": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sandbox_status execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "state": "STANDBY",
+        "workspace_id": "b5b3d9dcbd96",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 sandbox_status output",
+      "passed": true,
+      "expected": {
+        "state": "STANDBY",
+        "sandbox_id": null
+      },
+      "actual": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "state": "STANDBY",
+        "workspace_id": "b5b3d9dcbd96",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_006-20261215T033252Z-de7961ff"
+      },
+      "result": {
+        "workspace_id": "b5b3d9dcbd96",
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "name": "mcp-MCP_AUTO_006-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:32:56.193274+00:00"
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"workspace_id\": \"b5b3d9dcbd96\",\n  \"session_id\": \"082ce2554f3c454abb692190d9cbe6a7\",\n  \"name\": \"mcp-MCP_AUTO_006-20261215T033252Z-de7961ff\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:32:56.193274+00:00\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.029
+    },
+    {
+      "tool": "sandbox_start",
+      "arguments": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "ttl_seconds": 600
+      },
+      "result": {
+        "sandbox_id": "skc-38fa832070",
+        "state": "RUNNING",
+        "dial_target": "127.0.0.1:32786",
+        "volume": "skc-vol-082ce2554f3c454abb692190d9cbe6a7",
+        "materialized_files": 0,
+        "synced_revision": 0
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"sandbox_id\": \"skc-38fa832070\",\n  \"state\": \"RUNNING\",\n  \"dial_target\": \"127.0.0.1:32786\",\n  \"volume\": \"skc-vol-082ce2554f3c454abb692190d9cbe6a7\",\n  \"materialized_files\": 0,\n  \"synced_revision\": 0\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.616
+    },
+    {
+      "tool": "command_run",
+      "arguments": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "command": "printf 'expected failure 20261215T033252Z-de7961ff\\n' >&2; exit 7",
+        "timeout_seconds": 30
+      },
+      "result": {
+        "exit_code": 7,
+        "timed_out": false,
+        "duration_ms": 7,
+        "stdout": "",
+        "stderr": "expected failure 20261215T033252Z-de7961ff\n",
+        "stdout_bytes": 0,
+        "stderr_bytes": 43,
+        "truncated": false,
+        "sandbox_id": "skc-38fa832070",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"exit_code\": 7,\n  \"timed_out\": false,\n  \"duration_ms\": 7,\n  \"stdout\": \"\",\n  \"stderr\": \"expected failure 20261215T033252Z-de7961ff\\n\",\n  \"stdout_bytes\": 0,\n  \"stderr_bytes\": 43,\n  \"truncated\": false,\n  \"sandbox_id\": \"skc-38fa832070\",\n  \"sync\": {\n    \"pushed\": false,\n    \"skipped\": true,\n    \"revision\": 0,\n    \"put\": 0,\n    \"deleted\": 0\n  },\n  \"policy\": {\n    \"warnings\": [],\n    \"modes\": {\n      \"layer1\": \"enforce\",\n      \"layer2\": \"audit\"\n    }\n  }\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 1.232
+    },
+    {
+      "tool": "command_run",
+      "arguments": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "command": "printf 'recovered 20261215T033252Z-de7961ff\\n'",
+        "timeout_seconds": 30
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 5,
+        "stdout": "recovered 20261215T033252Z-de7961ff\n",
+        "stderr": "",
+        "stdout_bytes": 36,
+        "stderr_bytes": 0,
+        "truncated": false,
+        "sandbox_id": "skc-38fa832070",
+        "sync": {
+          "pushed": false,
+          "skipped": true,
+          "revision": 0,
+          "put": 0,
+          "deleted": 0
+        },
+        "policy": {
+          "warnings": [],
+          "modes": {
+            "layer1": "enforce",
+            "layer2": "audit"
+          }
+        }
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"exit_code\": 0,\n  \"timed_out\": false,\n  \"duration_ms\": 5,\n  \"stdout\": \"recovered 20261215T033252Z-de7961ff\\n\",\n  \"stderr\": \"\",\n  \"stdout_bytes\": 36,\n  \"stderr_bytes\": 0,\n  \"truncated\": false,\n  \"sandbox_id\": \"skc-38fa832070\",\n  \"sync\": {\n    \"pushed\": false,\n    \"skipped\": true,\n    \"revision\": 0,\n    \"put\": 0,\n    \"deleted\": 0\n  },\n  \"policy\": {\n    \"warnings\": [],\n    \"modes\": {\n      \"layer1\": \"enforce\",\n      \"layer2\": \"audit\"\n    }\n  }\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.021
+    },
+    {
+      "tool": "sandbox_stop",
+      "arguments": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7"
+      },
+      "result": {
+        "state": "STANDBY",
+        "pulled": {
+          "pulled": false,
+          "applied": [],
+          "conflicts": [],
+          "failures": [],
+          "skipped_ignored": [],
+          "bytes": 0,
+          "duration_ms": 1,
+          "warnings": []
+        }
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"state\": \"STANDBY\",\n  \"pulled\": {\n    \"pulled\": false,\n    \"applied\": [],\n    \"conflicts\": [],\n    \"failures\": [],\n    \"skipped_ignored\": [],\n    \"bytes\": 0,\n    \"duration_ms\": 1,\n    \"warnings\": []\n  }\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.325
+    },
+    {
+      "tool": "sandbox_status",
+      "arguments": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7"
+      },
+      "result": {
+        "session_id": "082ce2554f3c454abb692190d9cbe6a7",
+        "state": "STANDBY",
+        "workspace_id": "b5b3d9dcbd96",
+        "sandbox_id": null,
+        "provider_state": null,
+        "expires_at": null
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"session_id\": \"082ce2554f3c454abb692190d9cbe6a7\",\n  \"state\": \"STANDBY\",\n  \"workspace_id\": \"b5b3d9dcbd96\",\n  \"sandbox_id\": null,\n  \"provider_state\": null,\n  \"expires_at\": null\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.005
+    }
+  ],
+  "cleanup": [],
+  "evidence": "MCP_AUTO_006/protocol.jsonl",
+  "duration_seconds": 2.271
+}

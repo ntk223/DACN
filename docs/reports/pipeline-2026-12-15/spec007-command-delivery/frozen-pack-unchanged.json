@@ -1,0 +1,32 @@
+[
+  {
+    "file": "design.json",
+    "sha256": "de2cae0d24ba42dfab136ebc52cfd36cd54bce4748a1fc537a5e8cc6c06313ba",
+    "identical_to_ci": true
+  },
+  {
+    "file": "input-bundle.json",
+    "sha256": "9bcafe075dea0477c5e456c93f2b8a3d4b35eb309aee5e4b85cb9d6f3445ccad",
+    "identical_to_ci": true
+  },
+  {
+    "file": "automation.json",
+    "sha256": "a0dffecaa07f78edb6b02df042b181c4928172ba8ddb489ffdad0680c17e3c9b",
+    "identical_to_ci": true
+  },
+  {
+    "file": "integration.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "identical_to_ci": true
+  },
+  {
+    "file": "acceptance.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "identical_to_ci": true
+  },
+  {
+    "file": "manifest.json",
+    "sha256": "cf7f34c4492476d6960bd667a2cf2748c65dadee25463c22045b25567b576ac9",
+    "identical_to_ci": true
+  }
+]
