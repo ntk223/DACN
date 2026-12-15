@@ -1,7 +1,7 @@
 # Báo cáo triển khai pipeline kiểm thử hệ thống Sandbox
 
-**Ngày báo cáo:** 15/12/2026. **Phiên bản mô tả:** nhánh `codex/demo-monitoring-ui`,
-commit `f9a0b5b`, kế thừa nhánh triển khai pipeline. Báo cáo mô tả cấu hình đã có
+**Ngày báo cáo:** 15/12/2026. **Nhánh làm việc:** `codex/demo-monitoring-ui`,
+kế thừa nhánh triển khai pipeline. Báo cáo mô tả cấu hình đã có
 trong mã nguồn và các lượt chạy có minh chứng; không coi tất cả kết quả là một
 lượt CI duy nhất.
 
@@ -88,6 +88,8 @@ cộng thành một tổng test và không quy kết quả local thành kết qu
 | Autotest local sau bổ sung UI/API giám sát | **381/381 PASS**, đủ 131 test bắt buộc; Ruff/build PASS | [Summary](../ui/evidence/autotest-summary.json) |
 | Backend local sau mở rộng tiếp | **427/427 PASS**, đủ 149 hàm bắt buộc | [Summary mới](pipeline-2026-12-15/coverage-audit/final/summary.json) |
 | Docker local sau mở rộng test provider thật | **11/11 PASS**, đủ 11 hàm bắt buộc | [JUnit Docker](pipeline-2026-12-15/coverage-audit/final/docker-pytest.xml) |
+| Autotest sau làm rõ điểm kết thúc nhiệm vụ agent | **429/429 PASS**, Ruff/build PASS | [Summary](pipeline-2026-12-15/auto009-terminal-step/autotest/summary.json) |
+| Recheck AUTO_009 native OpenCode/GLM và protocol, local | Mỗi driver **1/1 PASS**, đúng 19 calls | [Chẩn đoán và minh chứng](pipeline-2026-12-15/auto009-terminal-step/report.md) |
 | Docker/MCP integration local | **9/9 PASS** | [Summary tích hợp](pipeline-2026-12-15/integration/summary.json) |
 | Workload Express local | **22/22 PASS** | [Summary tích hợp](pipeline-2026-12-15/integration/summary.json) |
 | Workload Python API local | **88/88 PASS**, 275 HTTP requests | [Summary tích hợp](pipeline-2026-12-15/integration/summary.json) |
@@ -98,11 +100,14 @@ cộng thành một tổng test và không quy kết quả local thành kết qu
 | CI nhánh pipeline, commit `c088ae8` | **SUCCESS:** 4 job không LLM/gate đạt, 2 job LLM SKIPPED đúng điều kiện | [Run 49459705342](https://github.com/ntk223/DACN/actions/runs/49459705342), [metadata đã lưu](pipeline-2026-12-15/spec007-command-delivery/ci-branch/status.json) |
 | Minh chứng gate âm trên nhánh riêng | Workflow **FAIL đúng chủ đích** vì assertion bắt buộc `MCP_SPEC_002` sai | [Run 49444713005](https://github.com/ntk223/DACN/actions/runs/49444713005), [báo cáo gốc](pipeline-2026-12-15/report.md) |
 
-Trạng thái CI mới của commit UI `f9a0b5b` chưa được xác minh trong lần viết báo cáo
-này. Run main `49453054971` trước bản sửa truyền command từng FAIL tại SPEC_007;
-kết quả local 7/7 và CI nhánh không thay thế kết luận FAIL của run cũ. Chưa có
-minh chứng được xác nhận trong báo cáo này rằng toàn bộ pipeline mới trên `main`
-đã xanh, gồm cả hai job LLM.
+CI main mới [49490839881](https://github.com/ntk223/DACN/actions/runs/49490839881),
+commit `bf2c368`, **FAIL tại AUTO_009 [agent]**: agent làm đúng 19 bước rồi gọi
+thừa `command_run("true")` sau stop. Autotest, Integration và MCP không LLM đều
+SUCCESS; spec-agent SKIPPED và quality gate FAIL. Đã giữ nguyên expected/validator,
+làm rõ điểm kết thúc nhiệm vụ, chạy native local đạt 1/1 với đúng 19 calls.
+[Chi tiết và metadata gốc](pipeline-2026-12-15/auto009-terminal-step/report.md).
+Các kết quả local không thay thế kết luận FAIL của run CI cũ và chưa xác nhận
+toàn bộ CI main sau bản sửa này đã xanh.
 
 ## 6. Báo cáo và điều kiện hoàn tất
 
@@ -111,8 +116,8 @@ Mỗi tầng xuất summary/log và artifact GitHub, lưu 14 ngày. Với MCP/ag
 `failure-details.json`. Traceability nối yêu cầu → testcase → kết quả → log.
 Kết quả SKIPPED/NOT_EXECUTED không được tính là PASS hoặc coverage đã có.
 
-Để hoàn tất minh chứng pipeline: đưa bản triển khai qua PR vào `main`, cấu hình
-secret LLM hợp lệ, chạy đầy đủ và lưu kết quả cả hai job agent/spec. Auth rejection
+Để hoàn tất minh chứng bản sửa mới: đưa bản sửa qua PR vào `main`, chạy đầy đủ
+và lưu kết quả cả hai job agent/spec. Auth rejection
 hiện có điều kiện, chưa chứng minh RBAC; UI automation và UAT vẫn ngoài phạm vi.
 
 Mã triển khai chính: [workflow](../../.github/workflows/test.yml),

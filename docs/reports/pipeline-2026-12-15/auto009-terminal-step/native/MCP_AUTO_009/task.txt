@@ -1,0 +1,45 @@
+Test ID: MCP_AUTO_009
+Thực hiện chính xác 19 lời gọi MCP sau, tuần tự, mỗi mục là một lời gọi; không gộp hoặc thêm bước. A và B là hai workspace độc lập; giữ riêng session ID và sandbox ID nhận từ kết quả tool.
+1. workspace_create A tên mcp-MCP_AUTO_009-20261215T091405Z-9a50efce-a.
+2. workspace_create B tên mcp-MCP_AUTO_009-20261215T091405Z-9a50efce-b.
+3. file_write A shared.txt nội dung "alpha 20261215T091405Z-9a50efce", không newline.
+4. file_write B shared.txt nội dung "beta 20261215T091405Z-9a50efce", không newline.
+5. sandbox_start A TTL 600.
+6. sandbox_start B TTL 600.
+7. command_run A command "cat shared.txt && printf 'only-a 20261215T091405Z-9a50efce' > only-a.txt", timeout 30, stdout alpha.
+8. command_run B command "test ! -e only-a.txt && cat shared.txt && printf 'only-b 20261215T091405Z-9a50efce' > only-b.txt", timeout 30, stdout beta.
+9. command_run A command "test ! -e only-b.txt && cat shared.txt", timeout 30, stdout vẫn alpha.
+10. sync_pull A.
+11. sync_pull B.
+12. file_read A only-a.txt phải "only-a 20261215T091405Z-9a50efce".
+13. file_read B only-b.txt phải "only-b 20261215T091405Z-9a50efce".
+14. file_read A only-b.txt phải file_not_found; đây là lỗi dự kiến, tiếp tục mục 15.
+15. file_read B only-a.txt phải file_not_found; đây là lỗi dự kiến, tiếp tục mục 16.
+16. sandbox_stop A, force=false.
+17. sandbox_stop B, force=false.
+18. sandbox_status A phải STANDBY.
+19. sandbox_status B phải STANDBY. ĐÂY LÀ LỜI GỌI TOOL CUỐI CÙNG.
+Ngay sau kết quả mục 19, chỉ trả JSON cuối cùng. Không chạy thêm command, kể cả true, để kết thúc hoặc xác nhận báo cáo; không probe, tự retry hay khởi động lại sandbox. Chỉ thao tác dữ liệu test trong workspace vừa tạo; mọi command bỏ cwd hoặc dùng cwd tương đối.
+
+Verbatim command inputs for the existing numbered steps (no extra tool calls).
+Copy the raw text inside each block into command_run.command exactly. The blocks are already
+decoded text, not JSON string literals: do not add backslashes, quotes or shell escaping.
+Do not include the code fences. Keep the original order, session IDs and timeouts.
+Step 7: command_run.command, verbatim:
+```bash
+cat shared.txt && printf 'only-a 20261215T091405Z-9a50efce' > only-a.txt
+```
+Step 8: command_run.command, verbatim:
+```bash
+test ! -e only-a.txt && cat shared.txt && printf 'only-b 20261215T091405Z-9a50efce' > only-b.txt
+```
+Step 9: command_run.command, verbatim:
+```bash
+test ! -e only-b.txt && cat shared.txt
+```
+
+Execution boundary: exactly 19 listed MCP tool calls, one call per step.
+Step 19 (sandbox_status) is the terminal tool call.
+After its result, STOP tool use and return only the requested JSON object.
+Reporting is text, not a tool call. Do not run an extra command (including true),
+probe, restart, retry or self-check after the terminal step.

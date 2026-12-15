@@ -1062,11 +1062,13 @@
       ],
       "steps": [
         "Chạy các biến thể plan hợp lệ và trace bị sai output/session/causal order.",
-        "Kiểm tra required test FAIL chặn gate, auth SKIPPED không thành coverage."
+        "Kiểm tra required test FAIL chặn gate, auth SKIPPED không thành coverage.",
+        "Kiểm tra task fixed có số lời gọi và bước kết thúc; replay AUTO_009 gốc có command thừa vẫn FAIL."
       ],
       "expected": [
         "Chấp nhận edit hoặc rewrite và thao tác quan sát hợp lệ.",
-        "Phát hiện kết quả sai, file giả, thiếu stop/persistence và truy cập sai session."
+        "Phát hiện kết quả sai, file giả, thiếu stop/persistence và truy cập sai session.",
+        "Chỉ làm rõ cách giao nhiệm vụ; oracle vẫn chặn tool thừa và không đưa scripted plan vào goal acceptance."
       ],
       "test_refs": [
         "tests/test_goal_acceptance.py::test_valid_business_plans_are_not_forced_to_one_tool_sequence",
@@ -1074,7 +1076,9 @@
         "tests/test_goal_acceptance.py::test_program_goal_checks_real_commands_sync_and_persistence",
         "tests/test_goal_acceptance.py::test_isolation_goal_accepts_independent_read_order_and_detects_crosstalk",
         "tests/test_goal_acceptance.py::test_traceability_does_not_turn_skipped_auth_or_unselected_cases_green",
-        "tests/test_goal_acceptance.py::test_ci_runs_spec_after_agent_and_negative_proof_is_isolated"
+        "tests/test_goal_acceptance.py::test_ci_runs_spec_after_agent_and_negative_proof_is_isolated",
+        "tests/test_mcp_testing.py::test_fixed_tasks_have_terminal_boundary_without_response_oracles",
+        "tests/test_mcp_testing.py::test_auto009_ci_extra_command_still_fails_without_weakening_oracle"
       ],
       "runner_refs": [
         "mcp-testing/scripts/validate_goals.py::validate_goal",

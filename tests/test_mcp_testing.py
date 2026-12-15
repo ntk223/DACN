@@ -23,7 +23,7 @@ from run_tests import (
     quality_gate,
     target,
 )
-from validate_results import EvidenceError, matches, parse_events, validate
+from validate_results import EvidenceError, matches, parse_events, validate, validate_tool_calls
 
 
 def event(tool, args, output, call_id="one", status="completed"):
@@ -50,6 +50,37 @@ def test_actual_tool_evidence_and_dynamic_id_binding_pass():
     case, rows = fixture()
     assertions = validate(case, evidence(rows), {"run_id": "run", "test_id": case["id"]})
     assert all(item["passed"] for item in assertions)
+
+
+def test_fixed_tasks_have_terminal_boundary_without_response_oracles():
+    cases = load_cases("all", [])[0] + load_cases("all", [], run_tests.MODULE / "spec/frozen")[0]
+    for case in cases:
+        task = run_tests.render_task(case, {"run_id": "probe", "test_id": case["id"]})
+        steps = case["expected_tool_calls"]
+        if case.get("kind") == "goal_acceptance" or not steps:
+            assert "Execution boundary:" not in task
+            continue
+        assert f"Execution boundary: exactly {len(steps)} listed MCP tool calls" in task
+        assert f"Step {len(steps)} ({steps[-1]['name']}) is the terminal tool call." in task
+        assert "STOP tool use" in task and "Reporting is text, not a tool call" in task
+        assert "expected_output" not in task and "output_schema" not in task
+
+
+def test_auto009_ci_extra_command_still_fails_without_weakening_oracle():
+    recorded = json.loads((Path(__file__).parent / "fixtures/mcp-auto009-extra-call.json").read_text())
+    case = load_cases("all", ["MCP_AUTO_009"])[0][0]
+    calls = recorded["calls"]
+    assert len(calls) == 20 and len(case["expected_tool_calls"]) == 19
+    assert calls[-1]["arguments"]["command"] == "true"
+    failed = [item for item in validate_tool_calls(case, calls, recorded["bindings"]) if not item["passed"]]
+    assert [item["name"] for item in failed] == ["exact tool order and count"]
+    assert failed[0]["error_category"] == "agent"
+    # Offline control only: the original required 19 calls were valid. The CI trace stays FAIL.
+    assert all(item["passed"] for item in validate_tool_calls(case, calls[:19], recorded["bindings"]))
+    task = run_tests.render_task(case, {"run_id": "probe", "test_id": case["id"]})
+    for number in range(1, 20):
+        assert f"\n{number}. " in task
+    assert "19. sandbox_status B" in task and "LỜI GỌI TOOL CUỐI CÙNG" in task
 
 
 def test_wrong_tool_is_not_misreported_as_a_broken_mcp_output():
