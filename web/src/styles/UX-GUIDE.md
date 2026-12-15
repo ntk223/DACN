@@ -34,7 +34,7 @@
 
 ## 3. Card & khoảng cách
 
-- `.card`: padding **20px** (`--space-5`), shadow phân lớp `--shadow-sm` → hover `--shadow-md` + nâng 1px (tự động).
+- `.card`: padding **20px** (`--space-5`), shadow `--shadow-sm`. Card không tự nâng khi hover; chỉ control thực sự bấm được mới có trạng thái tương tác.
 - Khoảng cách giữa các section trong trang: **24px** (`--space-6`) — dùng `gap` hoặc `margin`.
 - `<main>` đã padding 24px; feature KHÔNG thêm nền/padding lớn nữa.
 
@@ -78,9 +78,22 @@
 
 ## 6. Shell (App.tsx) — feature không cần làm, chỉ để hiểu ngữ cảnh
 
-- Sidebar 240px (`--sidebar-width`), chia **3 nhóm có nhãn nhỏ** (11px/600 uppercase, letterSpacing 0.08em, màu faint): Tổng quan / Kho file (VFS) / Sandbox.
-- Mục nav cao 40px, chữ 14px/500, icon 20px `currentColor`; active = nền accent-soft + chữ accent + thanh trái 3px; tooltip `title` mô tả ngắn. Mỗi nhóm VFS/Sandbox có 2 mục: **Thao tác** (việc hằng ngày) và **Quản lý** (quản trị).
-- Header: tiêu đề mục 20px/650 + dòng phụ 13px muted (ví dụ "VFS · Thao tác"); pill trạng thái có **chữ** ("Hoạt động"/"Mất kết nối") + badge `dev`; footer sidebar hiển thị version gateway từ `/health`.
+Cập nhật demo/monitoring 15/12/2026: có mục **Giám sát hoạt động** riêng, điều hướng
+hash giữ đúng màn khi reload/back. Chế độ trình bày tăng chữ body/label/mono qua
+token `--presentation-*`, không reload hay xóa nội dung đang chỉnh. Các heading/số
+liệu mới dùng `--font-size-display*` và `--font-size-metric`.
+
+Tổng quan ưu tiên hành trình bốn bước và workspace được chọn, có nút chuẩn bị hai
+file demo bằng API thật. Giám sát ưu tiên dòng sự kiện, mặc định 12 sự kiện và
+cho xem thêm trong cửa sổ 200; danh sách phiên thu gọn để không đẩy nhật ký xuống
+khỏi vùng nhìn đầu tiên. Không tô xanh số liệu chưa được xác nhận.
+
+Polling giữ số liệu cũ khi nguồn lỗi, hiển thị cảnh báo và mốc cập nhật đầy đủ cuối.
+Không suy ra command thành công từ RPC success: phải kiểm tra exit_code/timed_out.
+
+- Sidebar 240px (`--sidebar-width`), chia **3 nhóm**: Không gian vận hành / Kho file (VFS) / Sandbox. Nhãn nhóm dùng chữ thường 13px/600; Tổng quan và Giám sát là hai mục riêng.
+- Mục nav cao 40px, chữ theo `--font-size-base`, icon 20px `currentColor`; active có nền accent-soft, chữ accent và thanh trái 3px. Nhãn dài được ellipsis ở sidebar hẹp.
+- Header có tên màn, mô tả ngắn, nút Chế độ trình bày và trạng thái gateway. Đang kết nối là trung tính; chỉ hiện khỏe khi `/health` trả HTTP thành công và JSON `status=ok`. Footer hiển thị version gateway.
 
 ## 7. Checklist cho agent feature (bắt buộc trước khi xong)
 

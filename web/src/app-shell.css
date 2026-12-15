@@ -192,6 +192,30 @@
   padding: var(--space-6);
 }
 
+.status-pill.is-pending { background: var(--color-surface-hover); color: var(--color-text-muted); }
+.presentation-toggle { white-space: nowrap; }
+.presentation-toggle.is-active { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-accent); }
+.shell--presenting {
+  --font-size-base: var(--presentation-font-base);
+  --font-size-sm: var(--presentation-font-sm);
+  --font-size-mono: var(--presentation-font-mono);
+}
+.shell--presenting .shell-header { padding-block: var(--space-4); }
+.shell--presenting .nav-item { height: var(--nav-item-height); }
+.skip-navigation { position: fixed; top: var(--space-2); left: var(--space-2); transform: translateY(-200%); z-index: 1000; padding: var(--space-3) var(--space-4); background: var(--color-surface); border: 2px solid var(--color-accent); border-radius: var(--radius-control); }
+.skip-navigation:focus { transform: translateY(0); }
+.nav-group-label { text-transform: none; letter-spacing: normal; }
+.shell-nav { gap: var(--space-3); }
+.shell-header-actions { flex-wrap: wrap; justify-content: flex-end; }
+.nav-item { min-width: 0; }
+.nav-item > svg { flex-shrink: 0; }
+.nav-item > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 800px) {
+  .shell-header { align-items: flex-start; flex-wrap: wrap; }
+  .shell-header-actions { justify-content: flex-start; }
+}
+
 /* ---- Màn hình vừa: sidebar hẹp lại ---- */
 @media (max-width: 1024px) {
   .shell-sidebar {

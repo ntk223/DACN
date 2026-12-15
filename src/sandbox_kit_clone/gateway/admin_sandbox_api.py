@@ -18,7 +18,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from sandbox_kit_clone.errors import AppError, ErrorCode
-from sandbox_kit_clone.gateway.admin_api import _read_manifest
+from sandbox_kit_clone.gateway.admin_api import _workspace_labels
 from sandbox_kit_clone.manager.manager import Manager
 
 admin_sandbox_router = APIRouter(prefix="/admin/api", include_in_schema=False)
@@ -71,7 +71,7 @@ def _known_sandbox(manager: Manager, sandbox_id: str) -> None:
 def overview(request: Request) -> dict:
     manager = _manager(request)
     data = manager.sandbox_overview()
-    labels = _read_manifest(manager)
+    labels = _workspace_labels(manager)
     for row in data["sessions"]:
         meta = labels.get(row["workspace_id"], {})
         row["workspace_name"] = meta.get("name")

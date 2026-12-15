@@ -63,6 +63,29 @@ def _read_manifest(manager: Manager) -> dict[str, dict]:
     return {item["workspace_id"]: item for item in items if isinstance(item, dict) and "workspace_id" in item}
 
 
+def _workspace_labels(manager: Manager) -> dict[str, dict]:
+    """Recover existing display names from creation records, then apply optional seed labels.
+
+    Names already persist in the operation digest; no schema migration or UI-only storage.
+    """
+    with manager.store._lock:
+        rows = manager.store._conn.execute(
+            "SELECT workspace_id, result_digest FROM operations "
+            "WHERE type = 'workspace_create' AND status = 'success' ORDER BY created_at",
+        ).fetchall()
+    labels = {}
+    for row in rows:
+        try:
+            value = json.loads(row["result_digest"] or "{}")
+        except (ValueError, TypeError):
+            continue
+        if isinstance(value, dict) and isinstance(value.get("name"), str) and value["name"]:
+            labels[row["workspace_id"]] = {"name": value["name"]}
+    for workspace_id, meta in _read_manifest(manager).items():
+        labels[workspace_id] = {**labels.get(workspace_id, {}), **meta}
+    return labels
+
+
 def _workspace_summary(manager: Manager, workspace_id: str) -> dict:
     """Thống kê nhanh 1 workspace đọc thẳng từ DB dự án (không mở VFS đầy đủ)."""
     db_path = workspace_db_path(workspace_id, manager.settings)
@@ -116,7 +139,7 @@ def overview(request: Request) -> dict:
     """Ngưỡng cấu hình + danh sách workspace kèm thống kê và nhãn seed."""
     manager = _manager(request)
     s = manager.settings
-    labels = _read_manifest(manager)
+    labels = _workspace_labels(manager)
     workspaces = []
     for ws in manager.store.list_workspaces():
         label = labels.get(ws["id"], {})
@@ -166,7 +189,7 @@ def workspace_detail(workspace_id: str, request: Request) -> dict:
         }
     for f in files:
         f["history_count"] = history_counts.get(f["path"], 0)
-    label = _read_manifest(manager).get(workspace_id, {})
+    label = _workspace_labels(manager).get(workspace_id, {})
     return {
         "workspace": manager.store.get_workspace(workspace_id),
         "name": label.get("name"),

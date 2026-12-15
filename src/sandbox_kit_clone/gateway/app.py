@@ -23,6 +23,7 @@ from sandbox_kit_clone.gateway import (
     install_error_handlers,
     upload_router,
 )
+from sandbox_kit_clone.gateway.admin_activity_api import admin_activity_router
 from sandbox_kit_clone.gateway.admin_api import admin_api_router
 from sandbox_kit_clone.gateway.admin_sandbox_api import admin_sandbox_router
 from sandbox_kit_clone.gateway.maintenance import maintenance_loop
@@ -107,6 +108,7 @@ def create_app(
     app.include_router(upload_router)
     app.include_router(download_router)
     app.include_router(admin_api_router)
+    app.include_router(admin_activity_router)
     app.include_router(admin_sandbox_router)
 
     # Route cũ (/admin/vfs, /admin/sandboxes) — gộp về một trang duy nhất.

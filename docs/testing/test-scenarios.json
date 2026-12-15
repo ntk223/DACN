@@ -1215,6 +1215,32 @@
       ],
       "evidence": "artifacts/quality-gate/{report.json,summary.md}",
       "required": true
+    },
+    {
+      "id": "AT-20",
+      "job": "autotest",
+      "title": "Nhật ký giám sát phản ánh đúng kết quả lệnh và không thay đổi dữ liệu",
+      "automation_status": "implemented",
+      "preconditions": [
+        "TestClient với DB riêng, FakeProvider; không cần trình duyệt."
+      ],
+      "steps": [
+        "Đọc nhật ký và nhãn workspace từ thao tác thực tế.",
+        "Đối chiếu RPC success với lệnh exit 7, timeout, lỗi executor và thao tác đang chạy.",
+        "Kiểm tra giới hạn sự kiện, digest hỏng và nội dung nhạy cảm bị loại khỏi response."
+      ],
+      "expected": [
+        "Không tô xanh lệnh lỗi dù RPC đã hoàn tất; giữ nguyên trạng thái gốc để đối chiếu.",
+        "Không ghi thêm operations khi xem; không trả stdout/stderr/env; tên workspace nhất quán ở các API quản trị."
+      ],
+      "test_refs": [
+        "tests/test_admin_activity.py::test_activity_names_and_readonly_snapshot",
+        "tests/test_admin_activity.py::test_activity_does_not_confuse_successful_rpc_with_successful_command",
+        "tests/test_admin_activity.py::test_activity_limit_and_malformed_result_remain_observable"
+      ],
+      "runner_refs": [],
+      "evidence": "artifacts/autotest/core/pytest.xml",
+      "required": true
     }
   ]
 }

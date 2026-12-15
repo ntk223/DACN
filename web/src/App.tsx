@@ -8,13 +8,17 @@
 import { useCallback, useEffect, useState } from "react";
 
 import {
+  IconActivity,
   IconBrand,
   IconBox,
   IconDatabase,
   IconFile,
   IconGauge,
   IconTerminal,
+  IconPresentation,
 } from "@/components/icons";
+import { Button } from "@/components/Button";
+import { MonitoringPage } from "@/features/monitoring/MonitoringPage";
 import { OverviewPage } from "@/features/overview/OverviewPage";
 import { SandboxManagePage } from "@/features/sandbox/SandboxManagePage";
 import { SandboxOpsPage } from "@/features/sandbox/SandboxOpsPage";
@@ -24,7 +28,12 @@ import type { SandboxOpsRequest, VfsManageRequest, VfsOpsRequest } from "@/lib/n
 
 import "./app-shell.css";
 
-type Active = "overview" | "vfs-ops" | "vfs-manage" | "sandbox-ops" | "sandbox-manage";
+type Active = "overview" | "monitoring" | "vfs-ops" | "vfs-manage" | "sandbox-ops" | "sandbox-manage";
+
+function activeFromHash(): Active {
+  const key = window.location.hash.replace(/^#\/?/, "");
+  return ["overview", "monitoring", "vfs-ops", "vfs-manage", "sandbox-ops", "sandbox-manage"].includes(key) ? key as Active : "overview";
+}
 
 interface NavItem {
   key: Active;
@@ -43,9 +52,10 @@ interface NavGroup {
 
 const NAV_GROUPS: readonly NavGroup[] = [
   {
-    label: "Tổng quan",
+    label: "Không gian vận hành",
     items: [
-      { key: "overview", label: "Tổng quan", title: "Tổng quan", description: "Dashboard + console MCP" },
+      { key: "overview", label: "Tổng quan", title: "Tổng quan", description: "Chuẩn bị mã nguồn, thực thi và theo dõi kết quả" },
+      { key: "monitoring", label: "Giám sát hoạt động", title: "Giám sát hoạt động", description: "Phiên đang chạy và nhật ký thao tác thực tế" },
     ],
   },
   {
@@ -53,13 +63,13 @@ const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       {
         key: "vfs-ops",
-        label: "Thao tác",
+        label: "Mã nguồn & file",
         title: "VFS · Thao tác",
         description: "Cây file + trình sửa — việc hằng ngày",
       },
       {
         key: "vfs-manage",
-        label: "Quản lý",
+        label: "Quản lý workspace",
         title: "VFS · Quản lý",
         description: "Workspace, hạn mức, lịch sử, thuật toán",
       },
@@ -70,13 +80,13 @@ const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       {
         key: "sandbox-ops",
-        label: "Thao tác",
+        label: "Chạy lệnh",
         title: "Sandbox · Thao tác",
         description: "Chạy lệnh, xem file, log trong sandbox đang chạy",
       },
       {
         key: "sandbox-manage",
-        label: "Quản lý",
+        label: "Quản lý sandbox",
         title: "Sandbox · Quản lý",
         description: "Vòng đời phiên, bật/dừng, mồ côi",
       },
@@ -88,6 +98,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
  * Icon nav — map key → icon tập trung ở components/icons (thay 6 SVG inline cũ).
  */
 function NavIcon({ name }: { name: Active }) {
+  if (name === "monitoring") return <IconActivity />;
   // overview: đồng hồ gauge
   if (name === "overview") return <IconGauge />;
   // vfs-ops: file (cũ là file + bút chì ghép — IconFile là icon gần nhất có sẵn)
@@ -101,7 +112,7 @@ function NavIcon({ name }: { name: Active }) {
 }
 
 interface HealthState {
-  ok: boolean;
+  ok: boolean | null;
   /** Thời điểm kiểm tra gần nhất (epoch ms) — tooltip trên dot. */
   checkedAt: number;
   /** Phiên bản gateway từ /health — hiển thị ở footer sidebar. */
@@ -110,8 +121,28 @@ interface HealthState {
 
 /** Shell chính: sidebar trái cố định + header + vùng nội dung feature. */
 export function App() {
-  const [active, setActive] = useState<Active>("overview");
-  const [health, setHealth] = useState<HealthState>({ ok: false, checkedAt: 0, version: null });
+  const [active, setActiveState] = useState<Active>(activeFromHash);
+  const [health, setHealth] = useState<HealthState>({ ok: null, checkedAt: 0, version: null });
+  const [monitorWorkspace, setMonitorWorkspace] = useState<string | undefined>();
+  const [presenting, setPresenting] = useState(() => {
+    try { return window.localStorage.getItem("sandbox-kit.presenting") === "true"; } catch { return false; }
+  });
+  const setActive = useCallback((key: Active) => {
+    setActiveState(key);
+    if (window.location.hash !== `#${key}`) window.location.hash = key;
+  }, []);
+  useEffect(() => {
+    const onHash = () => setActiveState(activeFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  useEffect(() => {
+    try { window.localStorage.setItem("sandbox-kit.presenting", String(presenting)); } catch { /* non-persistent mode still works */ }
+  }, [presenting]);
+  const openMonitoring = useCallback((workspaceId?: string) => {
+    setMonitorWorkspace(workspaceId);
+    setActive("monitoring");
+  }, [setActive]);
   // Yêu cầu "Quản lý → Thao tác" kèm đối tượng: bấm vào item nào ở trang Quản lý
   // thì trang Thao tác mở đúng item đó (nonce để bắt cả lần trùng giá trị cũ).
   const [vfsOpsRequest, setVfsOpsRequest] = useState<VfsOpsRequest | null>(null);
@@ -121,29 +152,31 @@ export function App() {
   const openVfsOps = useCallback((workspaceId?: string, file?: string) => {
     setVfsOpsRequest({ workspaceId, file, nonce: Date.now() });
     setActive("vfs-ops");
-  }, []);
+  }, [setActive]);
 
   const openSandboxOps = useCallback((sessionId: string) => {
     setSandboxOpsRequest({ sessionId, nonce: Date.now() });
     setActive("sandbox-ops");
-  }, []);
+  }, [setActive]);
 
   const openVfsManage = useCallback((workspaceId?: string, file?: string) => {
     setVfsManageRequest({ workspaceId, file, nonce: Date.now() });
     setActive("vfs-manage");
-  }, []);
+  }, [setActive]);
 
   const checkHealth = useCallback(async () => {
     try {
       const response = await fetch("/health", { headers: { Accept: "application/json" } });
       let version: string | null = null;
+      let ok = false;
       try {
-        const data = (await response.json()) as { version?: unknown };
+        const data = (await response.json()) as { version?: unknown; status?: unknown };
         if (typeof data.version === "string") version = data.version;
+        ok = response.ok && data.status === "ok";
       } catch {
-        // body không phải JSON — bỏ qua, vẫn giữ trạng thái ok theo response.
+        // An HTML/error body is not evidence of a healthy gateway.
       }
-      setHealth({ ok: response.ok, checkedAt: Date.now(), version });
+      setHealth({ ok, checkedAt: Date.now(), version });
     } catch {
       setHealth({ ok: false, checkedAt: Date.now(), version: null });
     }
@@ -158,7 +191,8 @@ export function App() {
   const currentItem = NAV_GROUPS.flatMap((group) => group.items).find((item) => item.key === active);
 
   return (
-    <div className="shell">
+    <div className={presenting ? "shell shell--presenting" : "shell"}>
+      <a className="skip-navigation" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById("main-content")?.focus(); }}>Đến nội dung chính</a>
       {/* ---- Sidebar trái cố định (mobile ≤640px: thành thanh nav ngang cuộn) ---- */}
       <aside className="shell-sidebar">
         {/* Logo */}
@@ -168,7 +202,7 @@ export function App() {
         </div>
 
         {/* Điều hướng: nhóm có nhãn nhỏ uppercase muted */}
-        <nav className="shell-nav">
+        <nav className="shell-nav" aria-label="Điều hướng hệ thống">
           {NAV_GROUPS.map((group) => (
             <div key={group.label} className="nav-group">
               <div className="nav-group-label">{group.label}</div>
@@ -179,7 +213,7 @@ export function App() {
                     key={item.key}
                     type="button"
                     className={isActive ? "nav-item active" : "nav-item"}
-                    onClick={() => setActive(item.key)}
+                    onClick={() => item.key === "monitoring" ? openMonitoring() : setActive(item.key)}
                     aria-current={isActive ? "page" : undefined}
                     title={item.description}
                   >
@@ -215,9 +249,15 @@ export function App() {
           </div>
 
           <div className="shell-header-actions">
+            {active === "sandbox-ops" && <a className="btn btn-sm" href="#monitoring" target="_blank" rel="noopener noreferrer"
+              title="Theo dõi ở tab khác để giữ output của phiên đang chạy"><IconActivity size={17} />Giám sát ở tab khác</a>}
+            <Button size="sm" aria-pressed={presenting} className={presenting ? "presentation-toggle is-active" : "presentation-toggle"}
+              title="Phóng to chữ và số liệu để trình bày trên màn hình lớn" onClick={() => setPresenting(value => !value)}>
+              <IconPresentation />{presenting ? "Đang trình bày" : "Chế độ trình bày"}
+            </Button>
             {/* Trạng thái gateway: dot + chữ */}
             <span
-              className={health.ok ? "status-pill is-ok" : "status-pill"}
+              className={health.ok === null ? "status-pill is-pending" : health.ok ? "status-pill is-ok" : "status-pill"}
               title={
                 health.ok
                   ? "Gateway hoạt động bình thường"
@@ -225,19 +265,18 @@ export function App() {
               }
             >
               <span className="status-dot" aria-hidden="true" />
-              {health.ok ? "Hoạt động" : "Mất kết nối"}
+              {health.ok === null ? "Đang kết nối" : health.ok ? "Gateway hoạt động" : "Mất kết nối"}
             </span>
 
             {/* Badge môi trường dev */}
-            <span className="env-badge" title="Môi trường dev">
-              dev
-            </span>
           </div>
         </header>
 
-        <main className="shell-main">
+        <main className="shell-main" id="main-content" tabIndex={-1}>
           {active === "overview" ? (
-            <OverviewPage />
+            <OverviewPage onOpenWorkspace={openVfsOps} onOpenSandbox={openSandboxOps} onOpenMonitoring={openMonitoring} />
+          ) : active === "monitoring" ? (
+            <MonitoringPage key={monitorWorkspace ?? "all"} workspaceId={monitorWorkspace} onOpenWorkspace={openVfsOps} onOpenSandbox={openSandboxOps} />
           ) : active === "vfs-ops" ? (
             <VfsOpsPage
               navRequest={vfsOpsRequest ?? undefined}

@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "scope": "Real HTTP API + Docker workflow; not browser/UI automation",
+  "checks": [
+    {
+      "name": "SPA and production JavaScript assets served",
+      "passed": true,
+      "actual": null
+    },
+    {
+      "name": "Workspace name preserved across admin APIs",
+      "passed": true,
+      "actual": null
+    },
+    {
+      "name": "Real Docker sandbox started",
+      "passed": true,
+      "actual": {
+        "sandbox_id": "skc-95e05031b6",
+        "state": "RUNNING"
+      }
+    },
+    {
+      "name": "Prepared demo program computes 55",
+      "passed": true,
+      "actual": "{\n  \"run_id\": \"ui-demo-1797310739\",\n  \"total\": 55,\n  \"count\": 10\n}\n"
+    },
+    {
+      "name": "VFS edit is auto-pushed and computes 110",
+      "passed": true,
+      "actual": {
+        "stdout": "{\n  \"run_id\": \"ui-demo-1797310739\",\n  \"total\": 110,\n  \"count\": 10\n}\n",
+        "sync": {
+          "pushed": true,
+          "skipped": false,
+          "revision": 3,
+          "put": 1,
+          "deleted": 0,
+          "bytes": 326,
+          "duration_ms": 2,
+          "guarded": []
+        }
+      }
+    },
+    {
+      "name": "Pull result is persisted and readable from VFS",
+      "passed": true,
+      "actual": "{\n  \"run_id\": \"ui-demo-1797310739\",\n  \"total\": 110,\n  \"count\": 10\n}"
+    },
+    {
+      "name": "Nonzero shell result is visibly failed despite successful RPC",
+      "passed": true,
+      "actual": null
+    },
+    {
+      "name": "Actual timeout is visibly failed",
+      "passed": true,
+      "actual": null
+    },
+    {
+      "name": "Pause is observable",
+      "passed": true,
+      "actual": null
+    },
+    {
+      "name": "Resume is observable",
+      "passed": true,
+      "actual": null
+    },
+    {
+      "name": "Presentation workspace reset to initial 55",
+      "passed": true,
+      "actual": null
+    },
+    {
+      "name": "Docker resource diagnostics available",
+      "passed": true,
+      "actual": {
+        "cpu_percent": 0.24,
+        "memory_bytes": 70000640,
+        "memory_limit_bytes": 268435456,
+        "pids": 18
+      }
+    },
+    {
+      "name": "Monitoring includes real activity with correct session context",
+      "passed": true,
+      "actual": {
+        "own_events": 11,
+        "recent_failures": 2
+      }
+    }
+  ],
+  "total": 13,
+  "passed": 13,
+  "workspace_id": "57f304c9ef7e",
+  "session_id": "03fddae9acd84a5184fc1096cd6fd34a",
+  "sandbox_id": "skc-95e05031b6",
+  "presentation_ready_total": 55,
+  "sandbox_left_running": true,
+  "ttl_seconds": 3600,
+  "url": "http://127.0.0.1:8000/admin/",
+  "monitoring_url": "http://127.0.0.1:8000/admin/#monitoring"
+}

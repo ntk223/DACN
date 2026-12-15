@@ -11,6 +11,7 @@ import { Tabs } from "@/components/Tabs";
 
 import { ConsoleTab } from "./ConsoleTab";
 import { OverviewTab } from "./OverviewTab";
+import type { OverviewTabProps } from "./OverviewTab";
 import { TransferTab } from "./TransferTab";
 import "./overview.css";
 
@@ -22,12 +23,14 @@ const TAB_ITEMS: ReadonlyArray<{ key: TabKey; label: string }> = [
   { key: "transfer", label: "Tải lên / Tải xuống" },
 ];
 
-export function OverviewPage() {
+export function OverviewPage(props: OverviewTabProps) {
   const [tab, setTab] = useState<TabKey>("dashboard");
   return (
     <div className="ov-page">
       <Tabs items={TAB_ITEMS} active={tab} onChange={setTab} />
-      {tab === "dashboard" ? <OverviewTab /> : tab === "console" ? <ConsoleTab /> : <TransferTab />}
+      <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
+        {tab === "dashboard" ? <OverviewTab {...props} /> : tab === "console" ? <ConsoleTab /> : <TransferTab />}
+      </div>
     </div>
   );
 }
