@@ -1,0 +1,20 @@
+Test ID: MCP_SPEC_006
+Execute these numbered steps sequentially. Create only the workspace(s) listed. Use returned session IDs for the placeholder variables. Do not invent results, add calls, retry, change file content or change the commands. A rejected_write error, nonzero exit or command timeout is intentional: record it and continue the remaining listed steps.
+1. Call workspace_create with arguments {"name": "spec-MCP_SPEC_006-20261215T035804Z-d614a0a8"}. Remember the returned session_id as <sid> for later steps.
+2. Call sandbox_start with arguments {"session_id": "<sid>", "ttl_seconds": 600}.
+3. Call command_run with arguments {"session_id": "<sid>", "command": "python -c 'import sys; sys.stderr.write('\"'\"'exit-probe-alpha\\n'\"'\"'); sys.exit(23)'", "timeout_seconds": 30}.
+4. Call command_run with arguments {"session_id": "<sid>", "command": "python -c 'print('\"'\"'still-running'\"'\"')'", "timeout_seconds": 30}.
+5. Call sandbox_stop with arguments {"session_id": "<sid>"}.
+
+Verbatim command inputs for the existing numbered steps (no extra tool calls).
+Copy the raw text inside each block into command_run.command exactly. The blocks are already
+decoded text, not JSON string literals: do not add backslashes, quotes or shell escaping.
+Do not include the code fences. Keep the original order, session IDs and timeouts.
+Step 3: command_run.command, verbatim:
+```bash
+python -c 'import sys; sys.stderr.write('"'"'exit-probe-alpha\n'"'"'); sys.exit(23)'
+```
+Step 4: command_run.command, verbatim:
+```bash
+python -c 'print('"'"'still-running'"'"')'
+```

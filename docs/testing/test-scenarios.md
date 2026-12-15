@@ -608,6 +608,8 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 
 - [tests/test_spec_based.py](../../tests/test_spec_based.py) — `test_frozen_expected_cannot_be_weakened_even_if_file_hash_is_updated`.
 - [tests/test_spec_based.py](../../tests/test_spec_based.py) — `test_only_real_mcp_output_failures_count_as_backend_mutant_kills`.
+- [tests/test_spec_based.py](../../tests/test_spec_based.py) — `test_timeout_command_delivery_preserves_nested_quotes_without_exposing_expected_outputs`.
+- [tests/test_spec_based.py](../../tests/test_spec_based.py) — `test_command_delivery_does_not_add_a_scripted_plan_to_agent_goals`.
 - [mcp-testing/scripts/spec_suite.py](../../mcp-testing/scripts/spec_suite.py) — `verify_pack`.
 
 **Minh chứng khi chạy:** `artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng`.

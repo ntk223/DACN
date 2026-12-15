@@ -165,6 +165,9 @@ Runner không tự retry CLI/case hoặc replay các thao tác có side effects.
 - `junit.xml`: testcase theo category; failures/errors/skips và thời lượng cho CI.
 - `summary.md`: bảng kết quả dễ đọc.
 - `<case>/events.jsonl`, `stderr.log`, `result.json`: native CLI evidence đã redact key.
+- `<case>/task.txt`: nhiệm vụ thực tế gửi model; các command input scripted được
+  bổ sung dưới dạng khối nguyên văn để tránh model sửa nháy/escape. Không chứa
+  response oracle hoặc kế hoạch bắt buộc của goal acceptance; frozen pack không đổi.
   Không upload state/config cache của OpenCode; state tạm bị xóa khi kết thúc runner.
 
 | Exit | Ý nghĩa |

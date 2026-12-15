@@ -1,0 +1,8 @@
+Test ID: MCP_SPEC_003
+Execute these numbered steps sequentially. Create only the workspace(s) listed. Use returned session IDs for the placeholder variables. Do not invent results, add calls, retry, change file content or change the commands. A rejected_write error, nonzero exit or command timeout is intentional: record it and continue the remaining listed steps.
+1. Call workspace_create with arguments {"name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8"}. Remember the returned session_id as <sid> for later steps.
+2. Call workspace_create with arguments {"name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8-b"}. Remember the returned session_id as <sid_b> for later steps.
+3. Call file_write with arguments {"session_id": "<sid>", "path": "spec/shared-name.txt", "content": "alpha-payload-113"}.
+4. Call file_write with arguments {"session_id": "<sid_b>", "path": "spec/shared-name.txt", "content": "beta-payload-427"}.
+5. Call file_read with arguments {"session_id": "<sid>", "path": "spec/shared-name.txt"}.
+6. Call file_read with arguments {"session_id": "<sid_b>", "path": "spec/shared-name.txt"}.

@@ -46,8 +46,10 @@ preflight kiểm tra fixture rồi chạy lại toàn bộ 14 + 7 ca.
 [CI commit 5f35b84](https://github.com/ntk223/DACN/actions/runs/49453054971), trước khi
 thêm tầng protocol: Autotest, Integration và OpenCode regression SUCCESS; spec-agent
 FAIL với annotation `MCP_SPEC_007 [agent]`. [Metadata gốc](previous-ci/jobs.json),
-[annotation](previous-ci/annotations.json). Chưa có expected/actual của lỗi này nên
-chưa kết luận nguyên nhân; kết quả protocol local không thay thế CI FAIL.
+[annotation](previous-ci/annotations.json). Cập nhật sau khi đọc artifact: agent
+escape sai command dẫn đến SyntaxError; đã sửa phần truyền nhiệm vụ và chạy native
+local đạt 7/7 với frozen pack không đổi. [Chẩn đoán và bằng chứng](../spec007-command-delivery/report.md).
+Kết quả local không thay thế kết luận CI FAIL cũ.
 
 [CI nhánh bổ sung 49457314143](https://github.com/ntk223/DACN/actions/runs/49457314143)
 trên commit **1e6d6e4**, nhánh `codex/opensandbox-testing-pipeline`: **SUCCESS**.

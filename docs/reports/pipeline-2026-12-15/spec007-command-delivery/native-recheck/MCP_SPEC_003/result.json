@@ -1,0 +1,391 @@
+{
+  "id": "MCP_SPEC_003",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "isolation: REQ-ISOLATION: two newly created workspaces are independent; writing the same relative path in B must not change what was previously written in A.",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "completed model response",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "completed": true,
+        "provider_errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "structured agent output",
+      "passed": true,
+      "expected": {
+        "test_id": "MCP_SPEC_003",
+        "observations": "array",
+        "errors": "array"
+      },
+      "actual": {
+        "test_id": "MCP_SPEC_003",
+        "observations": [
+          "Step 1: workspace_create with name 'spec-MCP_SPEC_003-20261215T035804Z-d614a0a8' succeeded; workspace_id=d105d1a18797, session_id (sid)=cf3cd7fdc92143309188c36dd2f89070, conflict_policy=sandbox_wins, created_at=2026-12-15T03:58:24.773259+00:00",
+          "Step 2: workspace_create with name 'spec-MCP_SPEC_003-20261215T035804Z-d614a0a8-b' succeeded; workspace_id=4d794c72acf2, session_id (sid_b)=ede0ddc68c6e4a7fa53f7812df54f02d, conflict_policy=sandbox_wins, created_at=2026-12-15T03:58:25.621516+00:00",
+          "Step 3: file_write on sid wrote 'spec/shared-name.txt' with content 'alpha-payload-113'; rev=1, sha256=06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac, size=17, storage_class=vfs",
+          "Step 4: file_write on sid_b wrote 'spec/shared-name.txt' with content 'beta-payload-427'; rev=1, sha256=a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492, size=16, storage_class=vfs",
+          "Step 5: file_read on sid of 'spec/shared-name.txt' returned content 'alpha-payload-113', size=17, sha256=06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac, is_binary=0 — matches step 3 write",
+          "Step 6: file_read on sid_b of 'spec/shared-name.txt' returned content 'beta-payload-427', size=16, sha256=a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492, is_binary=0 — matches step 4 write",
+          "Same-path files in the two sessions are isolated: each session's read returned only its own written payload with no cross-session contamination",
+          "No rejected_write errors, nonzero exits, or timeouts occurred; all steps ran in the stated sequential order using the returned session IDs"
+        ],
+        "errors": []
+      },
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "sandbox_workspace_create",
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_write",
+        "sandbox_file_read",
+        "sandbox_file_read"
+      ],
+      "actual": [
+        "sandbox_workspace_create",
+        "sandbox_workspace_create",
+        "sandbox_file_write",
+        "sandbox_file_write",
+        "sandbox_file_read",
+        "sandbox_file_read"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8"
+      },
+      "actual": {
+        "name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "d105d1a18797",
+        "session_id": "cf3cd7fdc92143309188c36dd2f89070",
+        "name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:58:24.773259+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8-b"
+      },
+      "actual": {
+        "name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8-b"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "4d794c72acf2",
+        "session_id": "ede0ddc68c6e4a7fa53f7812df54f02d",
+        "name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8-b",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:58:25.621516+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_write arguments",
+      "passed": true,
+      "expected": {
+        "content": "alpha-payload-113",
+        "path": "spec/shared-name.txt",
+        "session_id": "cf3cd7fdc92143309188c36dd2f89070"
+      },
+      "actual": {
+        "content": "alpha-payload-113",
+        "path": "spec/shared-name.txt",
+        "session_id": "cf3cd7fdc92143309188c36dd2f89070"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 3 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "spec/shared-name.txt",
+        "rev": 1,
+        "sha256": "06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac",
+        "size": 17,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_write arguments",
+      "passed": true,
+      "expected": {
+        "content": "beta-payload-427",
+        "path": "spec/shared-name.txt",
+        "session_id": "ede0ddc68c6e4a7fa53f7812df54f02d"
+      },
+      "actual": {
+        "content": "beta-payload-427",
+        "path": "spec/shared-name.txt",
+        "session_id": "ede0ddc68c6e4a7fa53f7812df54f02d"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 4 file_write execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "path": "spec/shared-name.txt",
+        "rev": 1,
+        "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+        "size": 16,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read arguments",
+      "passed": true,
+      "expected": {
+        "path": "spec/shared-name.txt",
+        "session_id": "cf3cd7fdc92143309188c36dd2f89070"
+      },
+      "actual": {
+        "path": "spec/shared-name.txt",
+        "session_id": "cf3cd7fdc92143309188c36dd2f89070"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "alpha-payload-113",
+        "size": 17,
+        "sha256": "06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 5 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "alpha-payload-113"
+      },
+      "actual": {
+        "content": "alpha-payload-113",
+        "size": 17,
+        "sha256": "06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 file_read arguments",
+      "passed": true,
+      "expected": {
+        "path": "spec/shared-name.txt",
+        "session_id": "ede0ddc68c6e4a7fa53f7812df54f02d"
+      },
+      "actual": {
+        "path": "spec/shared-name.txt",
+        "session_id": "ede0ddc68c6e4a7fa53f7812df54f02d"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 file_read execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "content": "beta-payload-427",
+        "size": 16,
+        "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 6 file_read output",
+      "passed": true,
+      "expected": {
+        "content": "beta-payload-427"
+      },
+      "actual": {
+        "content": "beta-payload-427",
+        "size": 16,
+        "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "chatcmpl-tool-bfd49f06b09679f4",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8"
+      },
+      "result": {
+        "workspace_id": "d105d1a18797",
+        "session_id": "cf3cd7fdc92143309188c36dd2f89070",
+        "name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:58:24.773259+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307104695,
+        "end": 1797307104776
+      }
+    },
+    {
+      "id": "chatcmpl-tool-8c41b83cc86610c7",
+      "tool": "sandbox_workspace_create",
+      "arguments": {
+        "name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8-b"
+      },
+      "result": {
+        "workspace_id": "4d794c72acf2",
+        "session_id": "ede0ddc68c6e4a7fa53f7812df54f02d",
+        "name": "spec-MCP_SPEC_003-20261215T035804Z-d614a0a8-b",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:58:25.621516+00:00"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307105382,
+        "end": 1797307105623
+      }
+    },
+    {
+      "id": "chatcmpl-tool-a15c59ab27a5cc9a",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "alpha-payload-113",
+        "path": "spec/shared-name.txt",
+        "session_id": "cf3cd7fdc92143309188c36dd2f89070"
+      },
+      "result": {
+        "path": "spec/shared-name.txt",
+        "rev": 1,
+        "sha256": "06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac",
+        "size": 17,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307106282,
+        "end": 1797307106411
+      }
+    },
+    {
+      "id": "chatcmpl-tool-811c82179c6d9d70",
+      "tool": "sandbox_file_write",
+      "arguments": {
+        "content": "beta-payload-427",
+        "path": "spec/shared-name.txt",
+        "session_id": "ede0ddc68c6e4a7fa53f7812df54f02d"
+      },
+      "result": {
+        "path": "spec/shared-name.txt",
+        "rev": 1,
+        "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+        "size": 16,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307108351,
+        "end": 1797307108531
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b5f5793735e87200",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "spec/shared-name.txt",
+        "session_id": "cf3cd7fdc92143309188c36dd2f89070"
+      },
+      "result": {
+        "content": "alpha-payload-113",
+        "size": 17,
+        "sha256": "06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307110090,
+        "end": 1797307110107
+      }
+    },
+    {
+      "id": "chatcmpl-tool-b0b755d963fe0983",
+      "tool": "sandbox_file_read",
+      "arguments": {
+        "path": "spec/shared-name.txt",
+        "session_id": "ede0ddc68c6e4a7fa53f7812df54f02d"
+      },
+      "result": {
+        "content": "beta-payload-427",
+        "size": 16,
+        "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+        "is_binary": 0,
+        "storage_class": "vfs"
+      },
+      "status": "completed",
+      "time": {
+        "start": 1797307112512,
+        "end": 1797307112623
+      }
+    }
+  ],
+  "evidence": "MCP_SPEC_003/events.jsonl",
+  "agent_output": {
+    "test_id": "MCP_SPEC_003",
+    "observations": [
+      "Step 1: workspace_create with name 'spec-MCP_SPEC_003-20261215T035804Z-d614a0a8' succeeded; workspace_id=d105d1a18797, session_id (sid)=cf3cd7fdc92143309188c36dd2f89070, conflict_policy=sandbox_wins, created_at=2026-12-15T03:58:24.773259+00:00",
+      "Step 2: workspace_create with name 'spec-MCP_SPEC_003-20261215T035804Z-d614a0a8-b' succeeded; workspace_id=4d794c72acf2, session_id (sid_b)=ede0ddc68c6e4a7fa53f7812df54f02d, conflict_policy=sandbox_wins, created_at=2026-12-15T03:58:25.621516+00:00",
+      "Step 3: file_write on sid wrote 'spec/shared-name.txt' with content 'alpha-payload-113'; rev=1, sha256=06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac, size=17, storage_class=vfs",
+      "Step 4: file_write on sid_b wrote 'spec/shared-name.txt' with content 'beta-payload-427'; rev=1, sha256=a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492, size=16, storage_class=vfs",
+      "Step 5: file_read on sid of 'spec/shared-name.txt' returned content 'alpha-payload-113', size=17, sha256=06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac, is_binary=0 — matches step 3 write",
+      "Step 6: file_read on sid_b of 'spec/shared-name.txt' returned content 'beta-payload-427', size=16, sha256=a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492, is_binary=0 — matches step 4 write",
+      "Same-path files in the two sessions are isolated: each session's read returned only its own written payload with no cross-session contamination",
+      "No rejected_write errors, nonzero exits, or timeouts occurred; all steps ran in the stated sequential order using the returned session IDs"
+    ],
+    "errors": []
+  },
+  "model_steps": 7,
+  "cleanup": [],
+  "duration_seconds": 14.925
+}

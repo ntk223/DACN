@@ -1,0 +1,69 @@
+{
+  "run_id": "20261215T035808Z-9864d1e3",
+  "suite": "autotest",
+  "status": "PASS",
+  "stages": [
+    {
+      "name": "quality",
+      "status": "PASS",
+      "log": "logs/quality.log",
+      "duration_seconds": 6.624
+    },
+    {
+      "name": "core",
+      "status": "PASS",
+      "log": "logs/core.log",
+      "metrics": {
+        "status": "PASS",
+        "category": "platform",
+        "total": 373,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 373,
+        "missing_required": [],
+        "duplicate_cases": 0
+      },
+      "duration_seconds": 20.21
+    },
+    {
+      "name": "cleanup",
+      "status": "PASS",
+      "log": "logs/cleanup.log",
+      "duration_seconds": 0.0
+    }
+  ],
+  "started_at": "2026-12-15T03:58:08.705866+00:00",
+  "metadata": {
+    "python": "3.14.8 (main, Oct  1 2026, 00:00:00) [GCC 16.2.1 20260819 (Red Hat 16.2.1-2)]",
+    "platform": "Linux-7.2.11-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "commit": "ac0c815bbfbfbc456382ce6862f8a4b0312929ff",
+    "dirty": true,
+    "image": "sandbox-kit/sandbox:w2",
+    "packages": {
+      "fastapi": "0.141.1",
+      "uvicorn": "0.52.4",
+      "mcp": "1.30.0",
+      "grpcio": "1.83.1",
+      "protobuf": "7.36.1",
+      "docker": "7.2.0",
+      "pytest": "9.2.0",
+      "ruff": "0.17.4"
+    },
+    "test_scope": "backend-mcp",
+    "excluded_pytest_files": [
+      "tests/test_admin_ui.py"
+    ],
+    "source_sha256": "0861f2edee23eeb83b970a40a2280c02f53effedd58dc9af39655b37afe09e9c"
+  },
+  "totals_by_category": {
+    "platform": {
+      "total": 373,
+      "passed": 373,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "finished_at": "2026-12-15T03:58:35.588964+00:00"
+}

@@ -1,7 +1,9 @@
 """Independent expectations must resist weakened designs, rehashed oracles and false mutation kills."""
 from __future__ import annotations
 
+import ast
 import json
+import shlex
 import sys
 from pathlib import Path
 
@@ -11,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mcp-testing/script
 from design_tests import accept_design, designer_config, designer_env
 from mutation_campaign import mutation_killed
 from mutation_gateway import install_mutation
-from run_tests import load_cases
+from run_tests import load_cases, render_task
 from spec_suite import SPEC, bundle, digest, encoded, freeze, verify_pack
 from validate_results import resolve
 
@@ -30,6 +32,32 @@ def test_committed_pack_has_complete_properties_and_is_loadable():
         "REQ-VFS", "REQ-ISOLATION", "REQ-PATH", "REQ-SYNC", "REQ-EXIT", "REQ-TIMEOUT"}
     for case in cases:
         resolve(case["prompt"], {"run_id": "probe", "test_id": case["id"]})
+
+
+def test_timeout_command_delivery_preserves_nested_quotes_without_exposing_expected_outputs():
+    cases, _ = load_cases("all", [], SPEC / "frozen")
+    case = next(c for c in cases if c["id"] == "MCP_SPEC_007")
+    task = render_task(case, {"run_id": "probe", "test_id": case["id"]})
+    blocks = [part.split("\n```", 1)[0] for part in task.split("```bash\n")[1:]]
+    expected = [c["arguments"]["command"] for c in case["expected_tool_calls"] if c["name"] == "command_run"]
+    assert blocks == expected
+    # Validate the parent and its nested child as Python source without executing either.
+    parent = ast.parse(shlex.split(blocks[0])[2])
+    compile(parent, "timeout-parent", "exec")
+    child = next(n.args[0].elts[2].value for n in ast.walk(parent)
+                 if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "Popen")
+    compile(child, "timeout-child", "exec")
+    assert "expected_output" not in task and "timed_out" not in task
+    assert "copy" in task.lower() and "do not add backslashes" in task
+
+
+def test_command_delivery_does_not_add_a_scripted_plan_to_agent_goals():
+    cases, _ = load_cases("all", [])
+    for case in cases:
+        task = render_task(case, {"run_id": "probe", "test_id": case["id"]})
+        if case.get("kind") == "goal_acceptance":
+            assert task == f"Test ID: {case['id']}\n{case['prompt'].replace('{{run_id}}', 'probe').replace('{{test_id}}', case['id'])}\n"
+            assert "Verbatim command inputs" not in task
 
 
 @pytest.mark.parametrize("attack", ["expected", "command", "missing-property", "duplicate-id", "same-payloads",
