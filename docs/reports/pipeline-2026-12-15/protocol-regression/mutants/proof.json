@@ -1,0 +1,139 @@
+{
+  "scope": "Local protocol driver proof, not CI/native-agent mutation score",
+  "results": [
+    {
+      "mutation": "unicode_loss",
+      "case": "MCP_SPEC_002",
+      "runner_exit": 1,
+      "status": "DETECTED",
+      "failed_assertions": [
+        {
+          "name": "stop after failed prerequisite: call 3 file_read output",
+          "passed": false,
+          "expected": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n"
+          },
+          "actual": {
+            "content": "Caf dj vu  nave faade\nGre, seor Piata\n",
+            "size": 38,
+            "sha256": "70cd6c498e673336ad69c12c555ee45d832e397b15b30507ce8bf20c575dd3b0",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": "mcp"
+        },
+        {
+          "name": "call 3 file_read output",
+          "passed": false,
+          "expected": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n"
+          },
+          "actual": {
+            "content": "Caf dj vu  nave faade\nGre, seor Piata\n",
+            "size": 38,
+            "sha256": "70cd6c498e673336ad69c12c555ee45d832e397b15b30507ce8bf20c575dd3b0",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": "mcp"
+        }
+      ]
+    },
+    {
+      "mutation": "empty_newline",
+      "case": "MCP_SPEC_001",
+      "runner_exit": 1,
+      "status": "DETECTED",
+      "failed_assertions": [
+        {
+          "name": "stop after failed prerequisite: call 3 file_read output",
+          "passed": false,
+          "expected": {
+            "content": ""
+          },
+          "actual": {
+            "content": "\n",
+            "size": 1,
+            "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": "mcp"
+        },
+        {
+          "name": "call 3 file_read output",
+          "passed": false,
+          "expected": {
+            "content": ""
+          },
+          "actual": {
+            "content": "\n",
+            "size": 1,
+            "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": "mcp"
+        }
+      ]
+    },
+    {
+      "mutation": "shared_workspace",
+      "case": "MCP_SPEC_003",
+      "runner_exit": 1,
+      "status": "DETECTED",
+      "failed_assertions": [
+        {
+          "name": "stop after failed prerequisite: call 5 file_read output",
+          "passed": false,
+          "expected": {
+            "content": "alpha-payload-113"
+          },
+          "actual": {
+            "content": "beta-payload-427",
+            "size": 16,
+            "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": "mcp"
+        },
+        {
+          "name": "exact tool order and count",
+          "passed": false,
+          "expected": [
+            "workspace_create",
+            "workspace_create",
+            "file_write",
+            "file_write",
+            "file_read",
+            "file_read"
+          ],
+          "actual": [
+            "workspace_create",
+            "workspace_create",
+            "file_write",
+            "file_write",
+            "file_read"
+          ],
+          "error_category": "runner"
+        },
+        {
+          "name": "call 5 file_read output",
+          "passed": false,
+          "expected": {
+            "content": "alpha-payload-113"
+          },
+          "actual": {
+            "content": "beta-payload-427",
+            "size": 16,
+            "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": "mcp"
+        }
+      ]
+    }
+  ]
+}

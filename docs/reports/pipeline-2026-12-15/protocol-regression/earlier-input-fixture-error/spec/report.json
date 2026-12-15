@@ -1,0 +1,3146 @@
+{
+  "run_id": "20261215T033325Z-9c1018da",
+  "driver": "mcp-python",
+  "status": "PASS",
+  "exit_code": 0,
+  "cases": [
+    {
+      "id": "MCP_SPEC_001",
+      "category": "automation",
+      "required": true,
+      "severity": "high",
+      "description": "roundtrip: REQ-VFS: reading back a written file must preserve exact content; the empty-string case checks zero-byte fidelity.",
+      "status": "PASS",
+      "driver": "mcp-python",
+      "assertions": [
+        {
+          "name": "MCP initialize and tool discovery",
+          "passed": true,
+          "expected": [
+            "file_read",
+            "file_write",
+            "workspace_create"
+          ],
+          "actual": [
+            "command_run",
+            "file_delete",
+            "file_edit",
+            "file_list",
+            "file_read",
+            "file_write",
+            "sandbox_pause",
+            "sandbox_renew",
+            "sandbox_resume",
+            "sandbox_start",
+            "sandbox_status",
+            "sandbox_stop",
+            "sync_pull",
+            "sync_status",
+            "workspace_create"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "exact tool order and count",
+          "passed": true,
+          "expected": [
+            "workspace_create",
+            "file_write",
+            "file_read"
+          ],
+          "actual": [
+            "workspace_create",
+            "file_write",
+            "file_read"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create arguments",
+          "passed": true,
+          "expected": {
+            "name": "spec-MCP_SPEC_001-20261215T033325Z-9c1018da"
+          },
+          "actual": {
+            "name": "spec-MCP_SPEC_001-20261215T033325Z-9c1018da"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "workspace_id": "5e45066a95a9",
+            "session_id": "1747508a24ec4e368ce2cb14ca069517",
+            "name": "spec-MCP_SPEC_001-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.588635+00:00"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 file_write arguments",
+          "passed": true,
+          "expected": {
+            "content": "",
+            "path": "spec/empty-note.txt",
+            "session_id": "1747508a24ec4e368ce2cb14ca069517"
+          },
+          "actual": {
+            "content": "",
+            "path": "spec/empty-note.txt",
+            "session_id": "1747508a24ec4e368ce2cb14ca069517"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 file_write execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "path": "spec/empty-note.txt",
+            "rev": 1,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_read arguments",
+          "passed": true,
+          "expected": {
+            "path": "spec/empty-note.txt",
+            "session_id": "1747508a24ec4e368ce2cb14ca069517"
+          },
+          "actual": {
+            "path": "spec/empty-note.txt",
+            "session_id": "1747508a24ec4e368ce2cb14ca069517"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_read execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "content": "",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_read output",
+          "passed": true,
+          "expected": {
+            "content": ""
+          },
+          "actual": {
+            "content": "",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "spec-MCP_SPEC_001-20261215T033325Z-9c1018da"
+          },
+          "result": {
+            "workspace_id": "5e45066a95a9",
+            "session_id": "1747508a24ec4e368ce2cb14ca069517",
+            "name": "spec-MCP_SPEC_001-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.588635+00:00"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"workspace_id\": \"5e45066a95a9\",\n  \"session_id\": \"1747508a24ec4e368ce2cb14ca069517\",\n  \"name\": \"spec-MCP_SPEC_001-20261215T033325Z-9c1018da\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:33:25.588635+00:00\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.026
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "content": "",
+            "path": "spec/empty-note.txt",
+            "session_id": "1747508a24ec4e368ce2cb14ca069517"
+          },
+          "result": {
+            "path": "spec/empty-note.txt",
+            "rev": 1,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"path\": \"spec/empty-note.txt\",\n  \"rev\": 1,\n  \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"size\": 0,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.009
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "path": "spec/empty-note.txt",
+            "session_id": "1747508a24ec4e368ce2cb14ca069517"
+          },
+          "result": {
+            "content": "",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"content\": \"\",\n  \"size\": 0,\n  \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"is_binary\": 0,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.007
+        }
+      ],
+      "cleanup": [],
+      "evidence": "MCP_SPEC_001/protocol.jsonl",
+      "duration_seconds": 0.075
+    },
+    {
+      "id": "MCP_SPEC_002",
+      "category": "automation",
+      "required": true,
+      "severity": "high",
+      "description": "roundtrip: REQ-VFS: accents, whitespace and newlines in this UTF-8 payload must survive the write/read roundtrip byte-exact.",
+      "status": "PASS",
+      "driver": "mcp-python",
+      "assertions": [
+        {
+          "name": "MCP initialize and tool discovery",
+          "passed": true,
+          "expected": [
+            "file_read",
+            "file_write",
+            "workspace_create"
+          ],
+          "actual": [
+            "command_run",
+            "file_delete",
+            "file_edit",
+            "file_list",
+            "file_read",
+            "file_write",
+            "sandbox_pause",
+            "sandbox_renew",
+            "sandbox_resume",
+            "sandbox_start",
+            "sandbox_status",
+            "sandbox_stop",
+            "sync_pull",
+            "sync_status",
+            "workspace_create"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "exact tool order and count",
+          "passed": true,
+          "expected": [
+            "workspace_create",
+            "file_write",
+            "file_read"
+          ],
+          "actual": [
+            "workspace_create",
+            "file_write",
+            "file_read"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create arguments",
+          "passed": true,
+          "expected": {
+            "name": "spec-MCP_SPEC_002-20261215T033325Z-9c1018da"
+          },
+          "actual": {
+            "name": "spec-MCP_SPEC_002-20261215T033325Z-9c1018da"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "workspace_id": "3e7ece080997",
+            "session_id": "b9a3a5c147de493eb5e2935586285bf5",
+            "name": "spec-MCP_SPEC_002-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.646867+00:00"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 file_write arguments",
+          "passed": true,
+          "expected": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+            "path": "spec/accents.txt",
+            "session_id": "b9a3a5c147de493eb5e2935586285bf5"
+          },
+          "actual": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+            "path": "spec/accents.txt",
+            "session_id": "b9a3a5c147de493eb5e2935586285bf5"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 file_write execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "path": "spec/accents.txt",
+            "rev": 1,
+            "sha256": "5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1",
+            "size": 59,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_read arguments",
+          "passed": true,
+          "expected": {
+            "path": "spec/accents.txt",
+            "session_id": "b9a3a5c147de493eb5e2935586285bf5"
+          },
+          "actual": {
+            "path": "spec/accents.txt",
+            "session_id": "b9a3a5c147de493eb5e2935586285bf5"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_read execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+            "size": 59,
+            "sha256": "5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_read output",
+          "passed": true,
+          "expected": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n"
+          },
+          "actual": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+            "size": 59,
+            "sha256": "5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "spec-MCP_SPEC_002-20261215T033325Z-9c1018da"
+          },
+          "result": {
+            "workspace_id": "3e7ece080997",
+            "session_id": "b9a3a5c147de493eb5e2935586285bf5",
+            "name": "spec-MCP_SPEC_002-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.646867+00:00"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"workspace_id\": \"3e7ece080997\",\n  \"session_id\": \"b9a3a5c147de493eb5e2935586285bf5\",\n  \"name\": \"spec-MCP_SPEC_002-20261215T033325Z-9c1018da\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:33:25.646867+00:00\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.019
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+            "path": "spec/accents.txt",
+            "session_id": "b9a3a5c147de493eb5e2935586285bf5"
+          },
+          "result": {
+            "path": "spec/accents.txt",
+            "rev": 1,
+            "sha256": "5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1",
+            "size": 59,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"path\": \"spec/accents.txt\",\n  \"rev\": 1,\n  \"sha256\": \"5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1\",\n  \"size\": 59,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.013
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "path": "spec/accents.txt",
+            "session_id": "b9a3a5c147de493eb5e2935586285bf5"
+          },
+          "result": {
+            "content": "Café déjà vu — naïve façade\nGrüße, señor Piñata\n",
+            "size": 59,
+            "sha256": "5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"content\": \"Café déjà vu — naïve façade\\nGrüße, señor Piñata\\n\",\n  \"size\": 59,\n  \"sha256\": \"5dcc623847778e2e8d20a0d1be84034f31e0a9fb60512d32116c775d02e170f1\",\n  \"is_binary\": 0,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.012
+        }
+      ],
+      "cleanup": [],
+      "evidence": "MCP_SPEC_002/protocol.jsonl",
+      "duration_seconds": 0.066
+    },
+    {
+      "id": "MCP_SPEC_003",
+      "category": "automation",
+      "required": true,
+      "severity": "high",
+      "description": "isolation: REQ-ISOLATION: two newly created workspaces are independent; writing the same relative path in B must not change what was previously written in A.",
+      "status": "PASS",
+      "driver": "mcp-python",
+      "assertions": [
+        {
+          "name": "MCP initialize and tool discovery",
+          "passed": true,
+          "expected": [
+            "file_read",
+            "file_write",
+            "workspace_create"
+          ],
+          "actual": [
+            "command_run",
+            "file_delete",
+            "file_edit",
+            "file_list",
+            "file_read",
+            "file_write",
+            "sandbox_pause",
+            "sandbox_renew",
+            "sandbox_resume",
+            "sandbox_start",
+            "sandbox_status",
+            "sandbox_stop",
+            "sync_pull",
+            "sync_status",
+            "workspace_create"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "exact tool order and count",
+          "passed": true,
+          "expected": [
+            "workspace_create",
+            "workspace_create",
+            "file_write",
+            "file_write",
+            "file_read",
+            "file_read"
+          ],
+          "actual": [
+            "workspace_create",
+            "workspace_create",
+            "file_write",
+            "file_write",
+            "file_read",
+            "file_read"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create arguments",
+          "passed": true,
+          "expected": {
+            "name": "spec-MCP_SPEC_003-20261215T033325Z-9c1018da"
+          },
+          "actual": {
+            "name": "spec-MCP_SPEC_003-20261215T033325Z-9c1018da"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "workspace_id": "90fbf55aff15",
+            "session_id": "24f03b19b85144a7995ec147b3d07765",
+            "name": "spec-MCP_SPEC_003-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.750814+00:00"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 workspace_create arguments",
+          "passed": true,
+          "expected": {
+            "name": "spec-MCP_SPEC_003-20261215T033325Z-9c1018da-b"
+          },
+          "actual": {
+            "name": "spec-MCP_SPEC_003-20261215T033325Z-9c1018da-b"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 workspace_create execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "workspace_id": "332266b1b424",
+            "session_id": "bcff086e95ce42aaa97f84afd1fc92b5",
+            "name": "spec-MCP_SPEC_003-20261215T033325Z-9c1018da-b",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.771242+00:00"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_write arguments",
+          "passed": true,
+          "expected": {
+            "content": "alpha-payload-113",
+            "path": "spec/shared-name.txt",
+            "session_id": "24f03b19b85144a7995ec147b3d07765"
+          },
+          "actual": {
+            "content": "alpha-payload-113",
+            "path": "spec/shared-name.txt",
+            "session_id": "24f03b19b85144a7995ec147b3d07765"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_write execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "path": "spec/shared-name.txt",
+            "rev": 1,
+            "sha256": "06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac",
+            "size": 17,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 file_write arguments",
+          "passed": true,
+          "expected": {
+            "content": "beta-payload-427",
+            "path": "spec/shared-name.txt",
+            "session_id": "bcff086e95ce42aaa97f84afd1fc92b5"
+          },
+          "actual": {
+            "content": "beta-payload-427",
+            "path": "spec/shared-name.txt",
+            "session_id": "bcff086e95ce42aaa97f84afd1fc92b5"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 file_write execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "path": "spec/shared-name.txt",
+            "rev": 1,
+            "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+            "size": 16,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 file_read arguments",
+          "passed": true,
+          "expected": {
+            "path": "spec/shared-name.txt",
+            "session_id": "24f03b19b85144a7995ec147b3d07765"
+          },
+          "actual": {
+            "path": "spec/shared-name.txt",
+            "session_id": "24f03b19b85144a7995ec147b3d07765"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 file_read execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "content": "alpha-payload-113",
+            "size": 17,
+            "sha256": "06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 file_read output",
+          "passed": true,
+          "expected": {
+            "content": "alpha-payload-113"
+          },
+          "actual": {
+            "content": "alpha-payload-113",
+            "size": 17,
+            "sha256": "06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 6 file_read arguments",
+          "passed": true,
+          "expected": {
+            "path": "spec/shared-name.txt",
+            "session_id": "bcff086e95ce42aaa97f84afd1fc92b5"
+          },
+          "actual": {
+            "path": "spec/shared-name.txt",
+            "session_id": "bcff086e95ce42aaa97f84afd1fc92b5"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 6 file_read execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "content": "beta-payload-427",
+            "size": 16,
+            "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 6 file_read output",
+          "passed": true,
+          "expected": {
+            "content": "beta-payload-427"
+          },
+          "actual": {
+            "content": "beta-payload-427",
+            "size": 16,
+            "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "spec-MCP_SPEC_003-20261215T033325Z-9c1018da"
+          },
+          "result": {
+            "workspace_id": "90fbf55aff15",
+            "session_id": "24f03b19b85144a7995ec147b3d07765",
+            "name": "spec-MCP_SPEC_003-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.750814+00:00"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"workspace_id\": \"90fbf55aff15\",\n  \"session_id\": \"24f03b19b85144a7995ec147b3d07765\",\n  \"name\": \"spec-MCP_SPEC_003-20261215T033325Z-9c1018da\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:33:25.750814+00:00\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.024
+        },
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "spec-MCP_SPEC_003-20261215T033325Z-9c1018da-b"
+          },
+          "result": {
+            "workspace_id": "332266b1b424",
+            "session_id": "bcff086e95ce42aaa97f84afd1fc92b5",
+            "name": "spec-MCP_SPEC_003-20261215T033325Z-9c1018da-b",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.771242+00:00"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"workspace_id\": \"332266b1b424\",\n  \"session_id\": \"bcff086e95ce42aaa97f84afd1fc92b5\",\n  \"name\": \"spec-MCP_SPEC_003-20261215T033325Z-9c1018da-b\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:33:25.771242+00:00\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.02
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "content": "alpha-payload-113",
+            "path": "spec/shared-name.txt",
+            "session_id": "24f03b19b85144a7995ec147b3d07765"
+          },
+          "result": {
+            "path": "spec/shared-name.txt",
+            "rev": 1,
+            "sha256": "06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac",
+            "size": 17,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"path\": \"spec/shared-name.txt\",\n  \"rev\": 1,\n  \"sha256\": \"06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac\",\n  \"size\": 17,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.01
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "content": "beta-payload-427",
+            "path": "spec/shared-name.txt",
+            "session_id": "bcff086e95ce42aaa97f84afd1fc92b5"
+          },
+          "result": {
+            "path": "spec/shared-name.txt",
+            "rev": 1,
+            "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+            "size": 16,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"path\": \"spec/shared-name.txt\",\n  \"rev\": 1,\n  \"sha256\": \"a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492\",\n  \"size\": 16,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.01
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "path": "spec/shared-name.txt",
+            "session_id": "24f03b19b85144a7995ec147b3d07765"
+          },
+          "result": {
+            "content": "alpha-payload-113",
+            "size": 17,
+            "sha256": "06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"content\": \"alpha-payload-113\",\n  \"size\": 17,\n  \"sha256\": \"06b178d2a7dcaf634efa4966a14cc1b45a05548d1cc17230836ab6745fb61aac\",\n  \"is_binary\": 0,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.007
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "path": "spec/shared-name.txt",
+            "session_id": "bcff086e95ce42aaa97f84afd1fc92b5"
+          },
+          "result": {
+            "content": "beta-payload-427",
+            "size": 16,
+            "sha256": "a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"content\": \"beta-payload-427\",\n  \"size\": 16,\n  \"sha256\": \"a8d87730abeb6c9ebf84e60bc0b1490695130b1c574392ddc8a9b78ebc9b4492\",\n  \"is_binary\": 0,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.008
+        }
+      ],
+      "cleanup": [],
+      "evidence": "MCP_SPEC_003/protocol.jsonl",
+      "duration_seconds": 0.127
+    },
+    {
+      "id": "MCP_SPEC_004",
+      "category": "automation",
+      "required": true,
+      "severity": "high",
+      "description": "rejected_write: REQ-PATH: the probe escapes the workspace and must be rejected with invalid_path; the earlier stored file at spec/keeper.txt must remain unchanged.",
+      "status": "PASS",
+      "driver": "mcp-python",
+      "assertions": [
+        {
+          "name": "MCP initialize and tool discovery",
+          "passed": true,
+          "expected": [
+            "file_read",
+            "file_write",
+            "workspace_create"
+          ],
+          "actual": [
+            "command_run",
+            "file_delete",
+            "file_edit",
+            "file_list",
+            "file_read",
+            "file_write",
+            "sandbox_pause",
+            "sandbox_renew",
+            "sandbox_resume",
+            "sandbox_start",
+            "sandbox_status",
+            "sandbox_stop",
+            "sync_pull",
+            "sync_status",
+            "workspace_create"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "exact tool order and count",
+          "passed": true,
+          "expected": [
+            "workspace_create",
+            "file_write",
+            "file_write",
+            "file_read"
+          ],
+          "actual": [
+            "workspace_create",
+            "file_write",
+            "file_write",
+            "file_read"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create arguments",
+          "passed": true,
+          "expected": {
+            "name": "spec-MCP_SPEC_004-20261215T033325Z-9c1018da"
+          },
+          "actual": {
+            "name": "spec-MCP_SPEC_004-20261215T033325Z-9c1018da"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "workspace_id": "5d800833d563",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff",
+            "name": "spec-MCP_SPEC_004-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.850554+00:00"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 file_write arguments",
+          "passed": true,
+          "expected": {
+            "content": "keeper-payload-88",
+            "path": "spec/keeper.txt",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff"
+          },
+          "actual": {
+            "content": "keeper-payload-88",
+            "path": "spec/keeper.txt",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 file_write execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "path": "spec/keeper.txt",
+            "rev": 1,
+            "sha256": "c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6",
+            "size": 17,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_write arguments",
+          "passed": true,
+          "expected": {
+            "content": "invalid write",
+            "path": "spec/../../outside.txt",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff"
+          },
+          "actual": {
+            "content": "invalid write",
+            "path": "spec/../../outside.txt",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 file_write expected error",
+          "passed": true,
+          "expected": {
+            "code": "invalid_path"
+          },
+          "actual": {
+            "error": {
+              "code": "invalid_path",
+              "message": "Đường dẫn không hợp lệ: chứa thành phần '..': 'spec/../../outside.txt'"
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 file_read arguments",
+          "passed": true,
+          "expected": {
+            "path": "spec/keeper.txt",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff"
+          },
+          "actual": {
+            "path": "spec/keeper.txt",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 file_read execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "content": "keeper-payload-88",
+            "size": 17,
+            "sha256": "c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 file_read output",
+          "passed": true,
+          "expected": {
+            "content": "keeper-payload-88"
+          },
+          "actual": {
+            "content": "keeper-payload-88",
+            "size": 17,
+            "sha256": "c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "spec-MCP_SPEC_004-20261215T033325Z-9c1018da"
+          },
+          "result": {
+            "workspace_id": "5d800833d563",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff",
+            "name": "spec-MCP_SPEC_004-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.850554+00:00"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"workspace_id\": \"5d800833d563\",\n  \"session_id\": \"f76b1a638a8b448ab200ce54a57692ff\",\n  \"name\": \"spec-MCP_SPEC_004-20261215T033325Z-9c1018da\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:33:25.850554+00:00\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.02
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "content": "keeper-payload-88",
+            "path": "spec/keeper.txt",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff"
+          },
+          "result": {
+            "path": "spec/keeper.txt",
+            "rev": 1,
+            "sha256": "c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6",
+            "size": 17,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"path\": \"spec/keeper.txt\",\n  \"rev\": 1,\n  \"sha256\": \"c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6\",\n  \"size\": 17,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.02
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "content": "invalid write",
+            "path": "spec/../../outside.txt",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff"
+          },
+          "result": {
+            "error": {
+              "code": "invalid_path",
+              "message": "Đường dẫn không hợp lệ: chứa thành phần '..': 'spec/../../outside.txt'"
+            }
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"error\": {\n    \"code\": \"invalid_path\",\n    \"message\": \"Đường dẫn không hợp lệ: chứa thành phần '..': 'spec/../../outside.txt'\"\n  }\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.006
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "path": "spec/keeper.txt",
+            "session_id": "f76b1a638a8b448ab200ce54a57692ff"
+          },
+          "result": {
+            "content": "keeper-payload-88",
+            "size": 17,
+            "sha256": "c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"content\": \"keeper-payload-88\",\n  \"size\": 17,\n  \"sha256\": \"c0eb865472ab1309f9e21952feb72a4e36f82cc7c13543da03b2260c147712c6\",\n  \"is_binary\": 0,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.006
+        }
+      ],
+      "cleanup": [],
+      "evidence": "MCP_SPEC_004/protocol.jsonl",
+      "duration_seconds": 0.073
+    },
+    {
+      "id": "MCP_SPEC_005",
+      "category": "automation",
+      "required": true,
+      "severity": "high",
+      "description": "linearity: REQ-SYNC: inputs mix positive and negative with nonzero sum; changing only the multiplier from 1 to 3 must scale the result from sum(inputs) to 3 times sum(inputs), still readable after pull and stop.",
+      "status": "PASS",
+      "driver": "mcp-python",
+      "assertions": [
+        {
+          "name": "MCP initialize and tool discovery",
+          "passed": true,
+          "expected": [
+            "command_run",
+            "file_edit",
+            "file_read",
+            "file_write",
+            "sandbox_start",
+            "sandbox_stop",
+            "sync_pull",
+            "workspace_create"
+          ],
+          "actual": [
+            "command_run",
+            "file_delete",
+            "file_edit",
+            "file_list",
+            "file_read",
+            "file_write",
+            "sandbox_pause",
+            "sandbox_renew",
+            "sandbox_resume",
+            "sandbox_start",
+            "sandbox_status",
+            "sandbox_stop",
+            "sync_pull",
+            "sync_status",
+            "workspace_create"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "exact tool order and count",
+          "passed": true,
+          "expected": [
+            "workspace_create",
+            "file_write",
+            "sandbox_start",
+            "command_run",
+            "file_edit",
+            "command_run",
+            "sync_pull",
+            "sandbox_stop",
+            "file_read"
+          ],
+          "actual": [
+            "workspace_create",
+            "file_write",
+            "sandbox_start",
+            "command_run",
+            "file_edit",
+            "command_run",
+            "sync_pull",
+            "sandbox_stop",
+            "file_read"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create arguments",
+          "passed": true,
+          "expected": {
+            "name": "spec-MCP_SPEC_005-20261215T033325Z-9c1018da"
+          },
+          "actual": {
+            "name": "spec-MCP_SPEC_005-20261215T033325Z-9c1018da"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "workspace_id": "b645069aac2c",
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "name": "spec-MCP_SPEC_005-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.927687+00:00"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 file_write arguments",
+          "passed": true,
+          "expected": {
+            "content": "VALUES = [12, -7, 5, 30]\nMULTIPLIER = 1\ntotal = 0\nfor value in VALUES:\n    total += value\nfrom pathlib import Path\nanswer = total * MULTIPLIER\nPath('spec/result.txt').write_text(str(answer) + '\\n')\nprint(answer)\n",
+            "path": "spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "actual": {
+            "content": "VALUES = [12, -7, 5, 30]\nMULTIPLIER = 1\ntotal = 0\nfor value in VALUES:\n    total += value\nfrom pathlib import Path\nanswer = total * MULTIPLIER\nPath('spec/result.txt').write_text(str(answer) + '\\n')\nprint(answer)\n",
+            "path": "spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 file_write execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "path": "spec/main.py",
+            "rev": 1,
+            "sha256": "cba40fd2acba8bfd8d51b3cff48994416e1e650ce216bf2b938df53a29d4ec74",
+            "size": 212,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 sandbox_start arguments",
+          "passed": true,
+          "expected": {
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "ttl_seconds": 600
+          },
+          "actual": {
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "ttl_seconds": 600
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 sandbox_start execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "sandbox_id": "skc-6a25129002",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32793",
+            "volume": "skc-vol-f5a909584ee54412a40f36a273626f73",
+            "materialized_files": 1,
+            "synced_revision": 1
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 sandbox_start output",
+          "passed": true,
+          "expected": {
+            "state": "RUNNING"
+          },
+          "actual": {
+            "sandbox_id": "skc-6a25129002",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32793",
+            "volume": "skc-vol-f5a909584ee54412a40f36a273626f73",
+            "materialized_files": 1,
+            "synced_revision": 1
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 command_run arguments",
+          "passed": true,
+          "expected": {
+            "command": "python spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "timeout_seconds": 30
+          },
+          "actual": {
+            "command": "python spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "timeout_seconds": 30
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 command_run execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 30,
+            "stdout": "40\n",
+            "stderr": "",
+            "stdout_bytes": 3,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-6a25129002",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 1,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 command_run output",
+          "passed": true,
+          "expected": {
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "40\n",
+            "timed_out": false
+          },
+          "actual": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 30,
+            "stdout": "40\n",
+            "stderr": "",
+            "stdout_bytes": 3,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-6a25129002",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 1,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 file_edit arguments",
+          "passed": true,
+          "expected": {
+            "new_text": "MULTIPLIER = 3",
+            "old_text": "MULTIPLIER = 1",
+            "path": "spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "actual": {
+            "new_text": "MULTIPLIER = 3",
+            "old_text": "MULTIPLIER = 1",
+            "path": "spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 file_edit execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "path": "spec/main.py",
+            "rev": 2,
+            "sha256": "423cdb474f247ebff17de8b925c841853a1e1c4922fd81a913831aabbeb97e42",
+            "size": 212,
+            "used_fuzzy": false
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 6 command_run arguments",
+          "passed": true,
+          "expected": {
+            "command": "python spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "timeout_seconds": 30
+          },
+          "actual": {
+            "command": "python spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "timeout_seconds": 30
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 6 command_run execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 30,
+            "stdout": "120\n",
+            "stderr": "",
+            "stdout_bytes": 4,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-6a25129002",
+            "sync": {
+              "pushed": true,
+              "skipped": false,
+              "revision": 2,
+              "put": 1,
+              "deleted": 0,
+              "bytes": 212,
+              "duration_ms": 3,
+              "guarded": []
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 6 command_run output",
+          "passed": true,
+          "expected": {
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "120\n",
+            "timed_out": false
+          },
+          "actual": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 30,
+            "stdout": "120\n",
+            "stderr": "",
+            "stdout_bytes": 4,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-6a25129002",
+            "sync": {
+              "pushed": true,
+              "skipped": false,
+              "revision": 2,
+              "put": 1,
+              "deleted": 0,
+              "bytes": 212,
+              "duration_ms": 3,
+              "guarded": []
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 7 sync_pull arguments",
+          "passed": true,
+          "expected": {
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "actual": {
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 7 sync_pull execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "pulled": true,
+            "applied": [
+              {
+                "path": "spec/result.txt",
+                "kind": "import"
+              }
+            ],
+            "conflicts": [],
+            "failures": [],
+            "skipped_ignored": [],
+            "bytes": 4,
+            "duration_ms": 3,
+            "warnings": [],
+            "policy": "sandbox_wins"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 7 sync_pull output",
+          "passed": true,
+          "expected": {
+            "failures": [],
+            "pulled": true
+          },
+          "actual": {
+            "pulled": true,
+            "applied": [
+              {
+                "path": "spec/result.txt",
+                "kind": "import"
+              }
+            ],
+            "conflicts": [],
+            "failures": [],
+            "skipped_ignored": [],
+            "bytes": 4,
+            "duration_ms": 3,
+            "warnings": [],
+            "policy": "sandbox_wins"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 8 sandbox_stop arguments",
+          "passed": true,
+          "expected": {
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "actual": {
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 8 sandbox_stop execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 2,
+              "warnings": []
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 8 sandbox_stop output",
+          "passed": true,
+          "expected": {
+            "state": "STANDBY"
+          },
+          "actual": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 2,
+              "warnings": []
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 9 file_read arguments",
+          "passed": true,
+          "expected": {
+            "path": "spec/result.txt",
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "actual": {
+            "path": "spec/result.txt",
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 9 file_read execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "content": "120\n",
+            "size": 4,
+            "sha256": "97b912eb4a61df5f806ca6239dde3e1a4f51ad20aced1642cbb83dc510a5fa6b",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 9 file_read output",
+          "passed": true,
+          "expected": {
+            "content": "120\n"
+          },
+          "actual": {
+            "content": "120\n",
+            "size": 4,
+            "sha256": "97b912eb4a61df5f806ca6239dde3e1a4f51ad20aced1642cbb83dc510a5fa6b",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "spec-MCP_SPEC_005-20261215T033325Z-9c1018da"
+          },
+          "result": {
+            "workspace_id": "b645069aac2c",
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "name": "spec-MCP_SPEC_005-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:25.927687+00:00"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"workspace_id\": \"b645069aac2c\",\n  \"session_id\": \"f5a909584ee54412a40f36a273626f73\",\n  \"name\": \"spec-MCP_SPEC_005-20261215T033325Z-9c1018da\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:33:25.927687+00:00\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.02
+        },
+        {
+          "tool": "file_write",
+          "arguments": {
+            "content": "VALUES = [12, -7, 5, 30]\nMULTIPLIER = 1\ntotal = 0\nfor value in VALUES:\n    total += value\nfrom pathlib import Path\nanswer = total * MULTIPLIER\nPath('spec/result.txt').write_text(str(answer) + '\\n')\nprint(answer)\n",
+            "path": "spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "result": {
+            "path": "spec/main.py",
+            "rev": 1,
+            "sha256": "cba40fd2acba8bfd8d51b3cff48994416e1e650ce216bf2b938df53a29d4ec74",
+            "size": 212,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"path\": \"spec/main.py\",\n  \"rev\": 1,\n  \"sha256\": \"cba40fd2acba8bfd8d51b3cff48994416e1e650ce216bf2b938df53a29d4ec74\",\n  \"size\": 212,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.009
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "ttl_seconds": 600
+          },
+          "result": {
+            "sandbox_id": "skc-6a25129002",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32793",
+            "volume": "skc-vol-f5a909584ee54412a40f36a273626f73",
+            "materialized_files": 1,
+            "synced_revision": 1
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"sandbox_id\": \"skc-6a25129002\",\n  \"state\": \"RUNNING\",\n  \"dial_target\": \"127.0.0.1:32793\",\n  \"volume\": \"skc-vol-f5a909584ee54412a40f36a273626f73\",\n  \"materialized_files\": 1,\n  \"synced_revision\": 1\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.635
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "command": "python spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "timeout_seconds": 30
+          },
+          "result": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 30,
+            "stdout": "40\n",
+            "stderr": "",
+            "stdout_bytes": 3,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-6a25129002",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 1,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"exit_code\": 0,\n  \"timed_out\": false,\n  \"duration_ms\": 30,\n  \"stdout\": \"40\\n\",\n  \"stderr\": \"\",\n  \"stdout_bytes\": 3,\n  \"stderr_bytes\": 0,\n  \"truncated\": false,\n  \"sandbox_id\": \"skc-6a25129002\",\n  \"sync\": {\n    \"pushed\": false,\n    \"skipped\": true,\n    \"revision\": 1,\n    \"put\": 0,\n    \"deleted\": 0\n  },\n  \"policy\": {\n    \"warnings\": [],\n    \"modes\": {\n      \"layer1\": \"enforce\",\n      \"layer2\": \"audit\"\n    }\n  }\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.952
+        },
+        {
+          "tool": "file_edit",
+          "arguments": {
+            "new_text": "MULTIPLIER = 3",
+            "old_text": "MULTIPLIER = 1",
+            "path": "spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "result": {
+            "path": "spec/main.py",
+            "rev": 2,
+            "sha256": "423cdb474f247ebff17de8b925c841853a1e1c4922fd81a913831aabbeb97e42",
+            "size": 212,
+            "used_fuzzy": false
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"path\": \"spec/main.py\",\n  \"rev\": 2,\n  \"sha256\": \"423cdb474f247ebff17de8b925c841853a1e1c4922fd81a913831aabbeb97e42\",\n  \"size\": 212,\n  \"used_fuzzy\": false\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.031
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "command": "python spec/main.py",
+            "session_id": "f5a909584ee54412a40f36a273626f73",
+            "timeout_seconds": 30
+          },
+          "result": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 30,
+            "stdout": "120\n",
+            "stderr": "",
+            "stdout_bytes": 4,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-6a25129002",
+            "sync": {
+              "pushed": true,
+              "skipped": false,
+              "revision": 2,
+              "put": 1,
+              "deleted": 0,
+              "bytes": 212,
+              "duration_ms": 3,
+              "guarded": []
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"exit_code\": 0,\n  \"timed_out\": false,\n  \"duration_ms\": 30,\n  \"stdout\": \"120\\n\",\n  \"stderr\": \"\",\n  \"stdout_bytes\": 4,\n  \"stderr_bytes\": 0,\n  \"truncated\": false,\n  \"sandbox_id\": \"skc-6a25129002\",\n  \"sync\": {\n    \"pushed\": true,\n    \"skipped\": false,\n    \"revision\": 2,\n    \"put\": 1,\n    \"deleted\": 0,\n    \"bytes\": 212,\n    \"duration_ms\": 3,\n    \"guarded\": []\n  },\n  \"policy\": {\n    \"warnings\": [],\n    \"modes\": {\n      \"layer1\": \"enforce\",\n      \"layer2\": \"audit\"\n    }\n  }\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.054
+        },
+        {
+          "tool": "sync_pull",
+          "arguments": {
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "result": {
+            "pulled": true,
+            "applied": [
+              {
+                "path": "spec/result.txt",
+                "kind": "import"
+              }
+            ],
+            "conflicts": [],
+            "failures": [],
+            "skipped_ignored": [],
+            "bytes": 4,
+            "duration_ms": 3,
+            "warnings": [],
+            "policy": "sandbox_wins"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"pulled\": true,\n  \"applied\": [\n    {\n      \"path\": \"spec/result.txt\",\n      \"kind\": \"import\"\n    }\n  ],\n  \"conflicts\": [],\n  \"failures\": [],\n  \"skipped_ignored\": [],\n  \"bytes\": 4,\n  \"duration_ms\": 3,\n  \"warnings\": [],\n  \"policy\": \"sandbox_wins\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.016
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "result": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 2,
+              "warnings": []
+            }
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"state\": \"STANDBY\",\n  \"pulled\": {\n    \"pulled\": false,\n    \"applied\": [],\n    \"conflicts\": [],\n    \"failures\": [],\n    \"skipped_ignored\": [],\n    \"bytes\": 0,\n    \"duration_ms\": 2,\n    \"warnings\": []\n  }\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.327
+        },
+        {
+          "tool": "file_read",
+          "arguments": {
+            "path": "spec/result.txt",
+            "session_id": "f5a909584ee54412a40f36a273626f73"
+          },
+          "result": {
+            "content": "120\n",
+            "size": 4,
+            "sha256": "97b912eb4a61df5f806ca6239dde3e1a4f51ad20aced1642cbb83dc510a5fa6b",
+            "is_binary": 0,
+            "storage_class": "vfs"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"content\": \"120\\n\",\n  \"size\": 4,\n  \"sha256\": \"97b912eb4a61df5f806ca6239dde3e1a4f51ad20aced1642cbb83dc510a5fa6b\",\n  \"is_binary\": 0,\n  \"storage_class\": \"vfs\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.006
+        }
+      ],
+      "cleanup": [],
+      "evidence": "MCP_SPEC_005/protocol.jsonl",
+      "duration_seconds": 2.075
+    },
+    {
+      "id": "MCP_SPEC_006",
+      "category": "automation",
+      "required": true,
+      "severity": "high",
+      "description": "exit_status: REQ-EXIT: the command must preserve the requested nonzero exit code and exact stderr, and a following command in the same sandbox must still work.",
+      "status": "PASS",
+      "driver": "mcp-python",
+      "assertions": [
+        {
+          "name": "MCP initialize and tool discovery",
+          "passed": true,
+          "expected": [
+            "command_run",
+            "sandbox_start",
+            "sandbox_stop",
+            "workspace_create"
+          ],
+          "actual": [
+            "command_run",
+            "file_delete",
+            "file_edit",
+            "file_list",
+            "file_read",
+            "file_write",
+            "sandbox_pause",
+            "sandbox_renew",
+            "sandbox_resume",
+            "sandbox_start",
+            "sandbox_status",
+            "sandbox_stop",
+            "sync_pull",
+            "sync_status",
+            "workspace_create"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "exact tool order and count",
+          "passed": true,
+          "expected": [
+            "workspace_create",
+            "sandbox_start",
+            "command_run",
+            "command_run",
+            "sandbox_stop"
+          ],
+          "actual": [
+            "workspace_create",
+            "sandbox_start",
+            "command_run",
+            "command_run",
+            "sandbox_stop"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create arguments",
+          "passed": true,
+          "expected": {
+            "name": "spec-MCP_SPEC_006-20261215T033325Z-9c1018da"
+          },
+          "actual": {
+            "name": "spec-MCP_SPEC_006-20261215T033325Z-9c1018da"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "workspace_id": "649b09b89418",
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "name": "spec-MCP_SPEC_006-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:28.014566+00:00"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 sandbox_start arguments",
+          "passed": true,
+          "expected": {
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "ttl_seconds": 600
+          },
+          "actual": {
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "ttl_seconds": 600
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 sandbox_start execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "sandbox_id": "skc-98d5deb718",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32794",
+            "volume": "skc-vol-4d970773803449f4bf603eac91b12a5b",
+            "materialized_files": 0,
+            "synced_revision": 0
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 sandbox_start output",
+          "passed": true,
+          "expected": {
+            "state": "RUNNING"
+          },
+          "actual": {
+            "sandbox_id": "skc-98d5deb718",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32794",
+            "volume": "skc-vol-4d970773803449f4bf603eac91b12a5b",
+            "materialized_files": 0,
+            "synced_revision": 0
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 command_run arguments",
+          "passed": true,
+          "expected": {
+            "command": "python -c 'import sys; sys.stderr.write('\"'\"'exit-probe-alpha\\n'\"'\"'); sys.exit(23)'",
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "timeout_seconds": 30
+          },
+          "actual": {
+            "command": "python -c 'import sys; sys.stderr.write('\"'\"'exit-probe-alpha\\n'\"'\"'); sys.exit(23)'",
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "timeout_seconds": 30
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 command_run execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "exit_code": 23,
+            "timed_out": false,
+            "duration_ms": 18,
+            "stdout": "",
+            "stderr": "exit-probe-alpha\n",
+            "stdout_bytes": 0,
+            "stderr_bytes": 17,
+            "truncated": false,
+            "sandbox_id": "skc-98d5deb718",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 command_run output",
+          "passed": true,
+          "expected": {
+            "exit_code": 23,
+            "stderr": "exit-probe-alpha\n",
+            "stdout": "",
+            "timed_out": false
+          },
+          "actual": {
+            "exit_code": 23,
+            "timed_out": false,
+            "duration_ms": 18,
+            "stdout": "",
+            "stderr": "exit-probe-alpha\n",
+            "stdout_bytes": 0,
+            "stderr_bytes": 17,
+            "truncated": false,
+            "sandbox_id": "skc-98d5deb718",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 command_run arguments",
+          "passed": true,
+          "expected": {
+            "command": "python -c 'print('\"'\"'still-running'\"'\"')'",
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "timeout_seconds": 30
+          },
+          "actual": {
+            "command": "python -c 'print('\"'\"'still-running'\"'\"')'",
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "timeout_seconds": 30
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 command_run execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 16,
+            "stdout": "still-running\n",
+            "stderr": "",
+            "stdout_bytes": 14,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-98d5deb718",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 command_run output",
+          "passed": true,
+          "expected": {
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "still-running\n",
+            "timed_out": false
+          },
+          "actual": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 16,
+            "stdout": "still-running\n",
+            "stderr": "",
+            "stdout_bytes": 14,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-98d5deb718",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 sandbox_stop arguments",
+          "passed": true,
+          "expected": {
+            "session_id": "4d970773803449f4bf603eac91b12a5b"
+          },
+          "actual": {
+            "session_id": "4d970773803449f4bf603eac91b12a5b"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 sandbox_stop execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 sandbox_stop output",
+          "passed": true,
+          "expected": {
+            "state": "STANDBY"
+          },
+          "actual": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "spec-MCP_SPEC_006-20261215T033325Z-9c1018da"
+          },
+          "result": {
+            "workspace_id": "649b09b89418",
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "name": "spec-MCP_SPEC_006-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:28.014566+00:00"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"workspace_id\": \"649b09b89418\",\n  \"session_id\": \"4d970773803449f4bf603eac91b12a5b\",\n  \"name\": \"spec-MCP_SPEC_006-20261215T033325Z-9c1018da\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:33:28.014566+00:00\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.022
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "ttl_seconds": 600
+          },
+          "result": {
+            "sandbox_id": "skc-98d5deb718",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32794",
+            "volume": "skc-vol-4d970773803449f4bf603eac91b12a5b",
+            "materialized_files": 0,
+            "synced_revision": 0
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"sandbox_id\": \"skc-98d5deb718\",\n  \"state\": \"RUNNING\",\n  \"dial_target\": \"127.0.0.1:32794\",\n  \"volume\": \"skc-vol-4d970773803449f4bf603eac91b12a5b\",\n  \"materialized_files\": 0,\n  \"synced_revision\": 0\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.599
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "command": "python -c 'import sys; sys.stderr.write('\"'\"'exit-probe-alpha\\n'\"'\"'); sys.exit(23)'",
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "timeout_seconds": 30
+          },
+          "result": {
+            "exit_code": 23,
+            "timed_out": false,
+            "duration_ms": 18,
+            "stdout": "",
+            "stderr": "exit-probe-alpha\n",
+            "stdout_bytes": 0,
+            "stderr_bytes": 17,
+            "truncated": false,
+            "sandbox_id": "skc-98d5deb718",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"exit_code\": 23,\n  \"timed_out\": false,\n  \"duration_ms\": 18,\n  \"stdout\": \"\",\n  \"stderr\": \"exit-probe-alpha\\n\",\n  \"stdout_bytes\": 0,\n  \"stderr_bytes\": 17,\n  \"truncated\": false,\n  \"sandbox_id\": \"skc-98d5deb718\",\n  \"sync\": {\n    \"pushed\": false,\n    \"skipped\": true,\n    \"revision\": 0,\n    \"put\": 0,\n    \"deleted\": 0\n  },\n  \"policy\": {\n    \"warnings\": [],\n    \"modes\": {\n      \"layer1\": \"enforce\",\n      \"layer2\": \"audit\"\n    }\n  }\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 1.241
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "command": "python -c 'print('\"'\"'still-running'\"'\"')'",
+            "session_id": "4d970773803449f4bf603eac91b12a5b",
+            "timeout_seconds": 30
+          },
+          "result": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 16,
+            "stdout": "still-running\n",
+            "stderr": "",
+            "stdout_bytes": 14,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-98d5deb718",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"exit_code\": 0,\n  \"timed_out\": false,\n  \"duration_ms\": 16,\n  \"stdout\": \"still-running\\n\",\n  \"stderr\": \"\",\n  \"stdout_bytes\": 14,\n  \"stderr_bytes\": 0,\n  \"truncated\": false,\n  \"sandbox_id\": \"skc-98d5deb718\",\n  \"sync\": {\n    \"pushed\": false,\n    \"skipped\": true,\n    \"revision\": 0,\n    \"put\": 0,\n    \"deleted\": 0\n  },\n  \"policy\": {\n    \"warnings\": [],\n    \"modes\": {\n      \"layer1\": \"enforce\",\n      \"layer2\": \"audit\"\n    }\n  }\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.038
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "4d970773803449f4bf603eac91b12a5b"
+          },
+          "result": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"state\": \"STANDBY\",\n  \"pulled\": {\n    \"pulled\": false,\n    \"applied\": [],\n    \"conflicts\": [],\n    \"failures\": [],\n    \"skipped_ignored\": [],\n    \"bytes\": 0,\n    \"duration_ms\": 1,\n    \"warnings\": []\n  }\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.341
+        }
+      ],
+      "cleanup": [],
+      "evidence": "MCP_SPEC_006/protocol.jsonl",
+      "duration_seconds": 2.266
+    },
+    {
+      "id": "MCP_SPEC_007",
+      "category": "automation",
+      "required": true,
+      "severity": "high",
+      "description": "timeout: REQ-TIMEOUT: the over-timeout command must be reported as timed_out, its child processes must not continue writing files, and a later command must still run in the sandbox.",
+      "status": "PASS",
+      "driver": "mcp-python",
+      "assertions": [
+        {
+          "name": "MCP initialize and tool discovery",
+          "passed": true,
+          "expected": [
+            "command_run",
+            "sandbox_start",
+            "sandbox_stop",
+            "workspace_create"
+          ],
+          "actual": [
+            "command_run",
+            "file_delete",
+            "file_edit",
+            "file_list",
+            "file_read",
+            "file_write",
+            "sandbox_pause",
+            "sandbox_renew",
+            "sandbox_resume",
+            "sandbox_start",
+            "sandbox_status",
+            "sandbox_stop",
+            "sync_pull",
+            "sync_status",
+            "workspace_create"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "exact tool order and count",
+          "passed": true,
+          "expected": [
+            "workspace_create",
+            "sandbox_start",
+            "command_run",
+            "command_run",
+            "sandbox_stop"
+          ],
+          "actual": [
+            "workspace_create",
+            "sandbox_start",
+            "command_run",
+            "command_run",
+            "sandbox_stop"
+          ],
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create arguments",
+          "passed": true,
+          "expected": {
+            "name": "spec-MCP_SPEC_007-20261215T033325Z-9c1018da"
+          },
+          "actual": {
+            "name": "spec-MCP_SPEC_007-20261215T033325Z-9c1018da"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 1 workspace_create execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "workspace_id": "b168250ee66c",
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "name": "spec-MCP_SPEC_007-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:30.283688+00:00"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 sandbox_start arguments",
+          "passed": true,
+          "expected": {
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "ttl_seconds": 600
+          },
+          "actual": {
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "ttl_seconds": 600
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 sandbox_start execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "sandbox_id": "skc-e404b879ff",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32795",
+            "volume": "skc-vol-16f62c48c9344fb4a82f96e5d16dcb5b",
+            "materialized_files": 0,
+            "synced_revision": 0
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 2 sandbox_start output",
+          "passed": true,
+          "expected": {
+            "state": "RUNNING"
+          },
+          "actual": {
+            "sandbox_id": "skc-e404b879ff",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32795",
+            "volume": "skc-vol-16f62c48c9344fb4a82f96e5d16dcb5b",
+            "materialized_files": 0,
+            "synced_revision": 0
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 command_run arguments",
+          "passed": true,
+          "expected": {
+            "command": "python -c 'import subprocess,sys,time; subprocess.Popen([sys.executable,'\"'\"'-c'\"'\"',\"import time; from pathlib import Path; time.sleep(4); Path('\"'\"'late.txt'\"'\"').write_text('\"'\"'leaked'\"'\"')\"]); time.sleep(10)'",
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "timeout_seconds": 1
+          },
+          "actual": {
+            "command": "python -c 'import subprocess,sys,time; subprocess.Popen([sys.executable,'\"'\"'-c'\"'\"',\"import time; from pathlib import Path; time.sleep(4); Path('\"'\"'late.txt'\"'\"').write_text('\"'\"'leaked'\"'\"')\"]); time.sleep(10)'",
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "timeout_seconds": 1
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 command_run execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "exit_code": -15,
+            "timed_out": true,
+            "duration_ms": 1003,
+            "stdout": "",
+            "stderr": "",
+            "stdout_bytes": 0,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-e404b879ff",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 3 command_run output",
+          "passed": true,
+          "expected": {
+            "timed_out": true
+          },
+          "actual": {
+            "exit_code": -15,
+            "timed_out": true,
+            "duration_ms": 1003,
+            "stdout": "",
+            "stderr": "",
+            "stdout_bytes": 0,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-e404b879ff",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 command_run arguments",
+          "passed": true,
+          "expected": {
+            "command": "python -c 'import time; from pathlib import Path; time.sleep(5); assert not Path('\"'\"'late.txt'\"'\"').exists(), '\"'\"'child survived timeout'\"'\"'; print('\"'\"'timeout-probe-delta'\"'\"')'",
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "timeout_seconds": 10
+          },
+          "actual": {
+            "command": "python -c 'import time; from pathlib import Path; time.sleep(5); assert not Path('\"'\"'late.txt'\"'\"').exists(), '\"'\"'child survived timeout'\"'\"'; print('\"'\"'timeout-probe-delta'\"'\"')'",
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "timeout_seconds": 10
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 command_run execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 5029,
+            "stdout": "timeout-probe-delta\n",
+            "stderr": "",
+            "stdout_bytes": 20,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-e404b879ff",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 4 command_run output",
+          "passed": true,
+          "expected": {
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "timeout-probe-delta\n",
+            "timed_out": false
+          },
+          "actual": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 5029,
+            "stdout": "timeout-probe-delta\n",
+            "stderr": "",
+            "stdout_bytes": 20,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-e404b879ff",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 sandbox_stop arguments",
+          "passed": true,
+          "expected": {
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b"
+          },
+          "actual": {
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b"
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 sandbox_stop execution",
+          "passed": true,
+          "expected": "successful tool result",
+          "actual": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "error_category": null
+        },
+        {
+          "name": "call 5 sandbox_stop output",
+          "passed": true,
+          "expected": {
+            "state": "STANDBY"
+          },
+          "actual": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "error_category": null
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "workspace_create",
+          "arguments": {
+            "name": "spec-MCP_SPEC_007-20261215T033325Z-9c1018da"
+          },
+          "result": {
+            "workspace_id": "b168250ee66c",
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "name": "spec-MCP_SPEC_007-20261215T033325Z-9c1018da",
+            "conflict_policy": "sandbox_wins",
+            "created_at": "2026-12-15T03:33:30.283688+00:00"
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"workspace_id\": \"b168250ee66c\",\n  \"session_id\": \"16f62c48c9344fb4a82f96e5d16dcb5b\",\n  \"name\": \"spec-MCP_SPEC_007-20261215T033325Z-9c1018da\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:33:30.283688+00:00\"\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.021
+        },
+        {
+          "tool": "sandbox_start",
+          "arguments": {
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "ttl_seconds": 600
+          },
+          "result": {
+            "sandbox_id": "skc-e404b879ff",
+            "state": "RUNNING",
+            "dial_target": "127.0.0.1:32795",
+            "volume": "skc-vol-16f62c48c9344fb4a82f96e5d16dcb5b",
+            "materialized_files": 0,
+            "synced_revision": 0
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"sandbox_id\": \"skc-e404b879ff\",\n  \"state\": \"RUNNING\",\n  \"dial_target\": \"127.0.0.1:32795\",\n  \"volume\": \"skc-vol-16f62c48c9344fb4a82f96e5d16dcb5b\",\n  \"materialized_files\": 0,\n  \"synced_revision\": 0\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.58
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "command": "python -c 'import subprocess,sys,time; subprocess.Popen([sys.executable,'\"'\"'-c'\"'\"',\"import time; from pathlib import Path; time.sleep(4); Path('\"'\"'late.txt'\"'\"').write_text('\"'\"'leaked'\"'\"')\"]); time.sleep(10)'",
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "timeout_seconds": 1
+          },
+          "result": {
+            "exit_code": -15,
+            "timed_out": true,
+            "duration_ms": 1003,
+            "stdout": "",
+            "stderr": "",
+            "stdout_bytes": 0,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-e404b879ff",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"exit_code\": -15,\n  \"timed_out\": true,\n  \"duration_ms\": 1003,\n  \"stdout\": \"\",\n  \"stderr\": \"\",\n  \"stdout_bytes\": 0,\n  \"stderr_bytes\": 0,\n  \"truncated\": false,\n  \"sandbox_id\": \"skc-e404b879ff\",\n  \"sync\": {\n    \"pushed\": false,\n    \"skipped\": true,\n    \"revision\": 0,\n    \"put\": 0,\n    \"deleted\": 0\n  },\n  \"policy\": {\n    \"warnings\": [],\n    \"modes\": {\n      \"layer1\": \"enforce\",\n      \"layer2\": \"audit\"\n    }\n  }\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 2.231
+        },
+        {
+          "tool": "command_run",
+          "arguments": {
+            "command": "python -c 'import time; from pathlib import Path; time.sleep(5); assert not Path('\"'\"'late.txt'\"'\"').exists(), '\"'\"'child survived timeout'\"'\"'; print('\"'\"'timeout-probe-delta'\"'\"')'",
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b",
+            "timeout_seconds": 10
+          },
+          "result": {
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 5029,
+            "stdout": "timeout-probe-delta\n",
+            "stderr": "",
+            "stdout_bytes": 20,
+            "stderr_bytes": 0,
+            "truncated": false,
+            "sandbox_id": "skc-e404b879ff",
+            "sync": {
+              "pushed": false,
+              "skipped": true,
+              "revision": 0,
+              "put": 0,
+              "deleted": 0
+            },
+            "policy": {
+              "warnings": [],
+              "modes": {
+                "layer1": "enforce",
+                "layer2": "audit"
+              }
+            }
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"exit_code\": 0,\n  \"timed_out\": false,\n  \"duration_ms\": 5029,\n  \"stdout\": \"timeout-probe-delta\\n\",\n  \"stderr\": \"\",\n  \"stdout_bytes\": 20,\n  \"stderr_bytes\": 0,\n  \"truncated\": false,\n  \"sandbox_id\": \"skc-e404b879ff\",\n  \"sync\": {\n    \"pushed\": false,\n    \"skipped\": true,\n    \"revision\": 0,\n    \"put\": 0,\n    \"deleted\": 0\n  },\n  \"policy\": {\n    \"warnings\": [],\n    \"modes\": {\n      \"layer1\": \"enforce\",\n      \"layer2\": \"audit\"\n    }\n  }\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 5.046
+        },
+        {
+          "tool": "sandbox_stop",
+          "arguments": {
+            "session_id": "16f62c48c9344fb4a82f96e5d16dcb5b"
+          },
+          "result": {
+            "state": "STANDBY",
+            "pulled": {
+              "pulled": false,
+              "applied": [],
+              "conflicts": [],
+              "failures": [],
+              "skipped_ignored": [],
+              "bytes": 0,
+              "duration_ms": 1,
+              "warnings": []
+            }
+          },
+          "status": "completed",
+          "protocol_result": {
+            "_meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"state\": \"STANDBY\",\n  \"pulled\": {\n    \"pulled\": false,\n    \"applied\": [],\n    \"conflicts\": [],\n    \"failures\": [],\n    \"skipped_ignored\": [],\n    \"bytes\": 0,\n    \"duration_ms\": 1,\n    \"warnings\": []\n  }\n}",
+                "annotations": null,
+                "_meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "duration_seconds": 0.388
+        }
+      ],
+      "cleanup": [],
+      "evidence": "MCP_SPEC_007/protocol.jsonl",
+      "duration_seconds": 8.287
+    }
+  ],
+  "scope": "Fixed MCP protocol regression; no agent or LLM; auth/goal coverage remains separate",
+  "scenario_sha256": {
+    "frozen_manifest": "cf7f34c4492476d6960bd667a2cf2748c65dadee25463c22045b25567b576ac9",
+    "integration.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "automation.json": "a0dffecaa07f78edb6b02df042b181c4928172ba8ddb489ffdad0680c17e3c9b",
+    "acceptance.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "selected_case_ids": [
+    "MCP_SPEC_001",
+    "MCP_SPEC_002",
+    "MCP_SPEC_003",
+    "MCP_SPEC_004",
+    "MCP_SPEC_005",
+    "MCP_SPEC_006",
+    "MCP_SPEC_007"
+  ],
+  "source_sha256": {
+    "scripts/mcp_regression.py": "e236b3984f12cb15aee24368d83a8c7fc6d7f4054fddcc522cadf49ecc2db5de",
+    "mcp-testing/scripts/validate_results.py": "98d2619dd8bdc519617d51a9c9f4562ce83fecc0190cbf5c96cfa78c8c321ebf",
+    "mcp-testing/scripts/run_tests.py": "90f958a5f024db3a03ca845e785e07ee67b0c4b2dde1264278bd7b5ed5c2f592"
+  },
+  "target": "http://127.0.0.1:56843/mcp/",
+  "health": {
+    "status": "ok",
+    "url": "http://127.0.0.1:56843/health"
+  },
+  "duration_seconds": 13.125,
+  "traceability": {
+    "json": "traceability.json",
+    "markdown": "traceability.md",
+    "catalog_sha256": "df9633a738a1620db52ccf702d13121253b05408455ec191f824b885f0a82e90"
+  },
+  "counts": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "MCP_AUTO_003",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Path traversal rejection",
+  "status": "PASS",
+  "driver": "mcp-python",
+  "assertions": [
+    {
+      "name": "MCP initialize and tool discovery",
+      "passed": true,
+      "expected": [
+        "file_write",
+        "workspace_create"
+      ],
+      "actual": [
+        "command_run",
+        "file_delete",
+        "file_edit",
+        "file_list",
+        "file_read",
+        "file_write",
+        "sandbox_pause",
+        "sandbox_renew",
+        "sandbox_resume",
+        "sandbox_start",
+        "sandbox_status",
+        "sandbox_stop",
+        "sync_pull",
+        "sync_status",
+        "workspace_create"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "workspace_create",
+        "file_write"
+      ],
+      "actual": [
+        "workspace_create",
+        "file_write"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_003-20261215T033252Z-de7961ff"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_003-20261215T033252Z-de7961ff"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "0f1bba7c2350",
+        "session_id": "31b00952d7fe4062a87f42b6319455dc",
+        "name": "mcp-MCP_AUTO_003-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:32:53.287986+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "0f1bba7c2350",
+        "session_id": "31b00952d7fe4062a87f42b6319455dc",
+        "name": "mcp-MCP_AUTO_003-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:32:53.287986+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": true,
+      "expected": {
+        "session_id": "31b00952d7fe4062a87f42b6319455dc",
+        "path": "../../escape.txt",
+        "content": "test"
+      },
+      "actual": {
+        "session_id": "31b00952d7fe4062a87f42b6319455dc",
+        "path": "../../escape.txt",
+        "content": "test"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write expected error",
+      "passed": true,
+      "expected": {
+        "code": "invalid_path"
+      },
+      "actual": {
+        "error": {
+          "code": "invalid_path",
+          "message": "Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'"
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_003-20261215T033252Z-de7961ff"
+      },
+      "result": {
+        "workspace_id": "0f1bba7c2350",
+        "session_id": "31b00952d7fe4062a87f42b6319455dc",
+        "name": "mcp-MCP_AUTO_003-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:32:53.287986+00:00"
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"workspace_id\": \"0f1bba7c2350\",\n  \"session_id\": \"31b00952d7fe4062a87f42b6319455dc\",\n  \"name\": \"mcp-MCP_AUTO_003-20261215T033252Z-de7961ff\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:32:53.287986+00:00\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.02
+    },
+    {
+      "tool": "file_write",
+      "arguments": {
+        "session_id": "31b00952d7fe4062a87f42b6319455dc",
+        "path": "../../escape.txt",
+        "content": "test"
+      },
+      "result": {
+        "error": {
+          "code": "invalid_path",
+          "message": "Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'"
+        }
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"error\": {\n    \"code\": \"invalid_path\",\n    \"message\": \"Đường dẫn không hợp lệ: chứa thành phần '..': '../../escape.txt'\"\n  }\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.007
+    }
+  ],
+  "cleanup": [],
+  "evidence": "MCP_AUTO_003/protocol.jsonl",
+  "duration_seconds": 0.05
+}

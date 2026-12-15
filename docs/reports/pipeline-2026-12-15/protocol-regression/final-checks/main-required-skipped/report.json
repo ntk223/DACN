@@ -1,0 +1,34 @@
+{
+  "status": "FAIL",
+  "ref": "refs/heads/main",
+  "event": "push",
+  "agent_required": true,
+  "unexpected_jobs": [],
+  "jobs": [
+    {
+      "job": "agent",
+      "expected": "success",
+      "actual": "success"
+    },
+    {
+      "job": "autotest",
+      "expected": "success",
+      "actual": "success"
+    },
+    {
+      "job": "integration",
+      "expected": "success",
+      "actual": "success"
+    },
+    {
+      "job": "mcp_regression",
+      "expected": "success",
+      "actual": "skipped"
+    },
+    {
+      "job": "spec",
+      "expected": "success",
+      "actual": "success"
+    }
+  ]
+}

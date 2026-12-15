@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "category": "platform",
+  "total": 371,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 371,
+  "missing_required": [],
+  "duplicate_cases": 0
+}

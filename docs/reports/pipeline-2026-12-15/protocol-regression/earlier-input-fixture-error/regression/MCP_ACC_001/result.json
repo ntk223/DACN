@@ -1,0 +1,317 @@
+{
+  "id": "MCP_ACC_001",
+  "category": "acceptance",
+  "required": true,
+  "severity": "critical",
+  "description": "Natural-language Python edit/run/persist acceptance",
+  "status": "FAIL",
+  "driver": "mcp-python",
+  "assertions": [
+    {
+      "name": "MCP initialize and tool discovery",
+      "passed": true,
+      "expected": [
+        "command_run",
+        "file_edit",
+        "file_read",
+        "file_write",
+        "sandbox_start",
+        "sandbox_status",
+        "sandbox_stop",
+        "sync_pull",
+        "workspace_create"
+      ],
+      "actual": [
+        "command_run",
+        "file_delete",
+        "file_edit",
+        "file_list",
+        "file_read",
+        "file_write",
+        "sandbox_pause",
+        "sandbox_renew",
+        "sandbox_resume",
+        "sandbox_start",
+        "sandbox_status",
+        "sandbox_stop",
+        "sync_pull",
+        "sync_status",
+        "workspace_create"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "stop after failed prerequisite: call 2 file_write arguments",
+      "passed": false,
+      "expected": {
+        "session_id": "65c6c06af1074f1db68a91ad73e1c678",
+        "path": "input.json",
+        "content": {
+          "$json": {
+            "run_id": "20261215T033252Z-de7961ff",
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        }
+      },
+      "actual": {
+        "session_id": "65c6c06af1074f1db68a91ad73e1c678",
+        "path": "input.json",
+        "content": {
+          "$json": {
+            "run_id": "20261215T033252Z-de7961ff",
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        }
+      },
+      "error_category": "agent"
+    },
+    {
+      "name": "stop after failed prerequisite: call 2 file_write execution",
+      "passed": false,
+      "expected": "successful tool result",
+      "actual": {
+        "error": {
+          "message": "Error executing tool file_write: 1 validation error for file_writeArguments\ncontent\n  Input should be a valid string [type=string_type, input_value={'$json': {'run_id': '202... 4, 5, 6, 7, 8, 9, 10]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_type"
+        }
+      },
+      "error_category": "mcp"
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": false,
+      "expected": [
+        "workspace_create",
+        "file_write",
+        "file_write",
+        "sandbox_start",
+        "command_run",
+        "sync_pull",
+        "file_read",
+        "file_edit",
+        "command_run",
+        "sync_pull",
+        "file_read",
+        "sandbox_stop",
+        "sandbox_status",
+        "file_read"
+      ],
+      "actual": [
+        "workspace_create",
+        "file_write"
+      ],
+      "error_category": "runner"
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_ACC_001-20261215T033252Z-de7961ff"
+      },
+      "actual": {
+        "name": "mcp-MCP_ACC_001-20261215T033252Z-de7961ff"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create execution",
+      "passed": true,
+      "expected": "successful tool result",
+      "actual": {
+        "workspace_id": "fddcb5821ee3",
+        "session_id": "65c6c06af1074f1db68a91ad73e1c678",
+        "name": "mcp-MCP_ACC_001-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:33:24.688104+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create output schema",
+      "passed": true,
+      "expected": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "actual": {
+        "workspace_id": "fddcb5821ee3",
+        "session_id": "65c6c06af1074f1db68a91ad73e1c678",
+        "name": "mcp-MCP_ACC_001-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:33:24.688104+00:00"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 2 file_write arguments",
+      "passed": false,
+      "expected": {
+        "session_id": "65c6c06af1074f1db68a91ad73e1c678",
+        "path": "input.json",
+        "content": {
+          "$json": {
+            "run_id": "20261215T033252Z-de7961ff",
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        }
+      },
+      "actual": {
+        "session_id": "65c6c06af1074f1db68a91ad73e1c678",
+        "path": "input.json",
+        "content": {
+          "$json": {
+            "run_id": "20261215T033252Z-de7961ff",
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        }
+      },
+      "error_category": "runner"
+    },
+    {
+      "name": "call 2 file_write execution",
+      "passed": false,
+      "expected": "successful tool result",
+      "actual": {
+        "error": {
+          "message": "Error executing tool file_write: 1 validation error for file_writeArguments\ncontent\n  Input should be a valid string [type=string_type, input_value={'$json': {'run_id': '202... 4, 5, 6, 7, 8, 9, 10]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_type"
+        }
+      },
+      "error_category": "mcp"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_ACC_001-20261215T033252Z-de7961ff"
+      },
+      "result": {
+        "workspace_id": "fddcb5821ee3",
+        "session_id": "65c6c06af1074f1db68a91ad73e1c678",
+        "name": "mcp-MCP_ACC_001-20261215T033252Z-de7961ff",
+        "conflict_policy": "sandbox_wins",
+        "created_at": "2026-12-15T03:33:24.688104+00:00"
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"workspace_id\": \"fddcb5821ee3\",\n  \"session_id\": \"65c6c06af1074f1db68a91ad73e1c678\",\n  \"name\": \"mcp-MCP_ACC_001-20261215T033252Z-de7961ff\",\n  \"conflict_policy\": \"sandbox_wins\",\n  \"created_at\": \"2026-12-15T03:33:24.688104+00:00\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.023
+    },
+    {
+      "tool": "file_write",
+      "arguments": {
+        "session_id": "65c6c06af1074f1db68a91ad73e1c678",
+        "path": "input.json",
+        "content": {
+          "$json": {
+            "run_id": "20261215T033252Z-de7961ff",
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        }
+      },
+      "result": {
+        "error": {
+          "message": "Error executing tool file_write: 1 validation error for file_writeArguments\ncontent\n  Input should be a valid string [type=string_type, input_value={'$json': {'run_id': '202... 4, 5, 6, 7, 8, 9, 10]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_type"
+        }
+      },
+      "status": "error",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Error executing tool file_write: 1 validation error for file_writeArguments\ncontent\n  Input should be a valid string [type=string_type, input_value={'$json': {'run_id': '202... 4, 5, 6, 7, 8, 9, 10]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_type",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      },
+      "duration_seconds": 0.006
+    }
+  ],
+  "cleanup": [],
+  "evidence": "MCP_ACC_001/protocol.jsonl",
+  "error": "stop after failed prerequisite: call 2 file_write arguments; stop after failed prerequisite: call 2 file_write execution; exact tool order and count; call 2 file_write arguments; call 2 file_write execution",
+  "error_category": "agent",
+  "duration_seconds": 0.054
+}

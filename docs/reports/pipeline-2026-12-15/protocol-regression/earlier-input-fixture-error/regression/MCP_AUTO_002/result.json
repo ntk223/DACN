@@ -1,0 +1,107 @@
+{
+  "id": "MCP_AUTO_002",
+  "category": "automation",
+  "required": true,
+  "severity": "high",
+  "description": "Invalid business parameter",
+  "status": "PASS",
+  "driver": "mcp-python",
+  "assertions": [
+    {
+      "name": "MCP initialize and tool discovery",
+      "passed": true,
+      "expected": [
+        "workspace_create"
+      ],
+      "actual": [
+        "command_run",
+        "file_delete",
+        "file_edit",
+        "file_list",
+        "file_read",
+        "file_write",
+        "sandbox_pause",
+        "sandbox_renew",
+        "sandbox_resume",
+        "sandbox_start",
+        "sandbox_status",
+        "sandbox_stop",
+        "sync_pull",
+        "sync_status",
+        "workspace_create"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "exact tool order and count",
+      "passed": true,
+      "expected": [
+        "workspace_create"
+      ],
+      "actual": [
+        "workspace_create"
+      ],
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create arguments",
+      "passed": true,
+      "expected": {
+        "name": "mcp-MCP_AUTO_002-20261215T033252Z-de7961ff",
+        "conflict_policy": "invalid-policy"
+      },
+      "actual": {
+        "name": "mcp-MCP_AUTO_002-20261215T033252Z-de7961ff",
+        "conflict_policy": "invalid-policy"
+      },
+      "error_category": null
+    },
+    {
+      "name": "call 1 workspace_create expected error",
+      "passed": true,
+      "expected": {
+        "code": "invalid_request"
+      },
+      "actual": {
+        "error": {
+          "code": "invalid_request",
+          "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'"
+        }
+      },
+      "error_category": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool": "workspace_create",
+      "arguments": {
+        "name": "mcp-MCP_AUTO_002-20261215T033252Z-de7961ff",
+        "conflict_policy": "invalid-policy"
+      },
+      "result": {
+        "error": {
+          "code": "invalid_request",
+          "message": "conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'"
+        }
+      },
+      "status": "completed",
+      "protocol_result": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"error\": {\n    \"code\": \"invalid_request\",\n    \"message\": \"conflict_policy chỉ nhận ['error', 'sandbox_wins'] — nhận được: 'invalid-policy'\"\n  }\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "duration_seconds": 0.007
+    }
+  ],
+  "cleanup": [],
+  "evidence": "MCP_AUTO_002/protocol.jsonl",
+  "duration_seconds": 0.033
+}

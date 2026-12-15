@@ -4,8 +4,8 @@ Cập nhật: **2026-12-15**. Nguồn chuẩn: [test-scenarios.json](test-scenar
 
 ## Phạm vi và cách đọc
 
-- Luồng CI trên main: **Autotest → Integration test → OpenCode MCP testing → Specification-based regression**; hai job agent cần API key trong GitHub Secrets.
-- PR/nhánh khác chỉ chạy hai job xác định; workflow OpenCode MCP testing cũng hỗ trợ chạy thủ công trên main.
+- Luồng CI trên main: **Autotest → Integration test → MCP regression không LLM → OpenCode MCP testing → Specification-based agent regression → System quality gate**; hai job agent cần API key trong GitHub Secrets.
+- PR/nhánh khác chạy ba tầng xác định và quality gate; workflow OpenCode MCP testing cũng hỗ trợ chạy thủ công trên main.
 - Chưa kiểm thử giao diện; không yêu cầu click, nhập liệu hoặc xác nhận trên browser.
 - MCP là kênh chức năng chính; upload/download lớn dùng HTTP. Verifier được đối chiếu DB/Docker/VFS.
 - Build frontend là kiểm tra biên dịch; không tính thành kịch bản UI.
@@ -75,6 +75,9 @@ Cập nhật: **2026-12-15**. Nguồn chuẩn: [test-scenarios.json](test-scenar
 | AG-10 | OpenCode MCP testing | Acceptance từ mục tiêu nghiệp vụ | Đã có |
 | AG-11 | Specification-based regression | Spec-based và kiểm chứng bằng backend mutants | Đã có |
 | AG-12 | OpenCode MCP testing | Minh chứng quality gate âm trên nhánh riêng | Đã có |
+| AT-19 | Autotest | Oracle protocol và quality gate không báo xanh giả | Đã có |
+| MCP-01 | MCP regression (no LLM) | Regression qua MCP thật không phụ thuộc LLM | Đã có |
+| GATE-01 | System quality gate | Tổng hợp job bắt buộc theo event/ref | Đã có |
 
 ## Autotest
 
@@ -609,6 +612,34 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 
 **Minh chứng khi chạy:** `artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng`.
 
+### AT-19 — Oracle protocol và quality gate không báo xanh giả
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** Fixture tổng hợp, không cần LLM/Docker.
+
+**Bước chạy:**
+
+1. Đối chiếu decoder lỗi native, fixture input và chọn đúng 14 ca scripted.
+2. Thiếu target phải ERROR/exit 2; kiểm tra main/PR/branch và trạng thái job thiếu, skip, cancel, fail.
+
+**Kỳ vọng:**
+
+- Không tạo giả agent events; không đổi expected khi chuyển input thành fixture.
+- Chỉ cho qua đúng tập job đã chọn; protocol job không nhận LLM secret.
+
+**Ánh xạ mã:**
+
+- [tests/test_mcp_protocol_regression.py](../../tests/test_mcp_protocol_regression.py) — `test_protocol_selection_reuses_frozen_expected_values_without_agent_goals`.
+- [tests/test_mcp_protocol_regression.py](../../tests/test_mcp_protocol_regression.py) — `test_protocol_payload_keeps_native_validation_errors_and_structured_business_errors`.
+- [tests/test_mcp_protocol_regression.py](../../tests/test_mcp_protocol_regression.py) — `test_input_matchers_become_concrete_fixtures_without_changing_the_oracle`.
+- [tests/test_mcp_protocol_regression.py](../../tests/test_mcp_protocol_regression.py) — `test_protocol_missing_target_produces_error_evidence_without_requiring_an_llm`.
+- [tests/test_mcp_protocol_regression.py](../../tests/test_mcp_protocol_regression.py) — `test_system_gate_requires_selected_jobs_and_only_allows_intended_agent_skips`.
+- [tests/test_mcp_protocol_regression.py](../../tests/test_mcp_protocol_regression.py) — `test_protocol_job_has_no_llm_secrets_and_always_cleans_up`.
+- [scripts/ci_quality_gate.py](../../scripts/ci_quality_gate.py) — `evaluate`.
+
+**Minh chứng khi chạy:** `artifacts/autotest/core/pytest.xml`.
+
 
 ## Integration test
 
@@ -856,9 +887,37 @@ Docker/MCP thật + workload Express/Python; chạy sau Autotest.
 **Minh chứng khi chạy:** `python_api/test-results.json và python_api/tool-calls.jsonl`.
 
 
+## MCP regression (no LLM)
+
+14 ca scripted và 7 frozen spec qua thư viện MCP Python trên gateway/Docker thật. Không dùng LLM key, không tạo SDK riêng hoặc giả agent events.
+
+### MCP-01 — Regression qua MCP thật không phụ thuộc LLM
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** Gateway/DB/cổng riêng; Docker image thật; thư viện mcp từ lockfile.
+
+**Bước chạy:**
+
+1. Initialize/discover rồi chạy 14 scripted regression bằng concrete inputs.
+2. Verify frozen pack trước/sau, chạy 7 spec; ghi native protocol responses và cleanup.
+
+**Kỳ vọng:**
+
+- Cùng expected đã version hóa, không tính kết quả này thành agent PASS.
+- Cả hai suite PASS; sai contract fail/exit 1, lỗi transport/config ERROR/exit 2.
+
+**Ánh xạ mã:**
+
+- [scripts/mcp_regression.py](../../scripts/mcp_regression.py) — `execute`.
+- [scripts/mcp_regression.py](../../scripts/mcp_regression.py) — `run`.
+
+**Minh chứng khi chạy:** `artifacts/mcp-protocol/{regression,spec}/{report.json,junit.xml,summary.md,*/protocol.jsonl}`.
+
+
 ## OpenCode MCP testing
 
-OpenCode native MCP, đối chiếu tool events độc lập; job thứ ba trên main sau Integration, cũng chạy thủ công; cần API key. Các kết quả Codex/relay cũ giữ làm mốc lịch sử.
+OpenCode native MCP sau tầng protocol không LLM: 15 regression/compliance và 3 goal acceptance; cần API key, chỉ tự chạy trên main. Không dùng SDK trace thay agent events.
 
 ### AG-01 — Agent tự chạy, sửa mã và giữ kết quả
 
@@ -1136,6 +1195,33 @@ Sau job agent trên main: chạy 7 ca từ pack đóng băng, rồi 3 backend mu
 - [mcp-testing/scripts/mutation_campaign.py](../../mcp-testing/scripts/mutation_campaign.py) — `main`.
 
 **Minh chứng khi chạy:** `artifacts/<suite>/report.json, junit.xml, traceability.md và native tool events; kết quả chạy báo riêng`.
+
+
+## System quality gate
+
+Luôn tổng hợp năm job; chỉ chấp nhận skipped của hai job LLM đúng với PR/nhánh không phải main. Missing/failure/cancelled đều làm gate đỏ.
+
+### GATE-01 — Tổng hợp job bắt buộc theo event/ref
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** Kết quả năm job từ GitHub needs.
+
+**Bước chạy:**
+
+1. Quality gate luôn chạy kể cả khi job trước fail hoặc skip.
+2. Đối chiếu main cần cả 5 SUCCESS; PR/branch cần 3 SUCCESS và 2 LLM jobs SKIPPED.
+
+**Kỳ vọng:**
+
+- Không chấp nhận job thiếu/cancelled/skip ngoài điều kiện.
+- Xuất bảng expected/actual và exit 1 khi một job bắt buộc chưa đạt.
+
+**Ánh xạ mã:**
+
+- [scripts/ci_quality_gate.py](../../scripts/ci_quality_gate.py) — `main`.
+
+**Minh chứng khi chạy:** `artifacts/quality-gate/{report.json,summary.md}`.
 
 ## Chưa nằm trong kết luận đạt
 
