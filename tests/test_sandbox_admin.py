@@ -3,12 +3,13 @@ Bổ sung W3: REST pull (nhận thay đổi sandbox về kho) và param ``force`
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
-from sandbox_kit_clone.config import Settings
+from sandbox_kit_clone.config import Settings, get_settings
 from sandbox_kit_clone.gateway.app import create_app
 from sandbox_kit_clone.providers.factory import get_provider
 from sandbox_kit_clone.providers.fake import FakeProvider
@@ -111,10 +112,48 @@ def test_start_with_unknown_session(client: TestClient) -> None:
     assert res.status_code == 400 and res.json()["error"]["code"] == "session_not_found"
 
 
-def test_provider_setting_validation(tmp_path: Path) -> None:
+@pytest.mark.parametrize("invalid", [
+    {"provider": "k8s"}, {"policy_mode": "disabled"}, {"policy_layer2_mode": "disabled"},
+    {"maintenance_interval_seconds": 0}, {"orphan_interval_seconds": -1},
+    {"operation_stale_seconds": 0}, {"orphan_min_age_seconds": -1},
+    {"pull_delete_max_files": -1}, {"pull_delete_max_percent": -1}, {"pull_delete_max_percent": 101},
+])
+def test_provider_setting_validation(tmp_path: Path, invalid) -> None:
     with pytest.raises(ValueError):
-        Settings(provider="k8s")
+        Settings(**invalid)
     assert get_provider(Settings(data_dir=str(tmp_path))).name == "fake"
+
+
+def test_environment_configuration_defaults_overrides_and_cache(monkeypatch, tmp_path):
+    """Startup tolerates empty/malformed scalar env values; invalid modes remain rejected."""
+    get_settings.cache_clear()
+    try:
+        for name in list(os.environ):
+            if name.startswith("SANDBOX_KIT_"):
+                monkeypatch.delenv(name)
+        assert get_settings() == Settings()
+        monkeypatch.setenv("SANDBOX_KIT_DATA_DIR", f"  {tmp_path}  ")
+        monkeypatch.setenv("SANDBOX_KIT_HOST", "   ")
+        monkeypatch.setenv("SANDBOX_KIT_PORT", "not-a-number")
+        monkeypatch.setenv("SANDBOX_KIT_AGENT_READY_TIMEOUT", " ")
+        monkeypatch.setenv("SANDBOX_KIT_COMMAND_TIMEOUT_MAX", " 45 ")
+        monkeypatch.setenv("SANDBOX_KIT_SANDBOX_NETWORK", "off")
+        monkeypatch.setenv("SANDBOX_KIT_FAKE_EXEC_HOST", " YES ")
+        monkeypatch.setenv("SANDBOX_KIT_RECOVERY_ENABLED", " ")
+        monkeypatch.setenv("SANDBOX_KIT_API_KEY", " test-only-key ")
+        get_settings.cache_clear()
+        configured = get_settings()
+        assert configured.data_dir == str(tmp_path) and configured.host == "127.0.0.1"
+        assert configured.port == 8000 and configured.agent_ready_timeout == 90
+        assert configured.command_timeout_max == 45
+        assert not configured.sandbox_network and configured.fake_exec_host and configured.recovery_enabled
+        assert configured.api_key == "test-only-key"
+        monkeypatch.setenv("SANDBOX_KIT_PORT", "9001")
+        assert get_settings() is configured
+        get_settings.cache_clear()
+        assert get_settings().port == 9001
+    finally:
+        get_settings.cache_clear()
 
 
 PULL_SUMMARY = {

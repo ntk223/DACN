@@ -10,10 +10,11 @@ from pathlib import Path
 
 import pytest
 
+from sandbox_kit_clone.agent.proto import sandbox_agent_pb2 as pb
 from sandbox_kit_clone.agent.server import build_server
 from sandbox_kit_clone.config import Settings
-from sandbox_kit_clone.errors import AppError
-from sandbox_kit_clone.manager.exec_client import DeleteOp, ExecClient, PutOp
+from sandbox_kit_clone.errors import AppError, ErrorCode
+from sandbox_kit_clone.manager.exec_client import DeleteOp, ExecClient, PulledFile, PutOp
 from sandbox_kit_clone.manager.manager import Manager
 from sandbox_kit_clone.providers.fake import FakeProvider
 from sandbox_kit_clone.sync import workspace_sync
@@ -71,6 +72,35 @@ def test_list_files_with_sha_and_excludes(agent) -> None:
     entries = client.list_files(["node_modules"], with_sha256=True)
     assert [e["path"] for e in entries] == ["src/app.py"]
     assert entries[0]["sha256"] == hashlib.sha256(b"print(1)\n").hexdigest()
+    (root / ".skc-sync-in-progress.tmp").write_bytes(b"incomplete")
+    (root / "linked.py").symlink_to(root / "src/app.py")
+    assert [e["path"] for e in client.list_files(["node_modules"], with_sha256=True)] == ["src/app.py"]
+    (root / "first.txt").write_text("first")
+    limited = client.list_files(["node_modules"], with_sha256=False, limit=1)
+    assert len(limited) == 1 and limited[0]["path"] == "first.txt" and limited[0]["sha256"] == ""
+
+
+@pytest.mark.parametrize("failure", ["missing_end", "interrupted", "wrong_size", "directory"])
+def test_sync_rejects_incomplete_file_without_replacing_existing_content(agent, failure):
+    client, root = agent
+    target = root / "original.txt"
+    target.write_bytes(b"original")
+    path = "original.txt"
+    if failure == "directory":
+        path = "directory"
+        (root / path).mkdir()
+    messages = [pb.SyncMessage(start=pb.FileStart(path=path, size=4)), pb.SyncMessage(data=b"new")]
+    if failure == "missing_end":
+        messages.extend([pb.SyncMessage(start=pb.FileStart(path="next.txt", size=2)),
+                         pb.SyncMessage(data=b"ok"), pb.SyncMessage(end=pb.FileEnd())])
+    elif failure != "interrupted":
+        messages.append(pb.SyncMessage(end=pb.FileEnd()))
+    reply = client._stub.SyncFiles(iter(messages), timeout=5)
+    assert not reply.acks[0].ok and reply.acks[0].error
+    assert target.read_bytes() == b"original"
+    assert not list(root.rglob(".skc-sync-*"))
+    if failure == "missing_end":
+        assert reply.acks[1].ok and (root / "next.txt").read_bytes() == b"ok"
 
 
 # ------------------------------------------------------------- Manager.push
@@ -169,26 +199,37 @@ def test_blob_file_pushed_by_stream(mgr: Manager) -> None:
     assert r["stdout"].split()[0] == hashlib.sha256(data).hexdigest()
 
 
-def test_failed_push_blocks_command_and_retries(mgr: Manager) -> None:
+@pytest.mark.parametrize("failure", ["ack_rejected", "disconnected"])
+def test_failed_push_blocks_command_and_retries(mgr: Manager, monkeypatch, failure) -> None:
     """Sandbox không nhận được file → stale, mốc giữ nguyên, lệnh KHÔNG chạy; sửa xong thì tự đẩy lại."""
     sid = _started(mgr)
     sandbox_id = mgr.store.get_session(sid)["sandbox_id"]
     volume = Path(mgr.provider.describe_sandbox(sandbox_id)["volume"])
-    (volume / "blocker").mkdir()  # thư mục chặn đường ghi file cùng tên
+    if failure == "ack_rejected":
+        (volume / "blocker").mkdir()  # thư mục chặn đường ghi file cùng tên
     _write(mgr, sid, **{"blocker": "là file trong kho\n", "ok.txt": "ok\n"})
 
-    with pytest.raises(AppError) as exc:
-        mgr.command_run(sid, "touch ran.txt")
-    assert exc.value.code.value == "sync_unavailable"
-    assert exc.value.details["failures"][0]["path"] == "blocker"
+    with monkeypatch.context() as patch:
+        if failure == "disconnected":
+            client = mgr.exec_clients.get(sandbox_id, mgr.provider.get_dial_target(sandbox_id))
+            def offline(ops):
+                raise AppError(ErrorCode.agent_unavailable, "connection lost during sync")
+            patch.setattr(client, "sync", offline)
+        with pytest.raises(AppError) as exc:
+            mgr.command_run(sid, "touch ran.txt")
+    assert exc.value.code is (ErrorCode.sync_unavailable if failure == "ack_rejected" else ErrorCode.agent_unavailable)
+    if failure == "ack_rejected":
+        assert exc.value.details["failures"][0]["path"] == "blocker"
     assert not (volume / "ran.txt").exists()  # lệnh không chạy
     state = mgr.store.get_sync_state(sandbox_id)
     assert state["status"] == "stale" and state["last_synced_revision"] == 2
-    assert (volume / "ok.txt").exists()  # file nhận được vẫn ghi thật
+    assert (volume / "ok.txt").exists() == (failure == "ack_rejected")
 
-    (volume / "blocker").rmdir()
+    if failure == "ack_rejected":
+        (volume / "blocker").rmdir()
     r = mgr.command_run(sid, "cat blocker")
-    assert r["stdout"] == "là file trong kho\n" and r["sync"]["put"] == 1  # chỉ phần còn thiếu
+    assert r["stdout"] == "là file trong kho\n"
+    assert r["sync"]["put"] == (1 if failure == "ack_rejected" else 2)
     assert mgr.store.get_sync_state(sandbox_id)["status"] == "synced"
 
 
@@ -439,23 +480,49 @@ def test_push_guard_error_policy_blocks_all_sends(mgr: Manager) -> None:
     assert not (volume / "c.txt").exists()  # không gửi gì cả
 
 
-def test_push_guard_sandbox_wins_skips_guarded_but_sends_rest(mgr: Manager) -> None:
+@pytest.mark.parametrize("extra_file", [False, True])
+def test_push_guard_sandbox_wins_skips_guarded_but_sends_rest(mgr: Manager, extra_file) -> None:
     """Policy 'sandbox_wins': bỏ path bị guard (không gửi), vẫn gửi phần còn lại; bản sandbox về kho qua pull."""
     sid = _started(mgr)  # sandbox_wins
     volume = _volume(mgr, sid)
     (volume / "a.txt").write_text("sandbox sửa\n")
-    _write(mgr, sid, **{"a.txt": "kho sửa\n", "c.txt": "mới\n"})
+    _write(mgr, sid, **{"a.txt": "kho sửa\n", **({"c.txt": "mới\n"} if extra_file else {})})
 
     r = mgr.sync_push(sid)
     assert r["guarded"] == [{"path": "a.txt", "kind": "put"}]
-    assert r["put"] == 1  # chỉ c.txt được gửi
-    assert (volume / "c.txt").exists()
+    assert r["put"] == int(extra_file)  # chỉ file không xung đột được gửi
+    assert r["pushed"] is extra_file
+    assert (volume / "c.txt").exists() is extra_file
     assert (volume / "a.txt").read_text() == "sandbox sửa\n"  # bản sandbox không bị đè
 
     r2 = _pull(mgr, sid)  # bản sandbox thắng sẽ về kho
     assert r2["conflicts"][0]["kind"] == "modify_vs_modify"
     assert {"path": "a.txt", "kind": "update"} in r2["applied"]
     assert _with_vfs(mgr, sid, lambda v: v.read_file("a.txt")) == "sandbox sửa\n".encode()
+
+
+@pytest.mark.parametrize("failure", ["missing", "read_error", "corrupt"])
+def test_pull_failure_preserves_vfs_content_revision_and_baseline(mgr, monkeypatch, failure):
+    sid = _started(mgr)
+    bid = _sandbox_id(mgr, sid)
+    (_volume(mgr, sid) / "a.txt").write_bytes(b"sandbox update")
+    client = mgr.exec_clients.get(bid, mgr.provider.get_dial_target(bid))
+    before = _with_vfs(mgr, sid, lambda v: (v.revision, v.get_file_info("a.txt")))
+    damaged = PulledFile("a.txt", 14, hashlib.sha256(b"sandbox update").hexdigest(),
+                         error="read failed" if failure == "read_error" else "", _chunks=[b"corrupt"])
+    with monkeypatch.context() as patch:
+        patch.setattr(client, "pull", lambda paths: iter([] if failure == "missing" else [damaged]))
+        result = _pull(mgr, sid)
+        with pytest.raises(AppError) as stop:
+            mgr.sandbox_stop(sid)
+        assert stop.value.code is ErrorCode.conflict
+        assert mgr.store.get_session(sid)["state"] == "RUNNING" and _volume(mgr, sid).exists()
+    assert result["pulled"] is False and result["applied"] == []
+    assert len(result["failures"]) == 1 and result["failures"][0]["path"] == "a.txt"
+    assert _with_vfs(mgr, sid, lambda v: v.read_file("a.txt")) == b"v1\n"
+    assert _with_vfs(mgr, sid, lambda v: (v.revision, v.get_file_info("a.txt"))) == before
+    assert _pull(mgr, sid)["failures"] == []
+    assert _with_vfs(mgr, sid, lambda v: v.read_file("a.txt")) == b"sandbox update"
 
 
 def test_push_guard_full_bypasses_guard(mgr: Manager) -> None:

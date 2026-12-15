@@ -104,12 +104,27 @@ def test_lifecycle_with_materialized_files(manager: Manager) -> None:
     assert detail["info"]["state"] == "running" and detail["info"]["memory_mb"] == 256
     assert [f["path"] for f in detail["workspace"]["files"]] == ["data/b.bin", "src/app.py"]
     assert provider.read_workspace_file(sandbox_id, "data/b.bin")["content"] == bytes(range(256))
+    limited = provider.list_workspace_files(sandbox_id, limit=1)
+    assert limited["total"] == 2 and limited["truncated"] and len(limited["files"]) == 1
+    clipped = provider.read_workspace_file(sandbox_id, "data/b.bin", max_bytes=8)
+    assert clipped["truncated"] and clipped["content"] == bytes(range(8))
+    with pytest.raises(AppError) as missing:
+        provider.read_workspace_file(sandbox_id, "missing.txt")
+    assert missing.value.code.value == "file_not_found"
+    assert isinstance(provider.get_sandbox_diagnostics(sandbox_id, tail=5)["logs"], str)
+    assert any(v["session_id"] == sid for v in provider.list_workspace_volumes())
 
     manager.sandbox_pause(sid)
     assert provider.get_sandbox_state(sandbox_id) == "paused"
+    provider.pause_sandbox(sandbox_id)  # provider-level pause is idempotent
+    assert provider.get_sandbox_metrics(sandbox_id)["available"] is False
     # Container đang tạm dừng vẫn liệt kê được file (qua archive).
     assert provider.list_workspace_files(sandbox_id)["total"] == 2
     manager.sandbox_resume(sid)
+    assert provider.get_sandbox_state(sandbox_id) == "running"
+    provider.start_sandbox(sandbox_id)  # already running is also safe
+    provider.client.containers.get(sandbox_id).stop(timeout=1)
+    provider.start_sandbox(sandbox_id)
     assert provider.get_sandbox_state(sandbox_id) == "running"
     before = provider.get_expiry(sandbox_id)
     manager.sandbox_renew(sid, 120)
@@ -158,11 +173,44 @@ def test_push_before_command_in_container(manager: Manager) -> None:
 
 def test_orphan_is_listed_and_cleaned(manager: Manager) -> None:
     provider = manager.provider
-    manager._test_sessions.append("orphan-session")  # type: ignore[attr-defined]
-    orphan = provider.create_sandbox("orphan-session", "", 60)
-    assert orphan in [o["sandbox_id"] for o in manager.sandbox_overview()["orphans"]]
-    manager.terminate_orphan(orphan)
-    assert orphan not in provider.list_sandboxes()
+    for ttl in (0, 60):
+        sid = manager.create_workspace(f"orphan-{ttl}")["session_id"]
+        manager._test_sessions.append(sid)  # type: ignore[attr-defined]
+        orphan = provider.create_sandbox(sid, "", ttl)
+        before = provider.get_expiry(orphan)
+        provider.renew_sandbox(orphan, 30)
+        expiry = provider.get_expiry(orphan)
+        if ttl:
+            assert (expiry - before).total_seconds() == 30
+        else:
+            assert before is None and expiry is None
+        assert orphan in [o["sandbox_id"] for o in manager.sandbox_overview()["orphans"]]
+        manager.terminate_orphan(orphan)
+        assert orphan not in provider.list_sandboxes()
+
+
+def test_network_disabled_sandbox_has_no_agent_endpoint(manager: Manager) -> None:
+    from sandbox_kit_clone.providers.docker import DockerProvider
+
+    provider = DockerProvider(IMAGE, network=False, client=manager.provider.client)
+    sid = manager.create_workspace("network-disabled")["session_id"]
+    manager._test_sessions.append(sid)  # type: ignore[attr-defined]
+    bid = provider.create_sandbox(sid, "", 60)
+    assert provider.describe_sandbox(bid)["network"] == "none"
+    assert provider.get_dial_target(bid) == "" and provider.has_exec_agent(bid) is False
+
+
+def test_provider_rejects_container_without_ownership_label(manager: Manager) -> None:
+    provider = manager.provider
+    container = provider.client.containers.create(IMAGE, command=["true"], labels={"sandbox-kit": "helper"})
+    try:
+        with pytest.raises(AppError) as error:
+            provider.get_sandbox_state(container.id)
+        assert error.value.code.value == "invalid_request"
+        container.reload()  # rejected inspection did not delete the foreign resource
+        assert container.status == "created"
+    finally:
+        container.remove(force=True)
 
 
 def test_restart_recovers_container_renewal_and_unpulled_file(manager: Manager) -> None:
@@ -175,7 +223,7 @@ def test_restart_recovers_container_renewal_and_unpulled_file(manager: Manager) 
     expiry = manager.store.get_session(sid)["expires_at"]
     watermark = manager.store.get_sync_state(bid)["last_synced_revision"]
     assert manager.command_run(sid, "printf survived > result.txt")["exit_code"] == 0
-    fresh_provider = DockerProvider(IMAGE, client=manager.provider.client)
+    fresh_provider = DockerProvider(IMAGE)
     reboot = Manager(manager.settings, fresh_provider)
     try:
         recovered = reboot.recover()
@@ -194,6 +242,7 @@ def test_restart_recovers_container_renewal_and_unpulled_file(manager: Manager) 
     finally:
         reboot.exec_clients.close()
         reboot.store.close()
+        fresh_provider.client.close()
 
 
 def test_sigkill_manager_during_command_does_not_lose_or_replay_changes(manager: Manager) -> None:

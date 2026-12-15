@@ -12,14 +12,17 @@ import os
 import socket
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
+import grpc
 import pytest
 import uvicorn
 from fastapi.testclient import TestClient
 
+from sandbox_kit_clone.agent.proto import sandbox_agent_pb2 as pb
 from sandbox_kit_clone.agent.server import build_server
 from sandbox_kit_clone.config import Settings
-from sandbox_kit_clone.errors import AppError
+from sandbox_kit_clone.errors import AppError, ErrorCode
 from sandbox_kit_clone.gateway.app import create_app
 from sandbox_kit_clone.manager.exec_client import ExecClient
 from sandbox_kit_clone.providers.fake import FakeProvider
@@ -58,12 +61,42 @@ def test_output_streams_while_running(agent: ExecClient) -> None:
     assert len(stamps) == 2 and stamps[0] < 0.4 and stamps[1] >= 0.5  # đoạn đầu tới TRƯỚC khi lệnh xong
 
 
-def test_timeout_kills_whole_process_group(agent: ExecClient, tmp_path: Path) -> None:
+@pytest.mark.parametrize("closed_pipes", [False, True])
+def test_timeout_kills_whole_process_group(agent: ExecClient, tmp_path: Path, closed_pipes) -> None:
     marker = tmp_path / "ws" / "late.txt"
-    r = agent.run("(sleep 2; touch late.txt) & sleep 30", timeout_seconds=1)
+    command = "(sleep 2; touch late.txt) & sleep 30"
+    if closed_pipes:
+        command = "exec 1>&- 2>&-; " + command
+    r = agent.run(command, timeout_seconds=1)
     assert r.timed_out and r.exit_code < 0 and r.duration_ms < 5000
     time.sleep(2.5)
     assert not marker.exists()  # lệnh nền cũng đã bị kill
+
+
+def test_cancelled_rpc_stops_command_and_returns_agent_to_idle(agent):
+    call = agent._stub.Exec(pb.ExecRequest(command="sleep 30 & printf '%s %s\\n' \"$$\" \"$!\"; wait",
+                                          timeout_seconds=60), timeout=10)
+    pids = []
+    try:
+        first = next(call)
+        assert first.WhichOneof("event") == "output"
+        pids = [int(value) for value in first.output.data.split()]
+        assert len(pids) == 2 and agent.health().running == 1
+    finally:
+        call.cancel()
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        alive = []
+        for pid in pids:
+            try:
+                alive.append(Path(f"/proc/{pid}/stat").read_text().split()[2] != "Z")
+            except (FileNotFoundError, ProcessLookupError):
+                alive.append(False)
+        if not any(alive) and agent.health().running == 0:
+            break
+        time.sleep(0.05)
+    assert not any(alive) and agent.health().running == 0
+    assert agent.run("printf recovered").stdout == b"recovered"
 
 
 def test_cwd_env_and_escape(agent: ExecClient) -> None:
@@ -88,6 +121,90 @@ def test_unreachable_agent_is_clear_error() -> None:
     with pytest.raises(AppError) as exc:
         ExecClient(f"127.0.0.1:{port}").wait_ready(timeout=1)
     assert exc.value.code.value == "agent_unavailable"
+
+
+class _RpcFailure(grpc.RpcError):
+    def __init__(self, status):
+        self.status = status
+
+    def code(self):
+        return self.status
+
+    def details(self):
+        return "injected transport failure"
+
+
+@pytest.mark.parametrize("status,received,retry_succeeds,expected_calls", [
+    (grpc.StatusCode.UNAVAILABLE, False, True, 2),
+    (grpc.StatusCode.UNAVAILABLE, True, False, 1),
+    (grpc.StatusCode.UNAVAILABLE, False, False, 2),
+    (grpc.StatusCode.DEADLINE_EXCEEDED, False, False, 1),
+    (grpc.StatusCode.INVALID_ARGUMENT, False, False, 1),
+])
+def test_exec_retry_only_before_output_and_at_most_once(monkeypatch, status, received,
+                                                       retry_succeeds, expected_calls):
+    """A lost response after output must never replay a command with side effects."""
+    client = ExecClient("127.0.0.1:1")
+    calls, reconnects, output = [], [], []
+    def execute(request, **options):
+        calls.append((request.command, options["wait_for_ready"]))
+        if retry_succeeds and len(calls) == 2:
+            yield pb.ExecEvent(exit=pb.Exit(exit_code=0))
+            return
+        if received:
+            yield pb.ExecEvent(output=pb.Output(data=b"side effect started", stream=pb.Output.STDOUT))
+        raise _RpcFailure(status)
+    monkeypatch.setattr(client, "_stub", SimpleNamespace(Exec=execute))
+    monkeypatch.setattr(client, "_reconnect", lambda: reconnects.append(True))
+    try:
+        if retry_succeeds:
+            assert client.run("run-once").exit_code == 0
+        else:
+            with pytest.raises(AppError) as exc:
+                client.run("run-once", on_output=lambda stream, data: output.append(data))
+            assert exc.value.code is ErrorCode.agent_unavailable
+        assert calls == [("run-once", False)] + ([("run-once", True)] if expected_calls == 2 else [])
+        assert len(reconnects) == expected_calls - 1
+        assert output == ([b"side effect started"] if received else [])
+    finally:
+        client.close()
+
+
+def test_exec_stream_without_exit_is_not_reported_success(monkeypatch):
+    client = ExecClient("127.0.0.1:1")
+    monkeypatch.setattr(client, "stream", lambda *args, **kwargs: iter([
+        pb.ExecEvent(output=pb.Output(data=b"partial", stream=pb.Output.STDOUT)),
+    ]))
+    try:
+        with pytest.raises(AppError, match="không báo kết quả") as exc:
+            client.run("run-once")
+        assert exc.value.code is ErrorCode.agent_unavailable
+    finally:
+        client.close()
+
+
+@pytest.mark.parametrize("operation", ["sync", "list", "pull"])
+def test_file_rpc_disconnect_reports_transport_error(monkeypatch, operation):
+    client = ExecClient("127.0.0.1:1")
+    calls = []
+    def unavailable(*args, **kwargs):
+        calls.append(operation)
+        raise _RpcFailure(grpc.StatusCode.UNAVAILABLE)
+    monkeypatch.setattr(client, "_stub", SimpleNamespace(SyncFiles=unavailable, ListFiles=unavailable,
+                                                        PullFiles=unavailable))
+    try:
+        with pytest.raises(AppError) as exc:
+            if operation == "sync":
+                client.sync([])
+            elif operation == "list":
+                client.list_files([])
+            else:
+                list(client.pull(["result.json"]))
+        assert exc.value.code is ErrorCode.agent_unavailable
+        assert "UNAVAILABLE" in exc.value.message
+        assert calls == [operation]
+    finally:
+        client.close()
 
 
 def test_pull_files_streams_content_and_sha(agent: ExecClient, tmp_path: Path) -> None:
@@ -117,6 +234,10 @@ def test_pull_files_missing_path(agent: ExecClient, tmp_path: Path) -> None:
     assert pulled[3].error == "" and b"".join(pulled[3].chunks()) == "file còn lại\n".encode()
     for bad in (pulled[1], pulled[2]):
         assert bad.error and bad.size == 0 and bad.sha256 == ""
+    (tmp_path / "ws" / "escape").symlink_to(tmp_path, target_is_directory=True)
+    for path in ("", "/etc/passwd", "a//b", "escape/outside.txt"):
+        rejected = list(agent.pull([path]))
+        assert len(rejected) == 1 and rejected[0].error and not list(rejected[0].chunks())
 
 
 # ------------------------------------------------------- Manager + REST

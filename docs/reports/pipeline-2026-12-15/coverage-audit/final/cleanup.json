@@ -1,0 +1,7 @@
+{
+  "owned_sessions": 9,
+  "remaining_test_containers": [],
+  "remaining_test_volumes": [],
+  "status": "PASS",
+  "registry": "artifacts/coverage-final-20261215/docker/integration/owned-sessions.jsonl"
+}
