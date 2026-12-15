@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/ntk223/DACN/actions/runs/49459705342",
+  "head_sha": "c088ae86881321f4e00b5ae3fec6f026bfa28ee9",
+  "branch": "codex/opensandbox-testing-pipeline",
+  "conclusion": "success",
+  "jobs": {
+    "Autotest": "success",
+    "Integration test": "success",
+    "MCP regression (no LLM)": "success",
+    "System quality gate": "success",
+    "OpenCode MCP testing": "skipped",
+    "Specification-based regression": "skipped"
+  },
+  "scope": "Four non-LLM/gate jobs succeeded. Agent validation is the separate local native 7/7 report; skipped CI jobs are not agent coverage."
+}

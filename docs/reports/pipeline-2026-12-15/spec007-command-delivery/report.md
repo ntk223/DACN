@@ -20,7 +20,8 @@ Lưu `<case>/task.txt` để người đọc đối chiếu đúng nội dung đ
 
 Không sửa tool calls sau khi model đã gửi, không proxy/viết lại command trên đường
 tới MCP. Validator tiếp tục yêu cầu command giống hệt, timeout thật và không có file
-muộn. [Lệnh sai cũ vẫn FAIL](original-still-fails.json).
+muộn. [Lệnh sai cũ vẫn FAIL](original-still-fails.json). [Đối chiếu command và hash](command-comparison.json)
+xác nhận command trong native recheck giống từng byte với expected của CI gốc.
 
 **Toàn bộ frozen pack giữ nguyên từng byte**, kể cả manifest và expected outputs.
 [Bảng hash đối chiếu với CI](frozen-pack-unchanged.json). Không re-freeze để chấp nhận
@@ -38,3 +39,14 @@ không lộ response expectations và không thêm kế hoạch vào ba goal.
 
 Đây là kết quả local mới, không thay thế kết luận FAIL của CI cũ. Chưa khẳng định
 toàn bộ CI trên main đã xanh; bản sửa được bổ sung trên nhánh pipeline để kiểm tra.
+
+## CI nhánh chứa bản sửa
+
+[Run 49459705342](https://github.com/ntk223/DACN/actions/runs/49459705342), commit
+`c088ae8`, nhánh `codex/opensandbox-testing-pipeline`: **SUCCESS**.
+Autotest, Integration, MCP regression không LLM và System quality gate đều SUCCESS.
+Hai job OpenCode/spec-agent SKIPPED đúng điều kiện nhánh; không coi là agent PASS.
+[Metadata run/jobs/artifacts](ci-branch/status.json).
+
+Kiểm chứng trực tiếp renderer với agent là lượt native local 7/7 ở trên. Nhánh chưa
+merge main. Commit tiếp theo chỉ cập nhật tài liệu/minh chứng với `[skip ci]`.
