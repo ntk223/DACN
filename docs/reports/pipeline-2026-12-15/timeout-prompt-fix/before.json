@@ -1,0 +1,149 @@
+{
+  "id": "MCP_AUTO_007",
+  "category": "automation",
+  "description": "Command timeout kills child process group and allows a later command",
+  "prompt": "Tạo workspace tên mcp-{{test_id}}-{{run_id}}, bật sandbox TTL 600. Chạy đúng command \"printf 'before-timeout\\\\n'; (sleep 4; printf leak > timeout-leak.txt) & wait\" timeout 1 giây. Kỳ vọng timed_out=true, stdout \"before-timeout\\n\" và exit do tín hiệu kill; timeout là dự kiến, tiếp tục. Sau đó chạy đúng command \"sleep 5; test ! -e timeout-leak.txt && printf 'recovered {{run_id}}\\\\n'\" timeout 10. Lệnh này đợi qua thời điểm process con lẽ ra ghi file, xác nhận không có timeout-leak.txt và in recovered. Kỳ vọng exit 0 và stdout \"recovered {{run_id}}\\n\". Dừng không force và kiểm tra STANDBY. Thực hiện tuần tự đúng thứ tự đã nêu, không gọi thêm tool hoặc tự retry. Chỉ thao tác dữ liệu test trong workspace vừa tạo; mọi command bỏ cwd hoặc dùng cwd tương đối.",
+  "expected_tool_calls": [
+    {
+      "name": "workspace_create",
+      "arguments": {
+        "name": "mcp-{{test_id}}-{{run_id}}"
+      },
+      "capture": {
+        "sid": "session_id",
+        "wid": "workspace_id"
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "workspace_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "workspace_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "optional_arguments": {
+        "conflict_policy": "sandbox_wins"
+      }
+    },
+    {
+      "name": "sandbox_start",
+      "arguments": {
+        "session_id": "{{sid}}",
+        "ttl_seconds": 600
+      },
+      "expected_output": {
+        "state": "RUNNING"
+      },
+      "capture": {
+        "sb": "sandbox_id"
+      }
+    },
+    {
+      "name": "command_run",
+      "arguments": {
+        "session_id": "{{sid}}",
+        "command": "printf 'before-timeout\\n'; (sleep 4; printf leak > timeout-leak.txt) & wait",
+        "timeout_seconds": 1
+      },
+      "expected_output": {
+        "exit_code": {
+          "$in": [
+            -15,
+            -9
+          ]
+        },
+        "timed_out": true,
+        "stdout": "before-timeout\n",
+        "stderr": "",
+        "sandbox_id": "{{sb}}"
+      },
+      "optional_arguments": {
+        "cwd": {
+          "$in": [
+            "",
+            "."
+          ]
+        },
+        "env": {
+          "$in": [
+            null,
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "name": "command_run",
+      "arguments": {
+        "session_id": "{{sid}}",
+        "command": "sleep 5; test ! -e timeout-leak.txt && printf 'recovered {{run_id}}\\n'",
+        "timeout_seconds": 10
+      },
+      "expected_output": {
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout": "recovered {{run_id}}\n",
+        "stderr": "",
+        "sandbox_id": "{{sb}}"
+      },
+      "optional_arguments": {
+        "cwd": {
+          "$in": [
+            "",
+            "."
+          ]
+        },
+        "env": {
+          "$in": [
+            null,
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "name": "sandbox_stop",
+      "arguments": {
+        "session_id": "{{sid}}"
+      },
+      "expected_output": {
+        "state": "STANDBY"
+      },
+      "optional_arguments": {
+        "force": false
+      }
+    },
+    {
+      "name": "sandbox_status",
+      "arguments": {
+        "session_id": "{{sid}}"
+      },
+      "expected_output": {
+        "state": "STANDBY",
+        "sandbox_id": null
+      }
+    }
+  ],
+  "timeout_seconds": 300,
+  "max_llm_steps": 12,
+  "severity": "high",
+  "required": true,
+  "setup": {
+    "mode": "agent",
+    "data": "synthetic isolated workspace(s) named mcp-{{test_id}}-{{run_id}}"
+  },
+  "cleanup": {
+    "mode": "stop_owned_sandbox",
+    "via": "sandbox_stop",
+    "force": false
+  }
+}

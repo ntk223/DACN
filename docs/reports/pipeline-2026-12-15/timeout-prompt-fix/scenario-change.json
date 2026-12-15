@@ -1,0 +1,11 @@
+{
+  "case": "MCP_AUTO_007",
+  "changed_fields": [
+    "prompt"
+  ],
+  "expected_tool_calls_unchanged": true,
+  "required_unchanged": true,
+  "budgets_unchanged": true,
+  "other_cases_unchanged": true,
+  "reason": "CI agent omitted the separate sandbox_status call after sandbox_stop; all observed command assertions passed."
+}

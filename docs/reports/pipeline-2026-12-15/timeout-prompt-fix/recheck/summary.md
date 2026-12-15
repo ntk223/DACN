@@ -1,0 +1,13 @@
+# OpenCode MCP testing
+
+- Status: **PASS**; exit code: **0**
+- Cases: 1; PASS 1; FAIL 0; ERROR 0; SKIPPED 0
+- Duration: 25.729s; model: `zai-org/GLM-5.3-Flash`
+
+| Case | Category | Required | Result | Detail |
+| :--- | :--- | :--- | :--- | :--- |
+| MCP_AUTO_007 | automation | True | PASS |  |
+
+Assertions compare actual OpenCode tool events against immutable scenarios.
+Skipped optional cases are not coverage. Automated acceptance supports, and does not replace, UAT.
+Details: [JSON](report.json), [JUnit](junit.xml), [requirement traceability](traceability.md).

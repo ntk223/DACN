@@ -9,7 +9,7 @@
 | Workload Express | **22/22 PASS** | [Test results](integration/express/test-results.json) |
 | Workload Python API | **88/88 PASS**, 275 HTTP requests | [Test results](integration/python_api/test-results.json) |
 | Goal acceptance qua OpenCode native MCP | **3/3 PASS**, exit 0 | [Summary](goals/summary.md), [JSON](goals/report.json), [JUnit](goals/junit.xml) |
-| Cleanup local | **PASS** | [Cleanup](cleanup.json) |
+| Cleanup local | **PASS** | [Cleanup](cleanup.json), [audit Docker/PID](cleanup-audit.json) |
 
 Các nhóm trên không được cộng thành một tổng. Lượt focused unit đã lưu là tập con
 của backend, không phải test bổ sung để cộng số lượng. Bộ spec-based 7 ca/3 mutants
@@ -62,9 +62,30 @@ tra dữ liệu, session sở hữu và những quan hệ trước/sau thực s�
 
 ## Trạng thái CI
 
-Đang chuẩn bị push và chạy cả lượt main dương và nhánh gate-proof âm. Chưa dùng
-kết quả local hoặc CI cũ để công bố các job mới đã đạt trên GitHub. Metadata/run
-thực tế sẽ được bổ sung sau khi các lượt chạy hoàn tất.
+Đã push commit `6d2990f` lên `main` và nhánh minh chứng riêng.
+
+- [CI chính 49444603766](https://github.com/ntk223/DACN/actions/runs/49444603766): **FAIL** tại MCP_AUTO_007; Autotest và Integration SUCCESS, job spec bị SKIPPED. Bảng summary do người dùng cung cấp xác nhận **16 PASS, 1 FAIL, 1 auth SKIPPED**, cả 3 goal acceptance PASS.
+- [Gate âm 49444713005](https://github.com/ntk223/DACN/actions/runs/49444713005): **FAIL đúng chủ đích**, thời gian **1 phút 06 giây**. Annotation xác nhận `Required MCP tests failed: MCP_SPEC_002 [mcp]`, exit 1. Cleanup, publish summary và upload artifact đều SUCCESS.
+
+Artifact gate âm: `opencode-mcp-gate-proof-49444713005-1`.
+[Metadata/annotations](ci-negative/) và ảnh dưới đây xác nhận gate chặn ca bắt buộc.
+Đây là gateway mutant riêng trên nhánh thử nghiệm, không phải lỗi production.
+
+![Required MCP assertion làm workflow đỏ](ci-negative-assertion.jpg)
+
+Phiên thao tác chưa đăng nhập GitHub nên không tải được ZIP CI. Số đếm CI ở trên
+lấy từ [summary người dùng cung cấp](ci-main-user-summary.json), không lấy từ local.
+[Trích đoạn result.json có nguồn rõ ràng](ci-main-failure-excerpt.json) xác nhận
+agent chỉ gọi 5/6 tool, thiếu sandbox_status sau sandbox_stop; các assertion command
+và stop đều đạt. [Metadata run lỗi](ci-main-first-failure/) được giữ nguyên.
+
+Chỉ làm rõ prompt ca 007 thành sáu bước, giữ nguyên assertions, required, budget
+và mọi case khác. [So sánh trước/sau](timeout-prompt-fix/scenario-change.json).
+Prompt mới đã chạy native MCP local **PASS đủ 6 tool calls**, có sandbox_status
+riêng sau stop; [recheck](timeout-prompt-fix/recheck/summary.md). Unit runner
+**43/43 PASS**, là tập con backend. Lượt diagnostic với prompt cũ cũng PASS local,
+cho thấy sự không ổn định ở việc agent diễn giải yêu cầu kiểm tra trạng thái.
+Không thay thế kết quả CI FAIL cũ bằng kết quả local; đang chuẩn bị chạy CI mới.
 
 ## Phạm vi
 

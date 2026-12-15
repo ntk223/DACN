@@ -1,0 +1,85 @@
+{
+  "source": "User pasted CI artifact summary",
+  "run_id": 49444603766,
+  "counts": {
+    "total": 18,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 1,
+    "errors": 0
+  },
+  "cases": [
+    {
+      "id": "MCP_INT_001",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_INT_002",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_INT_003",
+      "status": "SKIPPED"
+    },
+    {
+      "id": "MCP_AUTO_001",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_AUTO_002",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_AUTO_003",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_AUTO_004",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_AUTO_005",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_AUTO_006",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_AUTO_007",
+      "status": "FAIL"
+    },
+    {
+      "id": "MCP_AUTO_008",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_AUTO_009",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_AUTO_010",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_AUTO_011",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_ACC_001",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_GOAL_001",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_GOAL_002",
+      "status": "PASS"
+    },
+    {
+      "id": "MCP_GOAL_003",
+      "status": "PASS"
+    }
+  ]
+}

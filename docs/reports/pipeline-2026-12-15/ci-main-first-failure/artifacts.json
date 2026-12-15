@@ -1,0 +1,65 @@
+{
+  "total_count": 3,
+  "artifacts": [
+    {
+      "id": 16836711400,
+      "node_id": "MDg6QXJ0aWZhY3QxNjgzNjcxMTQwMA==",
+      "name": "opencode-mcp-regression-49444603766-1",
+      "size_in_bytes": 177753,
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16836711400",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16836711400/zip",
+      "expired": false,
+      "digest": "sha256:13fbc53dcf56b543fb048d236057bca9ddc3c4ae9641fbe4e8ac3686079ea2fc",
+      "created_at": "2026-12-15T02:26:42Z",
+      "updated_at": "2026-12-15T02:26:42Z",
+      "expires_at": "2026-12-29T02:26:42Z",
+      "workflow_run": {
+        "id": 49444603766,
+        "repository_id": 1455001546,
+        "head_repository_id": 1455001546,
+        "head_branch": "main",
+        "head_sha": "6d2990f38ab7b4d701c105f89e627401c3f74c00"
+      }
+    },
+    {
+      "id": 16835043675,
+      "node_id": "MDg6QXJ0aWZhY3QxNjgzNTA0MzY3NQ==",
+      "name": "autotest-49444603766-1",
+      "size_in_bytes": 19306,
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16835043675",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16835043675/zip",
+      "expired": false,
+      "digest": "sha256:61cf511f5e3bc9743ad1de5da24284be4a6ae8c2351cb30868f238814073356b",
+      "created_at": "2026-12-15T02:11:54Z",
+      "updated_at": "2026-12-15T02:11:54Z",
+      "expires_at": "2026-12-29T02:11:53Z",
+      "workflow_run": {
+        "id": 49444603766,
+        "repository_id": 1455001546,
+        "head_repository_id": 1455001546,
+        "head_branch": "main",
+        "head_sha": "6d2990f38ab7b4d701c105f89e627401c3f74c00"
+      }
+    },
+    {
+      "id": 16834874383,
+      "node_id": "MDg6QXJ0aWZhY3QxNjgzNDg3NDM4Mw==",
+      "name": "integration-test-49444603766-1",
+      "size_in_bytes": 204932,
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16834874383",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16834874383/zip",
+      "expired": false,
+      "digest": "sha256:11e7061428bdbe75bccbef869d28114d11804a0f2ce512d03be0b3ae0497f4c2",
+      "created_at": "2026-12-15T02:12:56Z",
+      "updated_at": "2026-12-15T02:12:56Z",
+      "expires_at": "2026-12-29T02:12:55Z",
+      "workflow_run": {
+        "id": 49444603766,
+        "repository_id": 1455001546,
+        "head_repository_id": 1455001546,
+        "head_branch": "main",
+        "head_sha": "6d2990f38ab7b4d701c105f89e627401c3f74c00"
+      }
+    }
+  ]
+}

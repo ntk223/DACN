@@ -1,0 +1,151 @@
+[
+  {
+    "id": "MCP_AUTO_007",
+    "category": "automation",
+    "description": "Command timeout kills child process group and allows a later command",
+    "prompt": "Thực hiện đủ 6 bước theo thứ tự sau cho một workspace test mới. Chỉ trả JSON cuối sau khi đã nhận kết quả tool ở bước 6.\n1. Gọi workspace_create, name=mcp-{{test_id}}-{{run_id}}. Giữ session_id trả về cho mọi bước sau.\n2. Gọi sandbox_start với session_id đó, ttl_seconds=600.\n3. Gọi command_run với timeout_seconds=1 và command chính xác trong khối bash dưới đây (copy nội dung khối, không bao gồm dấu fence):\n```bash\nprintf 'before-timeout\\n'; (sleep 4; printf leak > timeout-leak.txt) & wait\n```\nTimeout là kết quả dự kiến: nhận timed_out=true rồi tiếp tục bước 4, không retry.\n4. Gọi command_run với timeout_seconds=10 và command chính xác:\n```bash\nsleep 5; test ! -e timeout-leak.txt && printf 'recovered {{run_id}}\\n'\n```\nLệnh này đợi qua thời điểm process con dự định ghi file; phải không có timeout-leak.txt và vẫn chạy được lệnh tiếp theo.\n5. Gọi sandbox_stop với session_id đó, force=false. Dù output đã báo STANDBY, bài test CHƯA kết thúc.\n6. BẮT BUỘC gọi tool sandbox_status riêng với cùng session_id sau sandbox_stop. Kiểm tra state=STANDBY và sandbox_id=null từ kết quả của chính lời gọi sandbox_status. Không suy ra hoặc thay thế bước 6 bằng output của bước 5.\nKhông thêm tool khác, không tự retry, không tạo thêm workspace. Chỉ thao tác dữ liệu test; command bỏ cwd hoặc dùng cwd tương đối. Sau đủ sáu lời gọi mới trả một JSON test_id/observations/errors.",
+    "expected_tool_calls": [
+      {
+        "name": "workspace_create",
+        "arguments": {
+          "name": "mcp-{{test_id}}-{{run_id}}"
+        },
+        "capture": {
+          "sid": "session_id",
+          "wid": "workspace_id"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "workspace_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            "workspace_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "optional_arguments": {
+          "conflict_policy": "sandbox_wins"
+        }
+      },
+      {
+        "name": "sandbox_start",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "ttl_seconds": 600
+        },
+        "expected_output": {
+          "state": "RUNNING"
+        },
+        "capture": {
+          "sb": "sandbox_id"
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "command": "printf 'before-timeout\\n'; (sleep 4; printf leak > timeout-leak.txt) & wait",
+          "timeout_seconds": 1
+        },
+        "expected_output": {
+          "exit_code": {
+            "$in": [
+              -15,
+              -9
+            ]
+          },
+          "timed_out": true,
+          "stdout": "before-timeout\n",
+          "stderr": "",
+          "sandbox_id": "{{sb}}"
+        },
+        "optional_arguments": {
+          "cwd": {
+            "$in": [
+              "",
+              "."
+            ]
+          },
+          "env": {
+            "$in": [
+              null,
+              {}
+            ]
+          }
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "session_id": "{{sid}}",
+          "command": "sleep 5; test ! -e timeout-leak.txt && printf 'recovered {{run_id}}\\n'",
+          "timeout_seconds": 10
+        },
+        "expected_output": {
+          "exit_code": 0,
+          "timed_out": false,
+          "stdout": "recovered {{run_id}}\n",
+          "stderr": "",
+          "sandbox_id": "{{sb}}"
+        },
+        "optional_arguments": {
+          "cwd": {
+            "$in": [
+              "",
+              "."
+            ]
+          },
+          "env": {
+            "$in": [
+              null,
+              {}
+            ]
+          }
+        }
+      },
+      {
+        "name": "sandbox_stop",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "state": "STANDBY"
+        },
+        "optional_arguments": {
+          "force": false
+        }
+      },
+      {
+        "name": "sandbox_status",
+        "arguments": {
+          "session_id": "{{sid}}"
+        },
+        "expected_output": {
+          "state": "STANDBY",
+          "sandbox_id": null
+        }
+      }
+    ],
+    "timeout_seconds": 300,
+    "max_llm_steps": 12,
+    "severity": "high",
+    "required": true,
+    "setup": {
+      "mode": "agent",
+      "data": "synthetic isolated workspace(s) named mcp-{{test_id}}-{{run_id}}"
+    },
+    "cleanup": {
+      "mode": "stop_owned_sandbox",
+      "via": "sandbox_stop",
+      "force": false
+    }
+  }
+]

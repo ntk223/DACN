@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "user-supplied CI result.json excerpt",
+    "run_id": 49444603766,
+    "artifact": "opencode-mcp-regression-49444603766-1",
+    "file": "MCP_AUTO_007/result.json"
+  },
+  "id": "MCP_AUTO_007",
+  "status": "FAIL",
+  "required": true,
+  "error": "exact tool order and count",
+  "error_category": "agent",
+  "model_steps": 6,
+  "duration_seconds": 22.091,
+  "failed_assertion": {
+    "name": "exact tool order and count",
+    "expected": [
+      "sandbox_workspace_create",
+      "sandbox_sandbox_start",
+      "sandbox_command_run",
+      "sandbox_command_run",
+      "sandbox_sandbox_stop",
+      "sandbox_sandbox_status"
+    ],
+    "actual": [
+      "sandbox_workspace_create",
+      "sandbox_sandbox_start",
+      "sandbox_command_run",
+      "sandbox_command_run",
+      "sandbox_sandbox_stop"
+    ]
+  },
+  "all_other_reported_assertions_passed": true,
+  "observed_product_behavior": {
+    "timeout_seconds": 1,
+    "timed_out": true,
+    "timeout_exit_code": -15,
+    "recovery_wait_seconds": 5,
+    "recovery_exit_code": 0,
+    "stop_state": "STANDBY"
+  },
+  "missing_observation": "Separate sandbox_status after sandbox_stop"
+}

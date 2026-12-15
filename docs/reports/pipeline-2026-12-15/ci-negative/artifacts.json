@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 16833998776,
+      "node_id": "MDg6QXJ0aWZhY3QxNjgzMzk5ODc3Ng==",
+      "name": "opencode-mcp-gate-proof-49444713005-1",
+      "size_in_bytes": 22544,
+      "url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16833998776",
+      "archive_download_url": "https://api.github.com/repos/ntk223/DACN/actions/artifacts/16833998776/zip",
+      "expired": false,
+      "digest": "sha256:e952ea1a6b52630d3c200c8e146d745b6b1768367c71cb8b9a8fb43fc9a356ac",
+      "created_at": "2026-12-15T02:12:58Z",
+      "updated_at": "2026-12-15T02:12:58Z",
+      "expires_at": "2026-12-29T02:12:57Z",
+      "workflow_run": {
+        "id": 49444713005,
+        "repository_id": 1455001546,
+        "head_repository_id": 1455001546,
+        "head_branch": "codex/gate-proof/20261215",
+        "head_sha": "6d2990f38ab7b4d701c105f89e627401c3f74c00"
+      }
+    }
+  ]
+}
