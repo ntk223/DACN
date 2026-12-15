@@ -73,7 +73,7 @@ def test_lifecycle_actions_and_overview(client: TestClient, session: dict) -> No
     over = client.get("/admin/api/sandboxes").json()
     row = next(s for s in over["sessions"] if s["session_id"] == sid)
     assert over["provider"] == "fake" and row["state"] == "RUNNING"
-    assert row["provider_state"] == "running" and row["drift"] is False and row["workspace_name"] is None
+    assert row["provider_state"] == "running" and row["drift"] is False and row["workspace_name"] == "sb"
 
     assert client.post(f"/admin/api/sessions/{sid}/pause").json()["state"] == "PAUSED"
     assert client.post(f"/admin/api/sessions/{sid}/pause").status_code == 400  # sai trạng thái

@@ -1,6 +1,9 @@
 {
   "core": [
     "test_action_mcp_config_is_valid_toml_and_has_no_credentials",
+    "test_activity_does_not_confuse_successful_rpc_with_successful_command",
+    "test_activity_limit_and_malformed_result_remain_observable",
+    "test_activity_names_and_readonly_snapshot",
     "test_actual_tool_evidence_and_dynamic_id_binding_pass",
     "test_allowlist_is_derived_from_scenario_without_copying_tool_definitions",
     "test_ambiguous_or_unreadable_inventory_preserves_resources",

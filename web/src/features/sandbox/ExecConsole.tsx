@@ -27,6 +27,7 @@ const HISTORY_MAX = 100;
 
 /** Lệnh mẫu bấm chạy ngay (giữ parity với trang cũ). */
 const PRESETS: ReadonlyArray<string> = [
+  "python3 app.py",
   "ls -la",
   "echo x > out.txt",
   "find . -type f | head -50",

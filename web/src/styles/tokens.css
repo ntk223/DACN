@@ -66,6 +66,16 @@
   --font-size-h1: 22px;           /* tiêu đề trang (header) */
   --font-size-h2: 18px;           /* tiêu đề section */
   --font-size-mono: 13px;         /* code, hash, log */
+  --font-size-display: 32px;
+  --font-size-display-sm: 26px;
+  --font-size-metric: 30px;
+  --presentation-font-base: 17px;
+  --presentation-font-sm: 15px;
+  --presentation-font-mono: 15px;
+  --monitor-inspector-width: 340px;
+  --monitor-filter-width: 140px;
+  --monitor-panel-min-height: 150px;
+  --demo-step-height: 148px;
   --line-height-body: 1.55;
 
   /* ---- Kích thước control (vùng bấm tối thiểu — đừng làm nhỏ hơn) ---- */

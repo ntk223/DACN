@@ -225,6 +225,16 @@ export function IconGauge({ size = 20, className }: IconProps) {
   );
 }
 
+/** Dòng hoạt động hệ thống. */
+export function IconActivity({ size = 20, className }: IconProps) {
+  return <svg {...svgProps(size, className)}><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>;
+}
+
+/** Chế độ trình bày trên màn hình lớn. */
+export function IconPresentation({ size = 18, className }: IconProps) {
+  return <svg {...svgProps(size, className)}><rect x="3" y="3" width="18" height="12" rx="2" /><path d="M12 15v6m-5 0 5-4 5 4M7 8h10" /></svg>;
+}
+
 /**
  * Logo brand (ô vuông bo góc + dấu tích) — fill 2 màu nên không dùng svgProps
  * (svgProps là stroke currentColor). Giữ prop size/className + aria-hidden như các icon khác.

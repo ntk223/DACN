@@ -78,6 +78,7 @@ Cập nhật: **2026-12-15**. Nguồn chuẩn: [test-scenarios.json](test-scenar
 | AT-19 | Autotest | Oracle protocol và quality gate không báo xanh giả | Đã có |
 | MCP-01 | MCP regression (no LLM) | Regression qua MCP thật không phụ thuộc LLM | Đã có |
 | GATE-01 | System quality gate | Tổng hợp job bắt buộc theo event/ref | Đã có |
+| AT-20 | Autotest | Nhật ký giám sát phản ánh đúng kết quả lệnh và không thay đổi dữ liệu | Đã có |
 
 ## Autotest
 
@@ -639,6 +640,31 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 - [tests/test_mcp_protocol_regression.py](../../tests/test_mcp_protocol_regression.py) — `test_system_gate_requires_selected_jobs_and_only_allows_intended_agent_skips`.
 - [tests/test_mcp_protocol_regression.py](../../tests/test_mcp_protocol_regression.py) — `test_protocol_job_has_no_llm_secrets_and_always_cleans_up`.
 - [scripts/ci_quality_gate.py](../../scripts/ci_quality_gate.py) — `evaluate`.
+
+**Minh chứng khi chạy:** `artifacts/autotest/core/pytest.xml`.
+
+### AT-20 — Nhật ký giám sát phản ánh đúng kết quả lệnh và không thay đổi dữ liệu
+
+**Trạng thái:** Đã có mã tự động hóa.
+
+**Điều kiện:** TestClient với DB riêng, FakeProvider; không cần trình duyệt.
+
+**Bước chạy:**
+
+1. Đọc nhật ký và nhãn workspace từ thao tác thực tế.
+2. Đối chiếu RPC success với lệnh exit 7, timeout, lỗi executor và thao tác đang chạy.
+3. Kiểm tra giới hạn sự kiện, digest hỏng và nội dung nhạy cảm bị loại khỏi response.
+
+**Kỳ vọng:**
+
+- Không tô xanh lệnh lỗi dù RPC đã hoàn tất; giữ nguyên trạng thái gốc để đối chiếu.
+- Không ghi thêm operations khi xem; không trả stdout/stderr/env; tên workspace nhất quán ở các API quản trị.
+
+**Ánh xạ mã:**
+
+- [tests/test_admin_activity.py](../../tests/test_admin_activity.py) — `test_activity_names_and_readonly_snapshot`.
+- [tests/test_admin_activity.py](../../tests/test_admin_activity.py) — `test_activity_does_not_confuse_successful_rpc_with_successful_command`.
+- [tests/test_admin_activity.py](../../tests/test_admin_activity.py) — `test_activity_limit_and_malformed_result_remain_observable`.
 
 **Minh chứng khi chạy:** `artifacts/autotest/core/pytest.xml`.
 

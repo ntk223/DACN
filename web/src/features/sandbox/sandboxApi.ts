@@ -35,7 +35,7 @@ export interface StartBody {
 export const sandboxApi = {
   overview: () => get<Overview>(`${BASE}/sandboxes`),
 
-  detail: (sandboxId: string) => get<SandboxDetail>(`${BASE}/sandboxes/${seg(sandboxId)}`),
+  detail: (sandboxId: string, signal?: AbortSignal) => get<SandboxDetail>(`${BASE}/sandboxes/${seg(sandboxId)}`, { signal }),
 
   logs: (sandboxId: string, tail: number) =>
     get<LogsResult>(`${BASE}/sandboxes/${seg(sandboxId)}/logs`, { query: { tail } }),
