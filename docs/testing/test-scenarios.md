@@ -121,12 +121,14 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 1. Ghi và đọc lại nội dung.
 2. Ghi lại cùng SHA; sửa nội dung khác.
 3. Sửa khớp mờ và xóa file.
+4. Gây lỗi SQLite ở cuối transaction write/import/delete/sync-ack rồi thử lại.
 
 **Kỳ vọng:**
 
 - Byte/hash đúng.
 - Ghi cùng SHA là no-op; thay đổi thật tăng revision.
 - Fuzzy edit đúng; xóa để lại tombstone; lịch sử giới hạn 20 bản.
+- Rollback toàn bộ nội dung/revision/history/tombstone/baseline; connection vẫn dùng được sau lỗi.
 
 **Ánh xạ mã:**
 
@@ -136,6 +138,7 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 - [tests/test_vfs_conformance.py](../../tests/test_vfs_conformance.py) — `test_edit_fuzzy_whitespace_and_indent`.
 - [tests/test_vfs_conformance.py](../../tests/test_vfs_conformance.py) — `test_delete_flow_tombstone`.
 - [tests/test_vfs_conformance.py](../../tests/test_vfs_conformance.py) — `test_revision_cap_20`.
+- [tests/test_vfs_conformance.py](../../tests/test_vfs_conformance.py) — `test_database_failure_rolls_back_file_revision_history_and_sync`.
 
 **Minh chứng khi chạy:** `core/pytest.xml`.
 
@@ -175,6 +178,7 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 1. Upload theo chunk; thử thiếu chunk, SHA sai và retry.
 2. Upload file 33 MiB, download và so hash.
 3. Ghi vượt quota rồi đọc lại dữ liệu cũ.
+4. Import blob lặp, thay nội dung và thử size sai; kiểm tra dedupe, lịch sử và dữ liệu giữ nguyên khi từ chối.
 
 **Kỳ vọng:**
 
@@ -190,6 +194,7 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 - [tests/test_upload.py](../../tests/test_upload.py) — `test_complete_wrong_total_sha_409_keeps_staging_then_retry`.
 - [tests/test_upload.py](../../tests/test_upload.py) — `test_quota_exceeded_413`.
 - [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_large_blob_quota_failure_keeps_existing_content_and_revision`.
+- [tests/test_vfs_conformance.py](../../tests/test_vfs_conformance.py) — `test_import_blob_roundtrip_and_missing_sidecar`.
 
 **Minh chứng khi chạy:** `core/pytest.xml`.
 
@@ -231,12 +236,16 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 1. Chạy lệnh có stdout/stderr và exit code khác 0.
 2. Nhận output theo dòng; thử cwd/env/path escape.
 3. Chạy quá timeout, thử output vượt giới hạn.
+4. Mô phỏng mất kết nối trước/sau output, quá hạn RPC và luồng đóng thiếu exit.
+5. Hủy RPC khi lệnh đang chạy; timeout sau khi chương trình đã đóng stdout/stderr.
 
 **Kỳ vọng:**
 
 - Đúng exit code/output.
 - Cwd/env áp dụng đúng, path escape bị chặn.
 - Timeout dừng cả process group; output cap giữ tail và đánh dấu truncated.
+- Chỉ retry tối đa một lần trước output; không replay khi đã nhận output và không báo thành công nếu thiếu exit.
+- Hủy RPC dừng tiến trình con, agent về idle và chạy tiếp được; đóng pipe không vô hiệu timeout.
 
 **Ánh xạ mã:**
 
@@ -246,6 +255,10 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 - [tests/test_exec_agent.py](../../tests/test_exec_agent.py) — `test_timeout_kills_whole_process_group`.
 - [tests/test_exec_agent.py](../../tests/test_exec_agent.py) — `test_output_cap_keeps_tail`.
 - [tests/test_exec_agent.py](../../tests/test_exec_agent.py) — `test_mcp_command_run_streams_log_notifications`.
+- [tests/test_exec_agent.py](../../tests/test_exec_agent.py) — `test_exec_retry_only_before_output_and_at_most_once`.
+- [tests/test_exec_agent.py](../../tests/test_exec_agent.py) — `test_exec_stream_without_exit_is_not_reported_success`.
+- [tests/test_exec_agent.py](../../tests/test_exec_agent.py) — `test_file_rpc_disconnect_reports_transport_error`.
+- [tests/test_exec_agent.py](../../tests/test_exec_agent.py) — `test_cancelled_rpc_stops_command_and_returns_agent_to_idle`.
 
 **Minh chứng khi chạy:** `core/pytest.xml`.
 
@@ -260,12 +273,14 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 1. Ghi file vào VFS sau start rồi chạy lệnh.
 2. Gây lỗi push, sau đó retry.
 3. Pull file mới/sửa/xóa; pull lặp và xem drift.
+4. Gửi stream thiếu FileEnd/sai kích thước; pull thiếu file, lỗi đọc hoặc sai SHA.
 
 **Kỳ vọng:**
 
 - Lệnh đọc được mã mới.
 - Push lỗi thì lệnh không chạy; lần sau tự phục hồi.
 - Pull đúng dữ liệu/tombstone, không ping-pong hoặc tăng revision vô ích.
+- Không thay file cũ bằng dữ liệu chưa hoàn chỉnh; giữ nội dung/revision/baseline khi pull lỗi, retry phục hồi đúng.
 
 **Ánh xạ mã:**
 
@@ -276,6 +291,8 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 - [tests/test_sync_push.py](../../tests/test_sync_push.py) — `test_pull_tombstone_origin_sandbox_when_sandbox_loses_pushed_file`.
 - [tests/test_sync_push.py](../../tests/test_sync_push.py) — `test_pull_does_not_retrigger_push_candidates`.
 - [tests/test_sync_push.py](../../tests/test_sync_push.py) — `test_full_resync_and_compare_detects_drift`.
+- [tests/test_sync_push.py](../../tests/test_sync_push.py) — `test_sync_rejects_incomplete_file_without_replacing_existing_content`.
+- [tests/test_sync_push.py](../../tests/test_sync_push.py) — `test_pull_failure_preserves_vfs_content_revision_and_baseline`.
 
 **Minh chứng khi chạy:** `core/pytest.xml`.
 
@@ -318,12 +335,14 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 
 1. Start → pause → resume → renew → stop.
 2. Gia hạn phiên không hết hạn; stop lại.
+3. Thử lifecycle với session không tồn tại hoặc STANDBY và TTL không hợp lệ.
 
 **Kỳ vọng:**
 
 - Trạng thái hợp lệ; expiry gia hạn đúng.
 - Không biến phiên unlimited thành có hạn.
 - Terminate idempotent, dọn đúng tài nguyên test.
+- Lỗi đúng mã, không tạo tài nguyên hoặc đổi runtime do đầu vào sai.
 
 **Ánh xạ mã:**
 
@@ -332,6 +351,7 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 - [tests/test_providers_fake.py](../../tests/test_providers_fake.py) — `test_renew_extends_expiry`.
 - [tests/test_providers_fake.py](../../tests/test_providers_fake.py) — `test_terminate_removes_and_is_idempotent`.
 - [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_renew_unlimited_sandbox_keeps_unlimited_expiry`.
+- [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_unknown_session_lifecycle_actions_do_not_create_resources`.
 
 **Minh chứng khi chạy:** `core/pytest.xml`.
 
@@ -346,12 +366,18 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 1. Restart Manager; đối chiếu inventory.
 2. Chèn crash trước/sau khi ghi sandbox ID hoặc watermark.
 3. Thử provider mất kết nối và sandbox thực sự mất.
+4. Đối chiếu nhãn ownership sai, trạng thái chưa xác định và stopped; gây lỗi terminate rồi retry, hoặc tắt recovery.
+5. Gây lỗi prepare/create khi khởi động với file blob; retry và đối chiếu metadata, staging, nội dung.
+6. Cho recovery/maintenance gặp operation cũ đang còn worker và operation đã bị bỏ lại.
 
 **Kỳ vọng:**
 
 - Nhận lại sandbox đúng, giữ baseline/revision/expiry.
 - Tìm STARTING qua nhãn session.
 - Không coi provider outage là sandbox mất; chỉ reset khi có bằng chứng.
+- Không reset tài nguyên chưa rõ ownership/trạng thái; terminate lỗi giữ phiên để retry; tắt recovery không gọi provider.
+- Start lỗi trở về STANDBY, giữ source, dọn staging/volume thử; retry thành công.
+- Chỉ kết thúc operation bị bỏ lại; không đánh dấu lỗi worker đang chạy và không replay shell.
 
 **Ánh xạ mã:**
 
@@ -360,6 +386,11 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 - [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_missing_container_resets_session_and_removes_abandoned_volume`.
 - [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_provider_outage_is_not_treated_as_missing_sandbox`.
 - [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_ambiguous_or_unreadable_inventory_preserves_resources`.
+- [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_recovery_requires_confirmed_ownership_and_state`.
+- [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_disabled_recovery_does_not_contact_provider_or_change_session`.
+- [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_failed_recovery_termination_retains_session_for_retry`.
+- [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_start_failure_rolls_back_runtime_and_can_retry_materialized_blob`.
+- [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_maintenance_reaps_abandoned_operations_but_protects_active_worker`.
 
 **Minh chứng khi chạy:** `core/pytest.xml`.
 
@@ -401,18 +432,22 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 1. Quét orphan già/trẻ, STARTING/PAUSED và tài nguyên không rõ tuổi.
 2. Tắt công tắc cleanup; thử orphan volume riêng.
 3. Gây cleanup đúng lúc container được tạo nhưng chưa ghi ID.
+4. Thử nhãn provider sai nhưng DB còn trỏ vào sandbox; gây lỗi dọn container/volume rồi thử lại.
 
 **Kỳ vọng:**
 
 - Chỉ dọn tài nguyên đủ tuổi và không được phiên đang dùng bảo vệ.
 - Tôn trọng công tắc.
 - Giữ container/volume trong cửa sổ tạo chưa hoàn tất.
+- Bảo vệ con trỏ DB đang hoạt động; báo lỗi provider và giữ tài nguyên cho lần retry.
 
 **Ánh xạ mã:**
 
 - [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_orphan_age_starting_paused_and_switches`.
 - [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_orphan_volume_cleanup_is_separate_from_active_volume`.
 - [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_cleanup_during_container_creation_protects_unrecorded_id`.
+- [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_orphan_cleanup_protects_active_db_pointer_with_wrong_provider_label`.
+- [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_orphan_cleanup_failure_is_reported_and_can_be_retried`.
 
 **Minh chứng khi chạy:** `core/pytest.xml`.
 
@@ -486,12 +521,14 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 1. Gọi API workspace, file, lịch sử, lifecycle và sync.
 2. Thử workspace/session sai.
 3. Khởi động/tắt app và worker; migration DB cũ.
+4. Kiểm tra env rỗng/sai định dạng, override hợp lệ, cache cấu hình và các ngưỡng không hợp lệ.
 
 **Kỳ vọng:**
 
 - HTTP status/payload đúng; API đi qua core guards.
 - Recovery chạy trước khi phục vụ; worker dừng hợp tác.
 - Migration không mất operation cũ.
+- Fallback scalar đúng mặc định; cache chỉ đổi sau clear; từ chối mode/provider/ngưỡng không hợp lệ.
 
 **Ánh xạ mã:**
 
@@ -503,6 +540,8 @@ Quality/build + backend không cần Docker; có gRPC/HTTP nội bộ.
 - [tests/test_maintenance_gateway.py](../../tests/test_maintenance_gateway.py) — `test_lifespan_recovers_before_serving_and_stops_worker`.
 - [tests/test_maintenance_gateway.py](../../tests/test_maintenance_gateway.py) — `test_runner_retries_failure_and_stop_wakes_sleep`.
 - [tests/test_lifecycle_recovery.py](../../tests/test_lifecycle_recovery.py) — `test_schema_migrates_existing_operation_rows_without_loss`.
+- [tests/test_sandbox_admin.py](../../tests/test_sandbox_admin.py) — `test_provider_setting_validation`.
+- [tests/test_sandbox_admin.py](../../tests/test_sandbox_admin.py) — `test_environment_configuration_defaults_overrides_and_cache`.
 
 **Minh chứng khi chạy:** `core/pytest.xml`.
 
@@ -706,15 +745,20 @@ Docker/MCP thật + workload Express/Python; chạy sau Autotest.
 
 1. Tạo VFS text/binary rồi start với CPU/RAM/TTL.
 2. Đọc file Docker; pause/resume/renew/stop.
+3. Kiểm tra metrics lúc paused, diagnostics, giới hạn đọc/liệt kê; start lại stopped và renew hữu hạn/vô hạn.
+4. Chạy container không mạng và thử truy cập container thiếu ownership label.
 
 **Kỳ vọng:**
 
 - Đúng byte, tài nguyên và state; expiry gia hạn đúng.
 - Dọn container/volume và terminate lại an toàn.
+- Network none không có endpoint agent; provider từ chối container không thuộc quyền quản lý.
 
 **Ánh xạ mã:**
 
 - [tests/test_docker_provider.py](../../tests/test_docker_provider.py) — `test_lifecycle_with_materialized_files`.
+- [tests/test_docker_provider.py](../../tests/test_docker_provider.py) — `test_network_disabled_sandbox_has_no_agent_endpoint`.
+- [tests/test_docker_provider.py](../../tests/test_docker_provider.py) — `test_provider_rejects_container_without_ownership_label`.
 
 **Minh chứng khi chạy:** `integration/pytest.xml`.
 

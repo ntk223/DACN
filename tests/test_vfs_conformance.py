@@ -68,6 +68,15 @@ def test_write_read_roundtrip_text_and_binary(make_vfs):
     assert vfs.read_file("data/blob.bin") == binary
     assert vfs.get_file_info("data/blob.bin")["is_binary"] == 1
 
+    # Bytes without NUL can still be invalid UTF-8: preserve them but reject text edits.
+    vfs.write_file("docs/ghi-chú.md", b"\xff\xfe")
+    revision = vfs.revision
+    assert vfs.get_revisions("docs/ghi-chú.md")[0]["patch"] == "[full-content-skipped: 2 bytes]"
+    with pytest.raises(AppError) as invalid_text:
+        vfs.edit_file("docs/ghi-chú.md", "text", "replacement")
+    assert invalid_text.value.code is ErrorCode.invalid_request
+    assert vfs.revision == revision and vfs.read_file("docs/ghi-chú.md") == b"\xff\xfe"
+
 
 def test_same_sha_write_is_noop(make_vfs):
     vfs = make_vfs()
@@ -307,6 +316,21 @@ def test_import_blob_roundtrip_and_missing_sidecar(make_vfs, tmp_path):
     assert vfs.read_file("uploads/big.bin") == data
     assert vfs.get_file_info("uploads/big.bin")["blob_ref"] == sha
 
+    assert vfs.import_blob("uploads/big.bin", sha, len(data))["noop"] is True
+    assert vfs.revision == 1 and vfs.get_revisions("uploads/big.bin") == []
+    assert sidecar.write_stream(sha, [b"", data]) == len(data)  # verify then deduplicate
+    replacement = b"updated blob"
+    replacement_sha = hashlib.sha256(replacement).hexdigest()
+    sidecar.write_stream(replacement_sha, [replacement])
+    assert vfs.import_blob("uploads/big.bin", replacement_sha, len(replacement))["rev"] == 2
+    assert vfs.read_file("uploads/big.bin") == replacement
+    assert len(vfs.get_revisions("uploads/big.bin")) == 1
+    for invalid_size in (-1, "12"):
+        with pytest.raises(AppError) as invalid:
+            vfs.import_blob("uploads/big.bin", sha, invalid_size)
+        assert invalid.value.code is ErrorCode.invalid_request
+        assert vfs.revision == 2 and vfs.read_file("uploads/big.bin") == replacement
+
     # write_stream verify sha: sai → invalid_request, không để sót temp.
     with pytest.raises(AppError) as exc_info:
         sidecar.write_stream("f" * 64, iter([b"noi dung khac"]))
@@ -321,6 +345,45 @@ def test_import_blob_roundtrip_and_missing_sidecar(make_vfs, tmp_path):
     with pytest.raises(AppError) as exc_info:
         vfs.read_file("ghost.bin")
     assert exc_info.value.code is ErrorCode.file_not_found
+
+
+@pytest.mark.parametrize("operation", ["write", "import", "delete", "sync_ack"])
+def test_database_failure_rolls_back_file_revision_history_and_sync(make_vfs, operation):
+    """Abort a real SQLite transaction after mutation; no partially committed file state."""
+    vfs = make_vfs()
+    original = vfs.write_file("durable.txt", "original")
+    new_data = b"replacement"
+    new_sha = hashlib.sha256(new_data).hexdigest()
+    vfs.blobs.write_stream(new_sha, [new_data])
+    def snapshot():
+        return (vfs.revision, vfs.read_file("durable.txt"), vfs.get_file_info("durable.txt"),
+                vfs.get_revisions("durable.txt"), vfs.push_candidates(0))
+    before = snapshot()
+    table = "files" if operation == "sync_ack" else "workspace_meta"
+    column = "synced_sha256" if operation == "sync_ack" else "workspace_revision"
+    vfs._conn.execute(f"CREATE TEMP TRIGGER fail_commit BEFORE UPDATE OF {column} ON {table} "
+                      "BEGIN SELECT RAISE(ABORT, 'injected database failure'); END")
+    def apply():
+        if operation == "write":
+            return vfs.write_file("durable.txt", new_data)
+        if operation == "import":
+            return vfs.import_blob("durable.txt", new_sha, len(new_data))
+        if operation == "delete":
+            return vfs.delete_file("durable.txt")
+        return vfs.set_synced_many([("durable.txt", original["sha256"])])
+    with pytest.raises(sqlite3.IntegrityError, match="injected database failure"):
+        apply()
+    assert snapshot() == before
+    assert vfs._conn.execute("SELECT COUNT(*) FROM tombstones").fetchone()[0] == 0
+    assert not vfs._conn.in_transaction
+    vfs._conn.execute("DROP TRIGGER fail_commit")
+    apply()  # a failed transaction must not leave the connection unusable
+    if operation == "sync_ack":
+        assert vfs.revision == 1 and vfs.push_candidates(0) == ([], [])
+    elif operation == "delete":
+        assert vfs.revision == 2 and vfs.get_file_info("durable.txt") is None
+    else:
+        assert vfs.revision == 2 and vfs.read_file("durable.txt") == new_data
 
 
 # ------------------------------------------------------------------- 5. hạn mức (C1)

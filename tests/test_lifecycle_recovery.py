@@ -161,6 +161,125 @@ def test_ambiguous_or_unreadable_inventory_preserves_resources(manager, monkeypa
     assert root.exists()
 
 
+@pytest.mark.parametrize("condition", ["foreign_owner", "unknown_state", "stopped"])
+def test_recovery_requires_confirmed_ownership_and_state(manager, monkeypatch, condition):
+    sid, bid, root = start(manager)
+    original = manager.provider.describe_sandbox
+    def describe(sandbox_id):
+        info = original(sandbox_id)
+        if condition == "foreign_owner":
+            return {**info, "session_id": "another-session"}
+        return {**info, "state": "removing" if condition == "unknown_state" else "stopped"}
+    monkeypatch.setattr(manager.provider, "describe_sandbox", describe)
+    result = manager.recover()
+    session = manager.store.get_session(sid)
+    if condition == "stopped":
+        assert result["reset"] == [{"session_id": sid, "state": "STANDBY"}]
+        assert session["sandbox_id"] is None and not root.exists()
+        assert bid not in manager.provider.list_sandboxes()
+    else:
+        assert result["adopted"] == result["reset"] == []
+        assert bool(result["errors"]) == (condition == "foreign_owner")
+        assert session["sandbox_id"] == bid and session["state"] == "RUNNING"
+        assert root.exists()
+
+
+def test_disabled_recovery_does_not_contact_provider_or_change_session(manager, monkeypatch):
+    sid, bid, root = start(manager)
+    manager.settings = replace(manager.settings, recovery_enabled=False)
+    def must_not_contact():
+        pytest.fail("Disabled recovery must not query the provider")
+    with monkeypatch.context() as patch:
+        patch.setattr(manager.provider, "list_sandboxes", must_not_contact)
+        assert manager.recover() == {"skipped": "disabled"}
+    assert manager.store.get_session(sid)["sandbox_id"] == bid and root.exists()
+
+
+def test_failed_recovery_termination_retains_session_for_retry(manager, monkeypatch):
+    sid, bid, root = start(manager)
+    manager.provider._sandboxes[bid].state = "stopped"
+    with monkeypatch.context() as patch:
+        def unavailable(sandbox_id):
+            raise RuntimeError("daemon temporarily unavailable")
+        patch.setattr(manager.provider, "terminate_sandbox", unavailable)
+        result = manager.recover()
+    assert result["reset"] == [] and result["errors"][0]["session_id"] == sid
+    assert manager.store.get_session(sid)["sandbox_id"] == bid and root.exists()
+    assert manager.recover()["reset"] == [{"session_id": sid, "state": "STANDBY"}]
+    assert not root.exists()
+
+
+@pytest.mark.parametrize("phase", ["prepare_workspace", "create_sandbox"])
+def test_start_failure_rolls_back_runtime_and_can_retry_materialized_blob(manager, monkeypatch, phase):
+    manager.settings = replace(manager.settings, blob_sidecar_min_bytes=4)
+    sid = manager.create_workspace()["session_id"]
+    _, vfs = manager.resolve_session(sid)
+    try:
+        vfs.write_file("durable.bin", b"durable data")
+    finally:
+        vfs.close()
+    def unavailable(*args, **kwargs):
+        raise AppError(ErrorCode.agent_unavailable, "provider unavailable during start")
+    with monkeypatch.context() as patch:
+        patch.setattr(manager.provider, phase, unavailable)
+        with pytest.raises(AppError) as failure:
+            manager.sandbox_start(sid)
+    assert failure.value.code is ErrorCode.agent_unavailable
+    session = manager.store.get_session(sid)
+    assert session["state"] == "STANDBY" and session["sandbox_id"] is None and session["expires_at"] is None
+    assert not manager.provider.list_sandboxes()
+    assert not manager.provider._volume_dir(sid).exists()
+    assert not list((Path(manager.settings.data_dir) / "materialize").iterdir())
+    assert read_vfs(manager, sid, "durable.bin") == b"durable data"
+    result = manager.sandbox_start(sid)
+    root = Path(result["volume"])
+    assert result["state"] == "RUNNING" and (root / "durable.bin").read_bytes() == b"durable data"
+
+
+def test_unknown_session_lifecycle_actions_do_not_create_resources(manager):
+    for action in (manager.sandbox_stop, manager.sandbox_pause, manager.sandbox_resume,
+                   manager.sandbox_status, lambda sid: manager.sandbox_renew(sid, 60)):
+        with pytest.raises(AppError) as error:
+            action("missing-session")
+        assert error.value.code is ErrorCode.session_not_found
+    sid = manager.create_workspace()["session_id"]
+    with pytest.raises(AppError) as stopped:
+        manager.sandbox_stop(sid)
+    assert stopped.value.code is ErrorCode.invalid_request
+    for ttl in (0, -1, 60):
+        with pytest.raises(AppError) as invalid:
+            manager.sandbox_renew(sid, ttl)
+        assert invalid.value.code is ErrorCode.invalid_request
+    assert manager.store.get_session(sid)["state"] == "STANDBY"
+    assert manager.provider.list_sandboxes() == []
+
+
+def test_maintenance_reaps_abandoned_operations_but_protects_active_worker(manager, monkeypatch):
+    ws = manager.create_workspace()
+    with monkeypatch.context() as patch:
+        patch.setattr("sandbox_kit_clone.system.store._utcnow_iso", lambda: "2020-01-01T00:00:00+00:00")
+        for op_id in ("active-worker", "abandoned-worker"):
+            manager.store.record_operation(op_id, op_id, ws["workspace_id"], None, "command_run")
+    manager.settings = replace(manager.settings, cleanup_enabled=False)
+    manager._active_ops.add("active-worker")
+    def status(op_id):
+        with sqlite3.connect(Path(manager.settings.data_dir) / "system.sqlite") as conn:
+            row = conn.execute("SELECT status, result_digest FROM operations WHERE op_id=?", (op_id,)).fetchone()
+        return row[0], json.loads(row[1]) if row[1] else None
+    try:
+        manager.recover()
+        assert status("active-worker") == ("running", None)
+        assert status("abandoned-worker")[0] == "failed"
+        manager.maintenance(sweep_orphans=False)
+        assert status("active-worker") == ("running", None)
+    finally:
+        manager._active_ops.discard("active-worker")
+    manager.maintenance(sweep_orphans=False)
+    state, result = status("active-worker")
+    assert state == "failed" and result["error"]["code"] == "stale_operation"
+    assert manager.provider.list_sandboxes() == []  # maintenance never replays the shell command
+
+
 def test_ttl_pulls_before_cleanup_and_repeated_cycle_is_safe(manager, monkeypatch):
     sid, bid, root = start(manager)
     (root / "agent.txt").write_text("received")
@@ -253,6 +372,48 @@ def test_orphan_volume_cleanup_is_separate_from_active_volume(manager):
     result = manager.maintenance()
     assert result["volumes"] == ["dangling"] and not dangling.exists()
     assert root.exists() and bid in manager.provider.list_sandboxes()
+
+
+def test_orphan_cleanup_protects_active_db_pointer_with_wrong_provider_label(manager):
+    sid, bid, root = start(manager)
+    manager.provider._sandboxes[bid].session_id = "unrecognized-label"
+    manager.provider._sandboxes[bid].created_at = (datetime.now(UTC) - timedelta(hours=1)).isoformat()
+    result = manager.maintenance()
+    assert result["orphans"] == [] and result["volumes"] == []
+    assert manager.store.get_session(sid)["sandbox_id"] == bid
+    assert root.exists() and bid in manager.provider.list_sandboxes()
+    with pytest.raises(AppError) as blocked:
+        manager.terminate_orphan(bid)
+    assert blocked.value.code is ErrorCode.conflict
+    assert root.exists() and bid in manager.provider.list_sandboxes()
+
+
+@pytest.mark.parametrize("resource", ["sandbox", "volume"])
+def test_orphan_cleanup_failure_is_reported_and_can_be_retried(manager, monkeypatch, resource):
+    now = datetime.now(UTC)
+    sid = "dangling-test-session"
+    root = manager.provider._volume_dir(sid)
+    root.mkdir(parents=True)
+    old = (now - timedelta(hours=1)).timestamp()
+    os.utime(root, (old, old))
+    if resource == "sandbox":
+        bid = manager.provider.create_sandbox(sid, "fake", 60)
+        manager.provider._sandboxes[bid].created_at = (now - timedelta(hours=1)).isoformat()
+    def unavailable(*args):
+        raise RuntimeError("provider unavailable")
+    with monkeypatch.context() as patch:
+        patch.setattr(manager.provider, "terminate_sandbox" if resource == "sandbox" else "cleanup_workspace",
+                      unavailable)
+        result = manager.maintenance(now=now)
+    assert result["errors"] and result["orphans"] == result["volumes"] == []
+    assert "provider unavailable" in result["errors"][0]["error"]
+    assert root.exists()
+    recovered = manager.maintenance(now=now)
+    assert recovered["errors"] == [] and not root.exists()
+    if resource == "sandbox":
+        assert recovered["orphans"] == [bid]
+    else:
+        assert recovered["volumes"] == [sid]
 
 
 def test_paused_stop_resumes_pulls_and_stops(manager, monkeypatch):
